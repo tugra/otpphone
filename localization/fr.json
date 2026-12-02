@@ -604,5 +604,206 @@
         "Tester les sous-tensions, la reprise après réinitialisation, la perte de données optiques et l’épuisement des masques publics de test. Ne pas passer à une utilisation sensible."
       ]
     ]
-  }
+  },
+  "SourceDescriptions": [
+    "Le GTIG rapporte une vulnérabilité zero-day exploitée dont il estime que l’exploitation a été développée avec l’IA ; il s’agit d’une évaluation, pas d’une affirmation générale.",
+    "Rapport sur une chaîne d’exploitation complète d’iOS utilisant plusieurs vulnérabilités zero-day.",
+    "Une exploitation zero-click et zero-day de l’iPhone ; publication en septembre 2023.",
+    "Une exploitation zero-click par logiciel espion documentée en conditions réelles.",
+    "Hachage universel et authentification.",
+    "Fondement mathématique du secret parfait.",
+    "Feuille de route définitive de transition des normes à clé publique vulnérables au quantique vers la cryptographie post-quantique ; elle n’établit pas une rupture pratique de celle-ci.",
+    "Recommandations pour l’assainissement des supports ; le stockage flash exige une vérification minutieuse.",
+    "ML-KEM : encapsulation de clés post-quantique normalisée sous des hypothèses calculatoires.",
+    "Conception et validation des sources d’entropie ; pas de preuve automatique de la qualité d’un OTP.",
+    "Terminologie de sécurité RED/BLACK établie.",
+    "La documentation officielle en anglais explique les compromissions du micrologiciel et du matériel physique.",
+    "Annonce officielle de SPQR : résistance au quantique avec des objectifs de confidentialité persistante et de récupération après compromission.",
+    "Sécurité par compartimentation, documentée par le projet.",
+    "Les recommandations officielles décrivent les limites des protections de l’anonymat.",
+    "Modèle de menace du projet et périmètre des vulnérabilités.",
+    "Incident : juillet-août 2020. Citizen Lab a documenté des infections Pegasus sur 36 téléphones de membres du personnel d’Al Jazeera ; le rapport identifie la chaîne zero-click présumée.",
+    "Une analyse forensique a identifié trois chaînes zero-click Pegasus utilisées en 2022 contre des cibles de la société civile.",
+    "Google a signalé des campagnes sur des sites gouvernementaux mongols compromis, ciblant d’anciens logiciels mobiles avec des vulnérabilités déjà corrigées.",
+    "Des indices forensiques ont lié deux journalistes au ciblage par Graphite de Paragon ; un appareil présentait une compromission confirmée en janvier et début février.",
+    "Présentation des risques quantiques et du scénario « collecter maintenant, déchiffrer plus tard ».",
+    "Des chercheurs ont analysé une tentative d’intrusion Pegasus ciblant un défenseur des droits humains aux Émirats arabes unis et reproduit l’attaque sur un appareil de test.",
+    "Des mesures sur Internet ont identifié des infrastructures Pegasus présumées et des opérations associées à 45 pays.",
+    "Une analyse forensique a confirmé des infections Predator sur deux appareils ; l’un était également infecté par Pegasus.",
+    "Des chercheurs ont documenté le ciblage répété d’un ancien député égyptien, notamment par injection réseau. Ils ont attribué cette injection au gouvernement égyptien avec un niveau de confiance élevé.",
+    "Access Now a signalé des tentatives de compromission des comptes en ligne de deux personnes de la société civile égyptienne. Aucun des deux comptes n’a finalement été compromis lors de ces tentatives.",
+    "Recherche forensique mobile et méthodologie de détection des traces de Pegasus.",
+    "Exigences d’aléa pour la sécurité et risques liés à une entropie insuffisante.",
+    "Norme de signature numérique ML-DSA.",
+    "Norme de signature sans état fondée sur le hachage SLH-DSA.",
+    "Conception du protocole à cliquet et protection contre une compromission ultérieure des clés.",
+    "Formats techniques des messages et définitions du protocole.",
+    "Présentation officielle des limites relatives à la corrélation du trafic et aux horaires.",
+    "Compartimentation et rôle de l’hyperviseur.",
+    "Des chercheurs ont identifié plus de 100 membres de la société civile ciblés dans la campagne de logiciels espions WhatsApp.",
+    "Une analyse forensique a identifié neuf militants bahreïnis dont les iPhone étaient compromis ; certains cas impliquaient des exploitations zero-click.",
+    "Google a documenté trois campagnes ciblant des utilisateurs Android et estimé avec une confiance élevée que Cytrox avait assemblé les outils d’exploitation.",
+    "Des enquêteurs ont identifié au moins cinq victimes de la société civile et des indices d’un mécanisme zero-click iOS présumé associé à QuaDream.",
+    "Des chercheurs ont examiné l’infrastructure de Paragon et des preuves forensiques ; WhatsApp a notifié environ 90 comptes d’un ciblage présumé.",
+    "Citizen Lab a confirmé des infections Pegasus répétées chez une ancienne personne membre du Parlement européen pendant son mandat à la commission d’enquête sur les logiciels espions.",
+    "Citizen Lab et SHARE Foundation ont signalé des indices forensiques à haut niveau de confiance d’une infection Pegasus par une exploitation zero-click d’iMessage.",
+    "Des enquêteurs ont relié des publicités ciblées à des infections Candiru chez Al Jazeera ; au moins 45 appareils ont été ciblés pendant les campagnes.",
+    "Constructions de générateurs de bits aléatoires combinant des sources d’entropie et des mécanismes de génération. Une expansion déterministe seule ne fournit pas de nouvelle entropie OTP.",
+    "Recommandations pour protéger les micrologiciels de plateforme, détecter les modifications non autorisées et assurer la récupération.",
+    "Spécification de l’accord de clés post-quantique et de ses hypothèses de sécurité.",
+    "Conception visant à réduire les métadonnées de l’expéditeur accessibles au service.",
+    "Recherche sur l’écosystème des fournisseurs de surveillance commerciale, et non un décompte de toutes les victimes.",
+    "Campagnes signalées ciblant des plateformes mobiles au moyen de vulnérabilités récemment découvertes ou déjà corrigées.",
+    "Témoignage devant le Congrès américain sur le marché des logiciels espions commerciaux et les mesures défensives.",
+    "Spécifications du fabricant du microcontrôleur RED candidat ; le matériel et le micrologiciel doivent encore être examinés.",
+    "La carte de développement comporte des interfaces réseau et de débogage : ce n’est pas la plateforme RED finale.",
+    "Carte de développement dotée du Wi-Fi et du Bluetooth ; ce n’est pas la conception BLACK de production à périphériques restreints.",
+    "Autre carte de banc, sans radio intégrée mais avec des interfaces inutilisées.",
+    "Famille de modules cellulaires avec GNSS ; mise en attente au regard des exigences de composants plus strictes.",
+    "Émetteur optique candidat de 650 nm pour des voies de fibre courtes et indépendantes.",
+    "Récepteur optique candidat correspondant ; l’intégration exige une validation électrique et optique.",
+    "Documentation du module codec audio, notamment les interfaces locales de commande et de données audio.",
+    "Écran candidat de 320 × 480 avec interfaces d’affichage et tactiles distinctes.",
+    "Ensemble de micrologiciels MCU, proposé uniquement comme sous-ensemble minimal examiné, sans réseau dans RED.",
+    "Référence du codec vocal candidat : durée des trames, débit et compromis de codage. Les performances embarquées doivent être mesurées.",
+    "Un caractère série 8N1 comporte dix bits de ligne pour huit bits de données. C’est une hypothèse de tramage, pas une liaison optique mesurée.",
+    "Présentation du fabricant : Cortex-M7, jusqu’à 480 MHz, banques SRAM distinctes et 1 à 2 Mo de flash dans la famille.",
+    "Dimensions et mémoire publiées de la carte Zero 2 W ; les dimensions excluent les dégagements d’installation.",
+    "Le fabricant indique un module de 61 × 92,44 mm et une zone d’affichage de 48,96 × 73,44 mm."
+  ],
+  "CaseDescriptions": [
+    [
+      "Août 2016",
+      "Des chercheurs ont analysé une tentative d’intrusion Pegasus ciblant un défenseur des droits humains aux Émirats arabes unis et reproduit l’attaque sur un appareil de test.",
+      "Terminal mobile",
+      "L’appareil peut être la cible, plutôt que le canal chiffré.",
+      "Le rapport documente une tentative d’intrusion, pas une infection confirmée du téléphone de la personne ciblée."
+    ],
+    [
+      "Août 2016 à août 2018",
+      "Des mesures sur Internet ont identifié des infrastructures Pegasus présumées et des opérations associées à 45 pays.",
+      "Infrastructure de surveillance",
+      "Les logiciels espions commerciaux peuvent opérer au-delà des frontières nationales.",
+      "Les observations d’infrastructure ne dénombrent pas les victimes individuelles et ne prouvent pas une infection dans chaque pays."
+    ],
+    [
+      "Mai 2019",
+      "Des chercheurs ont identifié plus de 100 membres de la société civile ciblés dans la campagne de logiciels espions WhatsApp.",
+      "Terminal de messagerie",
+      "Des appels entrants peuvent exposer un logiciel vulnérable sans que l’appel soit décroché.",
+      "Le ciblage n’établit pas une infection réussie de chaque personne identifiée."
+    ],
+    [
+      "Juillet à août 2020",
+      "Des chercheurs ont documenté des infections Pegasus touchant 36 téléphones de membres du personnel d’Al Jazeera. Le mécanisme de livraison signalé était une chaîne zero-click présumée.",
+      "Terminal compromis",
+      "Protéger le transport ne protège pas à lui seul un téléphone compromis.",
+      "Le rapport ne mesure pas la prévalence mondiale des infections."
+    ],
+    [
+      "Juin 2020 à février 2021",
+      "Une analyse forensique a identifié neuf militants bahreïnis dont les iPhone étaient compromis ; certains cas impliquaient des exploitations zero-click.",
+      "Terminal mobile",
+      "Une surveillance ciblée persistante peut s’étendre sur plusieurs générations logicielles.",
+      "Toutes les infections n’ont pas été attribuées à une chaîne d’exploitation précise."
+    ],
+    [
+      "Au moins février 2021",
+      "Citizen Lab a récupéré des éléments attestant d’une exploitation zero-click utilisée contre un militant saoudien. Apple lui a attribué CVE-2021-30860.",
+      "Analyse des données entrantes",
+      "Un message entrant apparemment inoffensif peut exposer un terminal par une faille logicielle.",
+      "Ce constat n’établit pas une rupture des algorithmes de chiffrement de bout en bout."
+    ],
+    [
+      "Juin 2021",
+      "Une analyse forensique a confirmé des infections Predator sur deux appareils ; l’un était également infecté par Pegasus.",
+      "Terminal mobile",
+      "Différents systèmes espions peuvent cibler le même terminal.",
+      "Il s’agit de cas documentés, pas d’une preuve de compromission universelle."
+    ],
+    [
+      "2021",
+      "Google a documenté trois campagnes ciblant des utilisateurs Android et estimé avec une confiance élevée que Cytrox avait assemblé les outils d’exploitation.",
+      "Navigateur et système d’exploitation",
+      "La surveillance commerciale vise plusieurs écosystèmes mobiles.",
+      "Le rapport n’établit pas le nombre d’infections réussies pour toutes les cibles."
+    ],
+    [
+      "2019 à 2021 ; chaîne présumée en 2021",
+      "Des enquêteurs ont identifié au moins cinq victimes de la société civile et des indices d’un mécanisme zero-click iOS présumé associé à QuaDream.",
+      "Terminal mobile",
+      "Les risques de logiciels espions mercenaires dépassent un seul fournisseur.",
+      "Le mécanisme ENDOFDAYS présumé n’est pas FORCEDENTRY ; le niveau de confiance des preuves varie selon les victimes."
+    ],
+    [
+      "2022",
+      "Une analyse forensique a identifié trois chaînes zero-click Pegasus utilisées en 2022 contre des cibles de la société civile.",
+      "Surface logicielle complexe",
+      "Plusieurs fonctions ordinaires du téléphone peuvent contribuer à la surface d’attaque ; le durcissement et les mises à jour restent utiles.",
+      "Ces constats ne prouvent pas que tout téléphone ou système d’exploitation peut être compromis à volonté."
+    ],
+    [
+      "Fin août 2023 (découverte)",
+      "Citizen Lab a signalé une vulnérabilité zero-click activement exploitée, découverte lors de l’examen de l’appareil d’une personne travaillant dans la société civile.",
+      "Terminal compromis",
+      "La prudence des utilisateurs seule ne suffit pas à empêcher des attaques sans action de leur part.",
+      "Il s’agit d’une attaque documentée et d’une correction ultérieure, pas d’une preuve que les appareils actuellement corrigés restent vulnérables."
+    ],
+    [
+      "Mai à septembre 2023",
+      "Des chercheurs ont documenté le ciblage répété d’un ancien député égyptien, notamment par injection réseau. Ils ont attribué cette injection au gouvernement égyptien avec un niveau de confiance élevé.",
+      "Logiciel exposé au réseau",
+      "Le contrôle du réseau peut créer des occasions supplémentaires de cibler un appareil.",
+      "Le rapport de 2023 distingue les tentatives de ciblage d’une infection antérieure confirmée."
+    ],
+    [
+      "Novembre 2023 à juillet 2024",
+      "Google a signalé des campagnes sur des sites gouvernementaux mongols compromis, ciblant d’anciens logiciels mobiles avec des vulnérabilités déjà corrigées.",
+      "Sécurité du navigateur et de la session",
+      "Les navigateurs et logiciels exposés au réseau nécessitent une maintenance continue. Ce cas montre aussi l’intérêt des mises à jour rapides.",
+      "L’attribution à APT29 a été évaluée avec un niveau de confiance modéré ; il ne s’agit pas d’un rapport de rupture cryptographique."
+    ],
+    [
+      "2024 à 2025",
+      "Des chercheurs ont examiné l’infrastructure de Paragon et des preuves forensiques ; WhatsApp a notifié environ 90 comptes d’un ciblage présumé.",
+      "Terminal mobile",
+      "Les notifications et les confirmations forensiques sont des formes de preuve distinctes.",
+      "Le nombre de notifications n’est pas un nombre d’infections confirmées."
+    ],
+    [
+      "Janvier à février 2025 (une infection confirmée)",
+      "Des indices forensiques ont lié deux journalistes au ciblage par Graphite de Paragon ; un appareil présentait une compromission confirmée en janvier et début février.",
+      "Terminal compromis",
+      "Les menaces sur les terminaux ne se limitent pas à un fournisseur de logiciels espions. Réduire le code de confiance exposé au réseau est un objectif de recherche pertinent.",
+      "Le ciblage et l’infection confirmée sont distincts ; le rapport n’établit pas une compromission universelle."
+    ],
+    [
+      "Octobre 2023 et janvier 2024",
+      "Access Now a signalé des tentatives de compromission des comptes en ligne de deux personnes de la société civile égyptienne. Aucun des deux comptes n’a finalement été compromis lors de ces tentatives.",
+      "Sécurité des comptes",
+      "L’ingénierie sociale peut viser les personnes et les comptes plutôt que la cryptographie.",
+      "Les chercheurs n’ont pas pu identifier avec suffisamment de confiance le gouvernement à l’origine de la campagne."
+    ],
+    [
+      "Pendant les activités de la commission PEGA",
+      "Citizen Lab a confirmé des infections Pegasus répétées chez une ancienne personne membre du Parlement européen pendant son mandat à la commission d’enquête sur les logiciels espions.",
+      "Terminal mobile",
+      "Les communications institutionnelles sensibles peuvent être exposées par les terminaux personnels.",
+      "Les enquêteurs n’ont attribué les infections à aucun gouvernement en particulier."
+    ],
+    [
+      "Décembre 2025 à janvier 2026",
+      "Citizen Lab et SHARE Foundation ont signalé des indices forensiques à haut niveau de confiance d’une infection Pegasus par une exploitation zero-click d’iMessage.",
+      "Terminal mobile",
+      "La surveillance avancée vise également des participants à des mouvements citoyens.",
+      "La période d’infection observée n’exclut pas d’autres infections."
+    ],
+    [
+      "2024 à 2025",
+      "Des enquêteurs ont relié des publicités ciblées à des infections Candiru chez Al Jazeera ; au moins 45 appareils ont été ciblés pendant les campagnes.",
+      "Publicité et terminal",
+      "Un contenu Web ordinaire peut exposer un ordinateur connecté au réseau même sans clic.",
+      "Le nombre d’appareils ciblés n’est pas celui des infections confirmées ; les incidents sont antérieurs au rapport de 2026."
+    ]
+  ]
 }
