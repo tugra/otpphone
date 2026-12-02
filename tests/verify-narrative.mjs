@@ -44,4 +44,12 @@ check(C.tr.library.cards.length===C.en.library.cards.length,'research paths');
 check(C.tr.library.cards[0][2]==='whitepaper/tr/'&&C.tr.library.cards[3][2]==='technical-register/tr/','Turkish deep links');
 check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===120,'Turkish register count');
 check((read('../whitepaper/tr/index.html').match(/<section id="section-/g)||[]).length===12,'Turkish whitepaper sections');
+new vm.Script(read('../shared-ui.js'));
+vm.runInContext(read('../shared-ui.js'),context);
+const S=w.OTPShared;
+check(S.route('whitepaper','tr')==='whitepaper/tr/','Turkish paper route');
+check(S.route('technical-register','tr')==='technical-register/tr/','Turkish register route');
+check(S.route('research','ja')==='research/en/','explicit fallback route');
+check(S.footer('../../','tr').includes('../../whitepaper/tr/'),'footer preserves language');
+for(const path of ['index.html','whitepaper/index.html','whitepaper/tr/index.html','technical-register/index.html','technical-register/tr/index.html',...['en','tr','de','fr'].flatMap(l=>['research/'+l+'/index.html','provisioning/'+l+'/index.html'])]){const h=read('../'+path);check(h.includes('class="site-chrome"')&&h.includes('class="site-footer"')&&h.includes('shared-ui.js')&&h.includes('shared.css'),'common shell '+path);}
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

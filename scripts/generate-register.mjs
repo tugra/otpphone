@@ -2,6 +2,7 @@
 // Generate human- and crawler-readable copies from the same public runtime records.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {referenceShell} from './reference-shell.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const w={};const ctx=vm.createContext({window:w});
 for(const p of ['content.js','atlas.js','guide.js','build.js'])vm.runInContext(read(p),ctx,{filename:p});
@@ -16,7 +17,7 @@ const groups=[
 ];
 const md=`# ${label}\n\nGenerated from the website's public data records. [Web edition](${url}) · [Whitepaper](WHITEPAPER.md).\n\n${groups.map(g=>`## ${g.h}\n\n${g.intro}\n\n${g.rows.map(x=>`### ${x.title}\n\n${x.fields.map(([k,v])=>`- **${k}:** ${v}`).join("\n")}${x.link?`\n- [Original documentation](${x.link})`:""}`).join("\n\n")}`).join("\n\n")}\n`;
 const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>otpphone | ${label}</title><meta name="description" content="Public verification requirements, candidate hardware, interface allocation, documented endpoint cases and scientific sources for otpphone research."><link rel="canonical" href="${url}"><link rel="alternate" hreflang="tr" href="https://tugrateng.com/otpphone/technical-register/tr/"><link rel="stylesheet" href="../reference.css"></head><body><header><a href="../?lang=en">otpphone</a><a href="../whitepaper/">Whitepaper</a><a href="tr/" lang="tr">Türkçe</a><a href="https://github.com/tugra/otpphone/blob/main/TECHNICAL-REGISTER.md">Markdown ↗</a></header><main><h1>${label}</h1><p>Public data records, not a completed independent evaluation.</p><nav aria-label="Register sections">${groups.map((g,i)=>`<p><a href="#register-${i}">${esc(g.h)} (${g.rows.length})</a></p>`).join("")}</nav>${groups.map((g,i)=>`<section id="register-${i}"><h2>${esc(g.h)}</h2><p>${esc(g.intro)}</p>${g.rows.map(x=>`<article><h3>${esc(x.title)}</h3><dl>${x.fields.map(([k,v])=>`<dt><strong>${esc(k)}</strong></dt><dd>${esc(v)}</dd>`).join("")}</dl>${x.link?`<p><a href="${esc(x.link)}">Original documentation ↗</a></p>`:""}</article>`).join("")}</section>`).join("")}</main></body></html>\n`;
-for(const [p,s] of [['TECHNICAL-REGISTER.md',md],['technical-register/index.html',html]]){
+for(const [p,s] of [['TECHNICAL-REGISTER.md',md],['technical-register/index.html',referenceShell(html,'../','technical-register','en')]]){
  if(process.argv.includes('--check')){if(read(p)!==s)throw Error('Stale generated register: '+p+'; run node scripts/generate-register.mjs');}
  else fs.writeFileSync(new URL('../'+p,import.meta.url),s);
 }

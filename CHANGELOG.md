@@ -47,3 +47,9 @@
 - Restore the interactive assembly drawing, responsive opening and centered chapter layout.
 - Detect browser language, respect explicit selection and improve research navigation.
 - Add Turkish scientific paper and 120 technical register records, with reciprocal language links.
+
+## R3.4
+- Align chapter headings, text, diagrams and instruments to one left-aligned content rail.
+- Restore the original wordmark, shared footer, theme and language controls on reference pages.
+- Improve the technical register with structured records and search/filter controls.
+- Add an optional browser regression suite for responsive geometry and reference navigation.

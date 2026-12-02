@@ -154,3 +154,7 @@ The main page presents a sequential English/Turkish introduction with paper-and-
 ## R3.3 design update
 
 The main narrative detects browser language when no explicit preference is set. The centered editorial layout restores the interactive layered assembly study and subtle viewport motion. The scientific paper and 120-record register now also have Turkish web editions; technical identifiers and original publication titles retain their original form.
+
+## R3.4 layout and reference navigation
+
+Main chapters, instruments and reference pages share a common content rail. The original red wordmark, shared language and theme preferences, and research footer are restored. The technical register supports category filtering and text search without removing its 120 source records. The historical laboratory retains its own section navigation.
