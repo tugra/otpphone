@@ -121,4 +121,20 @@ check(read('../narrative.js').includes('125 kayıtlı teknik araştırma dizini'
 
 }
 
+
+{
+ const renderTerms=read('../app.js').match(/function prose\(p,x\)\{[^\n]+\}/)?.[0];
+ const format=new Function('esc',renderTerms+';return prose;')(s=>String(s).replaceAll('<','&lt;'));
+ for(const l of ['en','tr']){
+  const x=C[l],used=x.chapters.slice(0,3).flatMap(c=>c.paragraphs.flatMap(p=>[...p.matchAll(/\[\[([a-z0-9-]+)\]\]/g)].map(m=>m[1])));
+  check(Object.keys(x.glossary).length===12&&new Set(used).size===12,'glossary coverage '+l);
+  check(used.every(k=>x.glossary[k].every(Boolean)),'glossary definitions '+l);
+  check(format('A [[zero-click]] [[e2ee]] B',x).includes('data-term="e2ee"'),'inline term control '+l);
+  check(x.contextSources.items.length===16,'context source count '+l);
+  const html=read('../research/'+l+'/index.html');
+  check(x.contextSources.items.every(([,u])=>html.includes(u)),'static source parity '+l);
+ }
+ check(!read('../app.js').includes('class="story-graphic"'),'retired metadata chart');
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

@@ -26,9 +26,11 @@ window.OTPNarrative={
         "label": "NEDEN",
         "title": "Dijital gözetim ve yapay zeka",
         "paragraphs": [
-          "George Orwell'in 1984'ünde Büyük Birader'in gücü, yalnızca insanları izlemesinden değil, insanların her an izlenebileceklerini bilmelerinden geliyordu. Özel konuşma imkânı ortadan kalktığında özgür düşünce de baskı altına girer.",
-          "Yapay zeka, dijital sistemleri analiz etme ve saldırı yeteneklerini geliştirebilir. Bir gün insanüstü siber yeteneklere sahip bir sistemin internete bağlı cihazları geniş ölçekte ele geçirebildiğini düşünelim. otpphone bu ihtimali bir araştırma varsayımı olarak alıyor: hesaplama gücü ne kadar artarsa artsın özel konuşmayı mümkün kılan bir mimari tasarlamak.",
-          "Bu sorunun iki ayrı boyutu var: konuşmayı taşıyan şifreli verinin güvenliği ve konuşmanın yapıldığı cihazın güvenliği. İkisini de çözmemiz gerekiyor."
+          "George Orwell'in 1984'ü, insanların her an izlenebileceklerini bilmelerinin özgürlük üzerindeki etkisini anlatır. Edward Snowden'ın 2013'teki ifşaatları gerçek gözetim programlarını kamuoyunun gündemine taşıdı. ABD'deki PCLOB, toplu telefon kayıtlarını ve diğer gözetim yetkilerini inceledi. Telefon görüşmelerine ait [[metadata]], konuşmanın içeriği bilinmeden ilişkileri ve alışkanlıkları ortaya çıkarabilir.",
+          "Saldırganların kapasitesi gizli kalabilir. 2017'de Microsoft'un yama yayımlamasından sonra EternalBlue, WannaCry saldırısında kullanıldı. Citizen Lab 2021'de iMessage üzerinden sahada kullanılan FORCEDENTRY adlı [[zero-click]] saldırısını belgeledi. Bir [[zero-day]] üretici veya kamuoyu haberdar olmadan önce var olabilir. Bunlar gerçek riskin kanıtıdır; herkesin ele geçirildiğinin değil.",
+          "Yapay zeka kriptanalizi değiştiriyor. Anthropic Temmuz 2026'da HAWK imza adayı ve AES'in azaltılmış turlu sürümü üzerinde ilerleme bildirdi. Kasım sonundaki çalışması [[pqc]] yöntemlerinin dayandığı kafes varsayımlarını ele aldı. Birleşik Krallık NCSC 1 Aralık'ta bu teorik ilerlemenin kullanılan ML-KEM ve ML-DSA standartlarını tehdit etmediğini açıkladı. Bu, uzun vadeli belirsizliği araştırma gerekçesidir; mevcut bankacılık şifrelemesinin kırıldığının kanıtı değil.",
+          "METR yapay zeka ajanlarını belirli görevlerde ölçüyor; genel zekayı değil. Dario Amodei'nin denemeleri güçlü yapay zekanın hem fırsatlarını hem risklerini tartışıyor. Future of Life Institute'un 2023 tarihli açık mektubu büyük yapay zeka deneylerine ara verilmesini istedi. Bunlar farklı türlerde ölçümler, görüşler ve politika önerileridir. Şirketler ve devletler arasındaki rekabet, sonuçların açıklanması ve denetim konusunda sorular doğuruyor.",
+          "Gelecekte bir [[asi]], devlet veya laboratuvar çok daha etkili algoritmalar bulursa ne olur? Çözülmemiş [[pnp]] problemi hesaplamalı varsayımların önemini gösteriyor. Pratik bir buluş hemen açıklanmayabilir; bu bir senaryo, gizli çözümün kanıtı değil. Hangi gizlilik güvencesi sınırsız hesaplamaya dayanabilir?"
         ]
       },
       {
@@ -37,9 +39,11 @@ window.OTPNarrative={
         "label": "UÇ NOKTA GÜVENLİĞİ",
         "title": "Uç nokta güvenliği",
         "paragraphs": [
-          "Bir arkadaşına şifreli mesaj gönderdiğini düşün. Telefonun önce mesajı okur, sonra şifreler. Arkadaşının telefonu ise önce şifreyi çözer, sonra mesajı gösterir. Şifreleme ağdaki veriyi korur; telefonun içindeki açık mesajı aynı şekilde koruyamaz.",
-          "Telefonun işletim sistemini ve açık veriyi işleyen ortamı tamamen kontrol eden saldırgan, mesajı şifrelenmeden önce veya çözüldükten sonra okuyabilir. Yeni bir uygulama yüklemek, tek başına o ortamın denetimini saldırgandan geri almaz.",
-          "Bu yüzden çözümümüz iki soruyu ayrı ayrı ele alıyor: Şifreli veriyi sınırsız hesaplama gücünden nasıl koruruz? Açık veriyi ve anahtarı ağ bilgisayarından nasıl uzak tutarız?"
+          "Bir arkadaşını aradığını düşün. Telefonun sesini şifrelemeden önce işler; karşı cihaz da çalmadan önce şifreyi çözer. [[e2ee]] içeriği aktarım sırasında korur, fakat iki cihazda da [[plaintext]] bulunur. İşte [[endpoint]] meselesinin özü budur.",
+          "Android, iOS, Windows, macOS ve Linux değerli güvenlik mekanizmaları sunar. Signal, SimpleX ve Session iletişimi farklı yollarla korur; Qubes OS bölümlendirmeyi, Tails ve Tor Browser gizlilik ve anonimliği hedefler. Bunlar birbirinin yerine geçen araçlar değildir. Hiçbiri okunabilir veriyi işleyen ortam tamamen ele geçirildiğinde tek başına gizliliği garanti edemez.",
+          "Ele geçirilmiş mikrofon, firmware veya ayrıcalıklı süreç şifrelemeyi kırmadan konuşmayı açığa çıkarabilir. Güncellemeler ve izolasyon riski azaltır; bilinen bir açık olmaması hiç açık olmadığına kanıt değildir. Tam [[airgap]] uzaktan erişim riskini azaltır ancak fiziksel müdahale ve tedarik zinciri risklerini ortadan kaldırmaz.",
+          "Güvenli bir iletişim kanalı, konuşmanın yapıldığı odayı güvenli hale getirmez. Yakındaki telefonlar, saatler, bilgisayarlar ve mikrofonlar cihazın güven sınırı dışında sesi kaydedebilir. Ele geçirilmiş ve enerjisi bulunan bir cihaz bağlantısızken kayıt yapıp daha sonra aktarabilir. Radyo sinyallerini engellemek sesi engellemez veya kayıtları silmez.",
+          "otpphone, okunabilir veri ve anahtarlar için güvenilen ayrı RED alanını ve korunan çerçeveleri taşıyan BLACK ağ alanını araştırıyor. Elektriksel olarak ayrılmış sınırı iki tek yönlü optik bağlantı geçer; bu tam air gap değildir. RED güvenilir kalmalı, izolasyon ve veri ayrıştırma doğrulanmalıdır."
         ]
       },
       {
@@ -48,9 +52,10 @@ window.OTPNarrative={
         "label": "ONE-TIME PAD",
         "title": "One-time pad ile mükemmel gizlilik",
         "paragraphs": [
-          "Önce bir bilgisayara bile ihtiyacımız yok. Bir alfabe seçelim ve her karaktere sıfırdan başlayan bir sayı verelim. Aynı uzunlukta gizli bir anahtarımız olsun. Her mesaj sayısına anahtar sayısını ekler, alfabenin sonuna geldiğimizde başa döneriz. Alıcı aynı anahtarın sayılarını çıkarır.",
-          "Şimdi şifreli mesajı ele geçiren bir saldırganı düşün. Her olası eşit uzunluktaki mesaj için onu üreten tam bir anahtar vardır. Anahtar gerçekten eşit olasılıklı, bağımsız, gizli ve tek kullanımlıysa, şifreli mesaj saldırgana gerçek mesajın hangisi olduğuna ilişkin hiçbir ek bilgi vermez.",
-          "Claude Shannon'ın 1949'da biçimsel olarak ortaya koyduğu mükemmel gizlilik tam olarak budur. Bu, şifreyi çözmenin uzun sürmesiyle ilgili değildir. Sınırsız hesaplama bile şifreli metinden eksik bilgiyi çıkaramaz."
+          "Matematiksel cevap daha zor bir bulmaca icat etmek değil. [[otp]], kesin varsayımlar altında [[its]] sağlar. Claude Shannon 1949'da mükemmel gizliliği biçimsel olarak ortaya koydu. Bu varsayımlar karşılandığında sınırsız hesaplama bile yalnızca şifreli metinden sabit uzunluktaki mesaj hakkında ek bilgi çıkaramaz.",
+          "Bilgisayarsız deneyelim. Bir alfabe seçip her karaktere sıfırdan başlayan bir sayı ver. Her mesaj sayısına karşılık gelen gizli anahtar sayısını ekle; alfabenin sonunda başa dön. Alıcı aynı anahtar sayılarını çıkarır.",
+          "Her eşit uzunluktaki mesaj için onu üreten tam bir anahtar vardır. Anahtar eşit olasılıklı rastgele, mesajdan bağımsız, gizli ve tek kullanımlıysa gözlenen şifreli metnin olasılığı her olası mesaj için aynıdır. Saldırgan gerçek mesaj hakkında ek bilgi edinmez.",
+          "Bu matematiksel bir güvence, cihazın ele geçirilemeyeceğinin garantisi değil. Anahtar üretimi, güvenli paylaşım, mesaj doğrulama, fiziksel izolasyon ve uygulama ayrı mühendislik problemleridir. Hedef, matematiksel özelliği doğrulanabilir bir cihaza taşımaktır."
         ]
       },
       {
@@ -630,29 +635,6 @@ window.OTPNarrative={
       "authPlain": "Alıcı, gizli doğrulama bilgisiyle beklenen etiketi hesaplar. Saldırgan mesajı değiştirirse doğru etiketi de tutturmalıdır. 17 eşit olasılıklı etiket içeren küçük modelde tek bir tahminin başarı olasılığı 1/17'dir. Gerçek sistemde etiket alanı çok daha büyük olur."
     },
     "story": {
-      "title": "İletişim metaverisinin analizi",
-      "intro": "Mesajlar okunamasa bile bağlantı zamanları, sıklığı, ağ adresleri ve veri boyutları gözlemlenebilir. Bunlar iletişim alışkanlıkları hakkında tahminler üretir.",
-      "stages": [
-        "Gözlemle",
-        "İlişkilendir",
-        "Çıkarım yap"
-      ],
-      "signals": [
-        "Bağlantı zamanı",
-        "İletişim sıklığı",
-        "Ağ adresleri",
-        "Aktarılan veri boyutu"
-      ],
-      "stagesText": [
-        "Ayrı gözlemler",
-        "Olası iletişim örüntüleri",
-        "Olası davranış profili"
-      ],
-      "explain": [
-        "Şifreli içerik okunamasa bile iletişimin ne zaman ve ne kadar gerçekleştiği gözlemlenebilir.",
-        "Birden fazla kayıt, örneğin düzenli bağlantı saatlerini ortaya çıkarabilir. Daha fazla veri her zaman doğru bir sonuç anlamına gelmez.",
-        "Analiz, davranış hakkında tahminler üretebilir. Bunlar kesin bilgi değildir; doğru OTP'nin sakladığı mesaj içeriği de bu yolla kendiliğinden açığa çıkmaz."
-      ],
       "boundary": "İki farklı güvenlik hedefi",
       "goals": [
         [
@@ -663,8 +645,7 @@ window.OTPNarrative={
           "Uç nokta",
           "Açık veriyi ve anahtarları ağ bilgisayarından fiziksel olarak ayırmak."
         ]
-      ],
-      "note": ""
+      ]
     },
     "reserveLesson": {
       "title": "Anahtar rezervasyonu ve kesinti yönetimi",
@@ -845,6 +826,126 @@ window.OTPNarrative={
       "ready": "Eşleşti",
       "used": "Son işlemde harcanan",
       "none": "Henüz işlem yok"
+    },
+    "glossary": {
+      "metadata": [
+        "meta veri",
+        "İçerikten farklı olarak iletişimin zamanı, boyutu, adresleri ve diğer bilgileri."
+      ],
+      "zero-day": [
+        "zero-day",
+        "Savunucuların henüz yama uygulama fırsatı bulamadığı güvenlik açığı."
+      ],
+      "zero-click": [
+        "zero-click",
+        "Kurbanın bağlantıya tıklamak gibi bir işlem yapmasını gerektirmeyen saldırı."
+      ],
+      "endpoint": [
+        "uç nokta güvenliği",
+        "Okunabilir mesajları veya sesi işleyen cihaz ve ortamların korunması."
+      ],
+      "e2ee": [
+        "uçtan uca şifreleme",
+        "İçeriği yalnızca iletişim kuran uç noktaların okuyabilmesini amaçlayan şifreleme; cihazın tamamen ele geçirilmesine karşı tek başına koruma değildir."
+      ],
+      "pqc": [
+        "kuantum sonrası kriptografi",
+        "Bilinen kuantum ve klasik saldırılara dayanmak üzere tasarlanan, hesaplamalı varsayımlara dayalı algoritmalar."
+      ],
+      "pnp": [
+        "P ve NP",
+        "Çözümü hızlı doğrulanabilen problemlerin hızlı çözülüp çözülemeyeceğine ilişkin açık matematik problemi. Pratik ve verimli bir çözüm hesaplamalı kriptografiyi sarsabilir."
+      ],
+      "asi": [
+        "yapay süper zeka",
+        "Geniş alanlarda insan yeteneklerini aşan varsayımsal yapay zeka; ortaya çıkışı ve kapasitesi kesinleşmiş değildir."
+      ],
+      "airgap": [
+        "air gap",
+        "Aktif veri yolu bulunmayan fiziksel ayrım. Optik veri bağlantıları tam air gap değildir; çevrimdışı ortamda da fiziksel riskler kalır."
+      ],
+      "otp": [
+        "one-time pad",
+        "Mesaj kadar uzun, mesajdan bağımsız, eşit olasılıklı rastgele ve gizli, tekrar kullanılmayan anahtar."
+      ],
+      "its": [
+        "bilgi teorik gizlilik",
+        "Hesaplama maliyetine değil, saldırganın elindeki bilginin sınırlarına dayanan gizlilik."
+      ],
+      "plaintext": [
+        "açık veri",
+        "Şifreleme öncesindeki ya da şifre çözme sonrasındaki okunabilir içerik."
+      ]
+    },
+    "contextSources": {
+      "title": "Belgeler ve kaynaklar",
+      "more": "Belgelenmiş olayları ve kaynakları incele",
+      "items": [
+        [
+          "PCLOB · ABD gözetim denetimi",
+          "https://www.pclob.gov/Oversight"
+        ],
+        [
+          "Citizen Lab · FORCEDENTRY (2021)",
+          "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+        ],
+        [
+          "Microsoft · WannaCrypt açıklaması (2017)",
+          "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+        ],
+        [
+          "Anthropic · Kriptografik zayıflıklar (Temmuz 2026)",
+          "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+        ],
+        [
+          "NCSC · Kuantum sonrası araştırma değerlendirmesi (1 Aralık 2026)",
+          "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+        ],
+        [
+          "Clay Matematik Enstitüsü · P ve NP",
+          "https://www.claymath.org/millennium/p-vs-np/"
+        ],
+        [
+          "METR · Görev zaman ufukları",
+          "https://metr.org/time-horizons/"
+        ],
+        [
+          "Dario Amodei · The Adolescence of Technology",
+          "https://darioamodei.com/essay/the-adolescence-of-technology"
+        ],
+        [
+          "Future of Life Institute · Duraklatma mektubu (2023)",
+          "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+        ],
+        [
+          "Qubes OS · Güvenlik hedefleri",
+          "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+        ],
+        [
+          "Tails · Sınırlamalar",
+          "https://tails.net/doc/about/warnings/index.en.html"
+        ],
+        [
+          "Tor Project · Güvenli kullanım",
+          "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+        ],
+        [
+          "Shannon · Mükemmel gizlilik (1949)",
+          "https://www.nokia.com/bell-labs/publications-and-media/publications/communication-theory-of-secrecy-systems/"
+        ],
+        [
+          "Citizen Lab · Graphite adli bilişim doğrulaması (Haziran 2025)",
+          "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+        ],
+        [
+          "Classen ve diğerleri · Evil Never Sleeps (2022)",
+          "https://arxiv.org/abs/2205.06114"
+        ],
+        [
+          "SimpleX · Güvenlik denetimi ve süreç (21 Kasım 2026)",
+          "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+        ]
+      ]
     }
   },
   "en": {
@@ -873,9 +974,11 @@ window.OTPNarrative={
         "label": "WHY",
         "title": "Digital surveillance and artificial intelligence",
         "paragraphs": [
-          "In George Orwell's Nineteen Eighty-Four, Big Brother's power came not just from watching people, but from making them aware that they might always be watched. When private conversation disappears, freedom of thought comes under pressure.",
-          "AI can improve the ability to analyze and attack digital systems. Imagine a future system with superhuman cyber capabilities able to compromise connected devices at scale. otpphone takes that possibility as a research assumption: design an architecture for private conversation regardless of how far computing power advances.",
-          "There are two distinct problems: protecting the encrypted data that carries a conversation, and protecting the device where the conversation takes place. We need to address both."
+          "George Orwell's Nineteen Eighty-Four describes the chilling effect of possible constant observation. In 2013, Edward Snowden's disclosures brought real surveillance programs into public debate. The US PCLOB investigated bulk telephone records and separate surveillance authorities. Call [[metadata]] can reveal relationships and habits without revealing what was said.",
+          "Attackers' capabilities can remain hidden. In 2017, EternalBlue was used in WannaCry after Microsoft had released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage [[zero-click]] exploit used in the wild. A [[zero-day]] can exist before a vendor or the public learns of it. These cases establish real risk, not universal compromise.",
+          "AI is changing cryptanalysis. In July 2026 Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November work addressed lattice assumptions underlying [[pqc]]. On 1 December the UK NCSC assessed the theoretical advance as not threatening deployed ML-KEM and ML-DSA. This is a reason to study long-term uncertainty, not evidence that current banking encryption is broken.",
+          "METR measures AI agents on selected tasks, not universal intelligence. Dario Amodei's essays discuss both the promise and risks of powerful AI; the 2023 Future of Life Institute letter called for a pause in giant AI experiments. These are measurements, perspectives and policy proposals of different kinds. Competition among companies and states raises questions about disclosure and control.",
+          "What if a future [[asi]], a state or a laboratory discovers much stronger algorithms? The unresolved [[pnp]] problem illustrates why computational assumptions matter. A practical breakthrough might not be made public immediately; this is a scenario, not evidence of a secret solution. Which confidentiality guarantee would survive unlimited computation?"
         ]
       },
       {
@@ -884,9 +987,11 @@ window.OTPNarrative={
         "label": "ENDPOINT SECURITY",
         "title": "Endpoint security",
         "paragraphs": [
-          "Imagine sending an encrypted message to a friend. Your phone reads the message before encrypting it. Your friend's phone decrypts it before displaying it. Encryption protects the data travelling over the network, not the plaintext inside the phone in the same way.",
-          "An attacker with complete control of the operating system and the environment that handles plaintext can read the message before encryption or after decryption. Installing another app cannot, by itself, take control of that environment back from the attacker.",
-          "Our solution therefore separates two questions: how do we protect ciphertext against unlimited computation, and how do we keep plaintext and keys away from the network computer?"
+          "Imagine calling a friend. Your phone processes your voice before encrypting it; the other device decrypts it before playing it. [[e2ee]] protects content in transit, but [[plaintext]] exists on both devices. This is the central problem of [[endpoint]].",
+          "Android, iOS, Windows, macOS and Linux offer valuable security controls. Signal, SimpleX and Session protect communication in different ways; Qubes OS uses compartmentalization, while Tails and Tor Browser pursue privacy and anonymity. These are not interchangeable tools. None can guarantee secrecy when the environment processing readable data is fully compromised.",
+          "A compromised microphone, firmware or privileged process can expose a conversation without breaking encryption. Updates and isolation reduce risk; absence of a known flaw is not proof of absence. A strict [[airgap]] reduces remote exposure but does not eliminate physical or supply-chain compromise.",
+          "A secure channel does not secure the room. Nearby phones, watches, laptops and microphones can capture speech outside the device's trust boundary. A compromised powered device could record while disconnected and upload later. Radio shielding is not acoustic isolation and does not erase recordings.",
+          "otpphone investigates a separate trusted RED domain for readable data and keys, and a network-facing BLACK domain for protected frames. Two directional optical links cross an electrically isolated boundary; this is not a strict air gap. RED must remain trustworthy, and isolation and parsing require verification."
         ]
       },
       {
@@ -895,9 +1000,10 @@ window.OTPNarrative={
         "label": "ONE-TIME PAD",
         "title": "Perfect secrecy with the one-time pad",
         "paragraphs": [
-          "We do not even need a computer to begin. Choose an alphabet and assign a number to each symbol, starting at zero. Take a secret key of the same length as the message. Add each message number to its key number, wrapping around at the end of the alphabet. The receiver subtracts those same key numbers.",
-          "Now imagine an attacker who intercepts the ciphertext. For every possible message of equal length, exactly one key produces that ciphertext. If the key is truly uniform, independent, secret and used only once, the ciphertext gives the attacker no additional information about which message was sent.",
-          "This is the perfect secrecy Claude Shannon formalized in 1949. It is not about how long decryption takes. Even unlimited computation cannot extract missing information from ciphertext."
+          "The mathematical answer is not to invent a harder puzzle. The [[otp]] provides [[its]] under precise assumptions. Claude Shannon formalized perfect secrecy in 1949. Even unlimited computation cannot extract additional information about fixed-length plaintext from ciphertext alone when those assumptions hold.",
+          "Try it without a computer. Choose an alphabet and number each symbol from zero. Add each message number to its corresponding secret key number, wrapping at the end of the alphabet. The receiver subtracts those same key numbers.",
+          "For every equal-length message there is exactly one matching key. If the pad is uniform, independent of the message, secret and never reused, the observed ciphertext has the same likelihood for every possible message. The attacker learns nothing additional about which message was sent.",
+          "This is a mathematical guarantee, not a guarantee against device compromise. Key generation, secure sharing, authentication, physical isolation and implementation are distinct engineering problems. The goal is to embody the mathematical property in a verifiable device."
         ]
       },
       {
@@ -1477,29 +1583,6 @@ window.OTPNarrative={
       "authPlain": "The recipient calculates the expected tag using secret authentication material. An attacker changing a message must also guess the correct tag. In a small model with 17 equally likely tags, a single guess succeeds with probability 1/17. A real system uses a much larger tag space."
     },
     "story": {
-      "title": "Analysis of communication metadata",
-      "intro": "Even when messages cannot be read, connection times, frequency, network addresses and data sizes can be observed. These support inferences about communication habits.",
-      "stages": [
-        "Observe",
-        "Correlate",
-        "Infer"
-      ],
-      "signals": [
-        "Connection time",
-        "Communication frequency",
-        "Network addresses",
-        "Transferred data size"
-      ],
-      "stagesText": [
-        "Separate observations",
-        "Possible communication patterns",
-        "Possible behavioral profile"
-      ],
-      "explain": [
-        "Even when encrypted content cannot be read, the timing and volume of communication may be observed.",
-        "Multiple records may reveal patterns such as regular connection times. More data does not always mean a correct conclusion.",
-        "Analysis can produce predictions about behavior. These are not certainties; the message content protected by correct OTP does not automatically become known."
-      ],
       "boundary": "Two different security goals",
       "goals": [
         [
@@ -1510,8 +1593,7 @@ window.OTPNarrative={
           "Endpoint",
           "Physically separate plaintext and keys from the network computer."
         ]
-      ],
-      "note": ""
+      ]
     },
     "reserveLesson": {
       "title": "Key reservation and interruption handling",
@@ -1692,6 +1774,126 @@ window.OTPNarrative={
       "ready": "Paired",
       "used": "Last operation cost",
       "none": "No operation yet"
+    },
+    "glossary": {
+      "metadata": [
+        "metadata",
+        "Time, size, addresses and other information about communication rather than its content."
+      ],
+      "zero-day": [
+        "zero-day",
+        "A vulnerability for which defenders have not yet had an effective opportunity to patch."
+      ],
+      "zero-click": [
+        "zero-click",
+        "An attack requiring no action from the victim, such as clicking a link."
+      ],
+      "endpoint": [
+        "endpoint security",
+        "Protecting devices and environments that handle readable messages or audio."
+      ],
+      "e2ee": [
+        "end-to-end encryption",
+        "Encryption intended to make content readable only to communicating endpoints; not protection against complete endpoint compromise."
+      ],
+      "pqc": [
+        "post-quantum cryptography",
+        "Algorithms designed against known quantum and classical attacks, still based on computational assumptions."
+      ],
+      "pnp": [
+        "P versus NP",
+        "An open mathematical problem about efficiently solving problems whose solutions can be efficiently checked. A practical efficient solution could undermine computational cryptography."
+      ],
+      "asi": [
+        "artificial superintelligence",
+        "Hypothetical AI surpassing human abilities across broad domains; its arrival and capacity are not established."
+      ],
+      "airgap": [
+        "air gap",
+        "Physical disconnection without an active data path. Optical data links are not a strict air gap; physical risks remain even offline."
+      ],
+      "otp": [
+        "one-time pad",
+        "A uniform, independent, secret pad at least as long as the message, never reused."
+      ],
+      "its": [
+        "information-theoretic secrecy",
+        "Confidentiality determined by the information available, not by computational cost."
+      ],
+      "plaintext": [
+        "plaintext",
+        "Readable content before encryption or after decryption."
+      ]
+    },
+    "contextSources": {
+      "title": "Evidence and sources",
+      "more": "Explore documented events and sources",
+      "items": [
+        [
+          "PCLOB · US surveillance oversight",
+          "https://www.pclob.gov/Oversight"
+        ],
+        [
+          "Citizen Lab · FORCEDENTRY (2021)",
+          "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+        ],
+        [
+          "Microsoft · WannaCrypt guidance (2017)",
+          "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+        ],
+        [
+          "Anthropic · Cryptographic weaknesses (July 2026)",
+          "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+        ],
+        [
+          "NCSC · Post-quantum research assessment (1 Dec 2026)",
+          "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+        ],
+        [
+          "Clay Mathematics Institute · P versus NP",
+          "https://www.claymath.org/millennium/p-vs-np/"
+        ],
+        [
+          "METR · Task time horizons",
+          "https://metr.org/time-horizons/"
+        ],
+        [
+          "Dario Amodei · The Adolescence of Technology",
+          "https://darioamodei.com/essay/the-adolescence-of-technology"
+        ],
+        [
+          "Future of Life Institute · Pause letter (2023)",
+          "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+        ],
+        [
+          "Qubes OS · Security goals",
+          "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+        ],
+        [
+          "Tails · Limitations",
+          "https://tails.net/doc/about/warnings/index.en.html"
+        ],
+        [
+          "Tor Project · Safe use",
+          "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+        ],
+        [
+          "Shannon · Perfect secrecy (1949)",
+          "https://www.nokia.com/bell-labs/publications-and-media/publications/communication-theory-of-secrecy-systems/"
+        ],
+        [
+          "Citizen Lab · Graphite forensic confirmation (June 2025)",
+          "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+        ],
+        [
+          "Classen et al. · Evil Never Sleeps (2022)",
+          "https://arxiv.org/abs/2205.06114"
+        ],
+        [
+          "SimpleX · Security audit and process (21 November 2026)",
+          "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+        ]
+      ]
     }
   }
 };

@@ -12,6 +12,55 @@ Orwell’s Big Brother and the panopticon are cultural metaphors for how the pos
 
 Controlled evaluations by the UK AI Security Institute document advances in AI cyber capabilities. These evaluations neither establish an ASI timeline nor predict the outcome of real attacks. Article 17 of the International Covenant on Civil and Political Rights protects privacy and correspondence against arbitrary or unlawful interference.
 
+## Documented surveillance and uncertain computational capabilities
+
+George Orwell's Nineteen Eighty-Four describes the chilling effect of possible constant observation. In 2013, Edward Snowden's disclosures brought real surveillance programs into public debate. The US PCLOB investigated bulk telephone records and separate surveillance authorities. Call metadata can reveal relationships and habits without revealing what was said.
+
+Attackers' capabilities can remain hidden. In 2017, EternalBlue was used in WannaCry after Microsoft had released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage zero-click exploit used in the wild. A zero-day can exist before a vendor or the public learns of it. These cases establish real risk, not universal compromise.
+
+AI is changing cryptanalysis. In July 2026 Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November work addressed lattice assumptions underlying post-quantum cryptography. On 1 December the UK NCSC assessed the theoretical advance as not threatening deployed ML-KEM and ML-DSA. This is a reason to study long-term uncertainty, not evidence that current banking encryption is broken.
+
+METR measures AI agents on selected tasks, not universal intelligence. Dario Amodei's essays discuss both the promise and risks of powerful AI; the 2023 Future of Life Institute letter called for a pause in giant AI experiments. These are measurements, perspectives and policy proposals of different kinds. Competition among companies and states raises questions about disclosure and control.
+
+What if a future artificial superintelligence, a state or a laboratory discovers much stronger algorithms? The unresolved P versus NP problem illustrates why computational assumptions matter. A practical breakthrough might not be made public immediately; this is a scenario, not evidence of a secret solution. Which confidentiality guarantee would survive unlimited computation?
+
+Imagine calling a friend. Your phone processes your voice before encrypting it; the other device decrypts it before playing it. end-to-end encryption protects content in transit, but plaintext exists on both devices. This is the central problem of endpoint security.
+
+Android, iOS, Windows, macOS and Linux offer valuable security controls. Signal, SimpleX and Session protect communication in different ways; Qubes OS uses compartmentalization, while Tails and Tor Browser pursue privacy and anonymity. These are not interchangeable tools. None can guarantee secrecy when the environment processing readable data is fully compromised.
+
+A compromised microphone, firmware or privileged process can expose a conversation without breaking encryption. Updates and isolation reduce risk; absence of a known flaw is not proof of absence. A strict air gap reduces remote exposure but does not eliminate physical or supply-chain compromise.
+
+otpphone investigates a separate trusted RED domain for readable data and keys, and a network-facing BLACK domain for protected frames. Two directional optical links cross an electrically isolated boundary; this is not a strict air gap. RED must remain trustworthy, and isolation and parsing require verification.
+
+### A secure channel does not secure the room
+
+A secure channel does not secure the room. Nearby phones, watches, laptops and microphones can capture speech outside the device's trust boundary. A compromised powered device could record while disconnected and upload later. Radio shielding is not acoustic isolation and does not erase recordings.
+
+In 2022, researchers studied wireless chips that remain powered in the low-power mode of certain iPhones after user shutdown. This is evidence that a shutdown indicator is not always proof of electrical disconnection, not evidence of arbitrary internet access or microphone recording while off. A physically unpowered transmitter cannot transmit.
+
+For a private conversation, the environment and both participants' devices matter. Keeping unnecessary recording-capable devices away from the conversation reduces this exposure. A radio-shielding container must be tested for its intended frequencies; it cannot guarantee acoustic privacy. otpphone does not certify a room or the behavior of a peer.
+
+### Evidence and sources
+
+Sources reviewed 3 December 2026. Scope and limitations:
+
+- [PCLOB · US surveillance oversight](https://www.pclob.gov/Oversight): Official oversight reports distinguish telephone records from other surveillance programs.
+- [Citizen Lab · FORCEDENTRY (2021)](https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/): Forensic evidence of a real zero-click compromise, not evidence that every iPhone is compromised.
+- [Microsoft · WannaCrypt guidance (2017)](https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks): A documented outbreak after a patch was available; not proof that all zero-days are discovered.
+- [Anthropic · Cryptographic weaknesses (July 2026)](https://www.anthropic.com/research/discovering-cryptographic-weaknesses): Candidate HAWK and a reduced-round AES variant; neither result breaks production cryptography.
+- [NCSC · Post-quantum research assessment (1 Dec 2026)](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research): Independent government assessment: theoretical lattice advance, not a practical attack against deployed ML-KEM or ML-DSA.
+- [Clay Mathematics Institute · P versus NP](https://www.claymath.org/millennium/p-vs-np/): Unresolved mathematical question; no claim that P=NP has been proved.
+- [METR · Task time horizons](https://metr.org/time-horizons/): Benchmark-specific task success; not a general measure of intelligence or a timeline for ASI.
+- [Dario Amodei · The Adolescence of Technology](https://darioamodei.com/essay/the-adolescence-of-technology): A company leader's perspective on risks and opportunities, not an experimental finding.
+- [Future of Life Institute · Pause letter (2023)](https://futureoflife.org/open-letter/pause-giant-ai-experiments/): A policy appeal for a pause, not evidence that laboratories actually paused.
+- [Qubes OS · Security goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization is a security design with an explicit domain boundary.
+- [Tails · Limitations](https://tails.net/doc/about/warnings/index.en.html): The project describes limits including untrusted hardware and network anonymity.
+- [Tor Project · Safe use](https://support.torproject.org/tor-browser/security/using-tb-safely/): Best practices and anonymity limitations; not a guarantee against endpoint compromise.
+- [Shannon · Perfect secrecy (1949)](https://www.nokia.com/bell-labs/publications-and-media/publications/communication-theory-of-secrecy-systems/): Mathematical foundation for conditional perfect secrecy, not whole-device security.
+- [Citizen Lab · Graphite forensic confirmation (June 2025)](https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/): Independent forensic finding of Graphite infection on a journalist's device, not universal compromise.
+- [Classen et al. · Evil Never Sleeps (2022)](https://arxiv.org/abs/2205.06114): Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown.
+- [SimpleX · Security audit and process (21 November 2026)](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Vendor report on an external audit; review does not prove absence of future flaws.
+
 ## Three distinct adversary models
 
 Qualitative scenarios, not a device test, forecast or security score. Each changes the assumptions.

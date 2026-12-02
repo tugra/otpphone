@@ -97,7 +97,14 @@ with sync_playwright() as p:
                     check_geometry(page,(name,'daily'))
                     screenshot(page,name+'-daily')
                     assert page.locator('#story-stages').count()==0
-                    assert page.locator('.story-graphic').get_attribute('data-stage')=='2'
+                    assert page.locator('.story-graphic').count()==0
+                    term=page.locator('#why [data-term="zero-click"]').first
+                    term.focus()
+                    page.keyboard.press('Enter')
+                    assert page.locator('dialog.field-help').is_visible()
+                    assert page.locator('#field-help-body').inner_text().strip()
+                    page.keyboard.press('Escape')
+                    assert term.evaluate('(e)=>e===document.activeElement')
                     page.locator('#message').fill('ABCDEF')
                     assert len(page.locator('#key').input_value())==6
                     assert len(page.locator('#alternative').input_value())==6

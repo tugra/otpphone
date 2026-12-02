@@ -58,3 +58,5 @@
 .field-help form{display:flex;justify-content:flex-end;margin-top:20px}
 .field-help form button{min-height:40px}
 .endpoint-node code{font-size:clamp(.8rem,1.8vw,1.2rem);letter-spacing:0;overflow-wrap:anywhere}.story-output{min-height:100px}
+
+.chapter .term-help{display:inline;font:inherit;line-height:inherit;letter-spacing:inherit;color:var(--accent);background:transparent;border:0;border-radius:3px;padding:0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}.term-help sup{font-size:.7em;margin-inline-start:2px}.chapter .term-help:hover{text-decoration-style:solid}.chapter .term-help:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.context-source{font-size:.88em}
