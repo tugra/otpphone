@@ -43,7 +43,7 @@ for(const code of codes){
   covered+=count(draft[key]);
  }
  for(const key of Object.keys(draft))if(!Object.hasOwn(catalog,key))throw Error(code+' unknown group: '+key);
- result.push({code,stagedUnits:code==='en'||code==='tr'?total:covered,totalUnits:total,completeGroups:code==='en'||code==='tr'?Object.keys(catalog).length:Object.keys(catalog).length-missing.length,totalGroups:Object.keys(catalog).length,missing:code==='en'||code==='tr'?[]:missing,status:code==='en'||code==='tr'?'existing interactive edition':missing.length?'incomplete draft':code==='de'?'interactive beta; browser and linguistic QA pending':'structured groups filled; integration and language QA still required'});
+ result.push({code,stagedUnits:code==='en'||code==='tr'?total:covered,totalUnits:total,completeGroups:code==='en'||code==='tr'?Object.keys(catalog).length:Object.keys(catalog).length-missing.length,totalGroups:Object.keys(catalog).length,missing:code==='en'||code==='tr'?[]:missing,status:code==='en'||code==='tr'?'existing interactive edition':missing.length?'incomplete draft':['de','fr'].includes(code)?'interactive beta; browser and linguistic QA pending':'structured groups filled; integration and language QA still required'});
 }
 if(process.argv.includes('--catalog'))console.log(JSON.stringify(catalog,null,2));
 else if(process.argv.includes('--json'))console.log(JSON.stringify({total,groups:Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,count(v)])),locales:result},null,2));

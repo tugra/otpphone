@@ -9,7 +9,7 @@ const state={category:0,selected:cases.findIndex(c=>c[1]==="AdFection"),checked:
 const filters=["all","zero","spyware","browser","phishing"],PAGE_SIZE=6;
 function pageRows(rows,selected){const index=Math.max(0,rows.findIndex(r=>r.i===selected)),start=Math.floor(index/PAGE_SIZE)*PAGE_SIZE;return {start,end:Math.min(start+PAGE_SIZE,rows.length),rows:rows.slice(start,start+PAGE_SIZE)};}
 function visible(category){return cases.map((v,i)=>({v,i})).filter(({v})=>category===0||v[6]===filters[category]||(category===2&&(v[6]==="zero"||v[1]==="Predator in the Wires")))}
-function date(s,lang){return new Date(s+"T12:00:00Z").toLocaleDateString(lang==="de"?"de-DE":lang==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+function date(s,lang){return new Date(s+"T12:00:00Z").toLocaleDateString(lang==="en"?"en-GB":window.OTPTranslations.numberLocale(lang),{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
 function model(n){const checked=Math.max(0,Math.min(16,Math.trunc(n)));return {checked,remaining:checked===16?1:16-checked,otp:16,found:checked===16}}
 function drawCases(lang){const t=L[lang],tr=lang==="tr",rows=visible(state.category).sort((a,b)=>state.latest?b.v[0].localeCompare(a.v[0]):a.v[0].localeCompare(b.v[0]));
 if(!rows.some(r=>r.i===state.selected))state.selected=rows[0].i;
