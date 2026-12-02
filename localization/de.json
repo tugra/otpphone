@@ -1292,5 +1292,268 @@
     "boundary": "Unabhängige vertrauenswürdige Eingabe, Ausgabe, Audioverarbeitung und Speicherung sind unverzichtbar. Eine normale Android-App kann entschlüsselte private Inhalte nicht sicher über ein kompromittiertes Android-System anzeigen. Der private Modus erfordert RED-eigene oder unabhängig isolierte Schnittstellen; ein gemeinsam genutztes Display oder eine Kamera darf nicht einfach als sicher angenommen werden.",
     "limits": "Der Entwurf kann keinen unbegrenzten Geheimnisvorrat erzeugen, Anonymität garantieren oder einen kompromittierten RED-Bereich schützen. Physische Schlüsselhandhabung, Entropie, Parsersicherheit, Authentifizierung, elektrische Trennung und Seitenkanäle müssen verifiziert werden. Noch keine Hardware hat diese Prüfungen bestanden.",
     "ref": "Forschungsnotiz zur Bereitstellung und zukünftigen Architektur lesen"
-  }
+  },
+  "SourceDescriptions": [
+    "GTIG berichtet über einen beobachteten Zero-Day-Exploit, der nach seiner Einschätzung mit KI entwickelt wurde; dies ist eine Einschätzung, keine allgemeine Aussage.",
+    "Bericht über eine vollständige iOS-Exploit-Kette mit mehreren Zero-Days.",
+    "Ein Zero-Click- und Zero-Day-Exploit für das iPhone; Veröffentlichung im September 2023.",
+    "Ein in freier Wildbahn dokumentierter Zero-Click-Spionagesoftware-Exploit.",
+    "Universelles Hashing und Authentifizierung.",
+    "Mathematische Grundlage der perfekten Geheimhaltung.",
+    "Endgültiger Übergangsfahrplan von quantengefährdeten Public-Key-Standards zu PQC; dies belegt keinen praktischen Bruch von PQC.",
+    "Leitlinien zur Bereinigung von Datenträgern; Flash-Speicher erfordert sorgfältige Verifikation.",
+    "ML-KEM: standardisierte quantenresistente Schlüsselverkapselung unter rechnerischen Annahmen.",
+    "Entwurf und Validierung von Entropiequellen; kein automatischer Nachweis der OTP-Qualität.",
+    "Etablierte RED/BLACK-Terminologie der Sicherheitstechnik.",
+    "Die offizielle englische Dokumentation erläutert Kompromittierungen von Firmware und physischer Hardware.",
+    "Offizielle SPQR-Ankündigung: Quantenresistenz mit den Zielen Forward Secrecy und Wiederherstellung der Sicherheit nach einer Kompromittierung.",
+    "Durch das Projekt dokumentierte Sicherheit durch Kompartimentierung.",
+    "Offizielle Hinweise erläutern die Grenzen des Anonymitätsschutzes.",
+    "Bedrohungsmodell des Projekts und Geltungsbereich für Schwachstellen.",
+    "Vorfall: Juli–August 2020. Citizen Lab dokumentierte Pegasus-Infektionen auf 36 Telefonen von Al-Jazeera-Mitarbeitern; der Bericht benennt die vermutete Zero-Click-Kette.",
+    "Forensische Analysen identifizierten drei Pegasus-Zero-Click-Ketten, die 2022 gegen zivilgesellschaftliche Ziele eingesetzt wurden.",
+    "Google berichtete über Kampagnen auf kompromittierten mongolischen Regierungswebsites, die ältere Mobilsoftware mit bereits behobenen Schwachstellen angriffen.",
+    "Forensische Befunde brachten zwei Journalisten mit Paragons Graphite in Verbindung; auf einem Gerät wurde eine Kompromittierung im Januar und Anfang Februar bestätigt.",
+    "Überblick über Quantenrisiken und das Prinzip „Heute sammeln, später entschlüsseln“.",
+    "Forschende analysierten einen versuchten Pegasus-Angriff auf einen Menschenrechtsverteidiger in den VAE und reproduzierten ihn auf einem Testgerät.",
+    "Internetmessungen identifizierten mutmaßliche Pegasus-Infrastruktur und Aktivitäten mit Bezug zu 45 Ländern.",
+    "Forensische Analysen bestätigten Predator-Infektionen auf zwei Geräten; eines war zusätzlich mit Pegasus infiziert.",
+    "Forschende dokumentierten wiederholte Angriffe auf einen ehemaligen ägyptischen Abgeordneten, darunter Netzwerkinjektion. Letztere schrieben sie mit hoher Sicherheit der ägyptischen Regierung zu.",
+    "Access Now berichtete über Versuche, Onlinekonten zweier Personen der ägyptischen Zivilgesellschaft zu kompromittieren. Bei diesen Versuchen wurde keines der Konten letztlich kompromittiert.",
+    "Mobilforensische Forschung und Methodik zur Erkennung von Pegasus-Spuren.",
+    "Anforderungen an Zufälligkeit in der Sicherheitstechnik und Risiken unzureichender Entropie.",
+    "ML-DSA-Standard für digitale Signaturen.",
+    "SLH-DSA-Standard für zustandslose hashbasierte Signaturen.",
+    "Entwurf des Ratchet-Protokolls und Schutz bei späterer Schlüsselkompromittierung.",
+    "Technische Nachrichtenformate und Protokolldefinitionen.",
+    "Offizielle Erörterung der Grenzen hinsichtlich Verkehrskorrelation und Zeitverhalten.",
+    "Kompartimentierung und die Rolle des Hypervisors.",
+    "Forschende identifizierten mehr als 100 Personen aus der Zivilgesellschaft, die Ziel der WhatsApp-Spionagesoftware-Kampagne waren.",
+    "Forensische Analysen identifizierten neun bahrainische Aktivisten mit kompromittierten iPhones; einige Fälle umfassten Zero-Click-Exploits.",
+    "Google dokumentierte drei Kampagnen gegen Android-Nutzer und bewertete mit hoher Sicherheit, dass Cytrox die Exploits zusammengestellt hatte.",
+    "Ermittler identifizierten mindestens fünf Opfer aus der Zivilgesellschaft und Hinweise auf einen mutmaßlichen iOS-Zero-Click-Mechanismus im Zusammenhang mit QuaDream.",
+    "Forschende untersuchten Paragon-Infrastruktur und forensische Belege; WhatsApp benachrichtigte rund 90 Konten über vermutete Angriffe.",
+    "Citizen Lab bestätigte wiederholte Pegasus-Infektionen eines ehemaligen Mitglieds des Europäischen Parlaments während seiner Tätigkeit im Untersuchungsausschuss für Spionagesoftware.",
+    "Citizen Lab und SHARE Foundation berichteten über forensische Hinweise mit hoher Beweissicherheit auf eine Pegasus-Infektion durch einen iMessage-Zero-Click-Exploit.",
+    "Ermittler brachten gezielte Werbung mit Candiru-Infektionen bei Al Jazeera in Verbindung; mindestens 45 Geräte waren Ziel der Kampagnen.",
+    "Konstruktionen für Zufallsbitgeneratoren, die Entropiequellen mit Generatormechanismen kombinieren. Deterministische Expansion allein liefert keine frische OTP-Entropie.",
+    "Leitlinien zum Schutz von Plattform-Firmware, zur Erkennung unbefugter Änderungen und zur Wiederherstellung.",
+    "Spezifikation quantenresistenter Schlüsselvereinbarung und ihrer Sicherheitsannahmen.",
+    "Entwurf zur Verringerung der dem Dienst zugänglichen Absender-Metadaten.",
+    "Forschung zum Ökosystem kommerzieller Überwachungsanbieter, keine Erfassung aller Opfer.",
+    "Berichtete Kampagnen gegen Mobilplattformen mit sowohl neu entdeckten als auch bereits behobenen Schwachstellen.",
+    "Aussage vor dem US-Kongress zum kommerziellen Spionagesoftwaremarkt und zu Abwehrmaßnahmen.",
+    "Herstellerspezifikationen des möglichen RED-Mikrocontrollers; Hardware und Firmware müssen weiterhin geprüft werden.",
+    "Die Entwicklungsplatine besitzt Netzwerk- und Debugschnittstellen und ist daher nicht die endgültige RED-Plattform.",
+    "Entwicklungsplatine mit WLAN und Bluetooth; nicht der eingeschränkte BLACK-Produktionsentwurf.",
+    "Alternative Laborplatine ohne integrierten Funk, jedoch weiterhin mit ungenutzten Schnittstellen.",
+    "Mobilfunkmodulfamilie mit GNSS; wegen strengerer Bauteilanforderungen zurückgestellt.",
+    "Möglicher optischer 650-nm-Sender für unabhängige kurze Faserstrecken.",
+    "Passender optischer Empfängerkandidat; Integration erfordert elektrische und optische Validierung.",
+    "Dokumentation des Audio-Codec-Moduls einschließlich lokaler Steuer- und Datenschnittstellen.",
+    "Mögliches Display mit 320 × 480 Pixeln und getrennten Display- und Touchschnittstellen.",
+    "MCU-Firmwarepaket, für RED nur als minimale geprüfte Teilmenge ohne Netzwerkfunktionen vorgesehen.",
+    "Referenz für einen möglichen Sprachcodec: Rahmendauer, Bitrate und Codierungsabwägungen. Die Leistung auf eingebetteter Hardware muss gemessen werden.",
+    "Ein serielles 8N1-Zeichen umfasst zehn Leitungsbits für acht Datenbits. Dies ist eine Rahmungsannahme, kein gemessener optischer Link.",
+    "Herstellerübersicht: Cortex-M7, bis zu 480 MHz, getrennte SRAM-Bänke und 1–2 MB Flash innerhalb der Baureihe.",
+    "Veröffentlichte Abmessungen und Speicherangaben des Zero 2 W; Abmessungen ohne Einbaufreiraum.",
+    "Der Hersteller nennt 61 × 92,44 mm Modulgröße und 48,96 × 73,44 mm aktive Anzeigefläche."
+  ],
+  "CaseDescriptions": [
+    [
+      "August 2016",
+      "Forschende analysierten einen versuchten Pegasus-Angriff auf einen Menschenrechtsverteidiger in den VAE und reproduzierten ihn auf einem Testgerät.",
+      "Mobiles Endgerät",
+      "Das Gerät statt des verschlüsselten Kanals kann Ziel eines Angriffs sein.",
+      "Der Bericht dokumentiert einen Angriffsversuch, keine bestätigte Infektion des Telefons der Zielperson."
+    ],
+    [
+      "Aug. 2016–Aug. 2018",
+      "Internetmessungen identifizierten mutmaßliche Pegasus-Infrastruktur und Aktivitäten mit Bezug zu 45 Ländern.",
+      "Überwachungsinfrastruktur",
+      "Kommerzielle Spionagesoftware kann grenzüberschreitend eingesetzt werden.",
+      "Infrastrukturbeobachtungen zählen keine einzelnen Opfer und belegen keine Infektion in jedem Land."
+    ],
+    [
+      "Mai 2019",
+      "Forschende identifizierten mehr als 100 Personen aus der Zivilgesellschaft, die Ziel der WhatsApp-Spionagesoftware-Kampagne waren.",
+      "Messaging-Endgerät",
+      "Eingehende Anrufe können verwundbare Software auch ohne Gesprächsannahme exponieren.",
+      "Eine Zielerfassung belegt nicht die erfolgreiche Infektion jeder identifizierten Person."
+    ],
+    [
+      "Juli–Aug. 2020",
+      "Forschende dokumentierten Pegasus-Infektionen auf 36 Telefonen von Al-Jazeera-Mitarbeitern. Der vermutete Übertragungsweg war eine Zero-Click-Kette.",
+      "Kompromittiertes Endgerät",
+      "Transportschutz schützt nicht automatisch ein kompromittiertes Telefon.",
+      "Der Bericht misst nicht die weltweite Infektionshäufigkeit."
+    ],
+    [
+      "Juni 2020–Feb. 2021",
+      "Forensische Analysen identifizierten neun bahrainische Aktivisten mit kompromittierten iPhones; einige Fälle umfassten Zero-Click-Exploits.",
+      "Mobiles Endgerät",
+      "Anhaltende gezielte Überwachung kann mehrere Softwaregenerationen umfassen.",
+      "Nicht jede Infektion wurde einer bestimmten Exploit-Kette zugeordnet."
+    ],
+    [
+      "Mindestens Feb. 2021",
+      "Citizen Lab sicherte Belege für einen Zero-Click-Exploit gegen einen saudischen Aktivisten. Apple vergab CVE-2021-30860.",
+      "Verarbeitung eingehender Daten",
+      "Eine scheinbar harmlose eingehende Nachricht kann das Endgerät über einen Softwarefehler gefährden.",
+      "Der Befund belegt keinen Bruch von E2EE-Algorithmen."
+    ],
+    [
+      "Juni 2021",
+      "Forensische Analysen bestätigten Predator-Infektionen auf zwei Geräten; eines war zusätzlich mit Pegasus infiziert.",
+      "Mobiles Endgerät",
+      "Verschiedene Spionagesysteme können dasselbe Endgerät angreifen.",
+      "Dies waren dokumentierte Fälle, kein Beleg für allgemeine Kompromittierung."
+    ],
+    [
+      "2021",
+      "Google dokumentierte drei Kampagnen gegen Android-Nutzer und bewertete mit hoher Sicherheit, dass Cytrox die Exploits zusammengestellt hatte.",
+      "Browser und Betriebssystem",
+      "Kommerzielle Überwachung betrifft mehrere mobile Ökosysteme.",
+      "Der Bericht nennt keine bestätigte Zahl erfolgreicher Infektionen für sämtliche Ziele."
+    ],
+    [
+      "2019–2021; vermutete Kette 2021",
+      "Ermittler identifizierten mindestens fünf Opfer aus der Zivilgesellschaft und Hinweise auf einen mutmaßlichen iOS-Zero-Click-Mechanismus im Zusammenhang mit QuaDream.",
+      "Mobiles Endgerät",
+      "Risiken kommerzieller Spionagesoftware gehen über einen einzelnen Anbieter hinaus.",
+      "Der vermutete ENDOFDAYS-Mechanismus ist nicht FORCEDENTRY; die Beweissicherheit variiert je Opfer."
+    ],
+    [
+      "2022",
+      "Forensische Analysen identifizierten drei Pegasus-Zero-Click-Ketten, die 2022 gegen zivilgesellschaftliche Ziele eingesetzt wurden.",
+      "Komplexe Software-Angriffsfläche",
+      "Mehrere alltägliche Telefonfunktionen können zur Angriffsfläche beitragen; Härtung und Updates bleiben wertvoll.",
+      "Die Befunde beweisen nicht, dass jedes Telefon oder Betriebssystem beliebig kompromittiert werden kann."
+    ],
+    [
+      "Ende Aug. 2023 (Entdeckung)",
+      "Citizen Lab berichtete über eine aktiv ausgenutzte Zero-Click-Schwachstelle, die bei der Untersuchung des Geräts einer Person aus der Zivilgesellschaft entdeckt wurde.",
+      "Kompromittiertes Endgerät",
+      "Vorsicht der Nutzer allein verhindert keine Angriffe, die keine Nutzerhandlung benötigen.",
+      "Dies ist ein dokumentierter Angriff mit anschließender Abhilfe, kein Beweis fortbestehender Verwundbarkeit aktuell gepatchter Geräte."
+    ],
+    [
+      "Mai–Sept. 2023",
+      "Forschende dokumentierten wiederholte Angriffe auf einen ehemaligen ägyptischen Abgeordneten, darunter Netzwerkinjektion. Letztere schrieben sie mit hoher Sicherheit der ägyptischen Regierung zu.",
+      "Netzwerkexponierte Software",
+      "Netzwerkkontrolle kann zusätzliche Gelegenheiten für Angriffe auf Geräte schaffen.",
+      "Der Bericht von 2023 unterscheidet Angriffsversuche von einer früher bestätigten Infektion."
+    ],
+    [
+      "Nov. 2023–Juli 2024",
+      "Google berichtete über Kampagnen auf kompromittierten mongolischen Regierungswebsites, die ältere Mobilsoftware mit bereits behobenen Schwachstellen angriffen.",
+      "Browser- und Sitzungssicherheit",
+      "Browser und netzwerkexponierte Software erfordern laufende Wartung. Der Fall zeigt auch den Nutzen zeitnaher Updates.",
+      "Die Zuordnung zu APT29 wurde mit mittlerer Sicherheit bewertet; dies ist kein Bericht über einen kryptografischen Bruch."
+    ],
+    [
+      "2024–2025",
+      "Forschende untersuchten Paragon-Infrastruktur und forensische Belege; WhatsApp benachrichtigte rund 90 Konten über vermutete Angriffe.",
+      "Mobiles Endgerät",
+      "Benachrichtigungen und forensische Bestätigung sind unterschiedliche Belegarten.",
+      "Die Zahl der Benachrichtigungen entspricht nicht der Zahl bestätigter Infektionen."
+    ],
+    [
+      "Jan.–Feb. 2025 (eine bestätigte Infektion)",
+      "Forensische Befunde brachten zwei Journalisten mit Paragons Graphite in Verbindung; auf einem Gerät wurde eine Kompromittierung im Januar und Anfang Februar bestätigt.",
+      "Kompromittiertes Endgerät",
+      "Bedrohungen für Endgeräte beschränken sich nicht auf einen Spionagesoftwareanbieter. Die Reduktion netzwerkexponierten vertrauenswürdigen Codes ist ein sinnvolles Forschungsziel.",
+      "Zielerfassung und bestätigte Infektion sind verschieden; der Bericht belegt keine allgemeine Kompromittierung."
+    ],
+    [
+      "Okt. 2023 und Jan. 2024",
+      "Access Now berichtete über Versuche, Onlinekonten zweier Personen der ägyptischen Zivilgesellschaft zu kompromittieren. Bei diesen Versuchen wurde keines der Konten letztlich kompromittiert.",
+      "Kontosicherheit",
+      "Social Engineering kann Personen und Konten statt Kryptografie angreifen.",
+      "Die Forschenden konnten die Regierung hinter der Kampagne nicht mit hinreichender Sicherheit identifizieren."
+    ],
+    [
+      "Während der Tätigkeit im PEGA-Ausschuss",
+      "Citizen Lab bestätigte wiederholte Pegasus-Infektionen eines ehemaligen Mitglieds des Europäischen Parlaments während seiner Tätigkeit im Untersuchungsausschuss für Spionagesoftware.",
+      "Mobiles Endgerät",
+      "Sensible institutionelle Kommunikation kann über persönliche Endgeräte offengelegt werden.",
+      "Die Ermittler ordneten die Infektionen keiner bestimmten Regierung zu."
+    ],
+    [
+      "Dez. 2025–Jan. 2026",
+      "Citizen Lab und SHARE Foundation berichteten über forensische Hinweise mit hoher Beweissicherheit auf eine Pegasus-Infektion durch einen iMessage-Zero-Click-Exploit.",
+      "Mobiles Endgerät",
+      "Fortgeschrittene Überwachung richtet sich auch gegen Teilnehmende zivilgesellschaftlicher Bewegungen.",
+      "Der beobachtete Infektionszeitraum schließt weitere Infektionen nicht aus."
+    ],
+    [
+      "2024–2025",
+      "Ermittler brachten gezielte Werbung mit Candiru-Infektionen bei Al Jazeera in Verbindung; mindestens 45 Geräte waren Ziel der Kampagnen.",
+      "Werbung und Endgerät",
+      "Alltägliche Webinhalte können einen netzwerkexponierten Rechner auch ohne Klick gefährden.",
+      "Die Zahl der angegriffenen Geräte ist nicht die Zahl bestätigter Infektionen; die Vorfälle ereigneten sich vor dem Bericht von 2026."
+    ]
+  ],
+  "PartDescriptions": [
+    [
+      "STM32H743-Entwicklungsplatine für isolierte Firmware-, Audio- und UI-Tests. Die Nucleo-Platine besitzt Ethernet- und Debug-Hardware; sie ist nicht die endgültige RED-Platine.",
+      "UM2407 Rev. 6 konsultieren, insbesondere Platinenlayout und Ethernet/I2S-Pinkonflikt. MB1364-Pin-Multiplexierung prüfen; bei Isolationstests weder Ethernet noch USB-Netzwerk noch gemeinsamen Debug-Host verwenden."
+    ],
+    [
+      "Möglicher MCU für eine eigene RED-Platine ohne Ethernet-PHY, Antenne, Netzwerkanschluss oder zugänglichen Datenport. Ein internes MAC-Peripheriemodul ist keine bestückte Netzwerkschnittstelle.",
+      "Schaltplan, Takt-/Stromversorgungsentwurf, Speicher, Booten und Peripherie-Pinbelegung vor der Fertigung prüfen."
+    ],
+    [
+      "320 × 480 IPS-Display, ST7796S-Controller und FT6336U-Touchcontroller. Display und Touchbus gehören ausschließlich zu RED.",
+      "Modulrevision, Spannungspegel, Displaybandbreite, UI-Speicher und Steckerbelegung bestätigen."
+    ],
+    [
+      "Audio-Codec-Modul für Mikrofoneingang und Kopfhörerausgang. Kabelgebundene Kopfhörer verwenden; Mikrofon und Audiobusse werden niemals mit BLACK verbunden.",
+      "Taktkompatibilität, Vollduplexbetrieb, Rauschen und Latenz messen; kabelgebundenes Headset qualifizieren."
+    ],
+    [
+      "Herausnehmbarer lokaler Pad-Speicher für Labortests. Die Karte ist kein Secure Element und nicht nachweislich gegen Rollback oder forensische Wiederherstellung geschützt.",
+      "Industrietaugliche Medien nach Unterbrechungs-, Aufbewahrungs- und Schlüsselzyklustests auswählen. Keine echten Geheimnisse in frühen Prototypen."
+    ],
+    [
+      "Lokale Anruf-, Navigations- und Sperrbedienelemente. Passive Schalter und kompatibles kabelgebundenes Audiozubehör auswählen.",
+      "Audio-Pinbelegung, Schalterentprellung und sicher sperrendes Fehlerverhalten prüfen."
+    ],
+    [
+      "Separater optischer Sender in jedem Bereich; niemals eine Kupferdatenverbindung über die Trennwand.",
+      "Verfügbarkeit, Versorgungsspannung, Logikschwellen, Kopplung und Link-Timing anhand des genauen Datenblatts bestätigen."
+    ],
+    [
+      "Passender optischer Empfänger in jedem Bereich. Jeder Pfad besitzt einen eigenen Sender und Empfänger; die Richtungen sind entgegengesetzt.",
+      "Fehlerrate, Empfänger-Ruhezustand, fehlerhafte Rahmen und elektrische Isolation messen; genaue Modulrevision prüfen."
+    ],
+    [
+      "Zwei unabhängige kurze Faserstrecken innerhalb des Gehäuses. Keine gemeinsame elektrische Masse über die Barriere.",
+      "Biegeradius, mechanische Befestigung und optisches Budget bestätigen."
+    ],
+    [
+      "Praktische Linux-Transporttestplatine mit integriertem WLAN und Bluetooth. Bluetooth- und CSI-Hardware widersprechen dem strengeren Ziel; das Deaktivieren von Diensten ist keine physische Entfernung.",
+      "Nur für synthetische Daten. Produktionskandidaten benötigen ein geprüftes Peripherieinventar."
+    ],
+    [
+      "Alternative Laborplattform ohne integrierten Funk; benötigt separat qualifizierten WLAN-Adapter oder anderen Transport. CSI und andere ungenutzte Schnittstellen bleiben vorhanden, daher keine endgültige Hardware.",
+      "Eigene BLACK-Platine ohne unerwünschte Sensoren/Funkmodule auswählen; Transport vermessen und Modemperipherie prüfen."
+    ],
+    [
+      "Früherer Mobilfunkkandidat mit GNSS. Mobilfunkintegration bis zur Auswahl eines konformen Modems zurückstellen; zunächst rein WLAN-basierter synthetischer Transport.",
+      "Regionale Frequenzbänder, Spitzenleistung, Antenne und GNSS-/Audiofunktionen prüfen. Nicht behaupten, GNSS-Deaktivierung entferne die Hardware."
+    ],
+    [
+      "Unabhängiger BLACK-Betriebssystemspeicher ohne RED-Pads oder Klartext.",
+      "Reproduzierbare Images verwenden und dauerhafte Verkehrsprotokolle minimieren."
+    ],
+    [
+      "Zwei unabhängig geschützte Versorgungen, Regler und Ladewege. Während der Validierung keine gemeinsame Masse und kein gemeinsames Ladegerät.",
+      "Mit unabhängigen zertifizierten Laborversorgungen oder Powerbanks beginnen; Batterieintegration, Strom- und Temperaturschutz fachgerecht prüfen lassen."
+    ],
+    [
+      "Isolierende mechanische Trennwand, getrennte Halterungen und geschützte Kabelführung. Endgültige Maße erfordern ein reales Bauteillayout.",
+      "Keine leitenden Brücken über Befestigungselemente, Abschirmungen, Anschlüsse oder Zubehör zulassen; thermische und elektromagnetische Kopplung testen."
+    ]
+  ]
 }
