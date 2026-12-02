@@ -1,0 +1,16 @@
+# Full-edition localization work
+
+Target: all 41 languages supported by the personal landing site.
+
+Do not treat the ten R2.0 research overviews as fully localized interactive editions. German `de.json` is a staged translation draft, **not loaded by the runtime**. Existing English and Turkish interactive editions remain in production.
+
+Run `node scripts/localization-audit.mjs` to inspect structured coverage, `--json` for a report and `--catalog` to extract the current English source catalog. The catalog covers module dictionaries and bilingual record descriptions. Shapes, missing keys, and empty strings are checked; proper names, technical identifiers, formulas and fixed ASCII teaching tokens may legitimately remain unchanged. Counts include structural strings, so they are not word counts or linguistic quality ratings.
+
+Before enabling a full edition:
+1. Complete all structured groups and review every security assertion, number, unit, and formula against English.
+2. Extract all remaining inline English/Turkish branches (pagination, date formatting, accessibility labels, menu actions, SVG diagram text, metadata, no-JS reference pages, and search behavior). The structured audit is not a complete inventory of those strings.
+3. Integrate localized records and dictionaries without fallback copy. Keep source URLs, canonical IDs, numeric test vectors and computations unchanged.
+4. Verify native browser layouts, navigation, interactive calculations, screen-reader labels, local search, right-to-left languages and CJK typography. Independently review translations.
+5. Mark a language as a full interactive edition only after these gates; never auto-publish a draft or call structural checks perfect translation.
+
+Private translation drafts are deliberately excluded from the public runtime allowlist.

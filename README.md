@@ -12,6 +12,12 @@ Independent, noncommercial research into private voice communication.
 
 > **Research concept, not a secure product.** No operational hardware, production firmware, independent security audit or certification is claimed. Do not rely on this project to protect sensitive communications.
 
+## Research whitepaper and source
+
+**[Read the full research whitepaper v0.1](WHITEPAPER.md)** · [Web edition](https://tugrateng.com/otpphone/whitepaper/) · [Technical reference](https://tugrateng.com/otpphone/research/en/)
+
+The whitepaper specifies the mathematical assumptions, trust model, candidate architecture, illustrative engineering budgets and verification gaps. It is a research whitepaper, not a finalized protocol specification or audit report. OTP means **one-time pad**, not one-time password or an SMS verification service.
+
 ## Why otpphone?
 
 Modern encrypted messaging is valuable, but an encrypted channel alone cannot protect plaintext on a compromised endpoint. otpphone investigates whether a deliberately narrow, physically separated communication architecture can reduce this exposure while using a cryptographic model that does not depend on computational hardness for payload confidentiality.
@@ -108,4 +114,14 @@ Please cite the primary scientific literature for mathematical results and this 
 
 Critical technical feedback, reproducible evidence and corrections are welcome. Please distinguish mathematical results, design hypotheses and measured results. Do not include secret material, private communications or personal data in public issues.
 
-This repository currently publishes the project overview and research direction, not a working firmware distribution. A software or hardware license has not yet been selected.
+This repository is the canonical public source for the research website, educational models, technical documentation and localization drafts. It does not contain working production device firmware. A software or hardware license has not yet been selected.
+
+## Run the website locally
+
+```sh
+node tests/verify.mjs
+node scripts/localization-audit.mjs
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080/. The site requires no production credentials, network APIs or actual pad material. Website code is publicly inspectable; a redistribution license has not been selected. Public main is the source of truth. The separate private repository retains deployment orchestration and historical notes, not a second actively maintained website source.

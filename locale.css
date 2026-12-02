@@ -1,0 +1,7 @@
+/* Localized research overviews; full interactive editions remain EN/TR. */
+#site-header .nav-actions #lang{appearance:none;width:50px;min-width:50px;height:40px;text-overflow:clip;text-align:center;text-align-last:center;border:1px solid var(--theme-control);border-radius:4px;background:var(--theme-bg);color:var(--theme-text);font-size:12px;font-weight:650;padding:0 4px;cursor:pointer}
+#site-header #lang:focus-visible{outline:2px solid var(--theme-accent);outline-offset:3px}
+.locale-overview .studio-shell{align-items:center}.locale-overview .studio-copy h1{font-size:clamp(37px,5.7vw,76px);overflow-wrap:anywhere}.locale-scope{margin-top:20px;border-top:1px solid var(--theme-line);padding-top:14px}.locale-scope p{color:var(--theme-muted);font-size:14px;line-height:1.6}.locale-scope .studio-actions{flex-wrap:wrap}.locale-chapter .intro{max-width:75ch}.locale-equations{font-family:ui-monospace,monospace;font-size:clamp(20px,3vw,34px);color:var(--theme-accent);margin-top:24px;line-height:1.6}
+@media(max-width:350px){#site-header .nav-actions #lang{width:40px;min-width:40px;padding:0 2px;height:36px}}
+
+#main>.reference-article{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,60px);line-height:1.7}#main>.reference-article a{color:var(--theme-accent)}

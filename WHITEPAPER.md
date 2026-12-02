@@ -1,0 +1,63 @@
+# otpphone: One-Time Pad Voice Communication with Physically Separated RED/BLACK Domains
+
+**Research whitepaper v0.1 · 2 December 2026 · Tuğra Tengilimoğlu**
+
+[Website](https://tugrateng.com/otpphone/) · [HTML whitepaper](https://tugrateng.com/otpphone/whitepaper/)
+
+## Abstract
+
+otpphone is independent, noncommercial research into a dedicated private voice communication device. It combines the proven mathematical property of one-time pad (OTP) encryption with a proposed physical separation of plaintext processing and network transport. This document describes the architecture, assumptions and planned verification, not a validated protocol, production device, security audit or claim of universal superiority. OTP here means one-time pad, not one-time password, SMS verification or a virtual telephone number.
+
+## 1. Problem and scope
+
+Network confidentiality and endpoint confidentiality are distinct. A network observer may be unable to decrypt intercepted traffic while a compromised endpoint can read plaintext. The project treats the network computer as potentially hostile and aims to reduce the trusted computing base for audio and secret keys. Initial scope is two-party voice; video is a later research target. Availability, anonymity and traffic-analysis resistance are not implied.
+
+## 2. Perfect secrecy
+
+Let M and K be n-bit strings, K uniform and independent of M, secret and used once. C=M⊕K; M=C⊕K. For every fixed m,c there is exactly one matching k=m⊕c. Thus Pr(C=c|M=m)=2^(-n), and by Bayes Pr(M=m|C=c)=Pr(M=m) whenever defined. Equivalently, I(M;C)=0 for the fixed-length model. No encryption can leak less than zero mutual information; this is optimal payload confidentiality under these assumptions, not unconditional security of a physical product. Quantum computation cannot improve inference from ciphertext alone in this model. Message length, traffic timing, key exposure and implementation leaks lie outside the theorem.
+
+## 3. Authentication and protocol status
+
+OTP is malleable and does not provide integrity. The proposed design requires a reviewed Wegman–Carter style construction with independent authentication material, explicit hash-family properties, key schedule and per-attempt and cumulative forgery bounds. Authenticate relevant headers and ciphertext before releasing plaintext. Sequence state, freshness and replay rejection are required. The final wire format, authentication construction, state machine and proof are not yet specified or independently reviewed. The website's affine tag modulo 17 is a teaching model only, not a production MAC.
+
+## 4. Physical architecture
+
+RED contains microphone, wired audio output, display, controls, processor, memory and secret storage. No network radio is intended. BLACK contains network transport and a separate processor, memory and power supply; no plaintext audio or pad access is intended. Two directional optical links cross the boundary, with no shared conductive data path or ground in the target architecture. The links are still data interfaces, so this is controlled isolation, not a strict air gap. The proposed boundary must survive charging, debugging, fault and enclosure states. The network domain can still inject malformed inputs, replay, delay, drop or observe frames. A parser or firmware defect can compromise RED.
+
+## 5. Keys and lifecycle
+
+Matching, independent directional secret pools must be provisioned securely offline. True entropy must be characterized; a short seed expanded deterministically is not an OTP. Reserve and durably record allocations before use; burn uncertain allocations after interruption and fail closed on exhaustion or suspected rollback. A restored persistent cursor can defeat ordinary crash safety, so rollback resistance needs independent verification. microSD is a candidate, not assumed tamper-resistant. Wear leveling and remnants make secure sanitization difficult. No actual pad material is published in this repository.
+
+## 6. Illustrative engineering budget
+
+At 16 kbit/s encoded voice per direction and 20 ms frames, the payload is 40 bytes per frame. With illustrative 16-byte authentication tag and mask, 16-byte public header, and 8-byte additional overhead, the wire frame is 80 bytes; 56 secret bytes are consumed per direction per frame. At 50 frames/s, combined secret use is 20.16 decimal MB/h. An assumed 115200 bit/s 8N1 line uses 40,000 bit/s per direction (34.72%) and serializes a frame in 6.94 ms. With 128 decimal GB total secret storage and 10% reserve, the ideal balanced call budget is approximately 5,714 h. These calculations omit setup, retries, padding, real codec/transport costs and unusable storage. They are not measurements, latency predictions or a forgery bound.
+
+## 7. Laboratory candidates versus final device
+
+STM32 NUCLEO-H743ZI2 and Raspberry Pi Zero 2 W are laboratory candidates only. The NUCLEO board includes Ethernet/debug hardware; Pi Zero 2 W includes Bluetooth and a camera interface; candidate cellular modems may include GNSS. These do not satisfy the final peripheral inventory. A dedicated board requires schematic, pin, isolation, supply, firmware and mechanical qualification. The earlier 185 × 95 × 58 mm enclosure and 450–650 g mass are design targets only. Independent power, RAM-bank/DMA placement and actual codec costs require measurements.
+
+## 8. Threat model and limitations
+
+Assume a passive or active network adversary, possibly in control of BLACK. RED is a trusted domain assumption, not an established fact. Residual risks include key disclosure, malicious provisioning, compromised RED firmware, optical parser bugs, physical access, supply-chain compromise, side channels, acoustic and electromagnetic leakage, traffic metadata, denial of service and coercion. OTP does not provide post-compromise recovery by itself; disclosure of future unused pads can expose future traffic. Forward secrecy for earlier messages depends on deletion of used key material and absence of retained copies. No anonymity or immunity to targeted attacks is claimed.
+
+## 9. Relationship to existing systems
+
+Signal and SimpleX offer practical end-to-end encryption; Qubes OS provides compartmentalization. Their threat models and assurance evidence differ. otpphone investigates information-theoretic payload confidentiality combined with a dedicated physical trust boundary. A messaging app in the same fully compromised execution environment cannot by itself guarantee that plaintext remains private. Hardware-backed secure execution may also reduce exposure and must be considered in a fair comparison. The proposed device cannot be declared more secure overall without an implementation, explicit common threat model, reproducible tests and independent audit. Established audited tools remain appropriate for real sensitive communications today.
+
+## 10. Verification plan
+
+All twelve verification records are proposed, not passed: HW-01–04 (hardware), CR-01–03 (cryptography), SW-01–03 (software) and OP-01–02 (operations). Required evidence includes peripheral and schematic inventory, isolation measurements across power states, entropy characterization, protocol review and test vectors, malformed-input and replay testing, interruption and rollback tests, and measured audio/resource budgets. Preserve raw test data, equipment and firmware revisions, predeclared acceptance criteria, uncertainty and failures. Website arithmetic and simulated DOM checks are not device security tests.
+
+## 11. Research and publication status
+
+Mathematical foundations are established literature. Hardware and protocol are research proposals. The public repository contains the website source, interactive educational models, candidate hardware records, source library and verification register. It does not contain independently audited device firmware or a finished hardware design. Reproducible criticism is welcome. Public documentation uses English; translated website content is clearly scoped. No software or hardware license has yet been selected.
+
+## References
+
+- [Shannon (1949), Communication Theory of Secrecy Systems](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x)
+- [Wegman and Carter (1981), New Hash Functions and Their Use in Authentication and Set Equality](https://doi.org/10.1016/0022-0000(81)90033-7)
+- [RFC 4949, Internet Security Glossary](https://datatracker.ietf.org/doc/html/rfc4949)
+- [NIST SP 800-90B, Entropy Sources](https://csrc.nist.gov/pubs/sp/800/90/b/final)
+- [RFC 6716, Opus Codec](https://www.rfc-editor.org/rfc/rfc6716)
+- [SimpleX security documentation](https://simplex.chat/security/)
+- [Qubes security design goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html)
