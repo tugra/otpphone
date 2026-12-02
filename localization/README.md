@@ -35,3 +35,6 @@ Spanish: 296/1104 structured strings across 12/24 groups. Includes the research 
 
 ## R2.7.1 Spanish draft expansion
 Spanish: 696/1104 structured strings, 20/24 groups (+400). Added cryptographic models, engineering workbenches, threat explorer, evidence interface, candidate parts and verification requirements. Remaining: SourceDescriptions, CaseDescriptions, COPY, OTPBuild. Draft remains inactive. Shape and nonempty checks against French pack passed; full English comparison, native audit and browser/linguistic QA pending.
+
+## R2.7.2 Spanish evidence records
+Spanish: 855/1104 structured strings, 22/24 groups. Added all 64 source descriptions and 19 incident records (159 strings). Source identifiers, URLs, numeric computations and runtime untouched. Existing French pack used as translation source; shape/nonempty checks passed, English and original-source review pending. Remaining: COPY, OTPBuild. Spanish remains inactive.

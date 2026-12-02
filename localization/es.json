@@ -1028,5 +1028,206 @@
       "Reunir revisiones de hardware, firmware, entropía, autenticación y operaciones; seguir los hallazgos pendientes y definir explícitamente criterios de publicación.",
       "Informes de revisión independiente, artefactos de pruebas reproducibles, registro de riesgos y decisión explícita de publicación."
     ]
+  ],
+  "SourceDescriptions": [
+    "GTIG informa de una vulnerabilidad zero-day explotada cuyo mecanismo de explotación considera desarrollado con IA; es una evaluación, no una afirmación general.",
+    "Informe sobre una cadena completa de explotación de iOS que utiliza varias vulnerabilidades zero-day.",
+    "Explotación zero-click y zero-day del iPhone; publicación en septiembre de 2023.",
+    "Explotación zero-click mediante software espía documentada en condiciones reales.",
+    "Hash universal y autenticación.",
+    "Fundamento matemático del secreto perfecto.",
+    "Hoja de ruta definitiva para pasar de estándares de clave pública vulnerables a ataques cuánticos a la criptografía poscuántica; no demuestra una ruptura práctica de esta última.",
+    "Recomendaciones para la sanitización de soportes; el almacenamiento flash exige una verificación cuidadosa.",
+    "ML-KEM: encapsulación de claves poscuántica normalizada bajo supuestos computacionales.",
+    "Diseño y validación de fuentes de entropía; no es una prueba automática de la calidad de un OTP.",
+    "Terminología de seguridad RED/BLACK establecida.",
+    "La documentación oficial en inglés explica los compromisos de firmware y hardware físico.",
+    "Anuncio oficial de SPQR: resistencia cuántica con objetivos de secreto hacia adelante y recuperación tras compromisos.",
+    "Seguridad mediante compartimentación, documentada por el proyecto.",
+    "Las recomendaciones oficiales describen los límites de las protecciones de anonimato.",
+    "Modelo de amenazas del proyecto y alcance de las vulnerabilidades.",
+    "Incidente: julio-agosto de 2020. Citizen Lab documentó infecciones Pegasus en 36 teléfonos del personal de Al Jazeera; el informe identifica la presunta cadena zero-click.",
+    "El análisis forense identificó tres cadenas zero-click de Pegasus usadas en 2022 contra objetivos de la sociedad civil.",
+    "Google informó de campañas en sitios gubernamentales mongoles comprometidos, dirigidas a software móvil antiguo mediante vulnerabilidades ya corregidas.",
+    "Indicios forenses vincularon a dos periodistas con ataques dirigidos de Graphite, de Paragon; un dispositivo presentaba un compromiso confirmado en enero y principios de febrero.",
+    "Descripción de los riesgos cuánticos y del escenario de recopilar ahora y descifrar después.",
+    "Investigadores analizaron un intento de intrusión Pegasus contra un defensor de derechos humanos en Emiratos Árabes Unidos y reprodujeron el ataque en un dispositivo de prueba.",
+    "Mediciones en Internet identificaron infraestructura presuntamente vinculada a Pegasus y operaciones asociadas a 45 países.",
+    "El análisis forense confirmó infecciones Predator en dos dispositivos; uno también estaba infectado por Pegasus.",
+    "Investigadores documentaron ataques dirigidos reiterados contra un exdiputado egipcio, incluida la inyección en red. Atribuyeron esta inyección al gobierno egipcio con un alto grado de confianza.",
+    "Access Now informó de intentos de comprometer cuentas en línea de dos personas de la sociedad civil egipcia. Ninguna cuenta resultó comprometida en esos intentos.",
+    "Investigación forense móvil y metodología para detectar rastros de Pegasus.",
+    "Requisitos de aleatoriedad para la seguridad y riesgos de entropía insuficiente.",
+    "Estándar de firma digital ML-DSA.",
+    "Estándar de firma sin estado basada en hash SLH-DSA.",
+    "Diseño del protocolo de trinquete y protección frente a compromisos posteriores de claves.",
+    "Formatos técnicos de mensajes y definiciones del protocolo.",
+    "Descripción oficial de los límites relacionados con correlación de tráfico y horarios.",
+    "Compartimentación y función del hipervisor.",
+    "Investigadores identificaron a más de 100 integrantes de la sociedad civil como objetivos de la campaña de software espía de WhatsApp.",
+    "El análisis forense identificó a nueve activistas bareiníes con iPhone comprometidos; algunos casos implicaron explotación zero-click.",
+    "Google documentó tres campañas contra usuarios de Android y estimó con alta confianza que Cytrox había reunido las herramientas de explotación.",
+    "Investigadores identificaron al menos cinco víctimas de la sociedad civil e indicios de un presunto mecanismo zero-click de iOS asociado a QuaDream.",
+    "Investigadores examinaron infraestructura de Paragon y pruebas forenses; WhatsApp notificó a unas 90 cuentas de presuntos ataques dirigidos.",
+    "Citizen Lab confirmó infecciones reiteradas de Pegasus en una antigua integrante del Parlamento Europeo durante su mandato en la comisión de investigación sobre software espía.",
+    "Citizen Lab y SHARE Foundation informaron de indicios forenses con alta confianza de infección Pegasus mediante explotación zero-click de iMessage.",
+    "Investigadores vincularon anuncios dirigidos con infecciones Candiru en Al Jazeera; al menos 45 dispositivos fueron objeto de las campañas.",
+    "Construcciones de generadores de bits aleatorios que combinan fuentes de entropía y mecanismos de generación. Una expansión determinista por sí sola no aporta nueva entropía para OTP.",
+    "Recomendaciones para proteger el firmware de plataforma, detectar cambios no autorizados y garantizar la recuperación.",
+    "Especificación del acuerdo de claves poscuántico y sus supuestos de seguridad.",
+    "Diseño destinado a reducir los metadatos del remitente accesibles al servicio.",
+    "Investigación sobre el ecosistema de proveedores de vigilancia comercial, no un recuento de todas las víctimas.",
+    "Campañas notificadas contra plataformas móviles mediante vulnerabilidades recién descubiertas o ya corregidas.",
+    "Testimonio ante el Congreso estadounidense sobre el mercado de software espía comercial y medidas defensivas.",
+    "Especificaciones del fabricante del microcontrolador RED candidato; aún deben revisarse el hardware y el firmware.",
+    "La placa de desarrollo incluye interfaces de red y depuración: no es la plataforma RED definitiva.",
+    "Placa de desarrollo con Wi-Fi y Bluetooth; no es el diseño BLACK de producción con periféricos restringidos.",
+    "Otra placa de laboratorio sin radio integrada, pero con interfaces sin usar.",
+    "Familia de módulos celulares con GNSS; aplazada debido a los requisitos más estrictos de componentes.",
+    "Emisor óptico candidato de 650 nm para enlaces de fibra cortos e independientes.",
+    "Receptor óptico candidato correspondiente; su integración requiere validación eléctrica y óptica.",
+    "Documentación del módulo de códec de audio, incluidas las interfaces locales de control y datos de audio.",
+    "Pantalla candidata de 320 × 480 con interfaces de visualización y táctil separadas.",
+    "Paquete de firmware MCU, propuesto únicamente como subconjunto mínimo revisado, sin red en RED.",
+    "Referencia del códec de voz candidato: duración de trama, tasa de bits y compromisos de codificación. Debe medirse el rendimiento embebido.",
+    "Un carácter serie 8N1 contiene diez bits de línea por ocho bits de datos. Es un supuesto de tramas, no un enlace óptico medido.",
+    "Descripción del fabricante: Cortex-M7, hasta 480 MHz, bancos SRAM distintos y de 1 a 2 MB de flash en la familia.",
+    "Dimensiones y memoria publicadas de la placa Zero 2 W; las dimensiones excluyen las holguras de instalación.",
+    "El fabricante indica un módulo de 61 × 92,44 mm y un área de visualización de 48,96 × 73,44 mm."
+  ],
+  "CaseDescriptions": [
+    [
+      "Agosto de 2016",
+      "Investigadores analizaron un intento de intrusión Pegasus contra un defensor de derechos humanos en Emiratos Árabes Unidos y reprodujeron el ataque en un dispositivo de prueba.",
+      "Dispositivo móvil",
+      "El dispositivo puede ser el objetivo, en lugar del canal cifrado.",
+      "El informe documenta un intento de intrusión, no una infección confirmada del teléfono de la persona atacada."
+    ],
+    [
+      "Agosto de 2016 a agosto de 2018",
+      "Mediciones en Internet identificaron infraestructura presuntamente vinculada a Pegasus y operaciones asociadas a 45 países.",
+      "Infraestructura de vigilancia",
+      "El software espía comercial puede operar más allá de las fronteras nacionales.",
+      "Las observaciones de infraestructura no cuentan víctimas individuales ni demuestran una infección en cada país."
+    ],
+    [
+      "Mayo de 2019",
+      "Investigadores identificaron a más de 100 integrantes de la sociedad civil como objetivos de la campaña de software espía de WhatsApp.",
+      "Dispositivo de mensajería",
+      "Las llamadas entrantes pueden exponer software vulnerable sin que se conteste la llamada.",
+      "Ser objeto de un ataque no demuestra una infección exitosa de cada persona identificada."
+    ],
+    [
+      "Julio a agosto de 2020",
+      "Investigadores documentaron infecciones Pegasus en 36 teléfonos del personal de Al Jazeera. El mecanismo de entrega señalado era una presunta cadena zero-click.",
+      "Dispositivo comprometido",
+      "Proteger el transporte no basta para proteger un teléfono comprometido.",
+      "El informe no mide la prevalencia mundial de infecciones."
+    ],
+    [
+      "Junio de 2020 a febrero de 2021",
+      "El análisis forense identificó a nueve activistas bareiníes con iPhone comprometidos; algunos casos implicaron explotación zero-click.",
+      "Dispositivo móvil",
+      "La vigilancia dirigida persistente puede abarcar varias generaciones de software.",
+      "No todas las infecciones se atribuyeron a una cadena concreta de explotación."
+    ],
+    [
+      "Al menos desde febrero de 2021",
+      "Citizen Lab recuperó pruebas de una explotación zero-click utilizada contra un activista saudí. Apple le asignó CVE-2021-30860.",
+      "Análisis de datos entrantes",
+      "Un mensaje entrante aparentemente inofensivo puede exponer un dispositivo mediante un fallo de software.",
+      "El hallazgo no demuestra una ruptura de los algoritmos de cifrado de extremo a extremo."
+    ],
+    [
+      "Junio de 2021",
+      "El análisis forense confirmó infecciones Predator en dos dispositivos; uno también estaba infectado por Pegasus.",
+      "Dispositivo móvil",
+      "Distintos sistemas de software espía pueden atacar el mismo dispositivo.",
+      "Son casos documentados, no pruebas de compromiso universal."
+    ],
+    [
+      "2021",
+      "Google documentó tres campañas contra usuarios de Android y estimó con alta confianza que Cytrox había reunido las herramientas de explotación.",
+      "Navegador y sistema operativo",
+      "La vigilancia comercial se dirige a varios ecosistemas móviles.",
+      "El informe no establece el número de infecciones exitosas entre todos los objetivos."
+    ],
+    [
+      "2019 a 2021; presunta cadena en 2021",
+      "Investigadores identificaron al menos cinco víctimas de la sociedad civil e indicios de un presunto mecanismo zero-click de iOS asociado a QuaDream.",
+      "Dispositivo móvil",
+      "Los riesgos del software espía mercenario van más allá de un único proveedor.",
+      "El presunto mecanismo ENDOFDAYS no es FORCEDENTRY; el grado de confianza de las pruebas varía según las víctimas."
+    ],
+    [
+      "2022",
+      "El análisis forense identificó tres cadenas zero-click de Pegasus usadas en 2022 contra objetivos de la sociedad civil.",
+      "Superficie de software compleja",
+      "Varias funciones habituales del teléfono pueden contribuir a la superficie de ataque; el endurecimiento y las actualizaciones siguen siendo útiles.",
+      "Estos hallazgos no prueban que cualquier teléfono o sistema operativo pueda comprometerse a voluntad."
+    ],
+    [
+      "Finales de agosto de 2023 (descubrimiento)",
+      "Citizen Lab informó de una vulnerabilidad zero-click explotada activamente, descubierta al examinar el dispositivo de una persona que trabajaba en la sociedad civil.",
+      "Dispositivo comprometido",
+      "La prudencia del usuario por sí sola no basta para impedir ataques que no requieren su interacción.",
+      "Es un ataque documentado con corrección posterior, no una prueba de que los dispositivos actualmente actualizados sigan siendo vulnerables."
+    ],
+    [
+      "Mayo a septiembre de 2023",
+      "Investigadores documentaron ataques dirigidos reiterados contra un exdiputado egipcio, incluida la inyección en red. Atribuyeron esta inyección al gobierno egipcio con un alto grado de confianza.",
+      "Software expuesto a la red",
+      "Controlar la red puede crear oportunidades adicionales para atacar un dispositivo.",
+      "El informe de 2023 distingue los intentos de ataque de una infección anterior confirmada."
+    ],
+    [
+      "Noviembre de 2023 a julio de 2024",
+      "Google informó de campañas en sitios gubernamentales mongoles comprometidos, dirigidas a software móvil antiguo mediante vulnerabilidades ya corregidas.",
+      "Seguridad del navegador y de la sesión",
+      "Los navegadores y el software expuesto a la red necesitan mantenimiento continuo. El caso también demuestra el valor de las actualizaciones rápidas.",
+      "La atribución a APT29 se evaluó con confianza moderada; no es un informe de ruptura criptográfica."
+    ],
+    [
+      "2024 a 2025",
+      "Investigadores examinaron infraestructura de Paragon y pruebas forenses; WhatsApp notificó a unas 90 cuentas de presuntos ataques dirigidos.",
+      "Dispositivo móvil",
+      "Las notificaciones y las confirmaciones forenses son formas distintas de evidencia.",
+      "El número de notificaciones no equivale al número de infecciones confirmadas."
+    ],
+    [
+      "Enero a febrero de 2025 (una infección confirmada)",
+      "Indicios forenses vincularon a dos periodistas con ataques dirigidos de Graphite, de Paragon; un dispositivo presentaba un compromiso confirmado en enero y principios de febrero.",
+      "Dispositivo comprometido",
+      "Las amenazas a los dispositivos no se limitan a un proveedor de software espía. Reducir el código de confianza expuesto a la red es un objetivo de investigación relevante.",
+      "Ser objetivo de un ataque y la infección confirmada son cosas distintas; el informe no demuestra un compromiso universal."
+    ],
+    [
+      "Octubre de 2023 y enero de 2024",
+      "Access Now informó de intentos de comprometer cuentas en línea de dos personas de la sociedad civil egipcia. Ninguna cuenta resultó comprometida en esos intentos.",
+      "Seguridad de cuentas",
+      "La ingeniería social puede dirigirse a personas y cuentas, en lugar de a la criptografía.",
+      "Los investigadores no pudieron identificar con suficiente confianza al gobierno responsable de la campaña."
+    ],
+    [
+      "Durante las actividades de la comisión PEGA",
+      "Citizen Lab confirmó infecciones reiteradas de Pegasus en una antigua integrante del Parlamento Europeo durante su mandato en la comisión de investigación sobre software espía.",
+      "Dispositivo móvil",
+      "Las comunicaciones institucionales sensibles pueden quedar expuestas a través de dispositivos personales.",
+      "Los investigadores no atribuyeron las infecciones a ningún gobierno concreto."
+    ],
+    [
+      "Diciembre de 2025 a enero de 2026",
+      "Citizen Lab y SHARE Foundation informaron de indicios forenses con alta confianza de infección Pegasus mediante explotación zero-click de iMessage.",
+      "Dispositivo móvil",
+      "La vigilancia avanzada también se dirige a participantes en movimientos ciudadanos.",
+      "El periodo de infección observado no excluye otras infecciones."
+    ],
+    [
+      "2024 a 2025",
+      "Investigadores vincularon anuncios dirigidos con infecciones Candiru en Al Jazeera; al menos 45 dispositivos fueron objeto de las campañas.",
+      "Publicidad y dispositivo",
+      "El contenido web ordinario puede exponer un ordenador conectado a la red incluso sin clic.",
+      "El número de dispositivos atacados no es el de infecciones confirmadas; los incidentes son anteriores al informe de 2026."
+    ]
   ]
 }

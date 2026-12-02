@@ -34,3 +34,7 @@
 ## R2.7.1
 - Expand inactive Spanish draft to 696/1104 structured strings, 20/24 groups.
 - Preserve runtime, technical identifiers and existing language availability.
+
+## R2.7.2
+- Translate the 64 source descriptions and 19 evidence cases into the inactive Spanish pack, preserving distinctions between targeting and confirmed infection.
+- Spanish draft: 855/1104, 22/24 groups; no runtime activation.
