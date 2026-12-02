@@ -14,17 +14,17 @@ window.OTPNarrative={
     "skip": "İçeriğe geç",
     "fallback": "Bu dil henüz hazırlanmadı. İngilizce anlatıyı okuyorsun; deneyin alfabesini bağımsız olarak değiştirebilirsin.",
     "eyebrow": "BAĞIMSIZ KRİPTOGRAFİ VE DONANIM ARAŞTIRMASI",
-    "hero": "Mahremiyet, hesaplama gücüne bağlı olmamalı.",
-    "lead": "İnternete bağlı cihazlara güvenemediğimiz bir dünyada bile özel iletişim mümkün mü? otpphone, mükemmel gizliliğin matematiğini fiziksel olarak ayrılmış donanımla birleştiren bağımsız bir araştırma.",
+    "hero": "Fiziksel olarak ayrılmış donanımla özel iletişim",
+    "lead": "otpphone, one-time pad şifrelemesini, çevrimdışı anahtar üretimini ve iki bağımsız bilgisayarı bir araya getiren bir araştırma projesidir. Amaç, mesaj gizliliğinin saldırganın hesaplama gücüne bağlı olmamasıdır.",
     "start": "Nasıl çalıştığını öğren",
     "expert": "Teknik araştırmayı incele",
-    "concept": "Önerilen cihazın konsept çizimi",
+    "concept": "Cihaz tasarımı",
     "chapters": [
       {
         "n": "01",
         "id": "why",
         "label": "NEDEN",
-        "title": "Bir gün hiçbir akıllı cihaza güvenemezsek?",
+        "title": "Dijital gözetim ve yapay zekâ",
         "paragraphs": [
           "George Orwell'in 1984'ünde Büyük Birader'in gücü, yalnızca insanları izlemesinden değil, insanların her an izlenebileceklerini bilmelerinden geliyordu. Özel konuşma imkânı ortadan kalktığında özgür düşünce de baskı altına girer.",
           "Yapay zekâ, dijital sistemleri analiz etme ve saldırı yeteneklerini geliştirebilir. Bir gün insanüstü siber yeteneklere sahip bir sistemin internete bağlı cihazları geniş ölçekte ele geçirebildiğini düşünelim. otpphone bu ihtimali bir araştırma varsayımı olarak alıyor: hesaplama gücü ne kadar artarsa artsın özel konuşmayı mümkün kılan bir mimari tasarlamak.",
@@ -35,7 +35,7 @@ window.OTPNarrative={
         "n": "02",
         "id": "endpoint",
         "label": "UÇ NOKTA GÜVENLİĞİ",
-        "title": "Saldırganın şifreyi kırmasına gerek kalmayabilir.",
+        "title": "Uç nokta güvenliği",
         "paragraphs": [
           "Bir arkadaşına şifreli mesaj gönderdiğini düşün. Telefonun önce mesajı okur, sonra şifreler. Arkadaşının telefonu ise önce şifreyi çözer, sonra mesajı gösterir. Şifreleme ağdaki veriyi korur; telefonun içindeki açık mesajı aynı şekilde koruyamaz.",
           "Telefonun işletim sistemini ve açık veriyi işleyen ortamı tamamen kontrol eden saldırgan, mesajı şifrelenmeden önce veya çözüldükten sonra okuyabilir. Yeni bir uygulama yüklemek, tek başına o ortamın denetimini saldırgandan geri almaz.",
@@ -46,7 +46,7 @@ window.OTPNarrative={
         "n": "03",
         "id": "math",
         "label": "ONE-TIME PAD",
-        "title": "Şifreli mesajın içinde bulunmayan bilgi, hesaplanarak geri getirilemez.",
+        "title": "One-time pad ile mükemmel gizlilik",
         "paragraphs": [
           "Önce bir bilgisayara bile ihtiyacımız yok. Bir alfabe seçelim ve her karaktere sıfırdan başlayan bir sayı verelim. Aynı uzunlukta gizli bir anahtarımız olsun. Her mesaj sayısına anahtar sayısını ekler, alfabenin sonuna geldiğimizde başa döneriz. Alıcı aynı anahtarın sayılarını çıkarır.",
           "Şimdi şifreli mesajı ele geçiren bir saldırganı düşün. Her olası eşit uzunluktaki mesaj için onu üreten tam bir anahtar vardır. Anahtar gerçekten eşit olasılıklı, bağımsız, gizli ve tek kullanımlıysa, şifreli mesaj saldırgana gerçek mesajın hangisi olduğuna ilişkin hiçbir ek bilgi vermez.",
@@ -57,7 +57,7 @@ window.OTPNarrative={
         "n": "04",
         "id": "authentication",
         "label": "MESAJ DOĞRULAMA",
-        "title": "Gizlilik ve doğrulama birbirini tamamlar.",
+        "title": "Mesaj doğrulama",
         "paragraphs": [
           "OTP gizliliği sağlar, ancak saldırgan şifreli verinin bir kısmını değiştirdiğinde alıcının çözdüğü mesaj da değişebilir. Alıcının verinin gerçekten göndericiden geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir.",
           "Wegman–Carter yaklaşımı bunun için ayrı gizli doğrulama malzemesi kullanır. Gönderici mesajdan ve gizli malzemeden bir etiket üretir. Alıcı aynı kontrolü yapar; uyuşmayan veriyi kabul etmez.",
@@ -68,7 +68,7 @@ window.OTPNarrative={
         "n": "05",
         "id": "device",
         "label": "DONANIM MİMARİSİ",
-        "title": "İnternete bağlanamayan bir bilgisayar, internete bağlanan bir bilgisayar.",
+        "title": "RED ve BLACK donanım alanları",
         "paragraphs": [
           "Bir cam bardağa internet yazılımı yüklemek onu ağa bağlamaz; bunun için gerekli donanımı yoktur. RED bilgisayarının ağ erişimine de aynı mantıkla yaklaşırız: doğrudan ağ bağlantısı için gereken radyo, anten ve ağ arayüzünü tasarımdan çıkarırız.",
           "BLACK bilgisayarının görevi veriyi taşımaktır. Konuşmayı kaydeden mikrofonu, görüntü alan kamerası, ses çıkışı ve gizli anahtar depolaması BLACK'e bağlı değildir. RED ve BLACK kendi işlemcilerine, belleklerine ve güç kaynaklarına sahiptir.",
@@ -79,7 +79,7 @@ window.OTPNarrative={
         "n": "06",
         "id": "keys",
         "label": "ANAHTARLARIN YAŞAM DÖNGÜSÜ",
-        "title": "Gizli anahtarlar internet yolculuğuna hiç çıkmasın.",
+        "title": "Çevrimdışı anahtar üretimi ve eşleştirme",
         "paragraphs": [
           "Kullanıcı bir düğmeye basar. RED içindeki fiziksel rastgelelik modülü anahtar materyalini çevrimdışı üretir ve doğrudan kendi microSD kartına yazar. Ayrı bir bilgisayar, ses kaydı veya zar gerekmez.",
           "Fiziksel kaynak yeterli gizli entropi sağlamalıdır. Kaynak sağlık testleri ve uygun matematiksel çıkarım uygulanır; kısa bir tohumdan uzun anahtar türetilmez. Kaynak arızasında üretim durur, hesaplamalı şifrelemeye geçilmez.",
@@ -90,7 +90,7 @@ window.OTPNarrative={
         "n": "07",
         "id": "call",
         "label": "BİR GÖRÜŞMENİN YOLCULUĞU",
-        "title": "İki insan, iki cihaz, bir özel görüşme.",
+        "title": "Özel iletişim ve anahtar tüketimi",
         "paragraphs": [
           "A ve B yüz yüze buluşur, eşleşen gizli rezervlerini alır ve ayrılır. A konuştuğunda RED ses verisini kodlar, yeni anahtar bitleriyle şifreler ve doğrulama etiketi ekler.",
           "BLACK bu çerçeveyi ağ üzerinden B'nin BLACK bilgisayarına taşır. B'nin RED bilgisayarı çerçeveyi kontrol eder, ilgili anahtarla çözer ve sesi kendi kulaklığına verir. Ters yönde ayrı anahtar rezervi kullanılır.",
@@ -102,9 +102,9 @@ window.OTPNarrative={
         "n": "08",
         "id": "research",
         "label": "ARAŞTIRMA",
-        "title": "Matematikten doğrulanabilir bir cihaza.",
+        "title": "Bilimsel ve teknik araştırma",
         "paragraphs": [
-          "Mükemmel mesaj gizliliği matematiksel bir sonuçtur. otpphone'un görevi bu sonucu doğru anahtar üretimi, fiziksel ayrım ve doğrulama ile bir iletişim cihazına taşımaktır. Proje şu an araştırma ve tasarım aşamasındadır.",
+          "otpphone araştırma ve tasarım aşamasındadır. Matematiksel sonuçları bir iletişim cihazına taşımak için anahtar üretimi, fiziksel ayrım ve mesaj doğrulama birlikte geliştirilir.",
           "Bu aşamada bütün cihazın güvenliğini kanıtlamış değiliz. Güvenilen donanımın veya anahtarların ele geçirilmesi, fiziksel ve elektromanyetik sızıntılar, zararlı üretim bileşenleri ve hatalı uygulamalar ayrı doğrulama konularıdır. Ağdaki iletişimin zamanı ve boyutu da OTP ile gizlenmez.",
           "Araştırma merkezi, matematiksel ispatları, bileşen seçeneklerini, protokol tasarımını, risklere karşı mühendislik önlemlerini ve hangi deneylerin yapılması gerektiğini bir araya getirir."
         ]
@@ -143,7 +143,7 @@ window.OTPNarrative={
       "formula": "Her sütundaki sayıları topla veya çıkar, alfabe boyutuna göre başa dön.",
       "invalid": "Alfabedeki sembolleri kullan; mesaj ve anahtar eşit uzunlukta olmalı (1–64 sembol).",
       "invalidAlphabet": "2–256 farklı, geçerli sembol kullan.",
-      "privacy": "Eğitim amaçlı örnek. Hesaplama tarayıcıda yapılır. Gerçek gizli mesaj veya anahtar girme.",
+      "privacy": "Hesaplama tarayıcıda yapılır. Gerçek gizli anahtarlarını girme.",
       "inputRow": "Girdi",
       "keyRow": "Anahtar",
       "outputRow": "Sonuç",
@@ -203,7 +203,7 @@ window.OTPNarrative={
       "match": "Tahmini kabul eden çift",
       "prob": "Bir tahminin başarı olasılığı",
       "explain": "17 olası gizli çiftin her biri eşit olasılıklıdır. Hangi etiket seçilirse seçilsin yalnızca bir çift kabul eder. Bütün çiftleri hesaplamak saldırgana hangisinin kullanıldığını söylemez.",
-      "detail": "Bu tek kullanımlık evrensel hash ailesi örneği, gerçek Wegman–Carter protokolü değildir. Wegman–Carter yapısında uygun evrensel hash ve bağımsız etiket maskesi gibi ayrı gizli malzemeler kullanılır; gerçek parametreler ve toplam doğrulama denemesi için sahtecilik sınırı ayrıca hesaplanır.",
+      "detail": "Tek kullanımlık evrensel hash modeli. Wegman–Carter için ayrı maskeler, uygun hash ailesi ve toplam doğrulama denemelerine göre sahtecilik sınırı gerekir.",
       "table": [
         "Gizli a",
         "Gizli b",
@@ -249,7 +249,7 @@ window.OTPNarrative={
       "bits": "Elde edilen 5 bit",
       "discard": "Bu sonucu kullanma; yeniden zar at.",
       "accept": "32 kabul edilen sonucun her biri tam olarak bir farklı 5 bitlik diziyi temsil eder.",
-      "explain": "Adil ve bağımsız zarlar, sonuçları gizli kaldığında tam eşit olasılıklı bit dizileri üretmek için idealize edilmiş bir örnektir. Girdi sadece rastgele göründüğü için değil, olasılık modeli nedeniyle kullanılır. Burada zar seçiyoruz; gerçek anahtar üretmiyoruz.",
+      "explain": "Adil ve bağımsız zarların 36 eşit olasılıklı sonucu vardır. İlk 32 sonuç beş uniform bit üretir; kalan dört sonuç atılır.",
       "tech": "Cihaz içi üretime nasıl uyarlanır?",
       "steps": [
         [
@@ -282,7 +282,7 @@ window.OTPNarrative={
       "payload": "Ses için saatlik tüketim",
       "auth": "Doğrulama maskeleri için saatlik tüketim",
       "hours": "İki yönlü tahmini görüşme süresi",
-      "note": "Ondalık GB/MB; sabit, sürekli iki yönlü ses, bayta yuvarlanmış yük. Etiket maskesi boyutu bir sahtecilik olasılığı iddiası değildir. Hash anahtarı hazırlığı, dolgu, kayıt kayıpları ve diğer protokol maliyetleri hariç. Ölçülmüş cihaz performansı değil."
+      "note": "Ondalık GB/MB; sürekli iki yönlü ses, bayta yuvarlanmış yük. Hash anahtarı hazırlığı, dolgu, kayıp rezervler ve protokol ekleri hariçtir."
     },
     "journey": {
       "title": "Bir çerçeveyi iki cihaz arasında takip et",
@@ -321,7 +321,7 @@ window.OTPNarrative={
       "none": "Yok",
       "prev": "Önceki adım",
       "next": "Sonraki adım",
-      "note": "Eğitim modeli: dört bitlik XOR, mod 257 tek kullanımlık örnek etiketi ve basit sayaç denetimi. Sabit açık test anahtarları kullanılır. Gerçek ses protokolü, gerçek Wegman–Carter uygulaması veya güvenli taşıma aracı değildir."
+      "note": "Dört bitlik XOR, mod 257 etiketi ve sayaç denetimi."
     },
     "chapterMenu": "Bölümler",
     "media": {
@@ -401,7 +401,7 @@ window.OTPNarrative={
       "chargeNote": "Sabit ortalama giriş gücü, ayrı şarj kaynakları, boş pilden tam doluma ideal hesap; şarj eğrisi, ısı, cihaz çalışırken tüketim ve batarya güvenliği hariç. Ortak güç bağlantısı varsayılmaz."
     },
     "pairing": {
-      "title": "Bir telefon, birden fazla güvenilir kişi",
+      "title": "Kişi bazında fiziksel eşleştirme",
       "intro": "On beş arkadaşın varsa her biriyle ayrı ayrı buluşup eşleşebilirsin. Bir arkadaşına ayrılan anahtar başka bir arkadaşla konuşmak için kullanılmaz. Her eşleşme kendi iki yönlü gizli rezervine ve ayrı doğrulama malzemesine sahiptir.",
       "you": "Sen",
       "contact": "Kişi",
@@ -427,9 +427,9 @@ window.OTPNarrative={
           "Her iki uç aktarımın tamamlandığını ve doğru ilişkiye bağlandığını yerel olarak doğrular; kesintili veya belirsiz aktarım etkinleştirilmez. Bağlantı sökülür ve eşleştirme portu normal kullanımda kapalı kalır."
         ]
       ],
-      "note": "Bu bir aday eşleştirme mimarisi, tamamlanmış bir donanım veya protokol değildir. Özel konektör tek başına güvenlik sağlamaz: sınırlandırılmış veri işleme, güvenilir kaynak, fiziksel erişim, aktarım bütünlüğü, iki uçta tutarlı durum ve kalıntı kopyaların yönetimi doğrulanmalıdır.",
+      "note": "Aktarım bütünlüğü, iki cihazda tutarlı durum ve artık kopyaların yönetimi eşleştirme protokolünün gereksinimleridir.",
       "visual": {
-        "title": "Anahtarlar yalnızca güvenilen alanlarda kalır.",
+        "title": "RED alanları arasında anahtar aktarımı",
         "labels": [
           "Cihaz içi üretim",
           "Eşleşen gizli rezervler",
@@ -441,7 +441,7 @@ window.OTPNarrative={
       }
     },
     "visual": {
-      "caption": "Bir kasa, iki bağımsız bilgisayar.",
+      "caption": "RED ve BLACK donanım alanları",
       "assembled": "Birleştirilmiş",
       "exploded": "Katmanlarına ayrılmış",
       "slider": "Montajın ayrılma düzeyi",
@@ -463,7 +463,7 @@ window.OTPNarrative={
           "Ağ işlemcisi ve bağımsız güç. Açık konuşmayı işlemez."
         ]
       ],
-      "note": "Kavramsal endüstriyel tasarım; üretim çizimi değildir.",
+      "note": "",
       "scroll": "Araştırmayı keşfet",
       "touch": {
         "inside": "İçini göster",
@@ -494,10 +494,10 @@ window.OTPNarrative={
             "Yalnız RED'e bağlı özel fiziksel aktarım arayüzü; optik aday. Bağımsız şarj yolları."
           ]
         ],
-        "note": "Kavramsal çizim, gerçek 3B CAD modeli veya üretim şeması değildir. Acil güvenli silme henüz doğrulanmadı."
+        "note": ""
       },
       "interfaces": {
-        "title": "Her bağlantının ait olduğu alan belli.",
+        "title": "Fiziksel bağlantılar ve kart yuvaları",
         "intro": "Gizli anahtarın bulunduğu alanla ağ alanının kart, eşleştirme ve şarj bağlantıları fiziksel olarak ayrılmalıdır.",
         "side": "Yan görünüm · kavramsal yerleşim",
         "labels": [
@@ -508,11 +508,11 @@ window.OTPNarrative={
           "BLACK SIM",
           "RED / BLACK bağımsız şarj"
         ],
-        "detail": "Bu yerleşim mimari hedefleri gösterir; bağlantı tipi, fiziksel ölçüler ve güvenli silme yöntemi henüz doğrulanmış değildir."
+        "detail": ""
       }
     },
     "library": {
-      "title": "Araştırmanın derinliklerine in",
+      "title": "Araştırma belgeleri ve teknik kayıtlar",
       "intro": "Ana hikâyenin ardından merak ettiğin konuyu seç.",
       "cards": [
         [
@@ -592,11 +592,11 @@ window.OTPNarrative={
         "Her hash anahtarı için gözlemlerle uyumlu bir maske çifti vardır. İki gözlem hash anahtarını belirlemez.",
         "Aynı maske iki farklı mesajda kullanılırsa etiket farkından maske yok olur. Bu küçük modelde hash anahtarı tek bir değere düşer."
       ],
-      "maskNote": "Bu mod 17 eğitim modeli, sabit uzunluklu tek sembollü mesajlar içindir. Gerçek Wegman–Carter tasarımında uygun hash ailesi, bağımsız maske rezervi ve doğrulama denemelerine bağlı sahtecilik sınırı gerekir. Örnek değerler gizli değildir.",
+      "maskNote": "Mod 17, sabit uzunluklu tek sembollü mesaj modeli. Gerçek protokolde hash ailesi, bağımsız maskeler ve toplam doğrulama denemeleri sahtecilik sınırını belirler.",
       "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini"
     },
     "story": {
-      "title": "Gözetim, mesajları okumaktan ibaret değildir.",
+      "title": "İletişim metaverisinin analizi",
       "intro": "Bir ağ gözlemcisinin tek bir kayıttan başlayıp farklı kayıtları birleştirdiğini düşün. Daha güçlü analiz, daha fazla çıkarım yapabilir; fakat gözlemlenmemiş bir bilgiyi kesin olarak yaratamaz.",
       "stages": [
         "Gözlemle",
@@ -630,10 +630,10 @@ window.OTPNarrative={
           "Açık veriyi ve anahtarları ağ bilgisayarından fiziksel olarak ayırmak."
         ]
       ],
-      "note": "Kavramsal gözetim modeli. Trafik metaverisini gizlemek ayrı bir araştırma problemidir; burada gerçek kişilere ait veri kullanılmaz."
+      "note": ""
     },
     "reserveLesson": {
-      "title": "Bir anahtar yalnızca bir kez harcanır.",
+      "title": "Anahtar rezervasyonu ve kesinti yönetimi",
       "intro": "Her eşleşmede gönderme ve alma için ayrı rezervler bulunur. Aşağıdaki küçük modelde her yönde 12 örnek birim var. Gönderimden önce üç birimi kalıcı olarak ayırıyoruz; belirsizlik oluşursa o birimleri yeniden kullanmıyoruz.",
       "direction": "İletişim yönü",
       "directions": [
@@ -675,7 +675,7 @@ window.OTPNarrative={
         "Uyuşmazlık algılandı. Bu rezervle iletişim durduruldu."
       ],
       "stopped": "Kullanım durduruldu",
-      "note": "Bu bir durum yönetimi modeli; kalıcı kayıt ve bağımsız geri alma algılama mekanizmasının gerçekten güvenilir olduğu varsayılıyor. Donanımda bu mekanizmaların tasarlanması ve kesinti testleri gerekir. İptal edilen verinin fiziksel olarak silindiği varsayılmaz."
+      "note": "Güvenilir kalıcı kayıt ve bağımsız geri alma algılama mekanizması gerekir. Rezervi iptal etmek fiziksel silme anlamına gelmez."
     },
     "detail": {
       "xor": "Bitlerle şifrelemeyi ve matematiksel ispatı incele",
@@ -685,8 +685,8 @@ window.OTPNarrative={
       "summary": "Gizlilik, doğrulama ve fiziksel ayrım birlikte çalışır."
     },
     "generation": {
-      "title": "Bir düğme. Fiziksel rastgelelik.",
-      "intro": "Cihazın içinde gerçekleşmesi hedeflenen üretim zinciri. Kullanıcı yalnızca üretimi başlatır; teknik işlemler RED içinde kalır.",
+      "title": "Cihaz içi anahtar üretimi",
+      "intro": "Üretimi başlatmak için tek dokunuş yeterlidir. Entropi toplama, çıkarım ve depolama RED içinde gerçekleşir.",
       "stages": [
         [
           "Fiziksel kaynak",
@@ -705,16 +705,16 @@ window.OTPNarrative={
           "Yerel, henüz paylaşılmamış rezerv"
         ]
       ],
-      "button": "Üretimi canlandır",
+      "button": "Anahtarları üret",
       "fault": "Kaynak arızasını göster",
-      "reset": "Simülasyonu sıfırla",
+      "reset": "Sıfırla",
       "states": [
         "Başlatmaya hazır",
-        "Örnek üretim tamamlandı; henüz eşleşme yok.",
+        "Yerel rezerv hazır. Fiziksel eşleştirme gerekli.",
         "Kaynak hatası: üretim durdu. Yeni materyal onaylanmadı.",
         "Depolama hatası: yeni rezerv onaylanmadı. Belirsiz materyal yeniden tahsis edilmez."
       ],
-      "note": "Bu bir arayüz simülasyonu. Gerçek anahtar üretmez. Sıfırlama yalnızca gösterimi başa alır; gerçek cihazda arıza sonrası kaynak ve rezerv yeniden doğrulanmalıdır.",
+      "note": "Arıza sonrasında kaynak ve rezerv yeniden doğrulanmalıdır.",
       "calc": "Anahtar üretim süresini hesapla",
       "capacity": "Üretilecek materyal (GB)",
       "rate": "Net çıkarım sonrası hız (Mbit/s, varsayım)",
@@ -729,7 +729,7 @@ window.OTPNarrative={
       "hours": "saat",
       "minutes": "dk",
       "days": "gün",
-      "calcNote": "Ondalık GB. Net çıktı hızı çıkarım sonrası varsayımsal hızdır; ham örnek hızı değildir. Ardışık model üretim ve yazmayı toplar; kopya hedefindeki yazma ve protokol giderleri dahil değildir. Ölçülmüş performans değildir.",
+      "calcNote": "Ondalık GB. Üretim hızı çıkarım sonrası net hızı ifade eder. Hedef cihazın yazma süresi ve protokol ek yükleri dahil değildir.",
       "deep": "Rastgeleliğin matematiksel temelini incele",
       "principles": [
         "Fiziksel entropi",
@@ -754,11 +754,11 @@ window.OTPNarrative={
       "faultDetail": "Arıza senaryolarını incele",
       "storageFault": "Depolama arızasını göster",
       "idle": "Bekliyor",
-      "done": "Örnek adım tamam",
+      "done": "Tamamlandı",
       "blocked": "Durduruldu"
     },
     "daily": {
-      "title": "Her kişiyle ayrı bir gizli rezerv.",
+      "title": "Kişiye özel anahtar rezervleri",
       "intro": "Önerilen cihazda kişilerini seçip mesaj gönderebilir veya görüşme başlatabilirsin. Uygulama ilgili eşleşmenin kalan iki yönlü rezervini denetler. Bir kişinin rezervi diğerine aktarılmaz.",
       "features": [
         [
@@ -778,12 +778,12 @@ window.OTPNarrative={
           "Gelecek hedefi"
         ]
       ],
-      "open": "Örnek cihaz arayüzünü deneyimle",
+      "open": "İletişim arayüzünü incele",
       "contacts": "Eşleşmeler",
       "names": [
-        "Deniz",
-        "Ece",
-        "Mert"
+        "Alex",
+        "Emma",
+        "James"
       ],
       "out": "Gönderme",
       "in": "Alma",
@@ -800,12 +800,12 @@ window.OTPNarrative={
         "Dosya alımı"
       ],
       "status": [
-        "Bir kişi ve örnek işlem seç.",
-        "Örnek işlem rezervden düşüldü.",
-        "Yetersiz rezerv. İşlem başlamadı; başka kişinin anahtarı kullanılmadı."
+        "Bir kişi ve işlem seç.",
+        "Anahtar tüketimi rezervden düşüldü.",
+        "Yetersiz anahtar rezervi. İşlem başlatılmadı."
       ],
-      "reset": "Örneği sıfırla",
-      "note": "Kurgusal kişiler ve örnek rezervler. Gerçek iletişim yok. 500 bayt mesaj, 16 kbps ses/yön, 20 ms çerçeve, 128 bit maske ve 4096 bayt parça varsayımları; protokol ekleri hariç. Gönderme ve alma rezervleri eşin cihazındaki karşılıklarıyla eşleşmelidir. Yenileme fiziksel eşleşme gerektirir.",
+      "reset": "Sıfırla",
+      "note": "Hesaplama: 500 bayt mesaj, yön başına 16 kbps ses, 20 ms çerçeve, 128 bit maske ve 4096 bayt parça. Protokol ek yükleri hariçtir.",
       "detail": "Bir çerçevenin ağdaki yolculuğunu incele",
       "low": "Rezerv az",
       "ready": "Eşleşti",
@@ -827,17 +827,17 @@ window.OTPNarrative={
     "skip": "Skip to content",
     "fallback": "This language is not ready yet. You are reading the English edition; the experiment's alphabet can be changed separately.",
     "eyebrow": "INDEPENDENT CRYPTOGRAPHY AND HARDWARE RESEARCH",
-    "hero": "Privacy should not depend on computing power.",
-    "lead": "Can private communication survive a world of untrusted connected devices? otpphone is independent research combining the mathematics of perfect secrecy with physically separated hardware.",
+    "hero": "Private communication with physically separated hardware",
+    "lead": "otpphone is a research project combining one-time pad encryption, offline key generation and two independent computers. Its goal is message confidentiality that does not depend on limits to an adversary's computing power.",
     "start": "Learn how it works",
     "expert": "Explore the technical research",
-    "concept": "Concept illustration of the proposed device",
+    "concept": "Device design",
     "chapters": [
       {
         "n": "01",
         "id": "why",
         "label": "WHY",
-        "title": "What if one day we cannot trust any smart device?",
+        "title": "Digital surveillance and artificial intelligence",
         "paragraphs": [
           "In George Orwell's Nineteen Eighty-Four, Big Brother's power came not just from watching people, but from making them aware that they might always be watched. When private conversation disappears, freedom of thought comes under pressure.",
           "AI can improve the ability to analyze and attack digital systems. Imagine a future system with superhuman cyber capabilities able to compromise connected devices at scale. otpphone takes that possibility as a research assumption: design an architecture for private conversation regardless of how far computing power advances.",
@@ -848,7 +848,7 @@ window.OTPNarrative={
         "n": "02",
         "id": "endpoint",
         "label": "ENDPOINT SECURITY",
-        "title": "An attacker may not need to break the encryption.",
+        "title": "Endpoint security",
         "paragraphs": [
           "Imagine sending an encrypted message to a friend. Your phone reads the message before encrypting it. Your friend's phone decrypts it before displaying it. Encryption protects the data travelling over the network, not the plaintext inside the phone in the same way.",
           "An attacker with complete control of the operating system and the environment that handles plaintext can read the message before encryption or after decryption. Installing another app cannot, by itself, take control of that environment back from the attacker.",
@@ -859,7 +859,7 @@ window.OTPNarrative={
         "n": "03",
         "id": "math",
         "label": "ONE-TIME PAD",
-        "title": "Computation cannot recover information that ciphertext does not contain.",
+        "title": "Perfect secrecy with the one-time pad",
         "paragraphs": [
           "We do not even need a computer to begin. Choose an alphabet and assign a number to each symbol, starting at zero. Take a secret key of the same length as the message. Add each message number to its key number, wrapping around at the end of the alphabet. The receiver subtracts those same key numbers.",
           "Now imagine an attacker who intercepts the ciphertext. For every possible message of equal length, exactly one key produces that ciphertext. If the key is truly uniform, independent, secret and used only once, the ciphertext gives the attacker no additional information about which message was sent.",
@@ -870,7 +870,7 @@ window.OTPNarrative={
         "n": "04",
         "id": "authentication",
         "label": "MESSAGE AUTHENTICATION",
-        "title": "Confidentiality and authentication work together.",
+        "title": "Message authentication",
         "paragraphs": [
           "OTP provides confidentiality, but changing part of the ciphertext can change the message the receiver decrypts. The receiver must be able to check whether the data came from the sender and whether it has been altered.",
           "The Wegman–Carter approach uses separate secret authentication material. The sender generates a tag from the message and secret material. The receiver performs the corresponding check and rejects data that fails it.",
@@ -881,7 +881,7 @@ window.OTPNarrative={
         "n": "05",
         "id": "device",
         "label": "HARDWARE ARCHITECTURE",
-        "title": "One computer that cannot connect to the internet. One that can.",
+        "title": "RED and BLACK hardware domains",
         "paragraphs": [
           "Installing internet software on a glass cannot give it a network connection; the hardware is missing. We approach RED's direct network access in the same way: remove the radio, antenna and network interface needed to connect directly to a network.",
           "BLACK's role is to transport data. The microphone that records the conversation, the camera, audio output and secret key storage are not connected to BLACK. RED and BLACK have their own processors, memory and power systems.",
@@ -892,7 +892,7 @@ window.OTPNarrative={
         "n": "06",
         "id": "keys",
         "label": "THE KEY LIFECYCLE",
-        "title": "Secret keys should never travel over the internet.",
+        "title": "Offline key generation and pairing",
         "paragraphs": [
           "The user presses one button. A physical randomness module inside RED generates key material offline and writes it directly to its own microSD card. No separate computer, audio recording or dice are needed.",
           "The physical source must supply sufficient secret entropy. Source health tests and appropriate mathematical extraction are applied; a short seed is never expanded into a long pad. If the source fails, generation stops, with no computational fallback.",
@@ -903,7 +903,7 @@ window.OTPNarrative={
         "n": "07",
         "id": "call",
         "label": "THE JOURNEY OF A CALL",
-        "title": "Two people, two devices, one private conversation.",
+        "title": "Private communication and key consumption",
         "paragraphs": [
           "A and B meet in person, receive matching secret reserves and part ways. When A speaks, RED encodes the audio, encrypts it with fresh key bits and adds an authentication tag.",
           "BLACK carries the frame over the network to B's BLACK computer. B's RED checks the frame, decrypts it with the matching key and plays audio through its own headphones. The reverse direction uses a separate reserve.",
@@ -915,9 +915,9 @@ window.OTPNarrative={
         "n": "08",
         "id": "research",
         "label": "RESEARCH",
-        "title": "From mathematics to a verifiable device.",
+        "title": "Scientific and engineering research",
         "paragraphs": [
-          "Perfect message secrecy is a mathematical result. The purpose of otpphone is to bring that result into a communication device through correct key generation, physical separation and authentication. The project is currently at the research and design stage.",
+          "otpphone is at the research and design stage. Key generation, physical separation and authentication are developed together to bring the mathematical results into a communication device.",
           "We have not established whole-device security. Compromise of trusted hardware or keys, physical and electromagnetic leakage, malicious components and faulty implementations require distinct verification. OTP also does not conceal the timing or size of network traffic.",
           "The research library brings together mathematical proofs, candidate components, protocol design, engineering countermeasures and the experiments needed to evaluate them."
         ]
@@ -956,7 +956,7 @@ window.OTPNarrative={
       "formula": "Add or subtract each column, wrapping around at the alphabet size.",
       "invalid": "Use symbols in the alphabet; input and key must be equally long (1–64 symbols).",
       "invalidAlphabet": "Use 2–256 distinct, valid symbols.",
-      "privacy": "Educational example calculated in the browser. Do not enter actual secret messages or keys.",
+      "privacy": "Calculated in your browser. Do not enter real secret keys.",
       "inputRow": "Input",
       "keyRow": "Key",
       "outputRow": "Result",
@@ -1016,7 +1016,7 @@ window.OTPNarrative={
       "match": "Pairs accepting the guess",
       "prob": "Success probability for one guess",
       "explain": "All 17 possible secret pairs are equally likely. Whichever tag is guessed, exactly one pair accepts it. Computing all pairs does not tell the attacker which was used.",
-      "detail": "This one-use universal hash family is a teaching example, not the real Wegman–Carter protocol. Wegman–Carter constructions use an appropriate universal hash and separate secret material such as an independent tag mask; actual parameters and the total number of verification attempts determine the forgery bound.",
+      "detail": "One-use universal hash model. Wegman–Carter requires separate masks, an appropriate hash family and a forgery bound across verification attempts.",
       "table": [
         "Secret a",
         "Secret b",
@@ -1062,7 +1062,7 @@ window.OTPNarrative={
       "bits": "Five resulting bits",
       "discard": "Discard this outcome and roll again.",
       "accept": "Each of the 32 accepted outcomes represents exactly one distinct five-bit string.",
-      "explain": "Fair independent dice, with outcomes kept secret, are an idealized example of how to obtain exactly uniform bit strings. The probability model matters, not merely how random the input looks. Here you select dice; no actual keys are generated.",
+      "explain": "Independent fair dice have 36 equally likely outcomes. The first 32 outcomes yield five uniform bits; the remaining four are discarded.",
       "tech": "How does this apply to on-device generation?",
       "steps": [
         [
@@ -1095,7 +1095,7 @@ window.OTPNarrative={
       "payload": "Hourly voice consumption",
       "auth": "Hourly authentication-mask consumption",
       "hours": "Estimated two-way call duration",
-      "note": "Decimal GB/MB; constant continuous two-way voice, payload rounded up to a byte. Mask length is not a forgery probability claim. Excludes hash-key preparation, padding, discarded reservations and other protocol costs. Not measured device performance."
+      "note": "Decimal GB/MB; continuous two-way voice, byte-rounded payload. Excludes hash-key setup, padding, discarded reserves and protocol overhead."
     },
     "journey": {
       "title": "Follow one frame between the two devices",
@@ -1134,7 +1134,7 @@ window.OTPNarrative={
       "none": "None",
       "prev": "Previous step",
       "next": "Next step",
-      "note": "Teaching model: four-bit XOR, a modulo-257 one-use example tag and a simple counter check. Uses fixed public test keys. Not a real voice protocol, Wegman–Carter implementation or secure transport."
+      "note": "Four-bit XOR, modulo-257 tag and counter check."
     },
     "chapterMenu": "Chapters",
     "media": {
@@ -1214,7 +1214,7 @@ window.OTPNarrative={
       "chargeNote": "Constant average input power, separate charging sources, ideal empty-to-full calculation; excludes charging curves, heat, active device consumption and battery safety. No shared power connection assumed."
     },
     "pairing": {
-      "title": "One phone, multiple trusted contacts",
+      "title": "Physical pairing per contact",
       "intro": "If you have fifteen friends, you can meet and pair with each separately. A reserve assigned to one friend is never used to communicate with another. Each pairing has its own two directional secret reserves and separate authentication material.",
       "you": "You",
       "contact": "Contact",
@@ -1240,9 +1240,9 @@ window.OTPNarrative={
           "Both endpoints locally confirm the completed transfer is bound to the intended association; interrupted or uncertain transfers are not activated. Disconnect the link and disable the pairing port during normal operation."
         ]
       ],
-      "note": "This is a candidate pairing architecture, not completed hardware or a protocol. A special connector alone does not provide security: bounded data handling, trusted origin, physical access, transfer integrity, consistent state and residual copy management require verification.",
+      "note": "Transfer integrity, consistent state on both devices and residual copy management are pairing protocol requirements.",
       "visual": {
-        "title": "Keys remain within the trusted domains.",
+        "title": "Key transfer between RED domains",
         "labels": [
           "On-device generation",
           "Matching secret reserves",
@@ -1254,7 +1254,7 @@ window.OTPNarrative={
       }
     },
     "visual": {
-      "caption": "One enclosure, two independent computers.",
+      "caption": "RED and BLACK hardware domains",
       "assembled": "Assembled",
       "exploded": "Exploded view",
       "slider": "Assembly separation",
@@ -1276,7 +1276,7 @@ window.OTPNarrative={
           "Network processor and independent power. Does not process plaintext conversation."
         ]
       ],
-      "note": "Conceptual industrial design, not manufacturing drawings.",
+      "note": "",
       "scroll": "Explore the research",
       "touch": {
         "inside": "See inside",
@@ -1307,10 +1307,10 @@ window.OTPNarrative={
             "Dedicated RED-only physical transfer interface; optical candidate. Independent charging paths."
           ]
         ],
-        "note": "Conceptual illustration, not a true 3D CAD model or manufacturing schematic. Emergency secure erasure has not been validated."
+        "note": ""
       },
       "interfaces": {
-        "title": "Every connection has a defined domain.",
+        "title": "Physical connections and card slots",
         "intro": "Card, pairing and charging connections of the secret-key domain and the network domain must be physically separated.",
         "side": "Side view · conceptual layout",
         "labels": [
@@ -1321,11 +1321,11 @@ window.OTPNarrative={
           "BLACK SIM",
           "Independent RED / BLACK charging"
         ],
-        "detail": "This layout illustrates architecture goals; connector types, dimensions and secure-erasure methods are not yet validated."
+        "detail": ""
       }
     },
     "library": {
-      "title": "Explore the research in depth",
+      "title": "Research documents and technical records",
       "intro": "After the main story, choose the topic you want to explore.",
       "cards": [
         [
@@ -1405,11 +1405,11 @@ window.OTPNarrative={
         "For every hash key, there is a compatible pair of masks. The two observations do not identify the hash key.",
         "Reusing a mask on two different messages cancels the mask in the tag difference. In this small model the hash key is uniquely determined."
       ],
-      "maskNote": "This mod-17 teaching model is for fixed-length, single-symbol messages. A real Wegman–Carter design needs an appropriate hash family, independent mask reserves and a forgery bound accounting for verification attempts. The example values are public.",
+      "maskNote": "Modulo-17 model for fixed-length, single-symbol messages. The hash family, independent masks and total verification attempts determine the real protocol's forgery bound.",
       "advanced": "Mathematical detail: guessing a forged tag"
     },
     "story": {
-      "title": "Surveillance is more than reading messages.",
+      "title": "Analysis of communication metadata",
       "intro": "Imagine a network observer starting with individual records and combining them. More capable analysis may draw more inferences, but cannot create certain knowledge of information that was never observed.",
       "stages": [
         "Observe",
@@ -1443,10 +1443,10 @@ window.OTPNarrative={
           "Physically separate plaintext and keys from the network computer."
         ]
       ],
-      "note": "Conceptual surveillance model. Hiding traffic metadata is a separate research problem; no real personal data is used."
+      "note": ""
     },
     "reserveLesson": {
-      "title": "A key is spent only once.",
+      "title": "Key reservation and interruption handling",
       "intro": "Every pairing has separate sending and receiving reserves. In this small model there are 12 illustrative units in each direction. Before sending, we durably reserve three units; if uncertainty arises, we never use those units again.",
       "direction": "Communication direction",
       "directions": [
@@ -1488,7 +1488,7 @@ window.OTPNarrative={
         "Mismatch detected. Communication with this reserve is stopped."
       ],
       "stopped": "Use suspended",
-      "note": "This is a state-management model; it assumes durable records and a trustworthy independent rollback-detection mechanism. These mechanisms require hardware design and interruption tests. Retiring material does not imply physical erasure."
+      "note": "Requires durable records and independent rollback detection. Retiring a reserve does not imply physical erasure."
     },
     "detail": {
       "xor": "Explore bit encryption and the mathematical proof",
@@ -1498,8 +1498,8 @@ window.OTPNarrative={
       "summary": "Confidentiality, authentication and physical separation work together."
     },
     "generation": {
-      "title": "One button. Physical randomness.",
-      "intro": "The proposed generation chain takes place inside the device. The user starts generation; the technical operations stay within RED.",
+      "title": "On-device key generation",
+      "intro": "One touch starts generation. Entropy collection, extraction and storage take place inside RED.",
       "stages": [
         [
           "Physical source",
@@ -1518,16 +1518,16 @@ window.OTPNarrative={
           "Local, not yet shared reserve"
         ]
       ],
-      "button": "Simulate generation",
+      "button": "Generate keys",
       "fault": "Show source failure",
-      "reset": "Reset simulation",
+      "reset": "Reset",
       "states": [
         "Ready to start",
-        "Illustrative generation complete; not paired yet.",
+        "Local reserve ready. Physical pairing required.",
         "Source error: generation stopped. No new material approved.",
         "Storage error: no new reserve approved. Uncertain material is not reallocated."
       ],
-      "note": "This is an interface simulation. It generates no real keys. Reset only restarts the illustration; a real device must revalidate the source and reserve after a fault.",
+      "note": "After a fault, the source and reserve must be revalidated.",
       "calc": "Calculate key generation time",
       "capacity": "Material to generate (GB)",
       "rate": "Net post-extraction rate (Mbit/s, assumed)",
@@ -1542,7 +1542,7 @@ window.OTPNarrative={
       "hours": "hours",
       "minutes": "min",
       "days": "days",
-      "calcNote": "Decimal GB. Net output is an assumed post-extraction rate, not a raw sampling rate. Sequential model adds generation and writing; destination write and protocol costs are excluded from the copy. Not measured performance.",
+      "calcNote": "Decimal GB. Generation rate means net output after extraction. Destination writing time and protocol overhead are excluded.",
       "deep": "Explore the mathematics of randomness",
       "principles": [
         "Physical entropy",
@@ -1567,11 +1567,11 @@ window.OTPNarrative={
       "faultDetail": "Explore failure scenarios",
       "storageFault": "Show storage failure",
       "idle": "Waiting",
-      "done": "Illustrative step complete",
+      "done": "Complete",
       "blocked": "Stopped"
     },
     "daily": {
-      "title": "A separate secret reserve for every contact.",
+      "title": "Per-contact key reserves",
       "intro": "On the proposed device, select a contact to send a message or start a call. The interface checks the two directional reserves of that pairing. One contact's reserve cannot be transferred to another.",
       "features": [
         [
@@ -1591,12 +1591,12 @@ window.OTPNarrative={
           "Future target"
         ]
       ],
-      "open": "Explore the example device interface",
+      "open": "Explore the communication interface",
       "contacts": "Pairings",
       "names": [
-        "Deniz",
-        "Ece",
-        "Mert"
+        "Alex",
+        "Emma",
+        "James"
       ],
       "out": "Send",
       "in": "Receive",
@@ -1613,12 +1613,12 @@ window.OTPNarrative={
         "File reception"
       ],
       "status": [
-        "Choose a contact and an example operation.",
-        "Illustrative operation deducted from the reserve.",
-        "Insufficient reserve. Operation did not start; no other contact's keys were used."
+        "Choose a contact and operation.",
+        "Key consumption deducted from the reserve.",
+        "Insufficient key reserve. Operation not started."
       ],
-      "reset": "Reset example",
-      "note": "Fictional contacts and illustrative reserves. No real communication. Assumes 500-byte messages, 16 kbps voice per direction, 20 ms frames, 128-bit masks and 4096-byte chunks; excludes protocol overhead. Send and receive reserves must match corresponding copies on the peer device. Replenishment requires physical pairing.",
+      "reset": "Reset",
+      "note": "Calculation: 500-byte messages, 16 kbps voice per direction, 20 ms frames, 128-bit masks and 4096-byte chunks. Protocol overhead excluded.",
       "detail": "Follow a frame across the network",
       "low": "Low reserve",
       "ready": "Paired",

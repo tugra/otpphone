@@ -114,6 +114,27 @@ with sync_playwright() as p:
                             assert 0<page.locator('section[id^="register-"] article:visible').count()<120
                         else:
                             assert page.locator('.document-section details').count()>0,(path,'document sections')
+                        assert page.locator('.reference-related a').count()==3
+                        if path.startswith('whitepaper'):
+                            assert page.locator('.paper-equation').count()==1
+                            assert page.locator('.paper-contents .document-toc a').count()>10
+                            page.locator('#document-expand').click()
+                            assert page.locator('.document-section details:not([open])').count()==0
+                        elif path.startswith('research'):
+                            assert page.locator('.threat-matrix article').count()==5
+                            page.locator('.threat-title a').last.click()
+                            assert page.locator('#limitations details').get_attribute('open') is not None
+                        elif path.startswith('provisioning'):
+                            assert page.locator('.provision-timeline li').count()==4
+                            page.locator('.provision-timeline a').nth(2).click()
+                            assert page.locator('#topic-2 details').get_attribute('open') is not None
+                        else:
+                            assert page.locator('.register-stats strong').first.inner_text()=='120'
+                            page.locator('#record-clear').click()
+                            assert page.locator('section[id^="register-"] article:visible').count()==8
+                            page.locator('.register-categories a').last.click()
+                            assert page.locator('#record-filter').input_value()=='4'
+                        check_geometry(page,(name,path,'expanded'))
                         screenshot(page,name+'-'+path.strip('/').replace('/','-'))
                         checks+=1
                     assert not errors,errors

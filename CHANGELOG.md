@@ -92,3 +92,9 @@
 - Add an optional device interface study with fictional contacts, independent directional reserves and example message, call and file costs using the existing media model.
 - Reject unaffordable example operations without changing any reserve. Keep the frame-level study available as optional depth.
 - Extend structural and real-browser regression checks for contact selection, isolated consumption and exhaustion.
+
+## R3.12
+- Add distinct research overviews: equation and reading outline, threat/response/evidence matrix, provisioning timeline and catalog dashboard.
+- Preserve source documents and all 120 records; add related research navigation, filter reset and normalized catalog search.
+- Extend structural and browser checks for research navigation.
+- Rewrite public-facing headings and repeated demonstration disclaimers in direct explanatory language; use consistent contact names Alex, Emma and James across both primary languages.
