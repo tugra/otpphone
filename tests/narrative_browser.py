@@ -25,6 +25,13 @@ with sync_playwright() as p:
             assert result,(lang,w,'rail mismatch')
             assert page.locator('#site-header').bounding_box()['width']<=w+1
             assert page.locator('#footer .site-footer-grid').count()==1
+        page.locator('#story-stages button').nth(2).click()
+        assert page.locator('.story-graphic').get_attribute('data-stage')=='2'
+        page.locator('#reserve-scenario').select_option('rollback')
+        page.locator('#reserve-steps button').nth(3).click()
+        assert page.locator('#reserve-result .stopped').count()==1
+        page.locator('#reserve-direction').select_option('1')
+        assert page.locator('#reserve-result .reserve-pool.active').inner_text().startswith('B → A')
         for path in ['whitepaper/'+('tr/' if lang=='tr' else ''),'technical-register/'+('tr/' if lang=='tr' else ''),'research/'+lang+'/','provisioning/'+lang+'/']:
             page.set_viewport_size({'width':390,'height':844})
             page.goto(urljoin(base,path),wait_until='domcontentloaded')

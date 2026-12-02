@@ -58,3 +58,9 @@
 - Add an endpoint observation exercise, exhaustive four-bit OTP example and fresh versus reused authentication-mask demonstration in English and Turkish.
 - Preserve the previous one-use affine tag experiment as an optional mathematical detail.
 - Refine left alignment and responsive layout for the new studies.
+
+## R3.6
+- Illustrate how individual network observations can become probabilistic inferences, distinguishing metadata from protected message content.
+- Add a directional key-reservation lesson with normal transmission, interrupted transmission and detected rollback scenarios.
+- Expand English and Turkish explanations of the research motivation and offline entropy requirements.
+- Extend the optional browser regression suite and structural tests.

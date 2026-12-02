@@ -27,7 +27,7 @@ window.OTPNarrative={
         "title": "Bir gün hiçbir akıllı cihaza güvenemezsek?",
         "paragraphs": [
           "George Orwell'in 1984'ünde Büyük Birader'in gücü, yalnızca insanları izlemesinden değil, insanların her an izlenebileceklerini bilmelerinden geliyordu. Özel konuşma imkânı ortadan kalktığında özgür düşünce de baskı altına girer.",
-          "Bugün telefonlarımız, bilgisayarlarımız ve ağlarımız birbirine bağlı. İnsanüstü siber yeteneklere sahip bir yapay zekânın bu sistemleri geniş ölçekte ele geçirebildiği bir senaryoyu düşünelim. Bunun gerçekleşeceğini varsaymak zorunda değiliz; araştırmamızın amacı, gerçekleşirse dahi anlamlı kalacak bir güvenlik modeli kurmak.",
+          "Yapay zekâ, dijital sistemleri analiz etme ve saldırı yeteneklerini geliştirebilir. Bir gün insanüstü siber yeteneklere sahip bir sistemin internete bağlı cihazları geniş ölçekte ele geçirebildiğini düşünelim. otpphone bu ihtimali bir araştırma varsayımı olarak alıyor: hesaplama gücü ne kadar artarsa artsın özel konuşmayı mümkün kılan bir mimari tasarlamak.",
           "Bu sorunun iki ayrı boyutu var: konuşmayı taşıyan şifreli verinin güvenliği ve konuşmanın yapıldığı cihazın güvenliği. İkisini de çözmemiz gerekiyor."
         ]
       },
@@ -82,7 +82,7 @@ window.OTPNarrative={
         "title": "Gizli anahtarlar internet yolculuğuna hiç çıkmasın.",
         "paragraphs": [
           "İnternetten hiç geçmeyen bir anahtar, ağ üzerinden doğrudan ele geçirilemez. Bu nedenle anahtarları günlük telefonumuzda veya bilgisayarımızda değil, ağ donanımından fiziksel olarak ayrılmış güvenilen bir istasyonda üretmeyi tasarlıyoruz. Buna air gap denir.",
-          "İstasyonun çevrimdışı olması anahtarın gizli kalmasına yardım eder; rastgeleliğin kaynağı ise ayrı bir konudur. Bir anahtar üretirken fiziksel dünyadan gelen ve saldırganın önceden bilemediği veriye ihtiyacımız var. Aşağıdaki zar örneği bunu bilgisayar kütüphanesine ihtiyaç duymadan anlamamızı sağlar.",
+          "Çevrimdışı olmak gizliliğin bir parçası; diğer parçası rastgeleliktir. Fiziksel gürültü, zar gibi kaynaklar veya bağımsız entropi kaynakları incelenip uygun biçimde koşullandırılabilir. Kısa bir gizli tohumu deterministik olarak uzatmak, uzun bir OTP anahtarı için gereken gerçek entropinin yerini tutmaz.",
           "Sonra iki kişi yüz yüze buluşur ve eşleşen gizli rezervlerini edinir. A→B ve B→A için ayrı anahtarlar, mesaj doğrulama için ayrı gizli malzeme kullanılır. Bir rezervin bitleri bir daha kullanılmaz; rezerv tükendiğinde güvenli biçimde yenilenir."
         ]
       },
@@ -543,6 +543,88 @@ window.OTPNarrative={
       ],
       "maskNote": "Bu mod 17 eğitim modeli, sabit uzunluklu tek sembollü mesajlar içindir. Gerçek Wegman–Carter tasarımında uygun hash ailesi, bağımsız maske rezervi ve doğrulama denemelerine bağlı sahtecilik sınırı gerekir. Örnek değerler gizli değildir.",
       "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini"
+    },
+    "story": {
+      "title": "Gözetim, mesajları okumaktan ibaret değildir.",
+      "intro": "Bir ağ gözlemcisinin tek bir kayıttan başlayıp farklı kayıtları birleştirdiğini düşün. Daha güçlü analiz, daha fazla çıkarım yapabilir; fakat gözlemlenmemiş bir bilgiyi kesin olarak yaratamaz.",
+      "stages": [
+        "Gözlemle",
+        "İlişkilendir",
+        "Çıkarım yap"
+      ],
+      "signals": [
+        "Bağlantı zamanı",
+        "İletişim sıklığı",
+        "Ağ adresleri",
+        "Aktarılan veri boyutu"
+      ],
+      "stagesText": [
+        "Ayrı gözlemler",
+        "Olası iletişim örüntüleri",
+        "Olası davranış profili"
+      ],
+      "explain": [
+        "Şifreli içerik okunamasa bile iletişimin ne zaman ve ne kadar gerçekleştiği gözlemlenebilir.",
+        "Birden fazla kayıt, örneğin düzenli bağlantı saatlerini ortaya çıkarabilir. Daha fazla veri her zaman doğru bir sonuç anlamına gelmez.",
+        "Analiz, davranış hakkında tahminler üretebilir. Bunlar kesin bilgi değildir; doğru OTP'nin sakladığı mesaj içeriği de bu yolla kendiliğinden açığa çıkmaz."
+      ],
+      "boundary": "İki farklı güvenlik hedefi",
+      "goals": [
+        [
+          "İçerik",
+          "Sınırsız hesaplama gücüne karşı mükemmel mesaj gizliliği."
+        ],
+        [
+          "Uç nokta",
+          "Açık veriyi ve anahtarları ağ bilgisayarından fiziksel olarak ayırmak."
+        ]
+      ],
+      "note": "Kavramsal gözetim modeli. Trafik metaverisini gizlemek ayrı bir araştırma problemidir; burada gerçek kişilere ait veri kullanılmaz."
+    },
+    "reserveLesson": {
+      "title": "Bir anahtar yalnızca bir kez harcanır.",
+      "intro": "Her eşleşmede gönderme ve alma için ayrı rezervler bulunur. Aşağıdaki küçük modelde her yönde 12 örnek birim var. Gönderimden önce üç birimi kalıcı olarak ayırıyoruz; belirsizlik oluşursa o birimleri yeniden kullanmıyoruz.",
+      "direction": "İletişim yönü",
+      "directions": [
+        "A → B",
+        "B → A"
+      ],
+      "scenario": "Olayı seç",
+      "scenarios": [
+        "Normal gönderim",
+        "Elektrik kesintisi",
+        "Eski duruma dönme"
+      ],
+      "steps": [
+        "Hazır",
+        "Kalıcı rezervasyon",
+        "Gönderim / olay",
+        "Yeniden başlatma"
+      ],
+      "legend": [
+        "Kullanılabilir",
+        "Ayrıldı",
+        "Tüketildi",
+        "İptal edildi"
+      ],
+      "remaining": "Kullanılabilir birim",
+      "cursor": "Kalıcı ilerleme noktası",
+      "anchor": "Bağımsız doğrulanmış ilerleme",
+      "other": "Diğer yönün rezervi",
+      "prev": "Önceki adım",
+      "next": "Sonraki adım",
+      "status": [
+        "Yeni gönderim için hazır.",
+        "Üç birim gönderimden önce kalıcı olarak ayrıldı.",
+        "Gönderim tamamlandı; bu birimler artık tekrar kullanılmaz.",
+        "Başlatma sonrası bir sonraki güvenli aralıktan devam edilir.",
+        "Kesinti sırasında gönderimin sonucu belirsiz. Ayrılan birimler iptal edilir.",
+        "Kesinti sonrası iptal edilen aralığa dönülmez.",
+        "Eski kayıt geri yüklendi: kayıt, bağımsız ilerleme işaretinin gerisinde.",
+        "Uyuşmazlık algılandı. Bu rezervle iletişim durduruldu."
+      ],
+      "stopped": "Kullanım durduruldu",
+      "note": "Bu bir durum yönetimi modeli; kalıcı kayıt ve bağımsız geri alma algılama mekanizmasının gerçekten güvenilir olduğu varsayılıyor. Donanımda bu mekanizmaların tasarlanması ve kesinti testleri gerekir. İptal edilen verinin fiziksel olarak silindiği varsayılmaz."
     }
   },
   "en": {
@@ -572,7 +654,7 @@ window.OTPNarrative={
         "title": "What if one day we cannot trust any smart device?",
         "paragraphs": [
           "In George Orwell's Nineteen Eighty-Four, Big Brother's power came not just from watching people, but from making them aware that they might always be watched. When private conversation disappears, freedom of thought comes under pressure.",
-          "Our phones, computers and networks are connected. Imagine a scenario in which an AI with superhuman cyber capabilities can compromise these systems on a wide scale. We need not predict that future; our research asks what security model would still make sense if it arrived.",
+          "AI can improve the ability to analyze and attack digital systems. Imagine a future system with superhuman cyber capabilities able to compromise connected devices at scale. otpphone takes that possibility as a research assumption: design an architecture for private conversation regardless of how far computing power advances.",
           "There are two distinct problems: protecting the encrypted data that carries a conversation, and protecting the device where the conversation takes place. We need to address both."
         ]
       },
@@ -627,7 +709,7 @@ window.OTPNarrative={
         "title": "Secret keys should never travel over the internet.",
         "paragraphs": [
           "A key that never crosses the internet cannot be intercepted directly in network transit. We therefore design key generation around a trusted station physically disconnected from network hardware, rather than an everyday phone or computer. This is an air gap.",
-          "Being offline helps keep a key secret; randomness is a separate question. Generating a key requires information from the physical world that the adversary cannot predict. The dice example below explains the idea without relying on a computer library.",
+          "Being offline is one part of secrecy; randomness is another. Physical noise, dice, or independent entropy sources can be characterized and appropriately conditioned. Deterministically expanding a short secret seed does not replace the true entropy needed for a long OTP key.",
           "Two people then meet in person and obtain matching secret reserves. A→B and B→A use separate pads, and message authentication has its own secret material. No reserved bit is used again; when the reserve runs out, it is securely replenished."
         ]
       },
@@ -1088,6 +1170,88 @@ window.OTPNarrative={
       ],
       "maskNote": "This mod-17 teaching model is for fixed-length, single-symbol messages. A real Wegman–Carter design needs an appropriate hash family, independent mask reserves and a forgery bound accounting for verification attempts. The example values are public.",
       "advanced": "Mathematical detail: guessing a forged tag"
+    },
+    "story": {
+      "title": "Surveillance is more than reading messages.",
+      "intro": "Imagine a network observer starting with individual records and combining them. More capable analysis may draw more inferences, but cannot create certain knowledge of information that was never observed.",
+      "stages": [
+        "Observe",
+        "Correlate",
+        "Infer"
+      ],
+      "signals": [
+        "Connection time",
+        "Communication frequency",
+        "Network addresses",
+        "Transferred data size"
+      ],
+      "stagesText": [
+        "Separate observations",
+        "Possible communication patterns",
+        "Possible behavioral profile"
+      ],
+      "explain": [
+        "Even when encrypted content cannot be read, the timing and volume of communication may be observed.",
+        "Multiple records may reveal patterns such as regular connection times. More data does not always mean a correct conclusion.",
+        "Analysis can produce predictions about behavior. These are not certainties; the message content protected by correct OTP does not automatically become known."
+      ],
+      "boundary": "Two different security goals",
+      "goals": [
+        [
+          "Content",
+          "Perfect message secrecy against unlimited computation."
+        ],
+        [
+          "Endpoint",
+          "Physically separate plaintext and keys from the network computer."
+        ]
+      ],
+      "note": "Conceptual surveillance model. Hiding traffic metadata is a separate research problem; no real personal data is used."
+    },
+    "reserveLesson": {
+      "title": "A key is spent only once.",
+      "intro": "Every pairing has separate sending and receiving reserves. In this small model there are 12 illustrative units in each direction. Before sending, we durably reserve three units; if uncertainty arises, we never use those units again.",
+      "direction": "Communication direction",
+      "directions": [
+        "A → B",
+        "B → A"
+      ],
+      "scenario": "Choose an event",
+      "scenarios": [
+        "Normal transmission",
+        "Power interruption",
+        "Restored old state"
+      ],
+      "steps": [
+        "Ready",
+        "Durable reservation",
+        "Transmission / event",
+        "Restart"
+      ],
+      "legend": [
+        "Available",
+        "Reserved",
+        "Consumed",
+        "Retired"
+      ],
+      "remaining": "Available units",
+      "cursor": "Durable progress marker",
+      "anchor": "Independent verified progress",
+      "other": "Other direction's reserve",
+      "prev": "Previous step",
+      "next": "Next step",
+      "status": [
+        "Ready for a new transmission.",
+        "Three units are durably reserved before transmission.",
+        "Transmission completed; these units will never be used again.",
+        "After restart, continue at the next safe range.",
+        "The transmission outcome is uncertain after power loss. Retire the reserved units.",
+        "After restart, never return to the retired range.",
+        "An old record was restored: the record is behind the independent progress marker.",
+        "Mismatch detected. Communication with this reserve is stopped."
+      ],
+      "stopped": "Use suspended",
+      "note": "This is a state-management model; it assumes durable records and a trustworthy independent rollback-detection mechanism. These mechanisms require hardware design and interruption tests. Retiring material does not imply physical erasure."
     }
   }
 };

@@ -24,5 +24,13 @@ const journey=mode=>{
  const verdict=verify(received,a,b,mode==='replay'?seq:seq-1);
  return {msg,key,sent,received,verdict,output:verdict==='accepted'?received.cipher^key:null};
 };
-window.OTPLifecycle={dice,budget,tag,verify,journey};
+const reserveLesson=(mode,step,direction)=>{
+ if(!['normal','interrupt','rollback'].includes(mode)||!int(step,0,3)||!int(direction,0,1))throw Error('reserve lesson');
+ const rolled=mode==='rollback'&&step>=2,stopped=rolled,marker=step===0||rolled?0:3,anchor=step===0?0:3;
+ const state=step===0?'available':step===1?'reserved':mode==='normal'?'consumed':'retired';
+ const selected=Array.from({length:12},(_,i)=>i<3?state:'available'),other=Array(12).fill('available');
+ const status=step===0?0:step===1?1:mode==='normal'?(step===2?2:3):mode==='interrupt'?(step===2?4:5):(step===2?6:7);
+ return {pools:direction===0?[selected,other]:[other,selected],marker,anchor,remaining:stopped?0:12-anchor,stopped,status};
+};
+window.OTPLifecycle={reserveLesson,dice,budget,tag,verify,journey};
 })();
