@@ -78,7 +78,7 @@ def audit(browser, origin, name, out):
                 label = f"{name}-{width}x{height}-{scheme}-{lang}"
                 row = {"case": label, "passed": False}
                 try:
-                    page.goto(origin+"/otpphone/", wait_until="load")
+                    page.goto(origin+"/otpphone/research-explorer.html", wait_until="load")
                     if lang == "tr":
                         page.locator("#lang").select_option("tr")
                     inspect(page, origin, scheme, lang, width)
@@ -127,7 +127,7 @@ def audit_overviews(browser, origin, name, out):
                 label=f"{name}-overview-{width}x{height}-{scheme}-{lang}"
                 row={"case":label,"passed":False}
                 try:
-                    page.goto(origin+"/otpphone/?lang=en",wait_until="load")
+                    page.goto(origin+"/otpphone/research-explorer.html?lang=en",wait_until="load")
                     page.locator("#lang").select_option(lang)
                     page.wait_for_function("(lang)=>document.documentElement.lang===lang",arg=lang)
                     assert page.locator("#lang").input_value()==lang
@@ -167,7 +167,7 @@ def audit_german_beta(browser, origin, name, out):
             label=f"{name}-german-beta-{width}x{height}-{scheme}"
             row={"case":label,"passed":False}
             try:
-                page.goto(origin+"/otpphone/?lang=de",wait_until="load")
+                page.goto(origin+"/otpphone/research-explorer.html?lang=de",wait_until="load")
                 assert page.locator("html").get_attribute("lang")=="de"
                 assert page.locator(".chapter").count()==8
                 assert page.locator(".locale-beta").count()==1
@@ -206,7 +206,7 @@ def audit_french_beta(browser, origin, name, out):
             label=f"{name}-french-beta-{width}x{height}-{scheme}"
             row={"case":label,"passed":False}
             try:
-                page.goto(origin+"/otpphone/?lang=fr",wait_until="load")
+                page.goto(origin+"/otpphone/research-explorer.html?lang=fr",wait_until="load")
                 assert page.locator("html").get_attribute("lang")=="fr"
                 assert page.locator(".chapter").count()==8
                 assert page.locator(".locale-beta").count()==1
@@ -243,7 +243,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="otpphone-audit-") as temp:
         root = Path(temp)
         subprocess.run(["node", str(ROOT/"scripts/package-preview.mjs"), str(ROOT), str(root/"otpphone"), "local-audit"], check=True)
-        for prohibited in ("AGENTS.md", "README.md", "memory-bank", "docs", "tests", ".git", "scripts"):
+        for prohibited in ("AGENTS.md", "README.md", "docs", "tests", ".git", "scripts"):
             assert not (root/"otpphone"/prohibited).exists(), prohibited
         handler = functools.partial(QuietHandler, directory=str(root))
         server = ThreadingHTTPServer(("127.0.0.1",0), handler)

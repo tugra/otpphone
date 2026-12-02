@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
+const w={};const context=vm.createContext({window:w,Intl});vm.runInContext(read('../otp-model.js'),context);vm.runInContext(read('../narrative.js'),context);new vm.Script(read('../app.js'));
+const M=w.OTPLearning,C=w.OTPNarrative;let checks=0;const check=(x,msg)=>{assert.ok(x,msg);checks++};
+const codes='en tr de fr es it pt nl pl ru uk sv da no fi cs sk hu ro bg hr sl el et lv lt ga mt is sr bs sq ca ar zh ja ko hi id he fa'.split(' ');
+check(M.locales.map(x=>x.code).join(' ')===codes.join(' '),'41 personal-site locale codes');
+const tr=M.get('tr').symbols;check(tr.length===30,'Turkish alphabet and space');
+check(M.transform('GEL','KÜB',tr,'tr','encrypt').text==='RAM','Turkish worked example');
+check(M.matchingKey('RAM','KAL',tr,'tr')==='GAB','alternative plaintext');
+for(const l of M.locales){const a=l.symbols;check(a.length>=2&&a.length<=256,l.code);check(new Set(a).size===a.length,l.code);
+for(const x of a)for(const y of a){const c=M.transform(x,y,a,l.code,'encrypt',false).text;check(M.transform(c,y,a,l.code,'decrypt',false).text===x,l.code);check(M.matchingKey(c,x,a,l.code,false)===y,l.code)}
+const [message,key,alternative]=M.sample(l.code,a);const c=M.transform(message,key,a,l.code,'encrypt').text;check(M.transform(c,key,a,l.code,'decrypt').text===message,l.code+' sample roundtrip');check(M.matchingKey(c,alternative,a,l.code).length>0,l.code+' alternative')}
+const custom=M.parse('A😀B ');check(custom.length===4,'graphemes');check(M.transform('😀','B',custom,'en','encrypt',false).text===' ','emoji and space');for(const invalid of ['A','AA','A\nB']){let rejected=false;try{M.parse(invalid)}catch{rejected=true}check(rejected,'invalid custom alphabet')}
+for(let i=0;i<16;i++)for(let j=0;j<16;j++){const m=i.toString(2).padStart(4,'0'),k=j.toString(2).padStart(4,'0'),r=M.xor(m,k);check(r.recovered===m,'xor recovery');check(parseInt(r.cipher,2)===(i^j),'xor value')}
+for(let x=0;x<17;x++)for(let t=0;t<17;t++)for(let y=0;y<17;y++)if(x!==y)for(let g=0;g<17;g++){const r=M.auth(x,t,y,g);check(r.matching===1&&r.possible===17,'affine MAC one-observation model')}
+const shape=x=>Array.isArray(x)?x.map(shape):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,shape(x[k])])):typeof x;
+check(JSON.stringify(shape(C.en))===JSON.stringify(shape(C.tr)),'bilingual shape');
+for(const l of ['en','tr'])check(C[l].chapters.map(x=>x.id).join(',')==='why,endpoint,math,authentication,device,keys,call,research','narrative order');
+vm.runInContext(read('../lifecycle.js'),context);
+const L=w.OTPLifecycle,counts=new Map();let rejectedDice=0;
+for(let a=1;a<=6;a++)for(let b=1;b<=6;b++){const r=L.dice(a,b);if(r.accepted){counts.set(r.bits,(counts.get(r.bits)||0)+1);check(r.bits.length===5,'five bits')}else{rejectedDice++;check(r.bits===null,'discard')}}
+check(counts.size===32&&[...counts.values()].every(n=>n===1)&&rejectedDice===4,'uniform accepted outputs');
+for(const gb of [32,64,128,256,512])for(const rate of [8,16,24,32,64])for(const frame of [10,20,40])for(const tag of [0,64,128]){const b=L.budget(gb,rate,frame,tag);check(b.secretBps===b.payloadBps+b.authBps,'budget sum');check(Math.abs(b.hours*b.bytesHour-gb*1e9)<0.001,'budget capacity');check(b.bytesHour===b.secretBps*450,'budget units')}
+check(L.budget(128,16,20,128).bytesHour===20160000,'known budget');
+for(const mode of ['normal','tamper','replay']){const j=L.journey(mode);check(j.verdict===({normal:'accepted',tamper:'auth',replay:'replay'}[mode]),mode);check(j.output===(mode==='normal'?10:null),'release');check(j.sent.tag===L.tag(j.sent.seq,j.sent.cipher,7,11),'tag')}
+for(let seq=0;seq<16;seq++)for(let c=0;c<16;c++){const tag=L.tag(seq,c,7,11);check(L.verify({seq,cipher:c,tag},7,11,-1)==='accepted','valid');check(L.verify({seq,cipher:c,tag},7,11,seq)==='replay','duplicate');for(let d=0;d<16;d++)if(d!==c)check(L.verify({seq,cipher:d,tag},7,11,-1)==='auth','changed ciphertext');for(let s=0;s<16;s++)if(s!==seq)check(L.verify({seq:s,cipher:c,tag},7,11,-1)==='auth','changed counter')}
+check(L.verify({seq:16,cipher:0,tag:0},7,11,-1)==='format','format limit');
+check(M.normalize('straße','de')==='STRAẞE','German case fold');
+check(M.transform('ß','A',M.get('de').symbols,'de','encrypt').text==='ẞ','German lowercase input');
+vm.runInContext(read('../media-model.js'),context);
+const P=w.OTPMedia,defaults={mode:'voice',gb:128,peers:1,reserve:0,audio:16,video:1000,minutes:60,mb:5,textBytes:500,count:1,frame:20,tag:128,chunk:4096};
+check(P.plan(defaults).totalUsed===20160000,'voice budget continuity');
+check(Math.abs(P.plan(defaults).hours-6349.206349206349)<0.00001,'voice hours');
+const file=P.plan({...defaults,mode:'file',mb:5});check(file.payload===5000000&&file.frames===1221&&file.authentication===19536&&file.reverse===0,'file example');
+for(const gb of [32,128,512,1024])for(const peers of [1,2,15,30,100])for(const reserve of [0,10,20,90])for(const mode of P.modes)for(const count of [1,5,1000000]){const r=P.plan({...defaults,gb,peers,reserve,mode,count});check(r.allocated<=r.usable&&r.usable<=r.total,'allocation');check(r.pair===2*r.direction&&r.allocated===peers*r.pair,'separation');check(r.totalUsed===r.used+r.reverse&&r.used===r.one*count,'accounting');check(r.fits===(r.used<=r.direction)&&r.maxUnits===Math.floor(r.direction/r.one),'capacity');check(r.remaining>=0&&r.remaining<=r.direction,'remaining');check(r.meshPairs===peers*(peers+1)/2,'mesh')}
+const provision=P.provisioning(8e9,10,1);check(provision.copySeconds===6400&&provision.generationSeconds===64000,'transfer');check(P.power(15,15,1.5,2.5,90,10).hours===4.86,'power');
+for(const mode of P.modes)for(const direction of ['out','in','both'])for(const count of [0,1,7,100]){const item={mode,direction,count},r=P.mixed(defaults,[item]),single=count?P.plan({...defaults,...item}).used:0,live=mode==='voice'||mode==='video';check(r.outgoing===(live||direction!=='in'?single:0),'mixed outgoing');check(r.incoming===(live||direction!=='out'?single:0),'mixed incoming');check(r.fits===(r.outgoing<=r.direction&&r.incoming<=r.direction),'mixed capacity');check(r.totalUsed===r.outgoing+r.incoming,'mixed sum')}
+const mixed=P.mixed(defaults,[{mode:'voice',minutes:60,count:2,direction:'both'},{mode:'file',mb:5,count:3,direction:'out'},{mode:'text',textBytes:500,count:10,direction:'in'}]);check(mixed.outgoing===35218608&&mixed.incoming===20165160,'mixed known vector');
+check(Math.abs(P.charge(15,15,5,5,85).parallelHours-15/4.25)<1e-9,'parallel charge');
+assert.throws(()=>P.plan({...defaults,mode:'video',video:100000,minutes:1440,count:1000000}));checks++;
+console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

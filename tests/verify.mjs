@@ -49,7 +49,7 @@ for(let cat=0;cat<5;cat++)for(const latest of [true,false]){
 for(let i=0;i<=16;i++){const v=atlas.model(i);assert.equal(v.otp,16);assert.equal(v.remaining,i===16?1:16-i);}
 assert.ok(!read('studio.js').includes('ResizeObserver'));
 assert.ok(!read('studio.js').includes('setProperty'));
-assert.ok(read('index.html').includes('id="site-header"'));
+assert.ok(read('research-explorer.html').includes('id="site-header"'));
 vm.runInContext(read('studio.js'),ctx);
 assert.equal(JSON.stringify(shape(ctx.window.OTPStudio.locales.en)),JSON.stringify(shape(ctx.window.OTPStudio.locales.tr)));
 vm.runInContext(read('device.js'),ctx);
@@ -133,7 +133,7 @@ for(const block of paletteBlocks){assert.ok(block);const p=Object.fromEntries(Ar
 assert.equal(contrastChecks,50);
 for(const block of paletteBlocks){const p=Object.fromEntries(Array.from(block[1].matchAll(/--theme-([\w-]+):(#[0-9a-f]{6})\b/g),m=>[m[1],m[2]]));for(const key of ['bg','surface','soft','canvas','canvas-surface']){const rgb=p[key].slice(1).match(/../g).map(v=>parseInt(v,16));assert.ok(Math.max(...rgb)-Math.min(...rgb)<=12,"neutral surface "+key)}assert.ok(luma(p.bg)>.02&&luma(p.bg)<.85);}
 assert.ok(comfort.includes('.studio-art{border:0;'));assert.ok(comfort.includes('.case-detail .case-link{')&&comfort.includes('background:var(--theme-action);color:var(--theme-on-action)'));assert.ok(comfort.includes('.case-list{max-height:none;overflow:visible'));
-assert.ok(read('index.html').indexOf('href="comfort.css"')>read('index.html').indexOf('href="guide.css"'));
+assert.ok(read('research-explorer.html').indexOf('href="comfort.css"')>read('research-explorer.html').indexOf('href="guide.css"'));
 assert.equal(motion.frame(760,820,800).opacity,1);assert.equal(motion.frame(40,100,800).opacity,1);
 
 vm.runInContext(read('voice.js'),ctx);

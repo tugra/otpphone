@@ -16,7 +16,7 @@ Before enabling a full edition:
 Translation drafts are public in this repository but deliberately excluded from the deployed runtime until verified.
 
 ## R2.2 status
-German has 726 of 1,019 structured string leaves staged across all 16 interface dictionary groups. Six record-description groups, inline text, diagram labels, metadata, static references, runtime integration and browser/language review remain. This does not count as a full language. Public main is now canonical; continue localization here, not in the historical private website snapshot.
+German has 726 of 1,019 structured string leaves staged across all 16 interface dictionary groups. Six record-description groups, inline text, diagram labels, metadata, static references, runtime integration and browser/language review remain. This does not count as a full language. Structured translation drafts are retained for review.
 
 ## R2.4 — 2026-12-02
 German: all 23 structured groups (1,059 strings) populated and wired into the interactive preview. Explicit beta label, not a completed linguistic/browser review. English and Turkish stay established editions. The generated runtime dictionary is checked against de.json. German static research/provisioning references added. Remaining work: SVG/asset labels, remaining inline copy, linguistic and browser validation; next language French. No claim of perfect translation.
@@ -38,3 +38,6 @@ Spanish: 696/1104 structured strings, 20/24 groups (+400). Added cryptographic m
 
 ## R2.7.2 Spanish evidence records
 Spanish: 855/1104 structured strings, 22/24 groups. Added all 64 source descriptions and 19 incident records (159 strings). Source identifiers, URLs, numeric computations and runtime untouched. Existing French pack used as translation source; shape/nonempty checks passed, English and original-source review pending. Remaining: COPY, OTPBuild. Spanish remains inactive.
+
+## R3.2 narrative edition
+The main narrative is available in English and Turkish; all 41 selectors are offered with explicit English fallback for unfinished translations. The earlier interactive research explorer and its language packs are retained separately. Structured coverage figures for that explorer are not coverage figures for the new narrative.

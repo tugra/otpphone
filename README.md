@@ -112,7 +112,7 @@ Perfect secrecy requires strict assumptions. It does not establish authenticity,
 
 - Claude E. Shannon, *Communication Theory of Secrecy Systems* (1949), [DOI](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
 - Mark N. Wegman and J. Lawrence Carter, *New Hash Functions and Their Use in Authentication and Set Equality* (1981), [DOI](https://doi.org/10.1016/0022-0000(81)90033-7).
-- Further literature and documented endpoint-compromise cases are indexed on the [research website](https://tugrateng.com/otpphone/#source-library).
+- Further literature and documented endpoint-compromise cases are indexed on the [research website](https://tugrateng.com/otpphone/research-explorer.html#source-library).
 
 ## Cite and evaluate
 
@@ -134,14 +134,19 @@ This repository is the canonical public source for the research website, educati
 
 ```sh
 node tests/verify.mjs
+node tests/verify-narrative.mjs
 node scripts/localization-audit.mjs
 python3 -m http.server 8080
 ```
 
-Open http://localhost:8080/. The site requires no production credentials, network APIs or actual pad material. Website code is publicly inspectable; a redistribution license has not been selected. Public main is the source of truth. The separate private repository retains deployment orchestration and historical notes, not a second actively maintained website source.
+Open http://localhost:8080/. The site requires no production credentials, network APIs or actual pad material. Website code is publicly inspectable; a redistribution license has not been selected. Public main is the source of truth. 
 
 ## Localization status (R2.4)
 English and Turkish are the established interactive editions. German is an explicitly labeled interactive beta, with all 1,059 structured translation units populated; remaining inline and diagram copy and browser/linguistic review are pending. Nine other languages currently have translated overviews. The target is 41 full editions, not machine-translated fallback pages.
 
 ## Localization update (R2.6)
 French and German are interactive betas with all structured translation groups populated. English and Turkish remain established editions. Browser, diagram, inline and linguistic review remain separate quality gates.
+
+## R3.2 research edition
+
+The main page presents a sequential English/Turkish introduction with paper-and-pencil OTP, XOR, a one-use authentication example, entropy, pairwise provisioning, multimedia capacity and battery estimates. All 41 language choices are available; unfinished narrative languages explicitly fall back to English. The [research explorer](https://tugrateng.com/otpphone/research-explorer.html) retains the previous interactive engineering studies and language editions. These are educational models, not validated hardware or production communication software.

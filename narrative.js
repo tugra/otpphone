@@ -1,0 +1,863 @@
+'use strict';
+window.OTPNarrative={
+  "tr": {
+    "title": "otpphone | Özel iletişimin geleceği",
+    "nav": [
+      "Neden?",
+      "Matematik",
+      "Cihaz",
+      "Anahtarlar",
+      "Araştırma"
+    ],
+    "language": "Site dili",
+    "theme": "Temayı değiştir",
+    "skip": "İçeriğe geç",
+    "fallback": "Bu dil henüz hazırlanmadı. İngilizce anlatıyı okuyorsun; deneyin alfabesini bağımsız olarak değiştirebilirsin.",
+    "eyebrow": "BAĞIMSIZ KRİPTOGRAFİ VE DONANIM ARAŞTIRMASI",
+    "hero": "Özel konuşabilmek, kimsenin hesaplama gücüne bağlı olmamalı.",
+    "lead": "İnternete bağlı bilgisayarlara güvenemediğimiz bir dünyada iki insan nasıl özel olarak konuşabilir? otpphone, matematiksel olarak mükemmel gizliliği fiziksel olarak ayrılmış donanımla birleştiren bir araştırma projesi.",
+    "start": "Nasıl çalıştığını öğren",
+    "expert": "Teknik araştırmayı incele",
+    "concept": "Önerilen cihazın konsept çizimi",
+    "chapters": [
+      {
+        "n": "01",
+        "id": "why",
+        "label": "NEDEN",
+        "title": "Bir gün hiçbir akıllı cihaza güvenemezsek?",
+        "paragraphs": [
+          "George Orwell'in 1984'ünde Büyük Birader'in gücü, yalnızca insanları izlemesinden değil, insanların her an izlenebileceklerini bilmelerinden geliyordu. Özel konuşma imkânı ortadan kalktığında özgür düşünce de baskı altına girer.",
+          "Bugün telefonlarımız, bilgisayarlarımız ve ağlarımız birbirine bağlı. İnsanüstü siber yeteneklere sahip bir yapay zekânın bu sistemleri geniş ölçekte ele geçirebildiği bir senaryoyu düşünelim. Bunun gerçekleşeceğini varsaymak zorunda değiliz; araştırmamızın amacı, gerçekleşirse dahi anlamlı kalacak bir güvenlik modeli kurmak.",
+          "Bu sorunun iki ayrı boyutu var: konuşmayı taşıyan şifreli verinin güvenliği ve konuşmanın yapıldığı cihazın güvenliği. İkisini de çözmemiz gerekiyor."
+        ]
+      },
+      {
+        "n": "02",
+        "id": "endpoint",
+        "label": "UÇ NOKTA GÜVENLİĞİ",
+        "title": "Saldırganın şifreyi kırmasına gerek kalmayabilir.",
+        "paragraphs": [
+          "Bir arkadaşına şifreli mesaj gönderdiğini düşün. Telefonun önce mesajı okur, sonra şifreler. Arkadaşının telefonu ise önce şifreyi çözer, sonra mesajı gösterir. Şifreleme ağdaki veriyi korur; telefonun içindeki açık mesajı aynı şekilde koruyamaz.",
+          "Telefonun işletim sistemini ve açık veriyi işleyen ortamı tamamen kontrol eden saldırgan, mesajı şifrelenmeden önce veya çözüldükten sonra okuyabilir. Yeni bir uygulama yüklemek, tek başına o ortamın denetimini saldırgandan geri almaz.",
+          "Bu yüzden çözümümüz iki soruyu ayrı ayrı ele alıyor: Şifreli veriyi sınırsız hesaplama gücünden nasıl koruruz? Açık veriyi ve anahtarı ağ bilgisayarından nasıl uzak tutarız?"
+        ]
+      },
+      {
+        "n": "03",
+        "id": "math",
+        "label": "ONE-TIME PAD",
+        "title": "Şifreli mesajın içinde bulunmayan bilgi, hesaplanarak geri getirilemez.",
+        "paragraphs": [
+          "Önce bir bilgisayara bile ihtiyacımız yok. Bir alfabe seçelim ve her karaktere sıfırdan başlayan bir sayı verelim. Aynı uzunlukta gizli bir anahtarımız olsun. Her mesaj sayısına anahtar sayısını ekler, alfabenin sonuna geldiğimizde başa döneriz. Alıcı aynı anahtarın sayılarını çıkarır.",
+          "Şimdi şifreli mesajı ele geçiren bir saldırganı düşün. Her olası eşit uzunluktaki mesaj için onu üreten tam bir anahtar vardır. Anahtar gerçekten eşit olasılıklı, bağımsız, gizli ve tek kullanımlıysa, şifreli mesaj saldırgana gerçek mesajın hangisi olduğuna ilişkin hiçbir ek bilgi vermez.",
+          "Claude Shannon'ın 1949'da biçimsel olarak ortaya koyduğu mükemmel gizlilik tam olarak budur. Bu, şifreyi çözmenin uzun sürmesiyle ilgili değildir. Sınırsız hesaplama bile şifreli metinden eksik bilgiyi çıkaramaz."
+        ]
+      },
+      {
+        "n": "04",
+        "id": "authentication",
+        "label": "MESAJ DOĞRULAMA",
+        "title": "Okuyamadığınız bir mesajı yine de değiştirebilirsiniz.",
+        "paragraphs": [
+          "OTP gizliliği sağlar, ancak saldırgan şifreli verinin bir kısmını değiştirdiğinde alıcının çözdüğü mesaj da değişebilir. Alıcının verinin gerçekten göndericiden geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir.",
+          "Wegman–Carter yaklaşımı bunun için ayrı gizli doğrulama malzemesi kullanır. Gönderici mesajdan ve gizli malzemeden bir etiket üretir. Alıcı aynı kontrolü yapar; uyuşmayan veriyi kabul etmez.",
+          "Uygun bilgi teorik doğrulama yapısında sahtecilik olasılığı saldırganın hesaplama gücüne değil, seçilen matematiksel yapıya ve kullanılan gizli malzemeye bağlı olarak sınırlandırılır. Tek kullanımlık küçük matematik deneyinden başlayıp gerçek doğrulama tasarımına ulaşacağız."
+        ]
+      },
+      {
+        "n": "05",
+        "id": "device",
+        "label": "DONANIM MİMARİSİ",
+        "title": "İnternete bağlanamayan bir bilgisayar, internete bağlanan bir bilgisayar.",
+        "paragraphs": [
+          "Bir cam bardağa internet yazılımı yüklemek onu ağa bağlamaz; bunun için gerekli donanımı yoktur. RED bilgisayarının ağ erişimine de aynı mantıkla yaklaşırız: doğrudan ağ bağlantısı için gereken radyo, anten ve ağ arayüzünü tasarımdan çıkarırız.",
+          "BLACK bilgisayarının görevi veriyi taşımaktır. Konuşmayı kaydeden mikrofonu, görüntü alan kamerası, ses çıkışı ve gizli anahtar depolaması BLACK'e bağlı değildir. RED ve BLACK kendi işlemcilerine, belleklerine ve güç kaynaklarına sahiptir.",
+          "İki bilgisayarı bakır veri kablosuyla birleştirmiyoruz. Bunun yerine, her yön için ayrı bir ışık vericisi ve alıcısı kullanıyoruz. RED şifreleyip doğrulama etiketi ekler; BLACK yalnızca okunamayan çerçeveleri taşır. Alıcı RED, gelen çerçeveyi biçim ve boyut açısından sınırlar, doğrular, sonra sesi çözer. Işık elektriksel ayrımı korur; kontrollü veri yolu olduğu için RED'i bütünüyle bağlantısız bir air-gap cihazı olarak adlandırmıyoruz."
+        ]
+      },
+      {
+        "n": "06",
+        "id": "keys",
+        "label": "ANAHTARLARIN YAŞAM DÖNGÜSÜ",
+        "title": "Gizli anahtarlar internet yolculuğuna hiç çıkmasın.",
+        "paragraphs": [
+          "İnternetten hiç geçmeyen bir anahtar, ağ üzerinden doğrudan ele geçirilemez. Bu nedenle anahtarları günlük telefonumuzda veya bilgisayarımızda değil, ağ donanımından fiziksel olarak ayrılmış güvenilen bir istasyonda üretmeyi tasarlıyoruz. Buna air gap denir.",
+          "İstasyonun çevrimdışı olması anahtarın gizli kalmasına yardım eder; rastgeleliğin kaynağı ise ayrı bir konudur. Bir anahtar üretirken fiziksel dünyadan gelen ve saldırganın önceden bilemediği veriye ihtiyacımız var. Aşağıdaki zar örneği bunu bilgisayar kütüphanesine ihtiyaç duymadan anlamamızı sağlar.",
+          "Sonra iki kişi yüz yüze buluşur ve eşleşen gizli rezervlerini edinir. A→B ve B→A için ayrı anahtarlar, mesaj doğrulama için ayrı gizli malzeme kullanılır. Bir rezervin bitleri bir daha kullanılmaz; rezerv tükendiğinde güvenli biçimde yenilenir."
+        ]
+      },
+      {
+        "n": "07",
+        "id": "call",
+        "label": "BİR GÖRÜŞMENİN YOLCULUĞU",
+        "title": "İki insan, iki cihaz, bir özel görüşme.",
+        "paragraphs": [
+          "A ve B yüz yüze buluşur, eşleşen gizli rezervlerini alır ve ayrılır. A konuştuğunda RED ses verisini kodlar, yeni anahtar bitleriyle şifreler ve doğrulama etiketi ekler.",
+          "BLACK bu çerçeveyi ağ üzerinden B'nin BLACK bilgisayarına taşır. B'nin RED bilgisayarı çerçeveyi kontrol eder, ilgili anahtarla çözer ve sesi kendi kulaklığına verir. Ters yönde ayrı anahtar rezervi kullanılır.",
+          "Ağ taşıyıcısının güvenilir olmasını gerektirmeyen bir iletişim mimarisi kurmak istiyoruz. Bunun pratik karşılığı sonlu gizli rezervleri dikkatle yönetmek ve güvenilen donanımı korumaktır.",
+          "Sesli görüşme ilk donanım hedefi. Görüntülü arama, yazılı mesaj, ses kaydı, fotoğraf, video ve dosya aktarımı aynı OTP ilkesini kullanabilir; bunlar sonraki arayüz, depolama ve performans hedefleridir."
+        ]
+      },
+      {
+        "n": "08",
+        "id": "research",
+        "label": "ARAŞTIRMA",
+        "title": "Matematikten doğrulanabilir bir cihaza.",
+        "paragraphs": [
+          "Mükemmel mesaj gizliliği matematiksel bir sonuçtur. otpphone'un görevi bu sonucu doğru anahtar üretimi, fiziksel ayrım ve doğrulama ile bir iletişim cihazına taşımaktır. Proje şu an araştırma ve tasarım aşamasındadır.",
+          "Bu aşamada bütün cihazın güvenliğini kanıtlamış değiliz. Güvenilen donanımın veya anahtarların ele geçirilmesi, fiziksel ve elektromanyetik sızıntılar, zararlı üretim bileşenleri ve hatalı uygulamalar ayrı doğrulama konularıdır. Ağdaki iletişimin zamanı ve boyutu da OTP ile gizlenmez.",
+          "Araştırma merkezi, matematiksel ispatları, bileşen seçeneklerini, protokol tasarımını, risklere karşı mühendislik önlemlerini ve hangi deneylerin yapılması gerektiğini bir araya getirir."
+        ]
+      }
+    ],
+    "endpointLabels": [
+      "Gönderici telefon",
+      "Ağ",
+      "Alıcı telefon",
+      "Açık mesaj",
+      "Şifreli veri",
+      "Açık mesaj",
+      "Telefon ele geçirilirse açık veri okunabilir."
+    ],
+    "otp": {
+      "title": "Kâğıt ve kalemle deneyelim",
+      "intro": "Alfabenin dizilişi ve karakter sayısı hesaplamayı belirler. Bu bir klavye yerleşimi değil, ortak sembol kümesidir. Kendi klavyeni kullanabilir veya farklı bir küme seçebilirsin.",
+      "alphabet": "Şifreleme alfabesi",
+      "custom": "Kendi sembol kümem",
+      "follow": "Site diline göre seç",
+      "sample": "Bu yazı sistemi için örnek sembol kümesi; tam yazı sistemi değildir. İstersen kendi karakterlerini ekle.",
+      "customLabel": "Sembolleri sırayla yaz (boşluk dahil olabilir)",
+      "apply": "Alfabeyi uygula",
+      "size": "Sembol sayısı",
+      "msg": "Mesaj",
+      "key": "Örnek anahtar",
+      "cipher": "Şifreli mesaj",
+      "decoded": "Çözülen mesaj",
+      "example": "Örneği yeniden yükle",
+      "mode": "İşlem",
+      "encrypt": "Şifrele",
+      "decrypt": "Şifreyi çöz",
+      "alternative": "Aynı şifreli veriye başka bir anlam ver",
+      "alternativeInput": "Başka bir eşit uzunlukta mesaj",
+      "alternateKey": "Bu mesajı üreten anahtar",
+      "formula": "Her sütundaki sayıları topla veya çıkar, alfabe boyutuna göre başa dön.",
+      "invalid": "Alfabedeki sembolleri kullan; mesaj ve anahtar eşit uzunlukta olmalı (1–64 sembol).",
+      "invalidAlphabet": "2–256 farklı, geçerli sembol kullan.",
+      "privacy": "Eğitim amaçlı örnek. Hesaplama tarayıcıda yapılır. Gerçek gizli mesaj veya anahtar girme.",
+      "inputRow": "Girdi",
+      "keyRow": "Anahtar",
+      "outputRow": "Sonuç",
+      "prior": "Aynı şifreli metnin iki farklı mesajla uyumlu olduğunu gör. Önceden hangi mesajın daha olası olduğuna ilişkin bilgin değişmez; şifreli metin yeni bilgi sağlamaz.",
+      "bitTitle": "Bilgisayarda aynı fikir: XOR",
+      "bitText": "İkili sistemde alfabe sadece 0 ve 1'dir. Mod 2 toplama XOR ile aynıdır. Aynı anahtarı XOR işlemiyle ikinci kez uygulamak mesajı geri getirir. Gerçek iletişimde her mesaj biti için yeni bir gizli bit gerekir. Bu yüzden gerçek cihazda harf alfabesi yerine dijital bitlerle çalışıyoruz.",
+      "cipherInput": "Şifreli mesaj"
+    },
+    "archLabels": [
+      "RED",
+      "BLACK",
+      "Mikrofon, kulaklık, ekran",
+      "Gizli anahtarlar ve işlemci",
+      "Bağımsız batarya",
+      "Ağ işlemcisi",
+      "Wi-Fi / hücresel ağ",
+      "Bağımsız batarya",
+      "İki optik yön",
+      "İnternet"
+    ],
+    "links": [
+      [
+        "Matematik ve whitepaper",
+        "whitepaper/"
+      ],
+      [
+        "Teknik güvenlik modeli",
+        "research/tr/"
+      ],
+      [
+        "Anahtar temini ve gelecek",
+        "provisioning/tr/"
+      ],
+      [
+        "120 kayıtlı teknik araştırma dizini",
+        "technical-register/"
+      ],
+      [
+        "Bütün teknik deneyler ve mühendislik araçları",
+        "?lang=tr#topic-guide"
+      ]
+    ],
+    "footer": "Bağımsız, ticari olmayan araştırma. Takip yok. Hesap yok.",
+    "bits": {
+      "title": "Bitleri değiştir, sonucu gör",
+      "msg": "Mesaj bitleri",
+      "key": "Anahtar bitleri",
+      "cipher": "Şifreli bitler",
+      "decoded": "Çözülen bitler",
+      "click": "İlk iki satırdaki bitlere dokun. XOR: bitler farklıysa 1, aynıysa 0."
+    },
+    "auth": {
+      "title": "Saldırgan doğru etiketi bulabilir mi?",
+      "intro": "Küçük bir eğitim modeli kuralım: 17 elemanlı bir sayı sistemi, gizli a ve b değerleri ve t = (a × x + b) mod 17 etiketi. a ve b bağımsız ve eşit olasılıkla seçiliyor. Saldırgan bir geçerli mesaj-etiket çifti görüyor: x = 5, t = 8. Mesajı 9 ile değiştirmek istiyor.",
+      "guess": "Saldırganın tahmin ettiği etiket",
+      "pairs": "Gözlemle uyumlu gizli anahtar çiftleri",
+      "match": "Tahmini kabul eden çift",
+      "prob": "Bir tahminin başarı olasılığı",
+      "explain": "17 olası gizli çiftin her biri eşit olasılıklıdır. Hangi etiket seçilirse seçilsin yalnızca bir çift kabul eder. Bütün çiftleri hesaplamak saldırgana hangisinin kullanıldığını söylemez.",
+      "detail": "Bu tek kullanımlık evrensel hash ailesi örneği, gerçek Wegman–Carter protokolü değildir. Wegman–Carter yapısında uygun evrensel hash ve bağımsız etiket maskesi gibi ayrı gizli malzemeler kullanılır; gerçek parametreler ve toplam doğrulama denemesi için sahtecilik sınırı ayrıca hesaplanır.",
+      "table": [
+        "Gizli a",
+        "Gizli b",
+        "Yeni etiket",
+        "Tahmin"
+      ],
+      "yes": "Kabul",
+      "no": "Red",
+      "tableToggle": "17 olası anahtar çiftini incele"
+    },
+    "method": {
+      "title": "Güvenliğin bir zincir olarak tasarlanması",
+      "items": [
+        [
+          "Anahtar ağdan çalınabilir",
+          "Ağ donanımı bulunmayan çevrimdışı üretim istasyonu, yalnızca güvenilen fiziksel aktarım."
+        ],
+        [
+          "Rastgelelik tahmin edilebilir",
+          "Fiziksel kaynakların karakterizasyonu, entropi alt sınırları, bağımsızlık incelemesi ve uygun koşullandırma."
+        ],
+        [
+          "Aynı anahtar tekrar kullanılabilir",
+          "Yönlere ve doğrulamaya ayrı rezerv; tüketimden önce kalıcı rezervasyon, belirsiz aralıkların iptali ve eski durum algılanırsa durma."
+        ],
+        [
+          "Bir paket değiştirilir veya yeniden gönderilir",
+          "Ayrı gizli doğrulama malzemesi, doğrulanan sayaçlar ve alıcının doğrulama yapmadan açık veri üretmemesi."
+        ],
+        [
+          "Cihaz ya da anahtar fiziksel olarak ele geçirilir",
+          "Fiziksel gözetim, güvenilir saklama, olay sonrası rezervi kullanım dışı bırakma ve yeni fiziksel anahtar temini. Bu kontrollerin doğrulanması gerekir."
+        ]
+      ],
+      "toggle": "Riskler ve mühendislik önlemlerini incele"
+    },
+    "entropy": {
+      "title": "Rastgelelik nereden geliyor?",
+      "intro": "İki bağımsız, adil altı yüzlü zar düşün. Birlikte 36 eşit olasılıklı sonuç üretirler. Bunları 0 ile 35 arasında numaralandıralım; 0–31 arasındaki sonuçları kabul edip 5 bit olarak yazalım, kalan dört sonucu atıp yeni zar atalım.",
+      "dice1": "Birinci zar",
+      "dice2": "İkinci zar",
+      "value": "Sonucun numarası",
+      "bits": "Elde edilen 5 bit",
+      "discard": "Bu sonucu kullanma; yeniden zar at.",
+      "accept": "32 kabul edilen sonucun her biri tam olarak bir farklı 5 bitlik diziyi temsil eder.",
+      "explain": "Adil ve bağımsız zarlar, sonuçları gizli kaldığında tam eşit olasılıklı bit dizileri üretmek için idealize edilmiş bir örnektir. Girdi sadece rastgele göründüğü için değil, olasılık modeli nedeniyle kullanılır. Burada zar seçiyoruz; gerçek anahtar üretmiyoruz.",
+      "tech": "Bir üretim istasyonuna nasıl uyarlanır?",
+      "steps": [
+        [
+          "Fiziksel kaynağı seç",
+          "Örneğin elektronik gürültü veya bağımsız fiziksel olaylar. Ortam sesi yardımcı bir ölçüm olabilir; kaynağın saldırgan tarafından bilinen ve etkilenebilen kısımlarını entropi olarak sayma."
+        ],
+        [
+          "Entropiyi karakterize et",
+          "Ham örnekleri değerlendir, bağımlılıkları ve öngörülebilirliği incele; gerekçeli bir alt sınır belirle. Bir cihazın kütüphane çağrısı veya rastgele görünen çıktı tek başına yeterli kanıt değildir."
+        ],
+        [
+          "Koşullandır ve izle",
+          "Varsayımları belirtilmiş uygun çıkarıcı/koşullandırma ve sürekli sağlık testleri kullan. Kısa bir tohumu deterministik olarak genişletmek yeni gizli entropi yaratmaz."
+        ],
+        [
+          "Gizli rezervleri hazırla",
+          "Yeterli kaynak entropisi ile hedeflenen dağılımı gerekçelendir; iki yönde ve doğrulamada ayrı rezervleri hazırla, eşleşen kopyaları güvenli fiziksel teslimle dağıt."
+        ]
+      ],
+      "note": "Zar örneğinin eşit olasılık sonucu tamdır; gerçek fiziksel kaynaklar için bu özelliği varsaymak yerine ölçüm, kaynak modeli ve güvenlik analizi gerekir. İstatistik testleri tek başına mükemmel gizlilik ispatı değildir.",
+      "source": "NIST SP 800-90B: Entropi kaynakları (İngilizce)"
+    },
+    "budget": {
+      "title": "Bir görüşme ne kadar anahtar tüketir?",
+      "intro": "OTP'de anahtar tüketimi gerçek veri miktarına bağlıdır. Bu örnekte her cihazda iki yönün toplam gizli rezervini ve doğrulama için her çerçevede ayrı bir maske varsayıyoruz.",
+      "capacity": "Cihaz başına toplam rezerv",
+      "rate": "Her yönde ses bit hızı",
+      "frame": "Çerçeve süresi",
+      "tag": "Çerçeve başına örnek gizli doğrulama maskesi",
+      "payload": "Ses için saatlik tüketim",
+      "auth": "Doğrulama maskeleri için saatlik tüketim",
+      "hours": "İki yönlü tahmini görüşme süresi",
+      "note": "Ondalık GB/MB; sabit, sürekli iki yönlü ses, bayta yuvarlanmış yük. Etiket maskesi boyutu bir sahtecilik olasılığı iddiası değildir. Hash anahtarı hazırlığı, dolgu, kayıt kayıpları ve diğer protokol maliyetleri hariç. Ölçülmüş cihaz performansı değil."
+    },
+    "journey": {
+      "title": "Bir çerçeveyi iki cihaz arasında takip et",
+      "intro": "Bir ses örneğini temsil eden dört bit, önce göndericinin RED alanında şifrelenir. Adım adım ilerle; sonra ağın çerçeveyi değiştirmesi veya tekrar göndermesi halinde ne olduğunu gör.",
+      "modes": [
+        "Normal iletim",
+        "Değiştirilmiş çerçeve",
+        "Tekrar gönderilen çerçeve"
+      ],
+      "steps": [
+        "A · RED",
+        "A · BLACK",
+        "İnternet",
+        "B · BLACK",
+        "B · RED"
+      ],
+      "details": [
+        "Ses örneği ve yeni gizli bitler yalnızca A'nın RED alanındadır. Şifreli veri ve etiket burada hesaplanır.",
+        "Işık üzerinden taşınan çerçeve, BLACK'in okuyabileceği açık ses veya anahtar içermez.",
+        "Ağ, çerçevenin içeriğini görebilir ve kopyalayabilir; ses örneğinin kendisini göremez.",
+        "Alıcının BLACK bilgisayarı aldığı çerçeveyi RED'e iletir. Gelen veri güvenilmez kabul edilir.",
+        "RED çerçeveyi biçim, etiket ve tekrar açısından kontrol eder; yalnızca başarılı olursa ses örneğini geri elde eder."
+      ],
+      "normal": "Ağ orijinal çerçeveyi taşıyor.",
+      "tamper": "Ağ şifreli verinin bir bitini değiştiriyor; orijinal etiket korunuyor.",
+      "replay": "Ağ daha önce kabul edilmiş aynı çerçeveyi yeniden gönderiyor.",
+      "accepted": "Kabul edildi: açık ses RED içinde geri elde edildi.",
+      "rejected": "Etiket uyuşmadı: açık ses üretilmedi.",
+      "duplicate": "Sayaç daha önce kabul edilmiş: tekrar reddedildi.",
+      "plain": "Açık örnek",
+      "key": "Örnek OTP anahtarı",
+      "cipher": "Şifreli örnek",
+      "tag": "Etiket",
+      "counter": "Sayaç",
+      "output": "Alıcı RED'in açık çıktısı",
+      "none": "Yok",
+      "prev": "Önceki adım",
+      "next": "Sonraki adım",
+      "note": "Eğitim modeli: dört bitlik XOR, mod 257 tek kullanımlık örnek etiketi ve basit sayaç denetimi. Sabit açık test anahtarları kullanılır. Gerçek ses protokolü, gerçek Wegman–Carter uygulaması veya güvenli taşıma aracı değildir."
+    },
+    "chapterMenu": "Bölümler",
+    "media": {
+      "title": "Bir anahtar rezerviyle neler yapabiliriz?",
+      "intro": "Ses, görüntü, yazı veya dosya: OTP için hepsi bitlerden oluşur. Anahtar tüketimini belirleyen, şifrelenen verinin boyutudur. Bir görüşmede iki yön de, dosya gönderiminde ise gönderici yönü kendi rezervini kullanır.",
+      "modes": [
+        "Sesli arama",
+        "Görüntülü arama",
+        "Yazılı mesaj",
+        "Ses kaydı",
+        "Fotoğraf",
+        "Video dosyası",
+        "PDF / diğer dosyalar"
+      ],
+      "mode": "İletişim türü",
+      "gb": "Cihaz başına microSD kapasitesi (GB)",
+      "peers": "Eşleştiğin kişi sayısı",
+      "reserve": "Anahtara ayrılmayan / yedek alan (%)",
+      "audio": "Ses bit hızı (kbps / yön)",
+      "video": "Ek görüntü bit hızı (kbps / yön)",
+      "minutes": "Bir arama / kayıt süresi (dk)",
+      "mb": "Bir dosyanın boyutu (MB)",
+      "textBytes": "Bir mesajın UTF-8 boyutu (bayt)",
+      "count": "Arama / gönderim adedi",
+      "frame": "Örnek canlı çerçeve aralığı (ms)",
+      "tag": "Çerçeve / parça başına gizli maske (bit)",
+      "chunk": "Dosya / mesaj parçası (bayt)",
+      "advanced": "Hesap varsayımlarını değiştir",
+      "pair": "Bir kişiye ayrılan iki yönlü rezerv",
+      "dir": "Her bir yönün rezervi",
+      "used": "Seçilen işlemlerin toplam tüketimi",
+      "remaining": "Gönderim yönünde kalan rezerv",
+      "limit": "Bir eşleşmede azami tam işlem",
+      "hours": "Azami kesintisiz iki yönlü arama",
+      "fit": "Seçili işlem bu rezervle yapılabilir.",
+      "over": "Seçilen işlem yön rezervini aşıyor; aktarım başlamadan durdurulmalı.",
+      "payload": "İşlem başına bir yöndeki veri",
+      "auth": "İşlem başına bir yöndeki doğrulama maskesi",
+      "copyRate": "Etkin fiziksel aktarım hızı (Mbps)",
+      "entropyRate": "Doğrulanmış gizli bit üretim hızı (Mbps)",
+      "replenish": "Anahtar hazırlama ve yenileme",
+      "copyTime": "Bir kişinin iki yönlü rezervini aktarma süresi",
+      "generateTime": "Bu rezervi sıfırdan üretme süresi",
+      "mesh": "Herkes herkesle eşleşirse gerekli ayrı çift sayısı",
+      "note": "Örnek model: eşit kişi ve yön payları, ondalık GB/MB, canlı akışta bayta yuvarlanmış sabit yük; yazı ve dosyalarda belirtilen bayt boyutu ve parça başına maske. Aynı rezervin eşleşen kopyası her iki cihazda bulunur. Dosya/mesaj için ters yöndeki onay trafiği, hash anahtarı kurulumu, dolgu, protokol ekleri ve kayıp rezervler hariçtir. 0 bit seçeneği yalnızca OTP yükünü gösterir; doğrulanmış iletişim değildir. Görüntü bit hızları örnektir, ölçülmüş değildir.",
+      "invalid": "Geçerli aralıkta bir sayı gir.",
+      "powerTitle": "Anahtar kapasitesi ile pil ömrü farklıdır",
+      "powerIntro": "İki bağımsız pilin tahmini çalışma süresi. Ortalama yükü seçtiğin iletişim türüne göre değiştir; video işlemenin gerçek enerji maliyeti ölçülmelidir.",
+      "redWh": "RED pil enerjisi (Wh)",
+      "blackWh": "BLACK pil enerjisi (Wh)",
+      "redW": "RED ortalama yük (W)",
+      "blackW": "BLACK ortalama yük (W)",
+      "eff": "Dönüşüm verimi (%)",
+      "powerReserve": "Pil enerji rezervi (%)",
+      "powerResult": "Bir şarjla tahmini süre",
+      "powerNote": "Yalnızca ortalama yük modeli; şarj süresi veya pil tavsiyesi değildir. Anahtar yenileme ve pil şarjı birbirinden bağımsızdır.",
+      "mixedTitle": "Bir kişiyle karma kullanım",
+      "mixedIntro": "Bir eşleşme seçtiğini düşün: aramalar, gönderilen ve alınan mesajlar ve dosyalar aynı iki bağımsız yön rezervinden düşer. Aşağıdaki örnek boyut ve süreleri değiştirebilirsin.",
+      "item": "İletişim türü",
+      "amount": "Süre (dk) / boyut (MB veya bayt)",
+      "quantity": "Adet",
+      "direction": "Yön",
+      "directions": [
+        "Gönderilen",
+        "Alınan",
+        "Her iki yön"
+      ],
+      "outgoing": "A → B tüketimi",
+      "incoming": "B → A tüketimi",
+      "outRemaining": "A → B kalan",
+      "inRemaining": "B → A kalan",
+      "mixedNote": "Canlı aramalar her iki yönde aynı süre ve bit hızıyla hesaplanır. Diğer türlerde adet her seçili yön için ayrı ayrı uygulanır. Her satırdaki boyut bir işlem içindir. Aynı bit hızı, çerçeve ve maske varsayımları geçerlidir. Bu plan bir kişinin rezervini hesaplar; diğer kişilerin anahtarları kullanılmaz.",
+      "redCharge": "RED giriş şarj gücü (W)",
+      "blackCharge": "BLACK giriş şarj gücü (W)",
+      "chargeEff": "Örnek şarj verimi (%)",
+      "chargeResult": "İki pil paralel şarj edilirse ideal süre",
+      "chargeNote": "Sabit ortalama giriş gücü, ayrı şarj kaynakları, boş pilden tam doluma ideal hesap; şarj eğrisi, ısı, cihaz çalışırken tüketim ve batarya güvenliği hariç. Ortak güç bağlantısı varsayılmaz."
+    },
+    "pairing": {
+      "title": "Bir telefon, birden fazla güvenilir kişi",
+      "intro": "On beş arkadaşın varsa her biriyle ayrı ayrı buluşup eşleşebilirsin. Bir arkadaşına ayrılan anahtar başka bir arkadaşla konuşmak için kullanılmaz. Her eşleşme kendi iki yönlü gizli rezervine ve ayrı doğrulama malzemesine sahiptir.",
+      "you": "Sen",
+      "contact": "Kişi",
+      "local": "Yerel eşleşmeler",
+      "independent": "Her çizgi bağımsız bir anahtar ilişkisi. Arkadaşlarının kendi aralarında konuşması için de kendi eşleşmeleri gerekir.",
+      "cableTitle": "Fiziksel buluşmada RED → RED",
+      "cableIntro": "Bir seçenek, anahtar aktarımı için iki cihazın yalnızca RED alanına bağlanan özel bir fiziksel bağlantı tasarlamaktır. Ağ bilgisayarlarının bu bağlantıya erişimi olmaz. Diğer seçenek, önceden hazırlanmış eşleşen çıkarılabilir ortamların fiziksel teslimidir.",
+      "steps": [
+        [
+          "Yüz yüze doğrula",
+          "İki kişi birbirinin kimliğini ve cihazını doğrular. RED üzerinde ayrı, kullanıcı tarafından başlatılan bir eşleştirme modu açılır."
+        ],
+        [
+          "Gizli malzemeyi hazırla",
+          "Güvenilen çevrimdışı istasyonda önceden yeterli entropiyle üretilmiş, o eşleşmeye özel iki yönlü rezerv ve doğrulama malzemesi hazırlanır."
+        ],
+        [
+          "RED'den RED'e aktar",
+          "Aday özel konektör yalnızca RED'e bağlıdır. BLACK bağlantısı yoktur; tercih edilen tasarım elektriksel yalıtımı koruyan özel optik bağlantıdır. Bakır kablo alternatifi ancak izolasyon, güç ve hata koşulları incelenerek değerlendirilebilir."
+        ],
+        [
+          "Eşleşmeyi tamamla",
+          "Her iki uç aktarımın tamamlandığını ve doğru ilişkiye bağlandığını yerel olarak doğrular; kesintili veya belirsiz aktarım etkinleştirilmez. Bağlantı sökülür ve eşleştirme portu normal kullanımda kapalı kalır."
+        ]
+      ],
+      "note": "Bu bir aday eşleştirme mimarisi, tamamlanmış bir donanım veya protokol değildir. Özel konektör tek başına güvenlik sağlamaz: sınırlandırılmış veri işleme, güvenilir kaynak, fiziksel erişim, aktarım bütünlüğü, iki uçta tutarlı durum ve kalıntı kopyaların yönetimi doğrulanmalıdır."
+    }
+  },
+  "en": {
+    "title": "otpphone | The future of private communication",
+    "nav": [
+      "Why?",
+      "Mathematics",
+      "Hardware",
+      "Keys",
+      "Research"
+    ],
+    "language": "Site language",
+    "theme": "Change theme",
+    "skip": "Skip to content",
+    "fallback": "This language is not ready yet. You are reading the English edition; the experiment's alphabet can be changed separately.",
+    "eyebrow": "INDEPENDENT CRYPTOGRAPHY AND HARDWARE RESEARCH",
+    "hero": "Private conversation should not depend on anyone's computing power.",
+    "lead": "How can two people speak privately in a world where connected computers cannot be trusted? otpphone is a research project combining mathematically perfect secrecy with physically separated hardware.",
+    "start": "Learn how it works",
+    "expert": "Explore the technical research",
+    "concept": "Concept illustration of the proposed device",
+    "chapters": [
+      {
+        "n": "01",
+        "id": "why",
+        "label": "WHY",
+        "title": "What if one day we cannot trust any smart device?",
+        "paragraphs": [
+          "In George Orwell's Nineteen Eighty-Four, Big Brother's power came not just from watching people, but from making them aware that they might always be watched. When private conversation disappears, freedom of thought comes under pressure.",
+          "Our phones, computers and networks are connected. Imagine a scenario in which an AI with superhuman cyber capabilities can compromise these systems on a wide scale. We need not predict that future; our research asks what security model would still make sense if it arrived.",
+          "There are two distinct problems: protecting the encrypted data that carries a conversation, and protecting the device where the conversation takes place. We need to address both."
+        ]
+      },
+      {
+        "n": "02",
+        "id": "endpoint",
+        "label": "ENDPOINT SECURITY",
+        "title": "An attacker may not need to break the encryption.",
+        "paragraphs": [
+          "Imagine sending an encrypted message to a friend. Your phone reads the message before encrypting it. Your friend's phone decrypts it before displaying it. Encryption protects the data travelling over the network, not the plaintext inside the phone in the same way.",
+          "An attacker with complete control of the operating system and the environment that handles plaintext can read the message before encryption or after decryption. Installing another app cannot, by itself, take control of that environment back from the attacker.",
+          "Our solution therefore separates two questions: how do we protect ciphertext against unlimited computation, and how do we keep plaintext and keys away from the network computer?"
+        ]
+      },
+      {
+        "n": "03",
+        "id": "math",
+        "label": "ONE-TIME PAD",
+        "title": "Computation cannot recover information that ciphertext does not contain.",
+        "paragraphs": [
+          "We do not even need a computer to begin. Choose an alphabet and assign a number to each symbol, starting at zero. Take a secret key of the same length as the message. Add each message number to its key number, wrapping around at the end of the alphabet. The receiver subtracts those same key numbers.",
+          "Now imagine an attacker who intercepts the ciphertext. For every possible message of equal length, exactly one key produces that ciphertext. If the key is truly uniform, independent, secret and used only once, the ciphertext gives the attacker no additional information about which message was sent.",
+          "This is the perfect secrecy Claude Shannon formalized in 1949. It is not about how long decryption takes. Even unlimited computation cannot extract missing information from ciphertext."
+        ]
+      },
+      {
+        "n": "04",
+        "id": "authentication",
+        "label": "MESSAGE AUTHENTICATION",
+        "title": "You can change a message without being able to read it.",
+        "paragraphs": [
+          "OTP provides confidentiality, but changing part of the ciphertext can change the message the receiver decrypts. The receiver must be able to check whether the data came from the sender and whether it has been altered.",
+          "The Wegman–Carter approach uses separate secret authentication material. The sender generates a tag from the message and secret material. The receiver performs the corresponding check and rejects data that fails it.",
+          "In an appropriate information-theoretic authentication construction, the forgery probability can be bounded independently of the attacker's computing power. We will connect a small one-use mathematical example to the real authentication design."
+        ]
+      },
+      {
+        "n": "05",
+        "id": "device",
+        "label": "HARDWARE ARCHITECTURE",
+        "title": "One computer that cannot connect to the internet. One that can.",
+        "paragraphs": [
+          "Installing internet software on a glass cannot give it a network connection; the hardware is missing. We approach RED's direct network access in the same way: remove the radio, antenna and network interface needed to connect directly to a network.",
+          "BLACK's role is to transport data. The microphone that records the conversation, the camera, audio output and secret key storage are not connected to BLACK. RED and BLACK have their own processors, memory and power systems.",
+          "We do not join the computers with a copper data cable. Instead, each direction has its own light transmitter and receiver. RED encrypts and adds an authentication tag; BLACK transports opaque frames. The receiving RED bounds the incoming frame's format and size, verifies it and only then decodes audio. Light preserves electrical separation; the controlled data path means RED is not a completely disconnected air-gapped device."
+        ]
+      },
+      {
+        "n": "06",
+        "id": "keys",
+        "label": "THE KEY LIFECYCLE",
+        "title": "Secret keys should never travel over the internet.",
+        "paragraphs": [
+          "A key that never crosses the internet cannot be intercepted directly in network transit. We therefore design key generation around a trusted station physically disconnected from network hardware, rather than an everyday phone or computer. This is an air gap.",
+          "Being offline helps keep a key secret; randomness is a separate question. Generating a key requires information from the physical world that the adversary cannot predict. The dice example below explains the idea without relying on a computer library.",
+          "Two people then meet in person and obtain matching secret reserves. A→B and B→A use separate pads, and message authentication has its own secret material. No reserved bit is used again; when the reserve runs out, it is securely replenished."
+        ]
+      },
+      {
+        "n": "07",
+        "id": "call",
+        "label": "THE JOURNEY OF A CALL",
+        "title": "Two people, two devices, one private conversation.",
+        "paragraphs": [
+          "A and B meet in person, receive matching secret reserves and part ways. When A speaks, RED encodes the audio, encrypts it with fresh key bits and adds an authentication tag.",
+          "BLACK carries the frame over the network to B's BLACK computer. B's RED checks the frame, decrypts it with the matching key and plays audio through its own headphones. The reverse direction uses a separate reserve.",
+          "The aim is a communication architecture that does not require a trusted network carrier. In practice, that means carefully managing finite secret reserves and protecting the trusted hardware.",
+          "Voice is the first hardware target. Video calls, text messages, voice recordings, photos, videos and file transfers can use the same OTP principle; they are subsequent interface, storage and performance targets."
+        ]
+      },
+      {
+        "n": "08",
+        "id": "research",
+        "label": "RESEARCH",
+        "title": "From mathematics to a verifiable device.",
+        "paragraphs": [
+          "Perfect message secrecy is a mathematical result. The purpose of otpphone is to bring that result into a communication device through correct key generation, physical separation and authentication. The project is currently at the research and design stage.",
+          "We have not established whole-device security. Compromise of trusted hardware or keys, physical and electromagnetic leakage, malicious components and faulty implementations require distinct verification. OTP also does not conceal the timing or size of network traffic.",
+          "The research library brings together mathematical proofs, candidate components, protocol design, engineering countermeasures and the experiments needed to evaluate them."
+        ]
+      }
+    ],
+    "endpointLabels": [
+      "Sender's phone",
+      "Network",
+      "Receiver's phone",
+      "Plaintext",
+      "Ciphertext",
+      "Plaintext",
+      "A compromised phone can expose plaintext."
+    ],
+    "otp": {
+      "title": "Try it with pencil and paper",
+      "intro": "The symbol order and alphabet size define the calculation. This is a shared symbol set, not a physical keyboard layout. Use your own keyboard or choose a different set.",
+      "alphabet": "Encryption alphabet",
+      "custom": "My own symbol set",
+      "follow": "Follow site language",
+      "sample": "Illustrative symbol set for this writing system, not a complete script. Add your own symbols if needed.",
+      "customLabel": "Enter symbols in order (space may be included)",
+      "apply": "Apply alphabet",
+      "size": "Number of symbols",
+      "msg": "Message",
+      "key": "Example key",
+      "cipher": "Ciphertext",
+      "decoded": "Recovered message",
+      "example": "Reload example",
+      "mode": "Operation",
+      "encrypt": "Encrypt",
+      "decrypt": "Decrypt",
+      "alternative": "Give the same ciphertext another meaning",
+      "alternativeInput": "Another message of equal length",
+      "alternateKey": "Key that produces this message",
+      "formula": "Add or subtract each column, wrapping around at the alphabet size.",
+      "invalid": "Use symbols in the alphabet; input and key must be equally long (1–64 symbols).",
+      "invalidAlphabet": "Use 2–256 distinct, valid symbols.",
+      "privacy": "Educational example calculated in the browser. Do not enter actual secret messages or keys.",
+      "inputRow": "Input",
+      "keyRow": "Key",
+      "outputRow": "Result",
+      "prior": "See how one ciphertext fits two different messages. Prior knowledge about which message was more likely remains unchanged; the ciphertext adds no new information.",
+      "bitTitle": "The same idea in a computer: XOR",
+      "bitText": "In binary the alphabet contains only 0 and 1. Addition modulo 2 is XOR. Applying the same key with XOR a second time recovers the message. Real communication requires a fresh secret bit for every message bit. This is why the actual device uses digital bits rather than a letter alphabet.",
+      "cipherInput": "Ciphertext"
+    },
+    "archLabels": [
+      "RED",
+      "BLACK",
+      "Microphone, headphones, display",
+      "Secret keys and processor",
+      "Independent battery",
+      "Network processor",
+      "Wi-Fi / cellular",
+      "Independent battery",
+      "Two optical directions",
+      "Internet"
+    ],
+    "links": [
+      [
+        "Mathematics and whitepaper",
+        "whitepaper/"
+      ],
+      [
+        "Technical security model",
+        "research/en/"
+      ],
+      [
+        "Provisioning and future architecture",
+        "provisioning/en/"
+      ],
+      [
+        "Technical research register: 120 records",
+        "technical-register/"
+      ],
+      [
+        "All technical experiments and engineering tools",
+        "?lang=en#topic-guide"
+      ]
+    ],
+    "footer": "Independent, noncommercial research. No tracking. No accounts.",
+    "bits": {
+      "title": "Change a bit and watch the result",
+      "msg": "Message bits",
+      "key": "Key bits",
+      "cipher": "Ciphertext bits",
+      "decoded": "Recovered bits",
+      "click": "Tap the bits in the first two rows. XOR produces 1 for different bits, 0 for identical bits."
+    },
+    "auth": {
+      "title": "Can the attacker guess the correct tag?",
+      "intro": "Build a small teaching model: a number system of 17 elements, secret values a and b, and the tag t = (a × x + b) mod 17. Choose a and b independently and uniformly. The attacker sees one valid message-tag pair: x = 5, t = 8, and wants to change the message to 9.",
+      "guess": "Attacker's guessed tag",
+      "pairs": "Secret key pairs consistent with the observation",
+      "match": "Pairs accepting the guess",
+      "prob": "Success probability for one guess",
+      "explain": "All 17 possible secret pairs are equally likely. Whichever tag is guessed, exactly one pair accepts it. Computing all pairs does not tell the attacker which was used.",
+      "detail": "This one-use universal hash family is a teaching example, not the real Wegman–Carter protocol. Wegman–Carter constructions use an appropriate universal hash and separate secret material such as an independent tag mask; actual parameters and the total number of verification attempts determine the forgery bound.",
+      "table": [
+        "Secret a",
+        "Secret b",
+        "New tag",
+        "Guess"
+      ],
+      "yes": "Accept",
+      "no": "Reject",
+      "tableToggle": "Inspect all 17 possible key pairs"
+    },
+    "method": {
+      "title": "Designing security as a chain",
+      "items": [
+        [
+          "Keys could be stolen over a network",
+          "Offline generation station without network hardware, followed by trusted physical transfer only."
+        ],
+        [
+          "Randomness could be predictable",
+          "Characterize physical sources, establish entropy bounds, examine independence and use suitable conditioning."
+        ],
+        [
+          "A key could be reused",
+          "Separate directional and authentication reserves; persistent reservation before consumption, discard uncertain ranges, and stop on detected rollback."
+        ],
+        [
+          "A packet is modified or replayed",
+          "Separate secret authentication material, authenticated counters and no plaintext release before verification."
+        ],
+        [
+          "A device or key is physically compromised",
+          "Physical custody, trusted storage, retire affected reserves after an incident and provision fresh keys in person. These controls require verification."
+        ]
+      ],
+      "toggle": "Inspect risks and engineering countermeasures"
+    },
+    "entropy": {
+      "title": "Where does randomness come from?",
+      "intro": "Imagine two independent, fair six-sided dice. Together they have 36 equally likely outcomes. Number them from 0 to 35; accept values 0–31 and write them as five bits, discard the remaining four and roll again.",
+      "dice1": "First die",
+      "dice2": "Second die",
+      "value": "Outcome number",
+      "bits": "Five resulting bits",
+      "discard": "Discard this outcome and roll again.",
+      "accept": "Each of the 32 accepted outcomes represents exactly one distinct five-bit string.",
+      "explain": "Fair independent dice, with outcomes kept secret, are an idealized example of how to obtain exactly uniform bit strings. The probability model matters, not merely how random the input looks. Here you select dice; no actual keys are generated.",
+      "tech": "How would a provisioning station use this idea?",
+      "steps": [
+        [
+          "Choose a physical source",
+          "For example electronic noise or independent physical events. Ambient sound may contribute; do not count portions known to or controllable by an adversary as entropy."
+        ],
+        [
+          "Characterize the entropy",
+          "Evaluate raw samples, dependencies and predictability; establish a justified lower bound. A library call or output that looks random is not sufficient evidence."
+        ],
+        [
+          "Condition and monitor",
+          "Use suitable extraction/conditioning with stated assumptions and continuous health tests. Deterministically expanding a short seed does not create new secret entropy."
+        ],
+        [
+          "Prepare secret reserves",
+          "Justify the target distribution using sufficient source entropy; prepare separate directional and authentication reserves, distributing matching copies through trusted physical transfer."
+        ]
+      ],
+      "note": "The fair-dice result is exact; real physical sources require measurements, a source model and security analysis rather than an assumption of uniformity. Statistical tests alone do not prove perfect secrecy.",
+      "source": "NIST SP 800-90B: Entropy sources"
+    },
+    "budget": {
+      "title": "How much key material does a call consume?",
+      "intro": "OTP consumes key material according to the data volume. This example uses the combined reserve for both directions per device and assumes a separate authentication mask per frame.",
+      "capacity": "Total reserve per device",
+      "rate": "Voice bitrate per direction",
+      "frame": "Frame duration",
+      "tag": "Illustrative secret authentication mask per frame",
+      "payload": "Hourly voice consumption",
+      "auth": "Hourly authentication-mask consumption",
+      "hours": "Estimated two-way call duration",
+      "note": "Decimal GB/MB; constant continuous two-way voice, payload rounded up to a byte. Mask length is not a forgery probability claim. Excludes hash-key preparation, padding, discarded reservations and other protocol costs. Not measured device performance."
+    },
+    "journey": {
+      "title": "Follow one frame between the two devices",
+      "intro": "Four bits representing a sound sample are encrypted in the sender's RED domain. Advance step by step, then see what happens if the network modifies or replays the frame.",
+      "modes": [
+        "Normal transport",
+        "Modified frame",
+        "Replayed frame"
+      ],
+      "steps": [
+        "A · RED",
+        "A · BLACK",
+        "Internet",
+        "B · BLACK",
+        "B · RED"
+      ],
+      "details": [
+        "The sound sample and fresh secret bits are only in A's RED domain. Ciphertext and tag are calculated here.",
+        "The optical frame contains neither plaintext audio nor the keys for BLACK to read.",
+        "The network can see and copy the frame, but not the sound sample itself.",
+        "The receiver's BLACK computer forwards the frame to RED. Incoming data is treated as untrusted.",
+        "RED checks the frame's format, tag and replay state; only on success does it recover the audio sample."
+      ],
+      "normal": "The network carries the original frame.",
+      "tamper": "The network flips one ciphertext bit while retaining the original tag.",
+      "replay": "The network sends an already accepted frame again.",
+      "accepted": "Accepted: plaintext audio recovered inside RED.",
+      "rejected": "Tag mismatch: no plaintext audio released.",
+      "duplicate": "Counter already accepted: replay rejected.",
+      "plain": "Plain sample",
+      "key": "Example OTP key",
+      "cipher": "Encrypted sample",
+      "tag": "Tag",
+      "counter": "Counter",
+      "output": "Receiver RED plaintext output",
+      "none": "None",
+      "prev": "Previous step",
+      "next": "Next step",
+      "note": "Teaching model: four-bit XOR, a modulo-257 one-use example tag and a simple counter check. Uses fixed public test keys. Not a real voice protocol, Wegman–Carter implementation or secure transport."
+    },
+    "chapterMenu": "Chapters",
+    "media": {
+      "title": "What can we do with a key reserve?",
+      "intro": "Voice, video, text or files: to OTP, all are bits. Key consumption follows the encrypted data volume. A call uses each direction's reserve; a file transfer uses the sending direction's reserve.",
+      "modes": [
+        "Voice call",
+        "Video call",
+        "Text message",
+        "Voice recording",
+        "Photo",
+        "Video file",
+        "PDF / other file"
+      ],
+      "mode": "Communication type",
+      "gb": "microSD capacity per device (GB)",
+      "peers": "Number of paired contacts",
+      "reserve": "Non-key / spare space (%)",
+      "audio": "Audio bitrate (kbps / direction)",
+      "video": "Additional video bitrate (kbps / direction)",
+      "minutes": "Duration of one call / recording (min)",
+      "mb": "Size of one file (MB)",
+      "textBytes": "UTF-8 size of one message (bytes)",
+      "count": "Number of calls / transfers",
+      "frame": "Illustrative live frame interval (ms)",
+      "tag": "Secret mask per frame / chunk (bits)",
+      "chunk": "File / message chunk (bytes)",
+      "advanced": "Adjust calculation assumptions",
+      "pair": "Two-way reserve allocated to one contact",
+      "dir": "Reserve in each direction",
+      "used": "Total consumption for selected operations",
+      "remaining": "Remaining sending-direction reserve",
+      "limit": "Maximum complete operations per pairing",
+      "hours": "Maximum continuous two-way call",
+      "fit": "The selected operations fit this reserve.",
+      "over": "Selected operations exceed the directional reserve; stop before starting transfer.",
+      "payload": "One-direction payload per operation",
+      "auth": "One-direction authentication mask per operation",
+      "copyRate": "Effective physical transfer rate (Mbps)",
+      "entropyRate": "Qualified secret-bit generation rate (Mbps)",
+      "replenish": "Preparing and replenishing keys",
+      "copyTime": "Time to copy one contact's two-way reserve",
+      "generateTime": "Time to generate that reserve from scratch",
+      "mesh": "Distinct pairs if everyone pairs with everyone",
+      "note": "Illustrative model: equal allocations per contact and direction, decimal GB/MB, byte-rounded fixed live payload; specified byte size and per-chunk mask for messages and files. Both devices hold matching copies of the same pairwise reserve. Reverse acknowledgments for messages/files, hash-key setup, padding, protocol additions and discarded reservations are excluded. Zero-bit masks illustrate OTP payload only, not authenticated communication. Video bitrates are illustrative, not measured.",
+      "invalid": "Enter a number within the valid range.",
+      "powerTitle": "Key capacity and battery life are different",
+      "powerIntro": "Estimated runtime of two independent batteries. Adjust average loads for the selected communication type; real video processing energy must be measured.",
+      "redWh": "RED battery energy (Wh)",
+      "blackWh": "BLACK battery energy (Wh)",
+      "redW": "RED average load (W)",
+      "blackW": "BLACK average load (W)",
+      "eff": "Conversion efficiency (%)",
+      "powerReserve": "Battery energy reserve (%)",
+      "powerResult": "Estimated runtime per charge",
+      "powerNote": "Average-load model only; not a charging-time estimate or battery recommendation. Key replenishment and battery charging are independent.",
+      "mixedTitle": "Mixed usage with one contact",
+      "mixedIntro": "Imagine one pairing: calls, sent and received messages and files all draw from its two independent directional reserves. Adjust the illustrative sizes and durations below.",
+      "item": "Communication type",
+      "amount": "Duration (min) / size (MB or bytes)",
+      "quantity": "Count",
+      "direction": "Direction",
+      "directions": [
+        "Sent",
+        "Received",
+        "Both directions"
+      ],
+      "outgoing": "A → B consumption",
+      "incoming": "B → A consumption",
+      "outRemaining": "A → B remaining",
+      "inRemaining": "B → A remaining",
+      "mixedNote": "Live calls use the same duration and bitrate in both directions. For other types, the count applies separately to each selected direction. Each size is per operation. The same bitrate, frame and mask assumptions apply. This plans one contact's reserve; other contacts' keys are not used.",
+      "redCharge": "RED charging input power (W)",
+      "blackCharge": "BLACK charging input power (W)",
+      "chargeEff": "Illustrative charging efficiency (%)",
+      "chargeResult": "Ideal time if both batteries charge in parallel",
+      "chargeNote": "Constant average input power, separate charging sources, ideal empty-to-full calculation; excludes charging curves, heat, active device consumption and battery safety. No shared power connection assumed."
+    },
+    "pairing": {
+      "title": "One phone, multiple trusted contacts",
+      "intro": "If you have fifteen friends, you can meet and pair with each separately. A reserve assigned to one friend is never used to communicate with another. Each pairing has its own two directional secret reserves and separate authentication material.",
+      "you": "You",
+      "contact": "Contact",
+      "local": "Local pairings",
+      "independent": "Each line is an independent key relationship. Friends who want to communicate with each other need their own pairing.",
+      "cableTitle": "RED → RED at the physical meeting",
+      "cableIntro": "One option is a dedicated physical connection attached only to the RED domains of both devices for key transfer. Network computers have no access to that connection. Another option is physical delivery of matching, prepared removable media.",
+      "steps": [
+        [
+          "Verify in person",
+          "Both people verify the other's identity and device. A distinct user-initiated pairing mode opens on RED."
+        ],
+        [
+          "Prepare secret material",
+          "A trusted offline station prepares pair-specific directional reserves and authentication material generated in advance with sufficient entropy."
+        ],
+        [
+          "Transfer RED to RED",
+          "A candidate dedicated connector is attached only to RED. No BLACK connection; a dedicated optical link preserving electrical isolation is preferred. A copper cable alternative needs review of isolation, power and fault conditions."
+        ],
+        [
+          "Complete pairing",
+          "Both endpoints locally confirm the completed transfer is bound to the intended association; interrupted or uncertain transfers are not activated. Disconnect the link and disable the pairing port during normal operation."
+        ]
+      ],
+      "note": "This is a candidate pairing architecture, not completed hardware or a protocol. A special connector alone does not provide security: bounded data handling, trusted origin, physical access, transfer integrity, consistent state and residual copy management require verification."
+    }
+  }
+};

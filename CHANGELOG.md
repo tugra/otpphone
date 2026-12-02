@@ -3,7 +3,6 @@
 ## R2.2 — 2026-12-02
 - Canonical public repository: static website source, assets, test tools, localization drafts and technical reference.
 - English research whitepaper, no-JavaScript technical text and prominent GitHub links.
-- Private deployment and historical notes are not published.
 
 - Publish plain HTML and Markdown copies of all technical records from the public website data.
 
@@ -38,3 +37,8 @@
 ## R2.7.2
 - Translate the 64 source descriptions and 19 evidence cases into the inactive Spanish pack, preserving distinctions between targeting and confirmed infection.
 - Spanish draft: 855/1104, 22/24 groups; no runtime activation.
+
+## R3.2
+- Introduce a sequential English/Turkish research narrative with multilingual alphabet selection, interactive OTP and authentication, entropy and call models.
+- Add seven media types, pairwise and mixed directional key budgets, candidate physical provisioning and independent power estimates.
+- Preserve the previous research explorer and technical references. All 41 language choices are available; unfinished narrative languages explicitly fall back to English.

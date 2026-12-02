@@ -13,7 +13,7 @@ def story_regression(browser):
     for width,height in [(390,844),(1280,650),(1440,900)]:
         for scheme in ("light","dark"):
             page=browser.new_page(viewport={"width":width,"height":height},color_scheme=scheme,reduced_motion="no-preference")
-            page.goto((ROOT/"index.html").as_uri(),wait_until="load")
+            page.goto((ROOT/"research-explorer.html").as_uri(),wait_until="load")
             expected=64 if width<=1180 else 68
             for lang in ("en","tr"):
                 assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")==scheme
@@ -33,7 +33,7 @@ def story_regression(browser):
 def polish_regression(browser):
     for width,height in [(320,568),(390,844),(1280,650),(1440,900)]:
         page=browser.new_page(viewport={"width":width,"height":height},color_scheme="dark",reduced_motion="no-preference")
-        page.goto((ROOT/"index.html").as_uri(),wait_until="load")
+        page.goto((ROOT/"research-explorer.html").as_uri(),wait_until="load")
         for lang in ("en","tr"):
             assert page.locator("html").get_attribute("data-theme")=="dark"
             page.locator("#theme-toggle").click()
@@ -71,7 +71,7 @@ def header_regression(browser):
             page=browser.new_page(viewport={"width":width,"height":height},reduced_motion=motion)
             errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
-            page.goto((ROOT/"index.html").as_uri(),wait_until="load")
+            page.goto((ROOT/"research-explorer.html").as_uri(),wait_until="load")
             for lang in ("en","tr"):
                 expected=64 if width<=1180 else 68
                 page.wait_for_timeout(400)
@@ -112,7 +112,7 @@ with sync_playwright() as p:
         errors, external=[],[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:external.append(r.url) if r.url.startswith(("http://","https://")) else None)
-        page.goto((ROOT/"index.html").as_uri(),wait_until="load")
+        page.goto((ROOT/"research-explorer.html").as_uri(),wait_until="load")
         for lang in ("en","tr"):
             assert page.locator("html").get_attribute("lang")==lang
             assert page.locator("#lang").input_value()==lang

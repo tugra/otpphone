@@ -1,0 +1,28 @@
+'use strict';
+(()=> {
+const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+const dice=(a,b)=>{if(!int(a,1,6)||!int(b,1,6))throw Error('dice');const value=6*(a-1)+b-1;return {value,accepted:value<32,bits:value<32?value.toString(2).padStart(5,'0'):null}};
+const budget=(gb,kbps,frameMs,tagBits)=>{
+ if(![32,64,128,256,512].includes(gb)||![8,16,24,32,64].includes(kbps)||![10,20,40].includes(frameMs)||![0,64,128].includes(tagBits))throw Error('budget');
+ const frames=1000/frameMs,payloadBytes=Math.ceil(kbps*frameMs/8),payloadBits=payloadBytes*8;
+ const payloadBps=2*frames*payloadBits,authBps=2*frames*tagBits,secretBps=payloadBps+authBps,bytesHour=secretBps*3600/8;
+ return {frames,payloadBytes,payloadBps,authBps,secretBps,bytesHour,hours:gb*1e9/bytesHour,payloadMB:payloadBps*3600/8e6,authMB:authBps*3600/8e6};
+};
+const mod257=x=>((x%257)+257)%257;
+const tag=(seq,cipher,a,b)=>mod257(a*(seq*16+cipher)+b);
+const verify=(frame,a,b,last)=>{
+ if(!frame||!int(frame.seq,0,15)||!int(frame.cipher,0,15)||!int(frame.tag,0,256)||!int(a,0,256)||!int(b,0,256)||!int(last,-1,15))return 'format';
+ if(tag(frame.seq,frame.cipher,a,b)!==frame.tag)return 'auth';
+ if(frame.seq<=last)return 'replay';
+ return 'accepted';
+};
+const journey=mode=>{
+ if(!['normal','tamper','replay'].includes(mode))throw Error('mode');
+ const msg=10,key=6,a=7,b=11,seq=3,cipher=msg^key;
+ const sent={seq,cipher,tag:tag(seq,cipher,a,b)};
+ const received={...sent,cipher:mode==='tamper'?cipher^1:cipher};
+ const verdict=verify(received,a,b,mode==='replay'?seq:seq-1);
+ return {msg,key,sent,received,verdict,output:verdict==='accepted'?received.cipher^key:null};
+};
+window.OTPLifecycle={dice,budget,tag,verify,journey};
+})();
