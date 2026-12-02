@@ -80,3 +80,9 @@
 - Center key provisioning on autonomous RED-local physical entropy generation, with no deterministic expansion or computational fallback.
 - Add an illustrative generation/failure study and separate generation, writing and physical transfer estimates.
 - Update both primary language research documents and source notes with extraction assumptions and statistical security limits.
+
+## R3.10
+- Present the proposed one-touch generator as a compact touchscreen interface with optional source/storage failure examples.
+- Keep illustrative failures latched until the simulation is reset; separate generation, local writing and physical copy estimates.
+- Align the CR-01 verification requirement and both language registers with the RED-local entropy design; clarify external stations are an alternative research setup.
+- Extend real-browser regression checks for the new controls.

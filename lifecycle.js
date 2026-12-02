@@ -33,5 +33,16 @@ const reserveLesson=(mode,step,direction)=>{
  return {pools:direction===0?[selected,other]:[other,selected],marker,anchor,remaining:stopped?0:12-anchor,stopped,status};
 };
 const generationPlan=(gb,rate,write,link)=>{if(![gb,rate,write,link].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>0)||gb>2048||rate>100000||write>100000||link>100000)throw Error('generation');const generationSeconds=gb*8000/rate,writeSeconds=gb*1000/write,copySeconds=gb*8000/link;return {generationSeconds,writeSeconds,copySeconds,prepareSeconds:generationSeconds+writeSeconds,totalSeconds:generationSeconds+writeSeconds+copySeconds}};
-window.OTPLifecycle={generationPlan,reserveLesson,dice,budget,tag,verify,journey};
+// Pure educational state machine; no actual key material or persistent state.
+const generationTransition=(state,event)=>{
+ if(!int(state,0,3)||!['start','source-fault','storage-fault','reset'].includes(event))throw Error('generation transition');
+ if(event==='reset')return 0;
+ if(state!==0)return state;
+ return {'start':1,'source-fault':2,'storage-fault':3}[event];
+};
+const generationStages=state=>{
+ if(!int(state,0,3))throw Error('generation state');
+ return state===0?['idle','idle','idle','idle']:state===1?['done','done','done','done']:state===2?['done','blocked','idle','idle']:['done','done','done','blocked'];
+};
+window.OTPLifecycle={generationTransition,generationStages,generationPlan,reserveLesson,dice,budget,tag,verify,journey};
 })();

@@ -36,7 +36,7 @@ Matching, independent directional secret pools must be provisioned securely offl
 
 ### Physical provisioning and future architecture
 
-The research proposes a disconnected entropy-generation station and in-person key provisioning between two compatible devices. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. A sound recording is not by itself a validated source of uniform entropy. A separate station must characterize physical entropy, conditioning, health tests and residual copies. See [the provisioning research note](PROVISIONING.md) for the full concept and constraints.
+The primary research design proposes one-touch physical entropy generation within RED and in-person provisioning between two compatible devices; a separate offline station remains an alternative research setup. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. A sound recording is not by itself a validated source of uniform entropy. The RED-local generator must characterize physical entropy, extraction, health tests and residual copies. See [the provisioning research note](PROVISIONING.md) for the full concept and constraints.
 
 ## 6. Illustrative engineering budget
 

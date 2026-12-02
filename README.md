@@ -24,7 +24,7 @@ The whitepaper specifies the mathematical assumptions, trust model, candidate ar
 
 [Provisioning and smartphone architecture](PROVISIONING.md) · [Web reference](https://tugrateng.com/otpphone/provisioning/en/)
 
-The research proposes a disconnected entropy-generation station and in-person key provisioning between two compatible devices. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. This is a proposed extension, not current device functionality.
+The primary research design proposes one-touch physical entropy generation within RED and in-person provisioning between two compatible devices; a separate offline station remains an alternative research setup. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. This is a proposed extension, not current device functionality.
 
 ## Research direction
 

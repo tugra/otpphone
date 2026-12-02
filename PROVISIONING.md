@@ -8,11 +8,11 @@ Two compatible devices and a finite shared secret reserve. The initial design de
 
 ### Offline generation
 
-A dedicated, disconnected station collects physical entropy, characterizes the source, conditions samples and performs health checks. An ordinary sound recording or a pseudorandom expansion is not sufficient evidence of uniform independent pad bits.
+The proposed RED-integrated physical entropy module automatically collects raw samples, applies health checks and suitable extraction, and writes bounded output to local microSD. A dedicated disconnected station remains an alternative for research. An ordinary sound recording or a pseudorandom expansion is not sufficient evidence of uniform independent pad bits.
 
 ### Prepare matching media
 
-Prepare matching copies of the two independent directional pads and separate authentication material on removable media. The provisioning station itself is trusted and must not retain unintended copies.
+Allocate pair-specific independent directional pads and separate authentication material from the local generated reserve. Matching copies are transferred through the dedicated RED-only physical interface; avoid unintended copies.
 
 ### Meet and provision
 
@@ -40,7 +40,7 @@ The design cannot create unlimited secret capacity, guarantee anonymity, or prot
 
 ## Additional research constraints
 
-- An isolated Raspberry Pi-class station is a candidate platform, not an entropy source by itself. Remove or physically exclude network interfaces and verify the configuration. Physical noise sources require a justified min-entropy model, conditioning and continuous health tests. Sound can be correlated, externally influenced or predictable; never assume recorded bytes are uniform random bits. See [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final).
+- An isolated Raspberry Pi-class station is an alternative research platform, not an entropy source by itself. Remove or physically exclude network interfaces and verify the configuration. Physical noise sources require a justified min-entropy model, conditioning and continuous health tests. Sound can be correlated, externally influenced or predictable; never assume recorded bytes are uniform random bits. See [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final).
 - Pairwise matching keys are finite. Adding peers increases provisioning/storage demand. A future contact list identifies locally provisioned peer associations, not everyone on the internet with compatible hardware.
 - A full smartphone must preserve separate trusted I/O even if its ordinary OS is completely compromised. A secure-mode indicator must not be spoofable by BLACK. A shared screen, touch controller, microphone, camera, charger or debug path is an unresolved boundary design question.
 - Voice and media bitrate determine pad consumption. Higher-rate video and file transfer consume more secret material; there is no computational expansion shortcut that preserves perfect secrecy.

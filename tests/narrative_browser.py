@@ -56,6 +56,25 @@ with sync_playwright() as p:
                             screenshot(page,name+'-hero-'+str(w))
                         checks+=1
                     page.set_viewport_size({'width':390,'height':844})
+                    page.locator('#generate-start').click()
+                    assert page.locator('#generation-phone').get_attribute('data-state')=='1'
+                    assert page.locator('#generate-start').is_disabled()
+                    page.locator('#generate-reset').click()
+                    page.locator('.generation-faults summary').click()
+                    page.locator('#generate-fault').click()
+                    assert page.locator('#generation-phone').get_attribute('data-state')=='2'
+                    assert page.locator('#generation-chain [data-status="blocked"]').count()==1
+                    assert page.locator('#generate-start').is_disabled()
+                    page.locator('#generate-reset').click()
+                    page.locator('#generate-storage-fault').click()
+                    assert page.locator('#generation-phone').get_attribute('data-state')=='3'
+                    page.locator('#generate-reset').click()
+                    assert page.locator('#generation-phone').get_attribute('data-state')=='0'
+                    page.locator('#gen-rate').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
+                    page.locator('#gen-rate').select_option('10')
+                    assert page.locator('#generation-budget .budget-metrics > div').count()==4
+                    check_geometry(page,(name,'generation'))
+                    screenshot(page,name+'-generation')
                     page.locator('#story-stages button').nth(2).click()
                     assert page.locator('.story-graphic').get_attribute('data-stage')=='2'
                     page.locator('#reserve-scenario').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')

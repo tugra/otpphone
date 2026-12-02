@@ -36,9 +36,9 @@ All requirements are awaiting verification on a physical prototype. This is a pl
 
 ### CR-01 · Independent secret key material
 
-- **Requirement:** Each direction and authentication purpose has disjoint secret material. No short seeded PRNG is presented as OTP.
-- **Verification method:** Review the entropy source, conditioning assumptions, provisioning and key separation; quantify deviations and trust assumptions rather than assert exact uniformity from statistical tests.
-- **Required evidence:** Entropy assessment, provisioning threat model and reviewed key inventory design.
+- **Requirement:** Each direction and authentication purpose has disjoint secret material. RED generates local material from a characterized physical source; no deterministic expansion or computational fallback. Source or storage failure blocks approval of new material.
+- **Verification method:** Review raw-source characterization, adversarial side information, entropy bounds, extractor and independent seed supply, cumulative statistical error, and key separation. Test startup and continuous health checks, storage failures and interrupted writes; verify no unapproved material becomes usable.
+- **Required evidence:** Raw-source assessment and reproducible measurements; extractor/seed review and statistical-security budget; source and storage fault logs; provisioning threat model and reviewed key inventory.
 - **Related design section:** math
 
 ### CR-02 · No reuse after interruption

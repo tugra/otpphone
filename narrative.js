@@ -707,20 +707,22 @@ window.OTPNarrative={
       ],
       "button": "Üretimi canlandır",
       "fault": "Kaynak arızasını göster",
-      "reset": "Başa dön",
+      "reset": "Simülasyonu sıfırla",
       "states": [
         "Başlatmaya hazır",
         "Örnek üretim tamamlandı; henüz eşleşme yok.",
-        "Kaynak hatası: üretim durdu. Yeni materyal onaylanmadı."
+        "Kaynak hatası: üretim durdu. Yeni materyal onaylanmadı.",
+        "Depolama hatası: yeni rezerv onaylanmadı. Belirsiz materyal yeniden tahsis edilmez."
       ],
-      "note": "Arayüz simülasyonu; gerçek entropi toplamaz, anahtar üretmez ve hiçbir veri yazmaz. Fiziksel kaynak ve güvenlik garantileri henüz doğrulanmadı.",
+      "note": "Bu bir arayüz simülasyonu. Gerçek anahtar üretmez. Sıfırlama yalnızca gösterimi başa alır; gerçek cihazda arıza sonrası kaynak ve rezerv yeniden doğrulanmalıdır.",
       "calc": "Anahtar üretim süresini hesapla",
       "capacity": "Üretilecek materyal (GB)",
-      "rate": "Net doğrulanmış çıktı hızı (Mbit/s, varsayım)",
+      "rate": "Net çıkarım sonrası hız (Mbit/s, varsayım)",
       "write": "microSD yazma hızı (MB/s, varsayım)",
       "link": "Fiziksel aktarım hızı (Mbit/s, varsayım)",
       "results": [
-        "Üretim ve yazma (ardışık)",
+        "Fiziksel üretim",
+        "Yerel microSD yazma",
         "Fiziksel kopyalama (ideal bağlantı)",
         "Toplam ardışık süre"
       ],
@@ -734,7 +736,26 @@ window.OTPNarrative={
         "Deterministik anahtar genişletme yok",
         "Ağ bağımlılığı yok",
         "Hata durumunda dur"
-      ]
+      ],
+      "screenTitle": "Anahtar rezervi",
+      "screenSub": "Cihaz içi üretim",
+      "screenStates": [
+        "Hazır",
+        "Yerel rezerv hazır",
+        "Kaynak hatası",
+        "Depolama hatası"
+      ],
+      "screenNotes": [
+        "Tek dokunuşla başlat.",
+        "Paylaşmak için fiziksel eşleşme gerekir.",
+        "Yeni anahtar üretimi durduruldu.",
+        "Yazılan materyal etkinleştirilmedi."
+      ],
+      "faultDetail": "Arıza senaryolarını incele",
+      "storageFault": "Depolama arızasını göster",
+      "idle": "Bekliyor",
+      "done": "Örnek adım tamam",
+      "blocked": "Durduruldu"
     }
   },
   "en": {
@@ -1444,20 +1465,22 @@ window.OTPNarrative={
       ],
       "button": "Simulate generation",
       "fault": "Show source failure",
-      "reset": "Reset",
+      "reset": "Reset simulation",
       "states": [
         "Ready to start",
         "Illustrative generation complete; not paired yet.",
-        "Source error: generation stopped. No new material approved."
+        "Source error: generation stopped. No new material approved.",
+        "Storage error: no new reserve approved. Uncertain material is not reallocated."
       ],
-      "note": "Interface simulation; it collects no real entropy, generates no keys and writes no data. The physical source and security guarantees are not yet validated.",
+      "note": "This is an interface simulation. It generates no real keys. Reset only restarts the illustration; a real device must revalidate the source and reserve after a fault.",
       "calc": "Calculate key generation time",
       "capacity": "Material to generate (GB)",
-      "rate": "Net validated output rate (Mbit/s, assumed)",
+      "rate": "Net post-extraction rate (Mbit/s, assumed)",
       "write": "microSD write rate (MB/s, assumed)",
       "link": "Physical transfer rate (Mbit/s, assumed)",
       "results": [
-        "Generation and writing (sequential)",
+        "Physical generation",
+        "Local microSD write",
         "Physical copy (ideal link)",
         "Total sequential time"
       ],
@@ -1471,7 +1494,26 @@ window.OTPNarrative={
         "No deterministic key expansion",
         "No network dependency",
         "Stop on failure"
-      ]
+      ],
+      "screenTitle": "Key reserve",
+      "screenSub": "On-device generation",
+      "screenStates": [
+        "Ready",
+        "Local reserve ready",
+        "Source error",
+        "Storage error"
+      ],
+      "screenNotes": [
+        "Start with one touch.",
+        "Physical pairing is required to share.",
+        "New key generation suspended.",
+        "Written material was not activated."
+      ],
+      "faultDetail": "Explore failure scenarios",
+      "storageFault": "Show storage failure",
+      "idle": "Waiting",
+      "done": "Illustrative step complete",
+      "blocked": "Stopped"
     }
   }
 };
