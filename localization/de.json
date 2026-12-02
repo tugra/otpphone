@@ -1232,5 +1232,65 @@
       "Prüfungen von Hardware, Firmware, Entropie, Authentifizierung und Betrieb zusammentragen; offene Befunde verfolgen und Freigabekriterien ausdrücklich definieren.",
       "Unabhängige Prüfberichte, reproduzierbare Testartefakte, Risikoregister und ausdrückliche Freigabeentscheidung."
     ]
-  ]
+  ],
+  "OTPVision": {
+    "kicker": "PERSÖNLICHE VERTRAUENSBILDUNG / 01",
+    "title": "Persönlich treffen. Vertrauen offline aufbauen.",
+    "intro": "Zwei kompatible Geräte und ein endlicher gemeinsamer Geheimnisvorrat. Der erste Entwurf tauscht bewusst den Komfort des Online-Schlüsselaustauschs gegen eine physisch kontrollierte Schlüsselbereitstellung.",
+    "steps": [
+      [
+        "Offline-Erzeugung",
+        "Eine dedizierte, vom Netz getrennte Station sammelt physikalische Entropie, charakterisiert die Quelle, konditioniert Stichproben und führt Zustandstests durch. Eine gewöhnliche Tonaufnahme oder pseudorandomisierte Expansion ist kein hinreichender Nachweis gleichverteilter unabhängiger Pad-Bits."
+      ],
+      [
+        "Passende Speichermedien vorbereiten",
+        "Übereinstimmende Kopien zweier unabhängiger richtungsbezogener Pads und separates Authentifizierungsmaterial werden auf Wechselmedien vorbereitet. Die Bereitstellungsstation selbst muss vertrauenswürdig sein und darf keine unbeabsichtigten Kopien behalten."
+      ],
+      [
+        "Treffen und Schlüssel bereitstellen",
+        "Die beiden Personen treffen sich, stellen die gegenseitige Identität fest und installieren ihr passendes Material direkt in ihren RED-Bereichen. Kein Online-Austausch der geheimen Pads. Jedes Paar benötigt einen eigenen Vorrat."
+      ],
+      [
+        "Kommunizieren und Vorrat erneuern",
+        "Die Geräte verwenden jedes reservierte geheime Bit genau einmal. Ist der Vorrat erschöpft, endet die Kommunikation bis zur sicheren Bereitstellung neuen Materials. Ein Treffen genügt nur für die Lebensdauer seines endlichen Vorrats."
+      ]
+    ],
+    "diagram": [
+      "Offline-Station",
+      "Physikalische Entropie",
+      "Passende microSD-Medien",
+      "Person A",
+      "Person B",
+      "RED",
+      "BLACK",
+      "Nur verschlüsselte Datenrahmen"
+    ],
+    "futureKicker": "ZUKÜNFTIGES PRODUKTKONZEPT / 02",
+    "futureTitle": "Ein Smartphone für den Alltag. Darin ein separates privates Telefon.",
+    "futureIntro": "Stellen Sie sich ein künftiges Gerät mit einer gewöhnlichen Android-ähnlichen Umgebung für Browser, Karten und Apps neben einem tatsächlich getrennten privaten Kommunikationssystem vor. Dies erweitert die Forschungsvision; es ist nicht der aktuelle Prototyp.",
+    "modes": [
+      "Alltagsmodus",
+      "Privater Modus"
+    ],
+    "modeText": [
+      "Gewöhnliche Anwendungen nutzen den Netzwerkbereich. Ihre Daten und Gespräche unterliegen den Sicherheitseigenschaften dieser Umgebung, nicht der perfekten OTP-Geheimhaltung.",
+      "Eine vertrauenswürdige RED-Oberfläche würde nur lokal eingerichtete kompatible Gegenstellen anzeigen. Private Sprache, Nachrichten, Bilder, Videos und Dateien würden an beiden Endpunkten unabhängiges einmaliges Geheimnismaterial verbrauchen."
+    ],
+    "apps": [
+      "Web",
+      "Karten",
+      "Apps",
+      "Kamera",
+      "Sprache",
+      "Nachrichten",
+      "Medien",
+      "Dateien"
+    ],
+    "peer": "Eingerichtete Gegenstelle",
+    "peerStatus": "Passendes Material installiert",
+    "phoneLabel": "Oberflächenkonzept, kein funktionsfähiges Gerät",
+    "boundary": "Unabhängige vertrauenswürdige Eingabe, Ausgabe, Audioverarbeitung und Speicherung sind unverzichtbar. Eine normale Android-App kann entschlüsselte private Inhalte nicht sicher über ein kompromittiertes Android-System anzeigen. Der private Modus erfordert RED-eigene oder unabhängig isolierte Schnittstellen; ein gemeinsam genutztes Display oder eine Kamera darf nicht einfach als sicher angenommen werden.",
+    "limits": "Der Entwurf kann keinen unbegrenzten Geheimnisvorrat erzeugen, Anonymität garantieren oder einen kompromittierten RED-Bereich schützen. Physische Schlüsselhandhabung, Entropie, Parsersicherheit, Authentifizierung, elektrische Trennung und Seitenkanäle müssen verifiziert werden. Noch keine Hardware hat diese Prüfungen bestanden.",
+    "ref": "Forschungsnotiz zur Bereitstellung und zukünftigen Architektur lesen"
+  }
 }
