@@ -112,7 +112,7 @@ Perfect secrecy requires strict assumptions. It does not establish authenticity,
 
 - Claude E. Shannon, *Communication Theory of Secrecy Systems* (1949), [DOI](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
 - Mark N. Wegman and J. Lawrence Carter, *New Hash Functions and Their Use in Authentication and Set Equality* (1981), [DOI](https://doi.org/10.1016/0022-0000(81)90033-7).
-- Further literature and documented endpoint-compromise cases are indexed on the [research website](https://tugrateng.com/otpphone/research-explorer.html#source-library).
+- Further literature and documented endpoint-compromise cases are indexed in the [technical register](https://tugrateng.com/otpphone/technical-register/). The [reproducibility plan](REPRODUCIBILITY.md) maps proposed requirements to required physical test evidence.
 
 ## Cite and evaluate
 
@@ -136,6 +136,7 @@ This repository is the canonical public source for the research website, educati
 node tests/verify.mjs
 node tests/verify-narrative.mjs
 node scripts/localization-audit.mjs
+node scripts/generate-register.mjs --check
 python3 -m http.server 8080
 ```
 
