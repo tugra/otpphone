@@ -10,7 +10,8 @@
 - [Research whitepaper v0.1](https://tugrateng.com/otpphone/whitepaper/): detailed threat model, mathematical proof, proposed architecture, engineering estimates and verification plan.
 - [Whitepaper Markdown](https://github.com/tugra/otpphone/blob/main/WHITEPAPER.md)
 
-- [Technical register](https://tugrateng.com/otpphone/technical-register/): 12 proposed requirements, 15 hardware records, 10 interfaces, 19 documented cases and 64 source descriptions.
+- [Technical register](https://tugrateng.com/otpphone/technical-register/): 125 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 66 source descriptions.
+- [Physical verification and reproducibility plan](https://tugrateng.com/otpphone/research/en/#verification-plan): six open gates, evidence and rejection criteria; no completed physical verification.
 - [Technical register Markdown](https://github.com/tugra/otpphone/blob/main/TECHNICAL-REGISTER.md)
 
 - [Offline provisioning and future smartphone architecture](https://tugrateng.com/otpphone/provisioning/en/): physical meeting, finite pairwise secret reserves, entropy qualification and trusted private I/O.

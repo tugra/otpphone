@@ -42,6 +42,8 @@ The primary research design proposes one-touch physical entropy generation withi
 
 At 16 kbit/s encoded voice per direction and 20 ms frames, the payload is 40 bytes per frame. With illustrative 16-byte authentication tag and mask, 16-byte public header, and 8-byte additional overhead, the wire frame is 80 bytes; 56 secret bytes are consumed per direction per frame. At 50 frames/s, combined secret use is 20.16 decimal MB/h. An assumed 115200 bit/s 8N1 line uses 40,000 bit/s per direction (34.72%) and serializes a frame in 6.94 ms. With 128 decimal GB total secret storage and 10% reserve, the ideal balanced call budget is approximately 5,714 h. These calculations omit setup, retries, padding, real codec/transport costs and unusable storage. They are not measurements, latency predictions or a forgery bound.
 
+This example assumes one fresh 16-byte secret authentication mask per frame; the public tag is not itself a secret-storage cost. Other authentication key material, provisioning overhead and any required key refresh are excluded. The 5,714-hour figure is a storage ceiling under these assumptions, not an operational lifetime or authentication guarantee.
+
 ## 7. Laboratory candidates versus final device
 
 STM32 NUCLEO-H743ZI2 and Raspberry Pi Zero 2 W are laboratory candidates only. The NUCLEO board includes Ethernet/debug hardware; Pi Zero 2 W includes Bluetooth and a camera interface; candidate cellular modems may include GNSS. These do not satisfy the final peripheral inventory. A dedicated board requires schematic, pin, isolation, supply, firmware and mechanical qualification. The earlier 185 × 95 × 58 mm enclosure and 450–650 g mass are design targets only. Independent power, RAM-bank/DMA placement and actual codec costs require measurements.
@@ -56,7 +58,7 @@ Signal and SimpleX offer practical end-to-end encryption; Qubes OS provides comp
 
 ## 10. Verification plan
 
-All twelve verification records are proposed, not passed: HW-01–04 (hardware), CR-01–03 (cryptography), SW-01–03 (software) and OP-01–02 (operations). Required evidence includes peripheral and schematic inventory, isolation measurements across power states, entropy characterization, protocol review and test vectors, malformed-input and replay testing, interruption and rollback tests, and measured audio/resource budgets. Preserve raw test data, equipment and firmware revisions, predeclared acceptance criteria, uncertainty and failures. Website arithmetic and simulated DOM checks are not device security tests.
+All 13 verification requirements remain proposed, not passed: HW-01–05 (hardware), CR-01–03 (cryptography), SW-01–03 (software) and OP-01–02 (operations). The six physical verification gates also cover the entropy module (ENT-01) and pairing interface (PAIR-01). Required evidence includes peripheral and schematic inventory, isolation measurements across power states, entropy characterization, protocol review and test vectors, malformed-input and replay testing, interruption and rollback tests, and measured audio/resource budgets. Preserve raw test data, equipment and firmware revisions, predeclared acceptance criteria, uncertainty and failures. Website arithmetic and simulated DOM checks are not device security tests. See the [reproducibility plan](REPRODUCIBILITY.md) for evidence and rejection criteria.
 
 ## 11. Research and publication status
 

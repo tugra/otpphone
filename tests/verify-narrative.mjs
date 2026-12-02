@@ -100,4 +100,22 @@ const readme=read('../README.md'),readmeArt=read('../assets/readme-device.svg');
 check(readme.includes('assets/readme-device.svg')&&readme.includes('assets/wordmark-dark.svg'),'repository illustration');
 check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&&readmeArt.includes('TRNG'),'four exploded layers');
 
+
+const registerDataWindow={};new Function('window',read('../register-data.js'))(registerDataWindow);
+const rr=registerDataWindow.OTPRegisterData,counts=[rr.requirements.length,rr.parts.length,rr.connections.length,rr.cases.length,rr.sources.length];
+for(const x of JSON.parse(read('../register-additions.json')))counts[x.group]++;
+check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,66]),'current technical record counts');
+const totalRecords=counts.reduce((a,b)=>a+b,0);
+check(totalRecords===125,'technical record total');
+for(const l of ['en','tr']){
+ const page=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html'),sec5=page.match(/<section id="section-5">([\s\S]*?)<\/section>/)?.[1]||'',sec6=page.match(/<section id="section-6">([\s\S]*?)<\/section>/)?.[1]||'';
+ check(sec5.includes(l==='en'?'RED-local physical entropy generation':'RED içinde üretilen materyal'),'primary offline generation model '+l);
+ check(/^<h2>6\./.test(sec6),'engineering budget starts with correct heading '+l);
+ check(sec6.includes(l==='en'?'one fresh 16-byte secret authentication mask':'16 baytlık yeni bir gizli doğrulama maskesi'),'budget assumptions '+l);
+ check(page.includes('HW-01–05')&&page.includes('ENT-01')&&page.includes('PAIR-01'),'whitepaper verification scope '+l);
+}
+check(read('../WHITEPAPER.md').includes('All 13 verification requirements')&&read('../WHITEPAPER.md').includes('REPRODUCIBILITY.md'),'Markdown verification scope');
+check(read('../llms.txt').includes('125 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 66 source descriptions.'),'machine-readable record counts');
+check(read('../narrative.js').includes('125 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 125 records'),'narrative record counts');
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');
