@@ -96,6 +96,11 @@ vm.runInContext(read('guide.js'),ctx);
 const guide=ctx.window.OTPGuide;
 assert.equal(JSON.stringify(shape(guide.locales.en)),JSON.stringify(shape(guide.locales.tr)));
 assert.equal(guide.topics.length,23);assert.equal(new Set(guide.topics.map(t=>t[0])).size,23);
+// Search is a pure helper and must work before the optional translation runtime loads.
+assert.equal(ctx.window.OTPTranslations,undefined);
+assert.equal(guide.matching("Raspberry Pi",-1,"en").length,1);
+assert.equal(guide.matching("Raspberry Pi",-1,"tr").length,1);
+assert.equal(guide.matching("Raspberry Pi",-1,"fr").length,1);
 assert.equal(guide.matching("Raspberry Pi").length,1);assert.equal(guide.matching("bagimsiz guc").length,1);
 assert.equal(guide.matching("not-a-real-topic").length,0);
 assert.equal(guide.matching("",2).length,6);

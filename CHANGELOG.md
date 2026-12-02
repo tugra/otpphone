@@ -22,3 +22,6 @@
 
 ## R2.6
 - French interactive beta, 1,104 structured strings, localized search and numbers, static reference pages, shared translation runtime and regression coverage.
+
+## R2.6.1
+- Fix standalone topic search before translation-runtime initialization; retain localized search after initialization and add regression tests.
