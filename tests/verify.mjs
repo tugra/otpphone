@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-const ctx={window:{}};vm.createContext(ctx);vm.runInContext(read('content.js'),ctx);
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(read('register-data.js'),ctx);vm.runInContext(read('content.js'),ctx);
 const {COPY,SOURCES}=ctx.window;
 function shape(x){if(Array.isArray(x))return x.map(shape);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,shape(x[k])]));return typeof x}
 assert.equal(JSON.stringify(shape(COPY.en)),JSON.stringify(shape(COPY.tr)));

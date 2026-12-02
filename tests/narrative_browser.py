@@ -167,7 +167,7 @@ with sync_playwright() as p:
                             destination='../../research/'+lang+'/#verification-plan' if path!='whitepaper/' else '../research/en/#verification-plan'
                             link=page.locator('main a[href="'+destination+'"]')
                             assert link.count()==1,(name,path,'verification link')
-                            assert page.locator('.document-toc a').count()>=(6 if path.startswith('provisioning') else 14)
+                            assert page.locator('.document-toc a').count()==(6 if path.startswith('provisioning') else 15),(name,path,'complete contents')
                             link.locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
                             assert link.is_visible()
                         if path.startswith('whitepaper'):

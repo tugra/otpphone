@@ -10,6 +10,7 @@ const catalog={};
 const w={};
 const ctx=vm.createContext({window:w,document:{documentElement:{setAttribute(){}},getElementById(){return null}}});
 const run=(p,patch=s=>s)=>vm.runInContext(patch(read(p)),ctx,{filename:p});
+run('register-data.js');
 run('content.js');
 catalog.COPY=w.COPY.en;
 for(const [key,p] of Object.entries({OTPStudio:'studio.js',OTPStory:'story.js',OTPExperience:'experience.js',OTPResearch:'research.js',OTPExhibition:'exhibition.js',OTPAtlas:'atlas.js',OTPBuild:'build.js',OTPLink:'link-lab.js',OTPPhysical:'physical.js',OTPVoice:'voice.js',OTPVision:'vision.js',OTPMission:'mission.js',OTPGuide:'guide.js'})){
