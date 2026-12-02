@@ -6,7 +6,7 @@
 
 Independent, noncommercial research into private voice communication.
 
-[Research website](https://tugrateng.com/otpphone/) · [Research status](#research-status) · [Türkçe](#türkçe)
+[Research website](https://tugrateng.com/otpphone/) · [Research status](#research-status)
 
 </div>
 
@@ -85,12 +85,3 @@ Perfect secrecy requires strict assumptions. It does not establish authenticity,
 Critical technical feedback, reproducible evidence and corrections are welcome. Please distinguish mathematical results, design hypotheses and measured results. Do not include secret material, private communications or personal data in public issues.
 
 This repository currently publishes the project overview and research direction, not a working firmware distribution. A software or hardware license has not yet been selected.
-
-## Türkçe
-
-otpphone, mahrem sesli iletişim için tek kullanımlık anahtar (OTP) kriptografisini ve fiziksel olarak ayrılmış donanım mimarisini inceleyen bağımsız, ticari olmayan bir araştırma projesidir.
-
-OTP, anahtarın gerçekten rastgele, mesajdan bağımsız, mesajla aynı uzunlukta, gizli ve yalnızca bir kez kullanılması koşuluyla mükemmel gizlilik sağlar. Bu matematiksel sonuç cihazın tamamının güvenli olduğunu kanıtlamaz. Önerilen RED / BLACK mimarisi açık ses ve gizli anahtarları ağ bağlantısından ayırmayı hedefler; optik sınır, doğrulama, anahtar yönetimi, yan kanallar ve uygulama güvenliği henüz fiziksel prototip üzerinde doğrulanmamıştır.
-
-**[Araştırma sitesini keşfet](https://tugrateng.com/otpphone/)**
-
