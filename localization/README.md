@@ -17,3 +17,6 @@ Translation drafts are public in this repository but deliberately excluded from 
 
 ## R2.2 status
 German has 726 of 1,019 structured string leaves staged across all 16 interface dictionary groups. Six record-description groups, inline text, diagram labels, metadata, static references, runtime integration and browser/language review remain. This does not count as a full language. Public main is now canonical; continue localization here, not in the historical private website snapshot.
+
+## R2.4 — 2026-12-02
+German: all 23 structured groups (1,059 strings) populated and wired into the interactive preview. Explicit beta label, not a completed linguistic/browser review. English and Turkish stay established editions. The generated runtime dictionary is checked against de.json. German static research/provisioning references added. Remaining work: SVG/asset labels, remaining inline copy, linguistic and browser validation; next language French. No claim of perfect translation.

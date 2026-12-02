@@ -59,7 +59,7 @@ const build=ctx.window.OTPBuild;
 assert.equal(JSON.stringify(shape(build.locales.en)),JSON.stringify(shape(build.locales.tr)));
 assert.equal(build.parts.length,15);assert.equal(build.visible(1).length,6);assert.equal(build.visible(2).length,3);assert.equal(build.visible(3).length,4);assert.equal(build.visible(4).length,2);
 assert.equal(build.model(-1).stage,0);assert.equal(build.model(9).stage,4);assert.ok(!build.model(0).red);assert.ok(build.model(2).optical);assert.ok(!build.model(2).black);assert.ok(build.model(4).test);
-assert.match(build.graphic('tr',4),/bench-layer test installed/);assert.equal(build.connections.length,10);assert.match(build.wiring('en'),/RED TX/);assert.match(build.wiring('tr'),/BLACK TX/);
+assert.match(build.graphic('tr',4),/bench-layer test installed/);assert.equal(build.connections.length,10);
 vm.runInContext(read('link-lab.js'),ctx);
 const link=ctx.window.OTPLink;
 assert.equal(JSON.stringify(shape(link.locales.en)),JSON.stringify(shape(link.locales.tr)));
@@ -151,6 +151,7 @@ assert.match(vision.markup('en'),/id="provisioning"/);assert.match(vision.markup
 vm.runInContext(read('translations-de.js'),ctx);
 assert.equal(JSON.stringify(ctx.window.OTPTranslationData),JSON.stringify(JSON.parse(read('localization/de.json'))));
 vm.runInContext(read('translation-runtime.js'),ctx);
+assert.match(build.wiring('en'),/RED TX/);assert.match(build.wiring('tr'),/BLACK TX/);assert.match(build.wiring('de'),/Ausgehender Pfad/);
 vm.runInContext(read('site.js'),ctx);
 assert.match(node('main').innerHTML,/id="provisioning"/);assert.match(node('vision-phone-screen').innerHTML,/BLACK/);node('vision-mode-1').onclick();assert.match(node('vision-phone-screen').innerHTML,/RED/);node('vision-mode-0').onclick();
 assert.match(node('main').innerHTML,/id="voice-validation"/);assert.match(node('voice-output').innerHTML,/25%/);

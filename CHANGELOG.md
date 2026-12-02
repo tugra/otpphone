@@ -9,3 +9,6 @@
 
 ## R2.3 — 2026-12-02
 - EN/TR visual offline provisioning and future dual-domain smartphone concept, interactive mode illustration, static reference and public research note. No device capability claimed.
+
+## R2.4 — 2026-12-02
+- German interactive beta with all 1,059 structured units, localized records and search, German reference pages and language switching checks. Final linguistic and browser validation pending.

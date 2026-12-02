@@ -133,3 +133,6 @@ python3 -m http.server 8080
 ```
 
 Open http://localhost:8080/. The site requires no production credentials, network APIs or actual pad material. Website code is publicly inspectable; a redistribution license has not been selected. Public main is the source of truth. The separate private repository retains deployment orchestration and historical notes, not a second actively maintained website source.
+
+## Localization status (R2.4)
+English and Turkish are the established interactive editions. German is an explicitly labeled interactive beta, with all 1,059 structured translation units populated; remaining inline and diagram copy and browser/linguistic review are pending. Nine other languages currently have translated overviews. The target is 41 full editions, not machine-translated fallback pages.
