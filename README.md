@@ -6,7 +6,7 @@
 
 Independent, noncommercial research into private voice communication.
 
-[Research website](https://tugrateng.com/otpphone/) · [Research status](#research-status)
+[Research website](https://tugrateng.com/otpphone/) · [Technical reference](https://tugrateng.com/otpphone/research/en/) · [Research status](#research-status)
 
 </div>
 
@@ -30,6 +30,20 @@ M = C XOR K
 If the secret key is uniformly random, independent of the message, as long as the message, shared securely and never reused, the ciphertext reveals no additional information about the plaintext under the perfect-secrecy model. This mathematical property does not establish the security of a complete device.
 
 OTP alone does not authenticate messages. The research also considers information-theoretic authentication, including Wegman–Carter constructions, with explicit key separation and a quantified failure bound. The final construction and implementation remain open for review.
+
+## What makes this a distinct security model?
+
+| Property | Conventional network encryption | otpphone research objective |
+| --- | --- | --- |
+| Payload confidentiality | Strong practical security under computational assumptions | Shannon perfect secrecy, conditional on correctly used OTP |
+| Plaintext processing | Depends on the endpoint's trusted execution environment | Separate RED hardware domain, intended to stay outside the network computer |
+| Network compromise | E2EE can protect intercepted traffic; endpoint compromise is a distinct problem | BLACK treated as untrusted; authenticated frames are the intended boundary |
+| Authentication | Established protocol constructions | Information-theoretic authentication research with explicit forgery bounds |
+| Engineering assurance | Varies by implementation and independent audit | Conceptual design, verification pending |
+
+A correctly used OTP reaches the mathematical limit for payload confidentiality: zero additional information about the message under the perfect-secrecy model. No cipher can improve on that precise property. This does **not** establish unconditional security of a real device. Hardware separation introduces a different trust boundary, not immunity to compromised firmware, malformed optical input, side channels or physical access. Signal, SimpleX and Qubes OS are not interchangeable products, and their actual security must be evaluated against their own threat models.
+
+For a detailed, directly readable account, see the [technical reference](https://tugrateng.com/otpphone/research/en/).
 
 ## Proposed architecture
 
@@ -79,6 +93,16 @@ Perfect secrecy requires strict assumptions. It does not establish authenticity,
 - Claude E. Shannon, *Communication Theory of Secrecy Systems* (1949), [DOI](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
 - Mark N. Wegman and J. Lawrence Carter, *New Hash Functions and Their Use in Authentication and Set Equality* (1981), [DOI](https://doi.org/10.1016/0022-0000(81)90033-7).
 - Further literature and documented endpoint-compromise cases are indexed on the [research website](https://tugrateng.com/otpphone/#source-library).
+
+## Cite and evaluate
+
+- [Security model, assumptions and research status](https://tugrateng.com/otpphone/research/en/) (static HTML; no JavaScript required)
+- [Interactive research](https://tugrateng.com/otpphone/)
+- [Plain-text research index](https://tugrateng.com/otpphone/llms.txt)
+
+Suggested citation: Tengilimoğlu, Tuğra. *otpphone: One-time pad voice communication and physically separated endpoints*. Independent research, 2026. https://tugrateng.com/otpphone/research/en/
+
+Please cite the primary scientific literature for mathematical results and this project for its own design proposals. Distinguish intended properties from measured results.
 
 ## Contributions
 
