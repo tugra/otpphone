@@ -35,6 +35,11 @@ with sync_playwright() as p:
                     page.locator('.chapter').first.wait_for()
                     assert page.locator('html').get_attribute('lang')==lang,(name,'browser language')
                     assert page.locator('html').get_attribute('data-theme')==theme,(name,'theme')
+                    assert page.locator('#nav').get_attribute('aria-label')==('Menü' if lang=='tr' else 'Navigation')
+                    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
+                    page.locator('#skip').focus()
+                    page.keyboard.press('Enter')
+                    assert page.locator('#main').evaluate('(e)=>e===document.activeElement')
                     for w,h in sizes:
                         page.set_viewport_size({'width':w,'height':h})
                         page.goto(base+'?lang='+lang,wait_until='domcontentloaded')

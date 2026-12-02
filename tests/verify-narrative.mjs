@@ -101,6 +101,7 @@ check(readme.includes('assets/readme-device.svg')&&readme.includes('assets/wordm
 check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&&readmeArt.includes('TRNG'),'four exploded layers');
 
 
+{
 const registerDataWindow={};new Function('window',read('../register-data.js'))(registerDataWindow);
 const rr=registerDataWindow.OTPRegisterData,counts=[rr.requirements.length,rr.parts.length,rr.connections.length,rr.cases.length,rr.sources.length];
 for(const x of JSON.parse(read('../register-additions.json')))counts[x.group]++;
@@ -117,5 +118,7 @@ for(const l of ['en','tr']){
 check(read('../WHITEPAPER.md').includes('All 13 verification requirements')&&read('../WHITEPAPER.md').includes('REPRODUCIBILITY.md'),'Markdown verification scope');
 check(read('../llms.txt').includes('125 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 66 source descriptions.'),'machine-readable record counts');
 check(read('../narrative.js').includes('125 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 125 records'),'narrative record counts');
+
+}
 
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

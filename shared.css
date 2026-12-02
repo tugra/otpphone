@@ -9,3 +9,6 @@
 @media(max-width:900px){#site-header.site-chrome{grid-template-columns:minmax(100px,1fr) minmax(0,auto);gap:6px}.site-chrome #chapter-menu{display:block}.site-chrome nav{display:none}.site-chrome nav.open{display:flex;position:absolute;top:calc(var(--header-height) - 1px);left:0;right:0;flex-wrap:wrap;padding:16px var(--gutter);background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 16px #0002}.site-chrome .controls{gap:5px}}
 @media(max-width:480px){:root{--header-height:62px;--gutter:16px}.site-chrome .brand-art{width:104px}.site-chrome select{width:92px;padding:5px}.site-chrome #chapter-menu{padding:5px;font-size:12px}.site-chrome #theme{width:34px}.site-footer-grid{grid-template-columns:1fr 1fr}.footer-identity{grid-column:1/-1}.site-footer{padding-top:32px}}
 @media(max-width:350px){:root{--gutter:12px}.site-chrome .brand-art{width:86px}.site-chrome .controls{gap:3px}.site-chrome select{width:79px}.site-chrome #theme{width:30px}}
+
+/* Respect the operating system preference for reduced motion, including anchor navigation. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

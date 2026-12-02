@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: website-verification-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Parse JavaScript and Python checks
+        run: |
+          for file in *.js scripts/*.mjs tests/*.mjs; do node --check "$file"; done
+          python3 -m py_compile tests/narrative_browser.py
       - name: Mathematical and source checks
         run: |
           node tests/verify.mjs
@@ -31,6 +35,8 @@ jobs:
           node scripts/package-preview.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/otp-web/otpphone" "$GITHUB_SHA"
           test ! -e "$RUNNER_TEMP/otp-web/otpphone/.git"
           test ! -e "$RUNNER_TEMP/otp-web/otpphone/tests"
+          test ! -e "$RUNNER_TEMP/otp-web/otpphone/register-data.js"
+          test ! -e "$RUNNER_TEMP/otp-web/otpphone/assets/readme-device.svg"
       - name: Install browser test tools
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-venv"

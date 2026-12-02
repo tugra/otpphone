@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Package only the public runtime from a committed snapshot. Never copy research docs or .git.
-import {readFileSync, readdirSync, statSync, copyFileSync, mkdirSync, existsSync, writeFileSync} from 'node:fs';
-import {resolve,dirname,join,basename} from 'node:path';
+import {readFileSync, statSync, copyFileSync, mkdirSync, existsSync, writeFileSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
 const [source,destination,release='preview']=process.argv.slice(2);
 if(!source||!destination)throw Error('Usage: package-preview.mjs SOURCE DESTINATION [RELEASE]');
 const src=resolve(source),dest=resolve(destination);
@@ -15,10 +15,8 @@ for(const m of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g
  names.add(path);
 }
 if(!['app.js','otp-model.js','lifecycle.js','media-model.js','narrative.js','narrative-motion.js','touch-device.js','shared.css','shared-ui.js'].every(n=>names.has(n)))throw Error('Runtime manifest incomplete');
-for(const entry of readdirSync(join(src,'assets'),{withFileTypes:true})){
- if(!entry.isFile()||!/^[-a-zA-Z0-9_]+\.(svg|png|jpe?g|webp|ico)$/i.test(entry.name))continue;
- names.add('assets/'+entry.name);
-}
+// Only assets actually used by the current narrative and reference shell.
+for(const asset of ['assets/wordmark.svg','assets/wordmark-dark.svg'])names.add(asset);
 for(const name of names){const file=join(src,name);if(!existsSync(file)||!statSync(file).isFile())throw Error('Missing runtime asset: '+name)}
 if(existsSync(dest))throw Error('Refusing to overwrite existing preview destination: '+dest);
 for(const name of names){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});copyFileSync(join(src,name),target)}
