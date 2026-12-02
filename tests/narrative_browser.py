@@ -25,8 +25,13 @@ with sync_playwright() as p:
             assert result,(lang,w,'rail mismatch')
             assert page.locator('#site-header').bounding_box()['width']<=w+1
             assert page.locator('#footer .site-footer-grid').count()==1
+            assert page.locator('.library-card').count()==4
+            assert page.locator('a[href*="research-explorer.html"]').count()==0
+            page.locator('#hero-inside').click()
+            assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
         page.locator('#story-stages button').nth(2).click()
         assert page.locator('.story-graphic').get_attribute('data-stage')=='2'
+        page.locator('#reserve-scenario').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
         page.locator('#reserve-scenario').select_option('rollback')
         page.locator('#reserve-steps button').nth(3).click()
         assert page.locator('#reserve-result .stopped').count()==1
@@ -40,6 +45,9 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(path,'overflow')
             if path.startswith('technical-register'):
                 assert page.locator('section[id^="register-"] article').count()==120
+                assert page.locator('section[id^="register-"] article:visible').count()==8
+                page.locator('#record-next').click()
+                assert page.locator('#record-page').inner_text()=='2 / 15'
                 page.locator('#record-search').fill('FORCEDENTRY')
                 assert page.locator('section[id^="register-"] article:visible').count()>0
                 assert page.locator('section[id^="register-"] article:visible').count()<120

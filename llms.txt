@@ -5,7 +5,6 @@
 - [Security model and research status (English)](https://tugrateng.com/otpphone/research/en/): canonical readable explanation, threat model, mathematical assumptions, limitations and references.
 - [Security model and research status (Turkish)](https://tugrateng.com/otpphone/research/tr/): Turkish translation.
 - [Introductory research narrative](https://tugrateng.com/otpphone/): English and Turkish, educational OTP, authentication, entropy and multimedia capacity models.
-- [Interactive research explorer](https://tugrateng.com/otpphone/research-explorer.html): earlier engineering studies and evidence.
 - [Public GitHub repository](https://github.com/tugra/otpphone): English project overview.
 
 - [Research whitepaper v0.1](https://tugrateng.com/otpphone/whitepaper/): detailed threat model, mathematical proof, proposed architecture, engineering estimates and verification plan.

@@ -149,7 +149,7 @@ French and German are interactive betas with all structured translation groups p
 
 ## R3.2 research edition
 
-The main page presents a sequential English/Turkish introduction with paper-and-pencil OTP, XOR, a one-use authentication example, entropy, pairwise provisioning, multimedia capacity and battery estimates. All 41 language choices are available; unfinished narrative languages explicitly fall back to English. The [research explorer](https://tugrateng.com/otpphone/research-explorer.html) retains the previous interactive engineering studies and language editions. These are educational models, not validated hardware or production communication software.
+The main page presents a sequential English/Turkish introduction with paper-and-pencil OTP, XOR, a one-use authentication example, entropy, pairwise provisioning, multimedia capacity and battery estimates. All 41 language choices are available; unfinished narrative languages explicitly fall back to English. The earlier source edition retains the previous interactive engineering studies and language editions. These are educational models, not validated hardware or production communication software.
 
 ## R3.3 design update
 
@@ -157,4 +157,8 @@ The main narrative detects browser language when no explicit preference is set. 
 
 ## R3.4 layout and reference navigation
 
-Main chapters, instruments and reference pages share a common content rail. The original red wordmark, shared language and theme preferences, and research footer are restored. The technical register supports category filtering and text search without removing its 120 source records. The historical laboratory retains its own section navigation.
+Main chapters, instruments and reference pages share a common content rail. The original red wordmark, shared language and theme preferences, and research footer are restored. The technical register supports category filtering and text search without removing its 120 source records. The historical source edition is retained for reference, not linked from the deployed site.
+
+## R3.7
+
+The current narrative uses a touch-first layered device illustration, optional detailed experiments and a paginated technical register. The earlier source edition remains available in repository history; its former website URL leads to the current research navigation.

@@ -437,7 +437,7 @@ window.OTPNarrative={
       "layers": [
         [
           "Ön yüz",
-          "Ekran, tuşlar ve güvenilen kullanıcı arayüzü RED'e aittir."
+          "Dokunmatik ekran, kamera, mikrofon ve güvenilen kullanıcı arayüzü RED'e aittir."
         ],
         [
           "RED",
@@ -453,7 +453,38 @@ window.OTPNarrative={
         ]
       ],
       "note": "Kavramsal endüstriyel tasarım; üretim çizimi değildir.",
-      "scroll": "Araştırmayı keşfet"
+      "scroll": "Araştırmayı keşfet",
+      "touch": {
+        "inside": "İçini göster",
+        "outside": "Dış görünüm",
+        "screen": "Özel iletişim",
+        "ready": "Bağlantıya hazır",
+        "contacts": "Kişiler",
+        "messages": "Mesajlar",
+        "keys": "Anahtar rezervi",
+        "power": "Güç",
+        "emergency": "Acil koruma",
+        "ports": "Fiziksel arayüzler",
+        "items": [
+          [
+            "Dokunmatik yüzey",
+            "Kamera ve hassas giriş/çıkış yalnızca RED üzerinde."
+          ],
+          [
+            "Acil koruma düğmesi",
+            "Korumalı, yanlışlıkla basılmayı önleyen aday kontrol. İletişimi durdurma, rezervi iptal etme ve doğrulanmış güvenli silme ayrı gereksinimlerdir."
+          ],
+          [
+            "microSD / SIM",
+            "RED anahtar medyası ve BLACK SIM yuvası fiziksel olarak ayrı, erişilebilir ve karıştırılamayacak biçimde tasarlanır."
+          ],
+          [
+            "Eşleştirme bağlantısı",
+            "Yalnız RED'e bağlı özel fiziksel aktarım arayüzü; optik aday. Bağımsız şarj yolları."
+          ]
+        ],
+        "note": "Kavramsal çizim, gerçek 3B CAD modeli veya üretim şeması değildir. Acil güvenli silme henüz doğrulanmadı."
+      }
     },
     "library": {
       "title": "Araştırmanın derinliklerine in",
@@ -478,11 +509,6 @@ window.OTPNarrative={
           "Teknik kayıtlar ve kaynaklar",
           "Donanım, olay kayıtları, kaynaklar ve doğrulama gereksinimleri.",
           "technical-register/tr/"
-        ],
-        [
-          "Etkileşimli araştırma laboratuvarı",
-          "Önceki deneyler, optik bağlantı ve mühendislik hesapları.",
-          "?lang=tr#topic-guide"
         ]
       ],
       "open": "İncele"
@@ -625,6 +651,13 @@ window.OTPNarrative={
       ],
       "stopped": "Kullanım durduruldu",
       "note": "Bu bir durum yönetimi modeli; kalıcı kayıt ve bağımsız geri alma algılama mekanizmasının gerçekten güvenilir olduğu varsayılıyor. Donanımda bu mekanizmaların tasarlanması ve kesinti testleri gerekir. İptal edilen verinin fiziksel olarak silindiği varsayılmaz."
+    },
+    "detail": {
+      "xor": "Bitlerle şifrelemeyi ve matematiksel ispatı incele",
+      "reserve": "Kesintilerde anahtar yönetimi",
+      "budget": "İletişim ve anahtar kapasitesini hesapla",
+      "mask": "Doğrulama matematiğini deneyerek öğren",
+      "summary": "Gizlilik, doğrulama ve fiziksel ayrım birlikte çalışır."
     }
   },
   "en": {
@@ -1064,7 +1097,7 @@ window.OTPNarrative={
       "layers": [
         [
           "Front",
-          "Display, controls and trusted user interface belong to RED."
+          "The touchscreen, camera, microphone and trusted user interface belong to RED."
         ],
         [
           "RED",
@@ -1080,7 +1113,38 @@ window.OTPNarrative={
         ]
       ],
       "note": "Conceptual industrial design, not manufacturing drawings.",
-      "scroll": "Explore the research"
+      "scroll": "Explore the research",
+      "touch": {
+        "inside": "See inside",
+        "outside": "Exterior",
+        "screen": "Private communication",
+        "ready": "Ready to connect",
+        "contacts": "Contacts",
+        "messages": "Messages",
+        "keys": "Key reserve",
+        "power": "Power",
+        "emergency": "Emergency protection",
+        "ports": "Physical interfaces",
+        "items": [
+          [
+            "Touch surface",
+            "Camera and sensitive input/output belong only to RED."
+          ],
+          [
+            "Emergency protection button",
+            "Guarded candidate control against accidental activation. Stopping communication, retiring reserves and verified secure erasure are distinct requirements."
+          ],
+          [
+            "microSD / SIM",
+            "RED key media and BLACK SIM slots are physically separate, accessible and designed to prevent confusion."
+          ],
+          [
+            "Pairing connection",
+            "Dedicated RED-only physical transfer interface; optical candidate. Independent charging paths."
+          ]
+        ],
+        "note": "Conceptual illustration, not a true 3D CAD model or manufacturing schematic. Emergency secure erasure has not been validated."
+      }
     },
     "library": {
       "title": "Explore the research in depth",
@@ -1105,11 +1169,6 @@ window.OTPNarrative={
           "Technical records and sources",
           "Hardware, documented cases, sources and verification requirements.",
           "technical-register/"
-        ],
-        [
-          "Interactive research laboratory",
-          "Earlier experiments, optical links and engineering models.",
-          "?lang=en#topic-guide"
         ]
       ],
       "open": "Explore"
@@ -1252,6 +1311,13 @@ window.OTPNarrative={
       ],
       "stopped": "Use suspended",
       "note": "This is a state-management model; it assumes durable records and a trustworthy independent rollback-detection mechanism. These mechanisms require hardware design and interruption tests. Retiring material does not imply physical erasure."
+    },
+    "detail": {
+      "xor": "Explore bit encryption and the mathematical proof",
+      "reserve": "Key management during interruptions",
+      "budget": "Calculate communication and key capacity",
+      "mask": "Explore authentication mathematics",
+      "summary": "Confidentiality, authentication and physical separation work together."
     }
   }
 };

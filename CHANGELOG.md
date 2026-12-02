@@ -64,3 +64,9 @@
 - Add a directional key-reservation lesson with normal transmission, interrupted transmission and detected rollback scenarios.
 - Expand English and Turkish explanations of the research motivation and offline entropy requirements.
 - Extend the optional browser regression suite and structural tests.
+
+## R3.7
+- Introduce a touch-first device illustration with animated exterior/interior views and matched assembly study; describe removable media, physical pairing and emergency-protection design requirements.
+- Place detailed mathematics and key-budget studies behind optional disclosures.
+- Improve research document navigation and paginate the technical register at eight records per page.
+- Remove the historical explorer from deployed navigation and package a compatibility redirect; retain its source files.
