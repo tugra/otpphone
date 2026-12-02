@@ -97,10 +97,34 @@ with sync_playwright() as p:
                     assert len(page.locator('#key').input_value())==6
                     assert len(page.locator('#alternative').input_value())==6
                     page.locator('#media-audio').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
-                    page.locator('[data-info="audio"]').click()
+                    for viewport in (390, 1280):
+                        page.set_viewport_size({'width':viewport,'height':844})
+                        for trigger in page.locator('.info-label .field-info:visible').all():
+                            assert trigger.get_attribute('aria-haspopup')=='dialog'
+                            assert trigger.get_attribute('aria-controls')=='field-help'
+                            assert trigger.locator('svg[aria-hidden="true"]').count()==1
+                            box=trigger.bounding_box()
+                            label=trigger.locator('xpath=preceding-sibling::label').bounding_box()
+                            assert box['width']>=32 and box['height']>=32,(name,viewport,'help target')
+                            assert 0<=box['x']-label['x']-label['width']<=8,(name,viewport,'help icon detached')
+                            assert abs(box['y']+box['height']/2-label['y']-label['height']/2)<=2,(name,viewport,'help alignment')
+                        page.locator('#media-mode').scroll_into_view_if_needed()
+                        check_geometry(page,(name,viewport,'help controls'))
+                        screenshot(page,name+'-calculator-'+str(viewport))
+                    page.set_viewport_size({'width':390,'height':844})
+                    audio_help=page.locator('[data-info="audio"]')
+                    audio_help.focus()
+                    page.keyboard.press('Enter')
                     assert page.locator('dialog.field-help').is_visible()
+                    assert page.locator('#field-help-body').inner_text().strip()
+                    assert page.locator('dialog.field-help button').evaluate('(e)=>e===document.activeElement')
                     page.keyboard.press('Escape')
                     assert not page.locator('dialog.field-help').is_visible()
+                    assert audio_help.evaluate('(e)=>e===document.activeElement')
+                    audio_help.click()
+                    page.locator('dialog.field-help button').click()
+                    assert not page.locator('dialog.field-help').is_visible()
+                    assert audio_help.evaluate('(e)=>e===document.activeElement')
                     page.locator('#media-audio').fill('')
                     page.locator('#media-mode').select_option('text')
                     assert page.locator('#budget-result .budget-metrics').count()==1
