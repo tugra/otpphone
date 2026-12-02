@@ -67,5 +67,542 @@
     ],
     "closing": "La capacité de l’humanité à communiquer en privé ne devrait pas dépendre uniquement des limites de calcul de ses adversaires. C’est une motivation de recherche, non une affirmation de sécurité physique universelle.",
     "link": "Lire l’orientation de recherche (en anglais)"
+  },
+  "OTPStudio": {
+    "image": "Illustration conceptuelle de la face avant de l’appareil otpphone proposé",
+    "product": "DESIGN INDUSTRIEL / V0.1",
+    "concept": "Illustration conceptuelle",
+    "primary": "Explorer la conception",
+    "secondary": "Pourquoi ce projet ?",
+    "scroll": "Explorer",
+    "principle": "La vie privée ne devrait pas dépendre de la puissance de calcul d’un adversaire.",
+    "pillar": [
+      "Les mathématiques, pas la puissance de calcul.",
+      "Une séparation physique, pas une application de plus.",
+      "La communication privée comme un droit."
+    ],
+    "statusTitle": "État de la recherche",
+    "statusText": "La propriété mathématique du masque jetable (OTP) est établie. otpphone est un projet de recherche matérielle, pas un appareil fabriqué ou audité indépendamment. Le secret parfait exige des clés uniformément aléatoires, indépendantes, secrètes, à usage unique et de longueur suffisante. L’authentification présente une probabilité de falsification bornée. La distribution des clés, l’implémentation, la sécurité physique et les métadonnées nécessitent des protections distinctes.",
+    "statusLink": "Explorer l’ingénierie",
+    "caption": "Deux domaines. Deux alimentations. Des voies de données optiques.",
+    "labels": [
+      "Données sensibles / RED",
+      "Transport réseau / BLACK"
+    ]
+  },
+  "OTPVision": {
+    "kicker": "ÉTABLIR LA CONFIANCE / 01",
+    "title": "Se rencontrer. Établir la confiance hors ligne.",
+    "intro": "Deux appareils compatibles et une réserve secrète commune finie. La conception initiale privilégie un approvisionnement en clés physiquement contrôlé plutôt que la commodité d’un échange en ligne.",
+    "steps": [
+      [
+        "Production hors ligne",
+        "Une station dédiée, déconnectée du réseau, collecte de l’entropie physique, caractérise la source, conditionne les échantillons et réalise des tests de bon fonctionnement. Un simple enregistrement sonore ou une expansion pseudo-aléatoire ne suffit pas à démontrer l’uniformité et l’indépendance des bits du masque."
+      ],
+      [
+        "Préparer les supports correspondants",
+        "Préparer sur des supports amovibles des copies correspondantes des deux masques indépendants, un par sens, ainsi que du matériel d’authentification distinct. La station de préparation doit être digne de confiance et ne conserver aucune copie involontaire."
+      ],
+      [
+        "Se rencontrer et installer les clés",
+        "Les deux personnes se rencontrent, vérifient leurs identités respectives et installent directement le matériel correspondant dans leurs domaines RED. Aucun échange des masques secrets en ligne. Chaque paire de correspondants nécessite sa propre réserve."
+      ],
+      [
+        "Communiquer et renouveler",
+        "Les appareils n’utilisent chaque bit secret réservé qu’une fois. Lorsque la réserve est épuisée, la communication cesse jusqu’à l’installation sécurisée de nouveau matériel. Une rencontre ne suffit que pendant la durée de vie de cette réserve finie."
+      ]
+    ],
+    "diagram": [
+      "Station hors ligne",
+      "Entropie physique",
+      "Supports microSD correspondants",
+      "Personne A",
+      "Personne B",
+      "RED",
+      "BLACK",
+      "Trames chiffrées uniquement"
+    ],
+    "futureKicker": "CONCEPT DE PRODUIT FUTUR / 02",
+    "futureTitle": "Un smartphone du quotidien. Un téléphone privé distinct à l’intérieur.",
+    "futureIntro": "Imaginez un appareil futur doté d’un environnement ordinaire de type Android pour le Web, la cartographie et les applications, à côté d’un sous-système de communication privée véritablement distinct. Il s’agit d’une extension de la vision de recherche, pas du prototype actuel.",
+    "modes": [
+      "Mode quotidien",
+      "Mode privé"
+    ],
+    "modeText": [
+      "Les applications ordinaires utilisent le domaine réseau. Leurs données et appels bénéficient des propriétés de sécurité de cet environnement, et non du secret parfait de l’OTP.",
+      "Une interface RED de confiance n’afficherait que les correspondants compatibles provisionnés localement. La voix, les messages, les images, la vidéo et les fichiers privés consommeraient du matériel secret indépendant et à usage unique aux deux extrémités."
+    ],
+    "apps": [
+      "Web",
+      "Cartes",
+      "Applications",
+      "Caméra",
+      "Voix",
+      "Messages",
+      "Médias",
+      "Fichiers"
+    ],
+    "peer": "Correspondant provisionné",
+    "peerStatus": "Matériel correspondant installé",
+    "phoneLabel": "Concept d’interface, pas un appareil fonctionnel",
+    "boundary": "Des entrées, sorties, fonctions audio et supports de stockage indépendants et de confiance sont indispensables. Une application Android ordinaire ne peut pas afficher en toute sécurité du contenu privé déchiffré à travers un système Android compromis. Le mode privé exige des interfaces propres à RED ou isolées indépendamment ; un écran ou une caméra partagés ne peuvent pas être présumés sûrs.",
+    "limits": "Cette conception ne peut créer une capacité secrète illimitée, garantir l’anonymat ou protéger un domaine RED compromis. La manipulation physique des clés, l’entropie, la sûreté de l’analyseur, l’authentification, l’isolation électrique et les canaux auxiliaires doivent être vérifiés. Aucun matériel n’a encore réussi ces vérifications.",
+    "ref": "Lire la note de recherche sur le provisionnement et l’architecture future"
+  },
+  "OTPVoice": {
+    "kicker": "VALIDATION SUR BANC / SW-03",
+    "title": "Mesurer l’appel, pas seulement le débit.",
+    "intro": "Les calculs de stockage et de débit de ligne ne démontrent pas la qualité vocale. Définir un périmètre de mesure, une échéance et un essai reproductible avant d’évaluer le prototype.",
+    "steps": [
+      [
+        "01",
+        "Définir le périmètre",
+        "Pour mesurer la voix de bout en bout, utiliser un stimulus sonore synthétique et observer la sortie indépendamment. Employer une référence temporelle commune étalonnée ou caractériser séparément l’erreur des horloges ; ne jamais relier les masses de RED et BLACK avec le matériel de mesure."
+      ],
+      [
+        "02",
+        "Enregistrer l’essai",
+        "Consigner le sens, les empreintes des micrologiciels, les réglages du codec, l’intervalle des trames, les conditions réseau, le nombre d’essais programmés et le délai d’expiration. Compter explicitement les observations manquantes, sans les écarter."
+      ],
+      [
+        "03",
+        "Évaluer et conserver",
+        "Conserver les observations brutes, l’incertitude temporelle et les échecs, comparer aux limites annoncées à l’avance et répéter sous charge et dans les deux états d’alimentation indépendants. Un résultat de latence n’est pas une certification de sécurité."
+      ]
+    ],
+    "input": "Observations de latence (millisecondes)",
+    "help": "Une valeur positive ou nulle par ligne, ou loss pour un essai programmé sans résultat observé. Point ou virgule décimale acceptés. Maximum 10 000 observations. Utiliser uniquement des données d’essai synthétiques publiques.",
+    "deadline": "Échéance illustrative",
+    "reset": "Rétablir l’exemple synthétique",
+    "sample": "Exemple synthétique, non mesuré",
+    "edited": "Observations saisies par l’utilisateur, non vérifiées indépendamment",
+    "invalid": "Saisir au moins une observation valide : de 0 à 600000 ms ou loss, une par ligne.",
+    "metrics": [
+      "Essais programmés",
+      "Reçus",
+      "Manquants",
+      "Médiane (rang le plus proche)",
+      "95e percentile",
+      "Maximum",
+      "Taux de perte",
+      "Échéances non respectées"
+    ],
+    "note": "Les percentiles ne décrivent que les observations reçues, selon la méthode du rang le plus proche. Les échéances non respectées comprennent tous les essais manquants et toutes les observations reçues au-delà du délai sélectionné. Un petit échantillon n’implique ni confiance statistique ni acceptation.",
+    "scope": "SW-03 · budget de ressources du transport et de l’audio",
+    "link": "Voir les exigences de vérification",
+    "unit": "ms",
+    "chart": [
+      "Dans le délai",
+      "En retard",
+      "Manquants"
+    ],
+    "privacy": "Les calculs sont effectués localement. Les saisies ne sont ni enregistrées ni envoyées. Ne saisir aucun contenu de conversation réel, identifiant ou clé secrète."
+  },
+  "StoryPlain": {
+    "title": "Un message chiffré. Plusieurs significations possibles.",
+    "intro": "Imaginez un message intercepté. Avec un masque jetable correctement utilisé, tout message de même longueur peut produire le même texte chiffré, avec une clé correspondante.",
+    "message": "Message possible",
+    "cipher": "Mêmes données chiffrées",
+    "key": "Clé correspondante",
+    "note": "Valeurs pédagogiques publiques, pas de vraies clés secrètes. Sous les hypothèses de l’OTP, le message ne peut être identifié à partir du seul texte chiffré.",
+    "options": [
+      "MEET",
+      "WAIT"
+    ]
+  },
+  "OTPStory": {
+    "kicker": "UN AUTRE TYPE DE TÉLÉPHONE",
+    "title": "Et si le réseau ne pouvait jamais vous entendre ?",
+    "intro": "Trois idées expliquent la conception d’otpphone. Suivez-les au fil de la page.",
+    "steps": [
+      [
+        "Parler librement",
+        "Votre conversation commence dans la partie privée de l’appareil. C’est là que se trouvent le microphone, l’écran et les clés secrètes."
+      ],
+      [
+        "Séparer les secrets",
+        "Deux ordinateurs indépendants partagent un boîtier. Une liaison optique transfère les trames chiffrées entre eux, sans connexion électrique de données commune."
+      ],
+      [
+        "Seul le texte chiffré circule",
+        "L’ordinateur réseau est conçu pour ne voir que des données chiffrées, pas votre conversation ni sa clé. L’ordinateur privé du destinataire vérifie et déchiffre les données."
+      ]
+    ],
+    "nodes": [
+      "Votre voix",
+      "Ordinateur privé",
+      "Ordinateur réseau",
+      "Internet"
+    ],
+    "labels": [
+      "Lisible",
+      "Chiffré",
+      "Liaison optique"
+    ],
+    "caption": "Conception conceptuelle · La voix d’abord",
+    "more": "Explorer l’architecture technique",
+    "advanced": "Explorer les mathématiques et les expériences",
+    "advancedDesc": "Démonstrations interactives, opérations binaires et authentification des messages.",
+    "eng": "Schémas détaillés du matériel et des trames",
+    "engDesc": "Explorer les composants, les frontières et le flux des messages.",
+    "theme": "Le thème suit le réglage de votre appareil"
+  },
+  "ThemeCopy": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "switchLight": "Passer au thème clair",
+    "switchDark": "Passer au thème sombre",
+    "system": "Utiliser le thème du système",
+    "active": "Thème actuel : "
+  },
+  "OTPDevice": {
+    "caption": "Un boîtier. Des domaines matériels indépendants.",
+    "a": "Matériel privé",
+    "b": "Liaison de données optique",
+    "c": "Matériel réseau",
+    "steps": [
+      "Votre voix reste dans RED.",
+      "Alimentation, traitement et stockage distincts.",
+      "Seules les trames chiffrées et authentifiées devraient franchir la frontière."
+    ]
+  },
+  "OTPExperience": {
+    "menu": "Menu",
+    "close": "Fermer le menu",
+    "product": "ÉTUDE DE DESIGN INDUSTRIEL / 01",
+    "concept": "Illustration conceptuelle · Appareil non construit",
+    "labels": [
+      "RED · interface sensible",
+      "Isolation optique",
+      "BLACK · interface réseau"
+    ],
+    "overview": "Choisir son parcours",
+    "paths": [
+      [
+        "01 / POUR COMMENCER",
+        "Comprendre le problème",
+        "Une introduction visuelle à la compromission des terminaux et à la surveillance numérique.",
+        "threat"
+      ],
+      [
+        "02 / LA SCIENCE",
+        "Explorer les mathématiques",
+        "Comprendre le secret parfait, la réutilisation des clés et l’authentification grâce à des expériences interactives.",
+        "math"
+      ],
+      [
+        "03 / LE SYSTÈME",
+        "Examiner l’architecture",
+        "Suivre la frontière entre les domaines matériels de confiance et non fiables.",
+        "architecture"
+      ]
+    ],
+    "networkTitle": "De l’observation à l’inférence",
+    "networkIntro": "Un modèle conceptuel de la transformation d’observations en profil. Sélectionnez une étape. Aucune donnée réelle n’est collectée et le schéma ne représente aucun système de surveillance particulier.",
+    "networkSteps": [
+      "Collecter",
+      "Relier",
+      "Inférer"
+    ],
+    "networkNodes": [
+      [
+        "Horaires",
+        "Localisation",
+        "Contact",
+        "Appareil"
+      ],
+      [
+        "Rythme temporel",
+        "Lieu commun",
+        "Graphe de contacts",
+        "Lien entre appareils"
+      ],
+      [
+        "Habitudes",
+        "Relations",
+        "Intérêts possibles",
+        "Identité incertaine"
+      ]
+    ],
+    "networkText": [
+      "Des observations individuelles peuvent révéler des fragments du comportement. Le contenu chiffré et les métadonnées sont distincts.",
+      "La corrélation d’observations séparées peut révéler des tendances absentes de chaque enregistrement pris isolément. La force de l’inférence dépend des données.",
+      "Les modèles peuvent inférer des attributs ou comportements possibles, mais ces inférences sont probabilistes et parfois erronées. Ce n’est pas une preuve de surveillance universelle."
+    ],
+    "networkCenter": [
+      "Observations",
+      "Corrélation",
+      "Profil probabiliste"
+    ],
+    "mobileProcessing": [
+      "Les observations restent distinctes",
+      "Des tendances émergent entre les enregistrements",
+      "Le modèle infère des attributs possibles"
+    ],
+    "networkCaption": "Modèle illustratif, pas un jeu de données ni une estimation quantitative du risque.",
+    "search": "Rechercher dans la bibliothèque de sources",
+    "searchPlaceholder": "Rechercher un titre, un sujet ou une institution",
+    "results": "sources affichées",
+    "empty": "Aucune source correspondante. Essayez une autre recherche ou catégorie.",
+    "clear": "Effacer la recherche",
+    "sourceDates": "Dates de publication, sauf indication contraire."
+  },
+  "OTPResearch": {
+    "hardware": "À l’intérieur d’un seul boîtier",
+    "sub": "Une vue en coupe conceptuelle interactive. Sélectionnez une couche pour examiner sa frontière de confiance. Ni CAO ni schéma électriquement validé.",
+    "layers": [
+      "Interface avant",
+      "Processeur RED",
+      "Barrière optique",
+      "Processeur BLACK",
+      "Alimentations indépendantes"
+    ],
+    "descs": [
+      "L’écran, le clavier physique, le microphone et l’audio filaire appartiennent à RED. La capture vidéo est un objectif de recherche ultérieur.",
+      "Le processeur de confiance reçoit le texte clair et le matériel de clés. La microSD n’est qu’un support candidat ; sa résistance à la manipulation n’est pas présumée.",
+      "Des voies optiques distinctes d’émission et de réception transportent des données tramées. L’isolation optique supprime une voie conductrice, pas la surface d’attaque logique.",
+      "Le transport réseau est considéré comme compromis. Par conception, il ne dispose ni de microphone, ni de caméra, ni de sortie audio, ni d’accès aux masques secrets.",
+      "Deux alimentations isolées, sans masse commune ni bus de données électrique. Les voies de charge distinctes réservées à l’alimentation doivent être vérifiées physiquement."
+    ],
+    "labels": [
+      "Écran / entrée",
+      "CPU RED / clé",
+      "TX / RX optiques",
+      "CPU BLACK / radio",
+      "Batteries séparées"
+    ],
+    "caption": "VUE EN COUPE CONCEPTUELLE · NON À L’ÉCHELLE",
+    "selected": "Composant sélectionné",
+    "send": "Suivre une trame d’appel",
+    "steps": [
+      "Capturer et encoder l’audio dans RED.",
+      "Consommer de nouveaux bits de masque et authentifier la trame chiffrée.",
+      "Envoyer la trame à BLACK à travers la frontière optique.",
+      "Transporter sur le réseau non fiable ; le destinataire vérifie et déchiffre dans son propre RED."
+    ],
+    "step": "Étape",
+    "next": "Étape suivante",
+    "reset": "Recommencer",
+    "reuseTitle": "Que se passe-t-il si une clé est réutilisée ?",
+    "reuseHelp": "Deux octets de texte clair différents sont chiffrés. Alternez entre des clés indépendantes nouvelles et une clé réutilisée. L’observateur ne voit que les octets chiffrés, mais en cas de réutilisation leur XOR révèle le XOR des messages originaux.",
+    "reuseModes": [
+      "Clés nouvelles",
+      "Clé réutilisée"
+    ],
+    "reuseLabels": [
+      "Message 1",
+      "Message 2",
+      "Clé 1",
+      "Clé 2",
+      "Texte chiffré 1",
+      "Texte chiffré 2",
+      "C₁ XOR C₂",
+      "M₁ XOR M₂"
+    ],
+    "reuseSafe": "Clés indépendantes : le XOR contient encore de l’aléa secret indépendant. Une égalité peut survenir par hasard, mais ce n’est pas une identité générale.",
+    "reuseBad": "Clé réutilisée : C₁ XOR C₂ = M₁ XOR M₂. Les termes de clé secrète s’annulent, révélant une relation entre les textes clairs.",
+    "macTitle": "Un petit modèle mathématique d’authentification",
+    "macHelp": "Dans le corps des entiers modulo 17, choisir a et b indépendants et uniformément distribués. Une étiquette pédagogique t = ax+b mod 17 authentifie une valeur. Pour une paire valide (x,t), une autre valeur x′ admet exactement une clé correspondante par étiquette possible. Ce modèle illustre le hachage universel à usage unique, pas le protocole de production Wegman–Carter.",
+    "macGuess": "Étiquette proposée pour la valeur modifiée",
+    "macOriginal": "Paire observée (x,t)",
+    "macChanged": "Valeur modifiée x′",
+    "macKeys": "Clés secrètes compatibles",
+    "macSuccess": "Clés acceptant l’étiquette proposée",
+    "macBound": "Probabilité pour une tentative",
+    "macNote": "Chaque point représente une clé secrète équiprobable compatible avec l’étiquette observée. Le point mis en évidence accepte la falsification sélectionnée. L’attaquant ne voit pas une véritable clé secrète. Les tentatives répétées et la réutilisation des clés exigent des bornes distinctes.",
+    "futureTitle": "Trois futurs différents, une distinction",
+    "future": [
+      [
+        "Calcul quantique",
+        "Un ordinateur quantique suffisamment puissant menacerait RSA et ECC. Le NIST a normalisé des algorithmes résistants au quantique ; ils reposent toujours sur des hypothèses calculatoires."
+      ],
+      [
+        "Collecter maintenant, déchiffrer plus tard",
+        "Un adversaire peut conserver les textes chiffrés interceptés et tenter de les déchiffrer si de nouvelles capacités cryptanalytiques pertinentes apparaissent. Les secrets de longue durée nécessitent un horizon de confidentialité explicite."
+      ],
+      [
+        "IA avancée",
+        "L’IA pourrait accélérer la recherche de vulnérabilités et la cryptanalyse. Cette possibilité ne permet d’établir ni calendrier ni garantie de percée cryptographique."
+      ]
+    ],
+    "futureConclusion": "Un OTP correct supprime l’hypothèse de difficulté calculatoire pour la confidentialité, pas la nécessité de protéger les clés, les terminaux, les métadonnées et les implémentations.",
+    "enumerateTitle": "Tous les messages possibles de quatre bits",
+    "enumerateHelp": "Fixons le texte chiffré à 1010. Pour chaque texte clair possible de quatre bits, il existe exactement une clé de quatre bits correspondante. Sous un masque uniforme et indépendant, chacun a la même probabilité de générer ce texte chiffré.",
+    "enumerateLabels": [
+      "Message",
+      "Clé correspondante",
+      "P(C=c | M=m)"
+    ],
+    "enumNote": "Seize possibilités. C’est une vraisemblance, pas l’affirmation que tous les messages réels ont la même probabilité a priori."
+  },
+  "OTPGuide": {
+    "kicker": "GUIDE DE RECHERCHE / 001",
+    "title": "Trouvez votre propre parcours dans la recherche.",
+    "intro": "Lisez depuis le début ou accédez directement à une question d’ingénierie. Tous les sujets restent dans le même document.",
+    "search": "Rechercher des sujets",
+    "placeholder": "Essayez Raspberry Pi, entropie, batterie…",
+    "clear": "Effacer",
+    "groups": [
+      "Pourquoi c’est important",
+      "Mathématiques et preuves",
+      "Construire le prototype",
+      "Atelier d’ingénierie"
+    ],
+    "all": "Tous les sujets",
+    "empty": "Aucun sujet correspondant. Essayez un terme plus général.",
+    "count": "sujets",
+    "jump": "Index des sujets",
+    "registry": "REGISTRE DE VÉRIFICATION / V0.1",
+    "regTitle": "Une conception n’est pas un résultat d’essai.",
+    "regIntro": "Douze exigences d’acceptation proposées relient la recherche aux preuves encore nécessaires. Aucune n’a été vérifiée sur un prototype physique. Le registre décrit des vérifications prévues, pas des résultats.",
+    "categories": [
+      "Matériel",
+      "Cryptographie",
+      "Logiciel",
+      "Exploitation"
+    ],
+    "pending": "Vérification en attente",
+    "requirement": "Exigence",
+    "method": "Méthode de vérification",
+    "evidence": "Preuves requises",
+    "related": "Section de conception associée",
+    "regCount": "exigences",
+    "select": "Examiner une exigence",
+    "allReq": "Toutes les exigences"
+  },
+  "OTPLink": {
+    "kicker": "ATELIER D’INGÉNIERIE / 02",
+    "title": "Rendre visibles les coûts invisibles.",
+    "intro": "Une véritable liaison vocale possède une charge utile, du matériel d’authentification, un tramage et des contraintes temporelles. Modifiez les hypothèses pour explorer le budget d’ingénierie, pas un protocole finalisé.",
+    "params": "Hypothèses du modèle",
+    "rate": "Voix encodée par sens",
+    "frame": "Intervalle des trames",
+    "tag": "Longueur illustrative de l’étiquette",
+    "header": "En-tête public",
+    "transport": "Surcoût de transport supplémentaire",
+    "capacity": "Stockage secret total utilisable par appareil",
+    "reserve": "Stockage conservé en réserve",
+    "baud": "Débit de ligne série optique candidat",
+    "metrics": [
+      "Débit sur la liaison / sens",
+      "Consommation secrète / heure",
+      "Durée d’appel bidirectionnelle équilibrée",
+      "Utilisation de la ligne série"
+    ],
+    "payload": "Texte chiffré vocal",
+    "head": "En-tête public",
+    "auth": "Étiquette d’authentification",
+    "over": "Autre surcoût de transport",
+    "packet": "Une trame illustrative",
+    "wire": "Octets transmis par trame",
+    "secret": "Octets secrets par trame",
+    "fps": "Trames par seconde",
+    "serialization": "Sérialisation par sens",
+    "warning": "Le transport série 8N1 supposé utilise 10 bits de ligne par octet. Aucun débit mesuré, délai de codec, temporisation optique ou performance réseau n’est impliqué.",
+    "pool": "Go/Mo décimaux. Opus est un codec candidat ; les tailles réelles des trames et les coûts CPU/RAM embarqués doivent être mesurés. Le stockage total inclut les deux sens indépendants et les masques d’authentification à usage unique illustratifs. Sont exclus la préparation des clés de hachage, le surcoût de provisionnement, les retransmissions, le bourrage des métadonnées et le stockage inutilisable. La longueur d’une étiquette n’est pas à elle seule une borne de falsification démontrée.",
+    "limit": "Budget de ligne dépassé",
+    "ok": "Dans le budget de ligne supposé",
+    "life": "Ne jamais dépenser deux fois la même clé.",
+    "lifeIntro": "Explorez un petit allocateur synthétique. Réserver une plage avant utilisation empêche une récupération ordinaire après panne de réattribuer cette plage si l’état persistant est digne de confiance. La restauration d’un état persistant ancien invalide cette hypothèse.",
+    "reserveAction": "Réserver avant l’envoi",
+    "normal": "Envoi normal",
+    "crash": "Coupure d’alimentation",
+    "rollback": "Ancien état restauré",
+    "reset": "Réinitialiser le modèle pédagogique",
+    "states": [
+      "Inutilisé",
+      "Réservé",
+      "Consommé / condamné",
+      "Réutilisé (échec)"
+    ],
+    "cursor": "Curseur de réservation persistant",
+    "eventTitle": "Trace des événements",
+    "eventNames": {
+      "reserve": "Réserver la plage",
+      "emit": "Émettre / consommer",
+      "crash": "Panne / abandon",
+      "rollback": "Restaurer un ancien curseur"
+    },
+    "eventCursor": "Curseur",
+    "explain": [
+      "Réserver durablement une plage avant l’envoi. Après l’envoi simulé, cette plage est consommée.",
+      "Après consommation des quatre premiers blocs, en réserver quatre autres. Une panne avant confirmation de la fin condamne ces quatre blocs aussi. La reprise commence au bloc neuf.",
+      "Restaurer un ancien curseur de réservation peut exposer une plage déjà consommée. Le modèle signale la réutilisation. Un appareil réel doit détecter la restauration et s’arrêter."
+    ],
+    "failure": "Non sûr : l’ancien état permet une réutilisation. Une conception réelle doit se bloquer en cas d’échec.",
+    "safe": "Aucune réutilisation dans ce scénario simplifié. Ce n’est pas une preuve de sécurité du stockage physique.",
+    "reserved": "Les quatre premiers blocs sont réservés durablement, mais pas encore émis. Si l’alimentation tombe en panne, abandonner la réservation.",
+    "pending": "Choisissez un scénario. Toutes les valeurs sont des compteurs pédagogiques publics.",
+    "note": "Cela illustre uniquement la sûreté de l’allocation, pas une construction cryptographique, un mécanisme anti-restauration ou une garantie d’effacement. Ne pas utiliser ces valeurs pédagogiques comme clés."
+  },
+  "OTPPhysical": {
+    "kicker": "ATELIER D’INGÉNIERIE / 03",
+    "title": "La conception peut-elle tenir dans votre main ?",
+    "intro": "Un appareil portable exige plus qu’un chiffrement fonctionnel. Les batteries indépendantes, les limites de mémoire et les dégagements mécaniques déterminent si l’architecture peut devenir un appareil pratique.",
+    "power": "Deux alimentations, pas une.",
+    "powerIntro": "Budget énergétique illustratif. Toutes les charges sont des hypothèses réglables, pas des mesures ou des recommandations de batteries. Chaque alimentation indépendante doit alimenter son propre domaine ; la première épuisée met fin à l’appel.",
+    "redCap": "Énergie du bloc RED",
+    "blackCap": "Énergie du bloc BLACK",
+    "redLoad": "Charge moyenne RED",
+    "blackLoad": "Charge moyenne BLACK",
+    "eff": "Rendement de conversion",
+    "reserve": "Réserve énergétique",
+    "redTime": "Autonomie RED",
+    "blackTime": "Autonomie BLACK",
+    "runtime": "Autonomie combinée",
+    "limiting": "Domaine limitant",
+    "heat": "Puissance d’entrée estimée",
+    "powerNote": "Modèle à charge moyenne uniquement. Le courant de pointe, la protection des batteries, le rendement des convertisseurs selon la charge, l’isolation pendant la charge, le vieillissement des cellules et le comportement thermique exigent des mesures professionnelles. L’énergie ne peut être partagée entre les domaines.",
+    "memory": "L’écran et l’audio se disputent la RAM.",
+    "memoryIntro": "Le STM32H743ZI offre jusqu’à 480 MHz, 2 Mo de flash et 1 Mo de RAM. La mémoire est répartie en banques distinctes. Ce calcul est un budget de planification, pas une carte de l’éditeur de liens ni une preuve de compatibilité DMA.",
+    "display": "Stratégie de tampon d’affichage",
+    "displayOptions": [
+      "Tuile de 20 lignes, double tampon",
+      "Un tampon d’image RGB565",
+      "Deux tampons d’image RGB565"
+    ],
+    "audio": "Fréquence d’échantillonnage PCM",
+    "frame": "Durée du tampon PCM",
+    "codec": "Budget RAM du codec / travail",
+    "system": "Budget RAM du reste du micrologiciel",
+    "memTotal": "RAM allouée estimée",
+    "memLeft": "RAM nominale non allouée",
+    "memLabels": [
+      "Écran",
+      "Tampons PCM",
+      "Codec / travail",
+      "Budget micrologiciel"
+    ],
+    "memNote": "RGB565 = 2 octets/pixel. Hypothèse PCM : mono, 16 bits, deux sens, deux tampons par sens. Les budgets du codec et du micrologiciel sont des estimations à remplacer par des mesures ; pile, alignement du cache, régions accessibles par DMA et placement par l’éditeur de liens doivent être contrôlés. Un reste négatif signifie que le total nominal est déjà dépassé.",
+    "fit": "Encombrement, avant la conception du boîtier.",
+    "fitIntro": "Comparer les empreintes bidimensionnelles publiées à la face extérieure proposée de 185 × 95 mm. Ce n’est pas une solution d’implantation : épaisseur, cloisons internes, batteries, connecteurs, acheminement des fibres et tolérances de montage sont exclus.",
+    "fitNote": "La profondeur de 58 mm et la masse de 450 à 650 g restent des objectifs de conception antérieurs, pas des dimensions validées. Les cartes de banc ne sont pas le matériel final. Le contour du module LCD est plus grand que sa zone active.",
+    "caseLabel": "Extérieur cible",
+    "screenLabel": "Module LCD",
+    "activeLabel": "Affichage actif",
+    "piLabel": "Pi Zero 2 W",
+    "notFit": "Budget RAM nominal dépassé",
+    "fitRam": "Dans la RAM nominale uniquement",
+    "both": "Les deux domaines",
+    "bench": "Prochaines mesures",
+    "checks": [
+      [
+        "Alimentation / charge de pointe",
+        "Mesurer RED et BLACK indépendamment au démarrage, au repos, lors des mises à jour de l’écran, pendant l’audio continu et les rafales réseau."
+      ],
+      [
+        "Mémoire / DMA",
+        "Produire une carte de l’éditeur de liens, relever les maxima d’utilisation de pile, contrôler les régions DMA et mesurer la RAM et les cycles réels du codec."
+      ],
+      [
+        "Mécanique / thermique",
+        "Mesurer les hauteurs des cartes assemblées, les dégagements des connecteurs, les courbures des fibres et les températures sur un support non conducteur avant la conception du boîtier."
+      ],
+      [
+        "Comportement en cas de défaut",
+        "Tester les sous-tensions, la reprise après réinitialisation, la perte de données optiques et l’épuisement des masques publics de test. Ne pas passer à une utilisation sensible."
+      ]
+    ]
   }
 }
