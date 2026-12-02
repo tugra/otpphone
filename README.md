@@ -162,3 +162,7 @@ Main chapters, instruments and reference pages share a common content rail. The 
 ## R3.7
 
 The current narrative uses a touch-first layered device illustration, optional detailed experiments and a paginated technical register. The earlier source edition remains available in repository history; its former website URL leads to the current research navigation.
+
+## Website verification
+
+The GitHub Actions verification workflow tests the public runtime package locally on a runner, without publishing or using deployment secrets. It runs mathematical/source checks and Chromium, Firefox and WebKit browser checks for English and Turkish, both themes and multiple viewport sizes. Screenshots are retained as test evidence. Browser engine checks do not substitute for testing physical devices, independent accessibility/linguistic review or hardware security validation.

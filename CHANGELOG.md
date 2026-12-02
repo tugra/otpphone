@@ -70,3 +70,8 @@
 - Place detailed mathematics and key-budget studies behind optional disclosures.
 - Improve research document navigation and paginate the technical register at eight records per page.
 - Remove the historical explorer from deployed navigation and package a compatibility redirect; retain its source files.
+
+## R3.8
+- Add annotated physical interface ownership and a passive visual explanation of offline pairing between RED domains.
+- Refine the opening device presentation without adding mandatory controls.
+- Add a non-deploying website verification workflow, expanding browser coverage to both languages and themes, Chromium, Firefox and WebKit, and ten viewport sizes.

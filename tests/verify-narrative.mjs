@@ -59,4 +59,5 @@ for(const mode of ['normal','interrupt','rollback'])for(let step=0;step<4;step++
 for(const l of ['tr','en']){check(C[l].library.cards.length===4,'four research destinations');check(!S.footer('',l).includes('research-explorer.html'),'no legacy footer link')}
 vm.runInContext(read('../touch-device.js'),context);const T=w.OTPTouchDevice;for(let i=0;i<=100;i++){const z=T.scene(i/100);check(Object.values(z).every(Number.isFinite)&&z.rear>=.12&&z.rear<=1,'touch scene')}
 for(const total of [0,1,8,9,120])for(const n of [-1,0,1,100]){const q=S.pageWindow(total,n);check(q.start>=0&&q.end<=total&&q.end-q.start<=8&&q.page<q.pages,'register pagination')}
+for(const l of ['tr','en']){check(C[l].visual.interfaces.labels.length===6,'physical interfaces');check(C[l].pairing.visual.labels.length===5,'pairing scene labels');check(T.interfaces().includes('BLACK')&&T.interfaces().includes('RED'),'separate physical domains');check(T.pairingArt(C[l].pairing.visual).includes('pairing-pulse'),'pairing path');}
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

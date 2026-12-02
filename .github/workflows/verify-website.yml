@@ -1,0 +1,57 @@
+name: Research website verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: website-verification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mathematical and source checks
+        run: |
+          node tests/verify.mjs
+          node tests/verify-narrative.mjs
+          node scripts/localization-audit.mjs
+          node scripts/generate-register.mjs --check
+      - name: Package public runtime
+        run: |
+          mkdir -p "$RUNNER_TEMP/otp-web"
+          node scripts/package-preview.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/otp-web/otpphone" "$GITHUB_SHA"
+          test ! -e "$RUNNER_TEMP/otp-web/otpphone/.git"
+          test ! -e "$RUNNER_TEMP/otp-web/otpphone/tests"
+      - name: Install browser test tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser-venv"
+          "$RUNNER_TEMP/browser-venv/bin/pip" install playwright
+          "$RUNNER_TEMP/browser-venv/bin/pip" freeze
+          "$RUNNER_TEMP/browser-venv/bin/python" -m playwright install --with-deps chromium firefox webkit
+      - name: Test actual packaged pages (no deployment)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/otp-web" > "$RUNNER_TEMP/otp-http.log" 2>&1 &
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8765/otpphone/ >/dev/null; then break; fi
+            sleep 1
+          done
+          "$RUNNER_TEMP/browser-venv/bin/python" tests/narrative_browser.py http://127.0.0.1:8765/otpphone/ --engine chromium --engine firefox --engine webkit --screenshots "$RUNNER_TEMP/otp-screenshots"
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-verification
+          path: |
+            ${{ runner.temp }}/otp-screenshots
+            ${{ runner.temp }}/otp-http.log
+          if-no-files-found: ignore
+          retention-days: 7

@@ -427,7 +427,18 @@ window.OTPNarrative={
           "Her iki uç aktarımın tamamlandığını ve doğru ilişkiye bağlandığını yerel olarak doğrular; kesintili veya belirsiz aktarım etkinleştirilmez. Bağlantı sökülür ve eşleştirme portu normal kullanımda kapalı kalır."
         ]
       ],
-      "note": "Bu bir aday eşleştirme mimarisi, tamamlanmış bir donanım veya protokol değildir. Özel konektör tek başına güvenlik sağlamaz: sınırlandırılmış veri işleme, güvenilir kaynak, fiziksel erişim, aktarım bütünlüğü, iki uçta tutarlı durum ve kalıntı kopyaların yönetimi doğrulanmalıdır."
+      "note": "Bu bir aday eşleştirme mimarisi, tamamlanmış bir donanım veya protokol değildir. Özel konektör tek başına güvenlik sağlamaz: sınırlandırılmış veri işleme, güvenilir kaynak, fiziksel erişim, aktarım bütünlüğü, iki uçta tutarlı durum ve kalıntı kopyaların yönetimi doğrulanmalıdır.",
+      "visual": {
+        "title": "Anahtarlar yalnızca güvenilen alanlarda kalır.",
+        "labels": [
+          "Çevrimdışı hazırlık",
+          "Eşleşen gizli rezervler",
+          "Fiziksel buluşma",
+          "RED'e özel aktarım",
+          "Ayrı ağ alanları"
+        ],
+        "caption": "Her iki yön için eşleşen gizli rezervler hazırlanır. Önerilen fiziksel bağlantı yalnızca RED alanlarına aittir; BLACK anahtar aktarımına katılmaz."
+      }
     },
     "visual": {
       "caption": "Bir kasa, iki bağımsız bilgisayar.",
@@ -484,6 +495,20 @@ window.OTPNarrative={
           ]
         ],
         "note": "Kavramsal çizim, gerçek 3B CAD modeli veya üretim şeması değildir. Acil güvenli silme henüz doğrulanmadı."
+      },
+      "interfaces": {
+        "title": "Her bağlantının ait olduğu alan belli.",
+        "intro": "Gizli anahtarın bulunduğu alanla ağ alanının kart, eşleştirme ve şarj bağlantıları fiziksel olarak ayrılmalıdır.",
+        "side": "Yan görünüm · kavramsal yerleşim",
+        "labels": [
+          "Dokunmatik ekran ve kamera",
+          "Korumalı acil koruma",
+          "RED microSD",
+          "RED eşleştirme",
+          "BLACK SIM",
+          "RED / BLACK bağımsız şarj"
+        ],
+        "detail": "Bu yerleşim mimari hedefleri gösterir; bağlantı tipi, fiziksel ölçüler ve güvenli silme yöntemi henüz doğrulanmış değildir."
       }
     },
     "library": {
@@ -1087,7 +1112,18 @@ window.OTPNarrative={
           "Both endpoints locally confirm the completed transfer is bound to the intended association; interrupted or uncertain transfers are not activated. Disconnect the link and disable the pairing port during normal operation."
         ]
       ],
-      "note": "This is a candidate pairing architecture, not completed hardware or a protocol. A special connector alone does not provide security: bounded data handling, trusted origin, physical access, transfer integrity, consistent state and residual copy management require verification."
+      "note": "This is a candidate pairing architecture, not completed hardware or a protocol. A special connector alone does not provide security: bounded data handling, trusted origin, physical access, transfer integrity, consistent state and residual copy management require verification.",
+      "visual": {
+        "title": "Keys remain within the trusted domains.",
+        "labels": [
+          "Offline preparation",
+          "Matching secret reserves",
+          "In-person meeting",
+          "RED-only transfer",
+          "Separate network domains"
+        ],
+        "caption": "Matching secret reserves are prepared for both directions. The proposed physical link belongs only to RED; BLACK does not participate in key transfer."
+      }
     },
     "visual": {
       "caption": "One enclosure, two independent computers.",
@@ -1144,6 +1180,20 @@ window.OTPNarrative={
           ]
         ],
         "note": "Conceptual illustration, not a true 3D CAD model or manufacturing schematic. Emergency secure erasure has not been validated."
+      },
+      "interfaces": {
+        "title": "Every connection has a defined domain.",
+        "intro": "Card, pairing and charging connections of the secret-key domain and the network domain must be physically separated.",
+        "side": "Side view · conceptual layout",
+        "labels": [
+          "Touchscreen and camera",
+          "Guarded emergency control",
+          "RED microSD",
+          "RED pairing",
+          "BLACK SIM",
+          "Independent RED / BLACK charging"
+        ],
+        "detail": "This layout illustrates architecture goals; connector types, dimensions and secure-erasure methods are not yet validated."
       }
     },
     "library": {
