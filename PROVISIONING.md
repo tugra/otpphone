@@ -46,3 +46,12 @@ The design cannot create unlimited secret capacity, guarantee anonymity, or prot
 - Voice and media bitrate determine pad consumption. Higher-rate video and file transfer consume more secret material; there is no computational expansion shortcut that preserves perfect secrecy.
 
 [Whitepaper](WHITEPAPER.md) · [Website](https://tugrateng.com/otpphone/) · [Static reference](https://tugrateng.com/otpphone/provisioning/en/)
+
+
+## Integrated physical entropy generation
+
+The primary design goal is one-touch offline key generation using a physical entropy module integrated into RED. Avalanche noise and quantum sources are candidates; an external station remains a research alternative only. Raw samples undergo health tests, sufficient secret min-entropy must be justified, and suitable extraction produces a bounded amount of material written to RED microSD. On source or storage failure, new reserves are not approved; no deterministic key expansion or automatic computational-cryptography fallback is allowed.
+
+Ideal OTP requires independent, secret, uniform, single-use keys. Under suitable independent uniform seed and source assumptions, extraction using a universal hash family can bound statistical distance from ideal uniformity (leftover hash lemma). This bound need not be zero; composition across total production and adversarial side information must be considered. Health tests alone do not prove entropy or perfect secrecy. The source model, extractor, seed supply, output rate and overall security bound await independent validation.
+
+References: [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final), [Leftover Hash Lemma, Revisited](https://www.microsoft.com/en-us/research/video/leftover-hash-lemma-revisited/).

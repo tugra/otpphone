@@ -75,3 +75,8 @@
 - Add annotated physical interface ownership and a passive visual explanation of offline pairing between RED domains.
 - Refine the opening device presentation without adding mandatory controls.
 - Add a non-deploying website verification workflow, expanding browser coverage to both languages and themes, Chromium, Firefox and WebKit, and ten viewport sizes.
+
+## R3.9
+- Center key provisioning on autonomous RED-local physical entropy generation, with no deterministic expansion or computational fallback.
+- Add an illustrative generation/failure study and separate generation, writing and physical transfer estimates.
+- Update both primary language research documents and source notes with extraction assumptions and statistical security limits.

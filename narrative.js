@@ -81,9 +81,9 @@ window.OTPNarrative={
         "label": "ANAHTARLARIN YAŞAM DÖNGÜSÜ",
         "title": "Gizli anahtarlar internet yolculuğuna hiç çıkmasın.",
         "paragraphs": [
-          "İnternetten hiç geçmeyen bir anahtar, ağ üzerinden doğrudan ele geçirilemez. Bu nedenle anahtarları günlük telefonumuzda veya bilgisayarımızda değil, ağ donanımından fiziksel olarak ayrılmış güvenilen bir istasyonda üretmeyi tasarlıyoruz. Buna air gap denir.",
-          "Çevrimdışı olmak gizliliğin bir parçası; diğer parçası rastgeleliktir. Fiziksel gürültü, zar gibi kaynaklar veya bağımsız entropi kaynakları incelenip uygun biçimde koşullandırılabilir. Kısa bir gizli tohumu deterministik olarak uzatmak, uzun bir OTP anahtarı için gereken gerçek entropinin yerini tutmaz.",
-          "Sonra iki kişi yüz yüze buluşur ve eşleşen gizli rezervlerini edinir. A→B ve B→A için ayrı anahtarlar, mesaj doğrulama için ayrı gizli malzeme kullanılır. Bir rezervin bitleri bir daha kullanılmaz; rezerv tükendiğinde güvenli biçimde yenilenir."
+          "Kullanıcı bir düğmeye basar. RED içindeki fiziksel rastgelelik modülü anahtar materyalini çevrimdışı üretir ve doğrudan kendi microSD kartına yazar. Ayrı bir bilgisayar, ses kaydı veya zar gerekmez.",
+          "Fiziksel kaynak yeterli gizli entropi sağlamalıdır. Kaynak sağlık testleri ve uygun matematiksel çıkarım uygulanır; kısa bir tohumdan uzun anahtar türetilmez. Kaynak arızasında üretim durur, hesaplamalı şifrelemeye geçilmez.",
+          "Üretilen materyal henüz ortak anahtar değildir. İki kullanıcı fiziksel olarak buluşur, eşleşmeye özel iki yönlü rezervleri ve ayrı doğrulama malzemesini RED bağlantısıyla paylaşır. Tüketilen bitler yeniden kullanılmaz."
         ]
       },
       {
@@ -156,7 +156,7 @@ window.OTPNarrative={
       "RED",
       "BLACK",
       "Mikrofon, kulaklık, ekran",
-      "Gizli anahtarlar ve işlemci",
+      "Fiziksel entropi, gizli anahtarlar, işlemci",
       "Bağımsız batarya",
       "Ağ işlemcisi",
       "Wi-Fi / hücresel ağ",
@@ -219,11 +219,11 @@ window.OTPNarrative={
       "items": [
         [
           "Anahtar ağdan çalınabilir",
-          "Ağ donanımı bulunmayan çevrimdışı üretim istasyonu, yalnızca güvenilen fiziksel aktarım."
+          "RED içinde çevrimdışı üretim ve yalnızca güvenilen fiziksel aktarım."
         ],
         [
           "Rastgelelik tahmin edilebilir",
-          "Fiziksel kaynakların karakterizasyonu, entropi alt sınırları, bağımsızlık incelemesi ve uygun koşullandırma."
+          "Fiziksel kaynak modeli, entropi alt sınırı, bağımsızlık, uygun çıkarım ve sağlık testleri. Hata durumunda dur; deterministik genişletme yok."
         ],
         [
           "Aynı anahtar tekrar kullanılabilir",
@@ -250,11 +250,11 @@ window.OTPNarrative={
       "discard": "Bu sonucu kullanma; yeniden zar at.",
       "accept": "32 kabul edilen sonucun her biri tam olarak bir farklı 5 bitlik diziyi temsil eder.",
       "explain": "Adil ve bağımsız zarlar, sonuçları gizli kaldığında tam eşit olasılıklı bit dizileri üretmek için idealize edilmiş bir örnektir. Girdi sadece rastgele göründüğü için değil, olasılık modeli nedeniyle kullanılır. Burada zar seçiyoruz; gerçek anahtar üretmiyoruz.",
-      "tech": "Bir üretim istasyonuna nasıl uyarlanır?",
+      "tech": "Cihaz içi üretime nasıl uyarlanır?",
       "steps": [
         [
           "Fiziksel kaynağı seç",
-          "Örneğin elektronik gürültü veya bağımsız fiziksel olaylar. Ortam sesi yardımcı bir ölçüm olabilir; kaynağın saldırgan tarafından bilinen ve etkilenebilen kısımlarını entropi olarak sayma."
+          "RED içinde elektronik avalanche gürültüsü veya kuantum olayları aday kaynaklardır. Kullanıcıdan çevre sesi toplaması istenmez."
         ],
         [
           "Entropiyi karakterize et",
@@ -416,7 +416,7 @@ window.OTPNarrative={
         ],
         [
           "Gizli malzemeyi hazırla",
-          "Güvenilen çevrimdışı istasyonda önceden yeterli entropiyle üretilmiş, o eşleşmeye özel iki yönlü rezerv ve doğrulama malzemesi hazırlanır."
+          "Cihazın RED alanında önceden üretilmiş yeterli gizli materyalden eşleşmeye özel iki yönlü rezerv ve ayrı doğrulama malzemesi ayrılır."
         ],
         [
           "RED'den RED'e aktar",
@@ -431,7 +431,7 @@ window.OTPNarrative={
       "visual": {
         "title": "Anahtarlar yalnızca güvenilen alanlarda kalır.",
         "labels": [
-          "Çevrimdışı hazırlık",
+          "Cihaz içi üretim",
           "Eşleşen gizli rezervler",
           "Fiziksel buluşma",
           "RED'e özel aktarım",
@@ -452,7 +452,7 @@ window.OTPNarrative={
         ],
         [
           "RED",
-          "Açık veri, gizli anahtar, işlemci ve bağımsız güç."
+          "Açık veri, fiziksel entropi modülü, gizli anahtarlar, işlemci ve bağımsız güç."
         ],
         [
           "Optik sınır",
@@ -683,6 +683,58 @@ window.OTPNarrative={
       "budget": "İletişim ve anahtar kapasitesini hesapla",
       "mask": "Doğrulama matematiğini deneyerek öğren",
       "summary": "Gizlilik, doğrulama ve fiziksel ayrım birlikte çalışır."
+    },
+    "generation": {
+      "title": "Bir düğme. Fiziksel rastgelelik.",
+      "intro": "Cihazın içinde gerçekleşmesi hedeflenen üretim zinciri. Kullanıcı yalnızca üretimi başlatır; teknik işlemler RED içinde kalır.",
+      "stages": [
+        [
+          "Fiziksel kaynak",
+          "Elektronik gürültü veya kuantum olayları"
+        ],
+        [
+          "Sağlık testleri",
+          "Ham örneklerin sürekli izlenmesi"
+        ],
+        [
+          "Matematiksel çıkarım",
+          "Yeterli entropiden sınırlı uzunlukta çıktı"
+        ],
+        [
+          "RED microSD",
+          "Yerel, henüz paylaşılmamış rezerv"
+        ]
+      ],
+      "button": "Üretimi canlandır",
+      "fault": "Kaynak arızasını göster",
+      "reset": "Başa dön",
+      "states": [
+        "Başlatmaya hazır",
+        "Örnek üretim tamamlandı; henüz eşleşme yok.",
+        "Kaynak hatası: üretim durdu. Yeni materyal onaylanmadı."
+      ],
+      "note": "Arayüz simülasyonu; gerçek entropi toplamaz, anahtar üretmez ve hiçbir veri yazmaz. Fiziksel kaynak ve güvenlik garantileri henüz doğrulanmadı.",
+      "calc": "Anahtar üretim süresini hesapla",
+      "capacity": "Üretilecek materyal (GB)",
+      "rate": "Net doğrulanmış çıktı hızı (Mbit/s, varsayım)",
+      "write": "microSD yazma hızı (MB/s, varsayım)",
+      "link": "Fiziksel aktarım hızı (Mbit/s, varsayım)",
+      "results": [
+        "Üretim ve yazma (ardışık)",
+        "Fiziksel kopyalama (ideal bağlantı)",
+        "Toplam ardışık süre"
+      ],
+      "hours": "saat",
+      "minutes": "dk",
+      "days": "gün",
+      "calcNote": "Ondalık GB. Net çıktı hızı çıkarım sonrası varsayımsal hızdır; ham örnek hızı değildir. Ardışık model üretim ve yazmayı toplar; kopya hedefindeki yazma ve protokol giderleri dahil değildir. Ölçülmüş performans değildir.",
+      "deep": "Rastgeleliğin matematiksel temelini incele",
+      "principles": [
+        "Fiziksel entropi",
+        "Deterministik anahtar genişletme yok",
+        "Ağ bağımlılığı yok",
+        "Hata durumunda dur"
+      ]
     }
   },
   "en": {
@@ -766,9 +818,9 @@ window.OTPNarrative={
         "label": "THE KEY LIFECYCLE",
         "title": "Secret keys should never travel over the internet.",
         "paragraphs": [
-          "A key that never crosses the internet cannot be intercepted directly in network transit. We therefore design key generation around a trusted station physically disconnected from network hardware, rather than an everyday phone or computer. This is an air gap.",
-          "Being offline is one part of secrecy; randomness is another. Physical noise, dice, or independent entropy sources can be characterized and appropriately conditioned. Deterministically expanding a short secret seed does not replace the true entropy needed for a long OTP key.",
-          "Two people then meet in person and obtain matching secret reserves. A→B and B→A use separate pads, and message authentication has its own secret material. No reserved bit is used again; when the reserve runs out, it is securely replenished."
+          "The user presses one button. A physical randomness module inside RED generates key material offline and writes it directly to its own microSD card. No separate computer, audio recording or dice are needed.",
+          "The physical source must supply sufficient secret entropy. Source health tests and appropriate mathematical extraction are applied; a short seed is never expanded into a long pad. If the source fails, generation stops, with no computational fallback.",
+          "Generated material is not yet a shared key. Two users meet in person and share pair-specific directional reserves and separate authentication material over the RED connection. Consumed bits are never reused."
         ]
       },
       {
@@ -841,7 +893,7 @@ window.OTPNarrative={
       "RED",
       "BLACK",
       "Microphone, headphones, display",
-      "Secret keys and processor",
+      "Physical entropy, secret keys, processor",
       "Independent battery",
       "Network processor",
       "Wi-Fi / cellular",
@@ -904,11 +956,11 @@ window.OTPNarrative={
       "items": [
         [
           "Keys could be stolen over a network",
-          "Offline generation station without network hardware, followed by trusted physical transfer only."
+          "Offline generation within RED and trusted physical transfer only."
         ],
         [
           "Randomness could be predictable",
-          "Characterize physical sources, establish entropy bounds, examine independence and use suitable conditioning."
+          "Physical source model, entropy lower bound, independence, suitable extraction and health tests. Stop on failure; no deterministic expansion."
         ],
         [
           "A key could be reused",
@@ -935,11 +987,11 @@ window.OTPNarrative={
       "discard": "Discard this outcome and roll again.",
       "accept": "Each of the 32 accepted outcomes represents exactly one distinct five-bit string.",
       "explain": "Fair independent dice, with outcomes kept secret, are an idealized example of how to obtain exactly uniform bit strings. The probability model matters, not merely how random the input looks. Here you select dice; no actual keys are generated.",
-      "tech": "How would a provisioning station use this idea?",
+      "tech": "How does this apply to on-device generation?",
       "steps": [
         [
           "Choose a physical source",
-          "For example electronic noise or independent physical events. Ambient sound may contribute; do not count portions known to or controllable by an adversary as entropy."
+          "Electronic avalanche noise or quantum events are candidate sources within RED. Users are not asked to collect ambient audio."
         ],
         [
           "Characterize the entropy",
@@ -1101,7 +1153,7 @@ window.OTPNarrative={
         ],
         [
           "Prepare secret material",
-          "A trusted offline station prepares pair-specific directional reserves and authentication material generated in advance with sufficient entropy."
+          "Pair-specific directional reserves and separate authentication material are allocated from sufficient secret material previously generated inside RED."
         ],
         [
           "Transfer RED to RED",
@@ -1116,7 +1168,7 @@ window.OTPNarrative={
       "visual": {
         "title": "Keys remain within the trusted domains.",
         "labels": [
-          "Offline preparation",
+          "On-device generation",
           "Matching secret reserves",
           "In-person meeting",
           "RED-only transfer",
@@ -1137,7 +1189,7 @@ window.OTPNarrative={
         ],
         [
           "RED",
-          "Plaintext, secret keys, processor and independent power."
+          "Plaintext, physical entropy module, secret keys, processor and independent power."
         ],
         [
           "Optical boundary",
@@ -1368,6 +1420,58 @@ window.OTPNarrative={
       "budget": "Calculate communication and key capacity",
       "mask": "Explore authentication mathematics",
       "summary": "Confidentiality, authentication and physical separation work together."
+    },
+    "generation": {
+      "title": "One button. Physical randomness.",
+      "intro": "The proposed generation chain takes place inside the device. The user starts generation; the technical operations stay within RED.",
+      "stages": [
+        [
+          "Physical source",
+          "Electronic noise or quantum events"
+        ],
+        [
+          "Health tests",
+          "Continuous monitoring of raw samples"
+        ],
+        [
+          "Mathematical extraction",
+          "Bounded output from sufficient entropy"
+        ],
+        [
+          "RED microSD",
+          "Local, not yet shared reserve"
+        ]
+      ],
+      "button": "Simulate generation",
+      "fault": "Show source failure",
+      "reset": "Reset",
+      "states": [
+        "Ready to start",
+        "Illustrative generation complete; not paired yet.",
+        "Source error: generation stopped. No new material approved."
+      ],
+      "note": "Interface simulation; it collects no real entropy, generates no keys and writes no data. The physical source and security guarantees are not yet validated.",
+      "calc": "Calculate key generation time",
+      "capacity": "Material to generate (GB)",
+      "rate": "Net validated output rate (Mbit/s, assumed)",
+      "write": "microSD write rate (MB/s, assumed)",
+      "link": "Physical transfer rate (Mbit/s, assumed)",
+      "results": [
+        "Generation and writing (sequential)",
+        "Physical copy (ideal link)",
+        "Total sequential time"
+      ],
+      "hours": "hours",
+      "minutes": "min",
+      "days": "days",
+      "calcNote": "Decimal GB. Net output is an assumed post-extraction rate, not a raw sampling rate. Sequential model adds generation and writing; destination write and protocol costs are excluded from the copy. Not measured performance.",
+      "deep": "Explore the mathematics of randomness",
+      "principles": [
+        "Physical entropy",
+        "No deterministic key expansion",
+        "No network dependency",
+        "Stop on failure"
+      ]
     }
   }
 };

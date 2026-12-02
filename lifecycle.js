@@ -32,5 +32,6 @@ const reserveLesson=(mode,step,direction)=>{
  const status=step===0?0:step===1?1:mode==='normal'?(step===2?2:3):mode==='interrupt'?(step===2?4:5):(step===2?6:7);
  return {pools:direction===0?[selected,other]:[other,selected],marker,anchor,remaining:stopped?0:12-anchor,stopped,status};
 };
-window.OTPLifecycle={reserveLesson,dice,budget,tag,verify,journey};
+const generationPlan=(gb,rate,write,link)=>{if(![gb,rate,write,link].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>0)||gb>2048||rate>100000||write>100000||link>100000)throw Error('generation');const generationSeconds=gb*8000/rate,writeSeconds=gb*1000/write,copySeconds=gb*8000/link;return {generationSeconds,writeSeconds,copySeconds,prepareSeconds:generationSeconds+writeSeconds,totalSeconds:generationSeconds+writeSeconds+copySeconds}};
+window.OTPLifecycle={generationPlan,reserveLesson,dice,budget,tag,verify,journey};
 })();
