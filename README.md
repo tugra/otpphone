@@ -18,7 +18,7 @@ Independent, noncommercial research into private voice communication.
 
 The whitepaper specifies the mathematical assumptions, trust model, candidate architecture, illustrative engineering budgets and verification gaps. It is a research whitepaper, not a finalized protocol specification or audit report. OTP means **one-time pad**, not one-time password or an SMS verification service.
 
-[Technical register](TECHNICAL-REGISTER.md) · [Readable web edition](https://tugrateng.com/otpphone/technical-register/): 12 proposed verification requirements, 15 candidate hardware records, 10 interfaces, 19 incident records and 64 source descriptions.
+[Technical register](TECHNICAL-REGISTER.md) · [Readable web edition](https://tugrateng.com/otpphone/technical-register/): 13 proposed verification requirements, 17 candidate hardware records, 10 interfaces, 19 incident records and 66 source descriptions.
 
 ## Offline pairing and future smartphone vision
 
@@ -153,11 +153,11 @@ The main page presents a sequential English/Turkish introduction with paper-and-
 
 ## R3.3 design update
 
-The main narrative detects browser language when no explicit preference is set. The centered editorial layout restores the interactive layered assembly study and subtle viewport motion. The scientific paper and 120-record register now also have Turkish web editions; technical identifiers and original publication titles retain their original form.
+The main narrative detects browser language when no explicit preference is set. The centered editorial layout restores the interactive layered assembly study and subtle viewport motion. The scientific paper and 125-record register now also have Turkish web editions; technical identifiers and original publication titles retain their original form.
 
 ## R3.4 layout and reference navigation
 
-Main chapters, instruments and reference pages share a common content rail. The original red wordmark, shared language and theme preferences, and research footer are restored. The technical register supports category filtering and text search without removing its 120 source records. The historical source edition is retained for reference, not linked from the deployed site.
+Main chapters, instruments and reference pages share a common content rail. The original red wordmark, shared language and theme preferences, and research footer are restored. The technical register supports category filtering and text search without removing its source records. The historical source edition is retained for reference, not linked from the deployed site.
 
 ## R3.7
 

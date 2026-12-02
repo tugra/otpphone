@@ -1,0 +1,251 @@
+[
+  {
+    "group": 0,
+    "en": {
+      "title": "HW-05 · Emergency protection and media sanitization",
+      "fields": [
+        [
+          "Requirement",
+          "A guarded local control stops sensitive communication and prevents further use of retired reserves. Local key-media sanitization must be verified against a declared recovery threat."
+        ],
+        [
+          "Verification method",
+          "Review the media inventory, memory and residual copies, fail-closed behavior, accidental activation and physical safety. Commission independent recovery testing with non-secret samples."
+        ],
+        [
+          "Required evidence",
+          "Media-specific assessment, independent verification of residual-data risk, safety review and peer-reserve handling."
+        ],
+        [
+          "Related design section",
+          "whitepaper · keys and lifecycle"
+        ]
+      ],
+      "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+    },
+    "tr": {
+      "title": "HW-05 · Acil koruma ve anahtar medyasının temizlenmesi",
+      "fields": [
+        [
+          "Gereksinim",
+          "Korumalı yerel kontrol hassas iletişimi durdurur ve iptal edilen rezervlerin tekrar kullanımını engeller. Yerel anahtar medyasının temizlenmesi tanımlanmış veri kurtarma tehdidine karşı doğrulanmalıdır."
+        ],
+        [
+          "Doğrulama yöntemi",
+          "Medya envanterini, bellek ve artık kopyaları, hata halinde durmayı, yanlış tetiklemeyi ve fiziksel güvenliği incele. Gizli olmayan örneklerle bağımsız veri kurtarma testleri yaptır."
+        ],
+        [
+          "Gerekli kanıt",
+          "Medyaya özgü değerlendirme, artık veri riskinin bağımsız doğrulaması, güvenlik incelemesi ve eş rezervlerinin yönetimi."
+        ],
+        [
+          "İlgili tasarım bölümü",
+          "Bilimsel makale · anahtarlar ve yaşam döngüsü"
+        ]
+      ],
+      "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+    }
+  },
+  {
+    "group": 1,
+    "en": {
+      "title": "Physical entropy module · ENT-01",
+      "fields": [
+        [
+          "Domain",
+          "RED"
+        ],
+        [
+          "Per device / pair",
+          "1 / 2"
+        ],
+        [
+          "Status",
+          "Research candidate; not a selected production part"
+        ],
+        [
+          "Role and caveats",
+          "Auditable physical entropy acquisition. Avalanche-noise research is a starting point, not evidence of the required net secret-bit rate."
+        ],
+        [
+          "Interface",
+          "Dedicated RED-local acquisition; no network path"
+        ],
+        [
+          "Before integration",
+          "Characterize raw samples, source model, environmental limits, adversarial side information, extraction and independent seed supply. Measure net output and energy under declared assumptions."
+        ]
+      ],
+      "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+    },
+    "tr": {
+      "title": "Fiziksel entropi modülü · ENT-01",
+      "fields": [
+        [
+          "Alan",
+          "RED"
+        ],
+        [
+          "Cihaz / çift başına",
+          "1 / 2"
+        ],
+        [
+          "Durum",
+          "Araştırma adayı; üretim parçası seçilmedi"
+        ],
+        [
+          "İşlev ve koşullar",
+          "Denetlenebilir fiziksel entropi toplama. Avalanche gürültüsü araştırması başlangıç noktasıdır; gereken net gizli bit hızının kanıtı değildir."
+        ],
+        [
+          "Arayüz",
+          "RED'e özel örnek toplama; ağ yolu yok"
+        ],
+        [
+          "Entegrasyondan önce",
+          "Ham örnekleri, kaynak modelini, çevresel sınırları, saldırganın yan bilgisini, çıkarımı ve bağımsız tohum teminini değerlendir. Belirtilen varsayımlarla net hızı ve enerji tüketimini ölç."
+        ]
+      ],
+      "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+    }
+  },
+  {
+    "group": 1,
+    "en": {
+      "title": "Dedicated physical pairing interface · PAIR-01",
+      "fields": [
+        [
+          "Domain",
+          "RED"
+        ],
+        [
+          "Per device / pair",
+          "1 / 2"
+        ],
+        [
+          "Status",
+          "Interface research; connector not selected"
+        ],
+        [
+          "Role and caveats",
+          "Local transfer of matching directional reserves and separate authentication material between physically present trusted devices."
+        ],
+        [
+          "Interface",
+          "RED-only physical link; optical candidate"
+        ],
+        [
+          "Before integration",
+          "Specify peer identity verification, transfer integrity, interrupted-transfer recovery and duplicate-copy handling. Measure sustained throughput and verify isolation."
+        ]
+      ]
+    },
+    "tr": {
+      "title": "Özel fiziksel eşleştirme arayüzü · PAIR-01",
+      "fields": [
+        [
+          "Alan",
+          "RED"
+        ],
+        [
+          "Cihaz / çift başına",
+          "1 / 2"
+        ],
+        [
+          "Durum",
+          "Arayüz araştırması; konnektör seçilmedi"
+        ],
+        [
+          "İşlev ve koşullar",
+          "Fiziksel olarak bir arada bulunan güvenilen cihazlar arasında eşleşen yön rezervleri ve ayrı doğrulama malzemesinin aktarımı."
+        ],
+        [
+          "Arayüz",
+          "RED'e özel fiziksel bağlantı; optik aday"
+        ],
+        [
+          "Entegrasyondan önce",
+          "Eş kimliğini doğrulama, aktarım bütünlüğü, kesinti sonrası toparlanma ve fazla kopyaların yönetimini tanımla. Sürekli aktarım hızını ölç ve izolasyonu doğrula."
+        ]
+      ]
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Lampert et al. · Robust, Low-Cost, Auditable Random Number Generation for Embedded System Security",
+      "fields": [
+        [
+          "Category",
+          "Physical entropy research"
+        ],
+        [
+          "Date",
+          "2016"
+        ],
+        [
+          "Description",
+          "Discrete avalanche-noise entropy generator for embedded devices. Relevant to inspectable source design; the otpphone output rate and security assumptions require separate evaluation."
+        ]
+      ],
+      "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+    },
+    "tr": {
+      "title": "Lampert et al. · Robust, Low-Cost, Auditable Random Number Generation for Embedded System Security",
+      "fields": [
+        [
+          "Kategori",
+          "Fiziksel entropi araştırması"
+        ],
+        [
+          "Tarih",
+          "2016"
+        ],
+        [
+          "Açıklama",
+          "Gömülü sistemler için ayrık bileşenli avalanche gürültüsü üreteci. Denetlenebilir kaynak tasarımıyla ilgili; otpphone'un çıktı hızı ve güvenlik varsayımları ayrıca değerlendirilmeli."
+        ]
+      ],
+      "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Barak et al. · Leftover Hash Lemma, Revisited",
+      "fields": [
+        [
+          "Category",
+          "Randomness extraction"
+        ],
+        [
+          "Date",
+          "2011"
+        ],
+        [
+          "Description",
+          "Universal-hash extraction, entropy loss and seed length. Use only results with explicitly satisfied information-theoretic assumptions; deterministic expansion does not create new pad entropy."
+        ]
+      ],
+      "link": "https://eprint.iacr.org/2011/088"
+    },
+    "tr": {
+      "title": "Barak et al. · Leftover Hash Lemma, Revisited",
+      "fields": [
+        [
+          "Kategori",
+          "Rastgelelik çıkarımı"
+        ],
+        [
+          "Tarih",
+          "2011"
+        ],
+        [
+          "Açıklama",
+          "Evrensel hash ile çıkarım, entropi kaybı ve tohum uzunluğu. Yalnızca bilgi teorik varsayımları karşılanan sonuçlar kullanılmalı; deterministik genişletme yeni OTP entropisi oluşturmaz."
+        ]
+      ],
+      "link": "https://eprint.iacr.org/2011/088"
+    }
+  }
+]

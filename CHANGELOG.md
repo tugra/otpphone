@@ -103,3 +103,8 @@
 - Replace metadata interaction with a passive diagram; introduce encrypted transport before the OTP worked example.
 - Keep teaching key and alternate message length synchronized on message edits. Explain the small authentication model and single-guess forgery probability.
 - Add contextual help for 24 calculator fields. Clarify physical interface ownership and emergency media protection requirements in both primary languages.
+
+## R3.14
+- Validate only fields relevant to the selected media calculation; separate storage and physical preparation estimates from media input errors.
+- Add contextual explanations to the key-generation calculator.
+- Add five current research records: emergency protection, physical entropy module, physical pairing interface and two original research references. Align the controls inventory with the touchscreen concept.

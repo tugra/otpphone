@@ -42,7 +42,7 @@ check(Math.abs(P.charge(15,15,5,5,85).parallelHours-15/4.25)<1e-9,'parallel char
 assert.throws(()=>P.plan({...defaults,mode:'video',video:100000,minutes:1440,count:1000000}));checks++;
 check(C.tr.library.cards.length===C.en.library.cards.length,'research paths');
 check(C.tr.library.cards[0][2]==='whitepaper/tr/'&&C.tr.library.cards[3][2]==='technical-register/tr/','Turkish deep links');
-check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===120,'Turkish register count');
+check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===125,'Turkish register count');
 check((read('../whitepaper/tr/index.html').match(/<section id="section-/g)||[]).length===12,'Turkish whitepaper sections');
 new vm.Script(read('../shared-ui.js'));
 vm.runInContext(read('../shared-ui.js'),context);
@@ -66,5 +66,6 @@ for(let s=0;s<4;s++){for(const e of ['start','source-fault','storage-fault','res
 for(let i=0;i<3;i++)for(let a=0;a<4;a++){const initial=P.dailyInitial(),before=JSON.stringify(initial),z=P.dailySpend(initial,i,a),cost=P.dailyCost(a);check(JSON.stringify(initial)===before,'immutable contact ledger');check(z.fits===(initial[i].out>=cost.out&&initial[i].in>=cost.in),'reserve fit');for(let j=0;j<3;j++)check(z.pools[j].out===initial[j].out-(i===j&&z.fits?cost.out:0)&&z.pools[j].in===initial[j].in-(i===j&&z.fits?cost.in:0),'isolated directional debit');}
 check(P.dailyCost(0).out===516&&P.dailyCost(0).in===0,'text cost');check(P.dailyCost(1).out===1680000&&P.dailyCost(1).in===1680000,'voice cost');check(P.dailyCost(2).in===0&&P.dailyCost(3).out===0&&P.dailyCost(2).out===P.dailyCost(3).in,'file direction');check(!P.dailySpend(P.dailyInitial(),2,0).fits,'no borrowing');
 for(const l of ['tr','en']){check(S.referenceOverview('whitepaper',l).includes('paper-equation'),'paper equation');check((S.referenceOverview('research',l).match(/class="threat-title"/g)||[]).length===5,'threat matrix');check((S.referenceOverview('provisioning',l).match(/<li>/g)||[]).length===4,'provision steps');}
-for(const l of ['tr','en']){const a=M.get(l).symbols;for(let n=0;n<=64;n++){const z=M.resizeExample('ABC',n,a,l,true,2);check(M.split(z).length===n&&M.split(z).every(s=>a.includes(s)),'resize example');}check(Object.keys(C[l].media.help).length===24,'field explanations');}
+for(const l of ['tr','en']){const a=M.get(l).symbols;for(let n=0;n<=64;n++){const z=M.resizeExample('ABC',n,a,l,true,2);check(M.split(z).length===n&&M.split(z).every(s=>a.includes(s)),'resize example');}check(Object.keys(C[l].media.help).length===28,'field explanations');}
+for(const mode of P.modes){const active=new Set(['gb','peers','reserve','tag','count',...(mode==='voice'||mode==='video'?['frame','audio','minutes']:['chunk']),...(mode==='video'?['video']:[]),...(mode==='recording'?['audio','minutes']:[]),...(mode==='text'?['textBytes']:[]),...(['photo','videoFile','file'].includes(mode)?['mb']:[])]);const base=P.plan({...defaults,mode});for(const key of Object.keys(defaults).filter(k=>k!=='mode')){const input={...defaults,mode,[key]:NaN};if(active.has(key)){assert.throws(()=>P.plan(input));checks++}else check(P.plan(input).totalUsed===base.totalUsed,'irrelevant field ignored '+mode+' '+key)}}
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

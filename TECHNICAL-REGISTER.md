@@ -90,6 +90,14 @@ All requirements are awaiting verification on a physical prototype. This is a pl
 - **Required evidence:** Independent review reports, reproducible test artifacts, risk register and explicit release decision.
 - **Related design section:** research-status
 
+### HW-05 · Emergency protection and media sanitization
+
+- **Requirement:** A guarded local control stops sensitive communication and prevents further use of retired reserves. Local key-media sanitization must be verified against a declared recovery threat.
+- **Verification method:** Review the media inventory, memory and residual copies, fail-closed behavior, accidental activation and physical safety. Commission independent recovery testing with non-secret samples.
+- **Required evidence:** Media-specific assessment, independent verification of residual-data risk, safety review and peer-reserve handling.
+- **Related design section:** whitepaper · keys and lifecycle
+- [Original documentation](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+
 ## Candidate hardware and interfaces
 
 Quantities and interfaces are conceptual; alternatives are not additive. No component is certified for the final device.
@@ -143,14 +151,14 @@ Quantities and interfaces are conceptual; alternatives are not additive. No comp
 - **Interface:** SDMMC
 - **Before integration:** Select industrial-grade media after interruption, retention and key lifecycle tests. No real secrets in early prototypes.
 
-### Physical buttons + wired headset · IO
+### Guarded controls + wired headset · IO
 
 - **Domain:** red
 - **Per device / pair:** 1 set / 2 sets
 - **Status:** candidate
-- **Role and caveats:** Local call, navigation and lock controls. Select passive switches and a compatible wired audio accessory.
+- **Role and caveats:** Touchscreen handles calls and navigation. Physical controls are limited to power and guarded emergency protection; wired audio remains RED-only.
 - **Interface:** GPIO / analog audio
-- **Before integration:** Confirm audio pinout, switch debounce and fail-closed lock behavior.
+- **Before integration:** Review audio interface, accidental activation, safe shutdown and the separate HW-05 protection requirement.
 
 ### Broadcom AFBR-1624Z · TX
 
@@ -237,6 +245,25 @@ Quantities and interfaces are conceptual; alternatives are not additive. No comp
 - **Role and caveats:** Insulating mechanical partition, separate mounts and protected cable routing. Final dimensions require real component layout.
 - **Interface:** Mechanical / thermal
 - **Before integration:** Verify no conductive bridges via fasteners, shields, connectors or accessories. Test thermal and electromagnetic coupling.
+
+### Physical entropy module · ENT-01
+
+- **Domain:** RED
+- **Per device / pair:** 1 / 2
+- **Status:** Research candidate; not a selected production part
+- **Role and caveats:** Auditable physical entropy acquisition. Avalanche-noise research is a starting point, not evidence of the required net secret-bit rate.
+- **Interface:** Dedicated RED-local acquisition; no network path
+- **Before integration:** Characterize raw samples, source model, environmental limits, adversarial side information, extraction and independent seed supply. Measure net output and energy under declared assumptions.
+- [Original documentation](https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf)
+
+### Dedicated physical pairing interface · PAIR-01
+
+- **Domain:** RED
+- **Per device / pair:** 1 / 2
+- **Status:** Interface research; connector not selected
+- **Role and caveats:** Local transfer of matching directional reserves and separate authentication material between physically present trusted devices.
+- **Interface:** RED-only physical link; optical candidate
+- **Before integration:** Specify peer identity verification, transfer integrity, interrupted-transfer recovery and duplicate-copy handling. Measure sustained throughput and verify isolation.
 
 ## Interface allocation
 
@@ -956,3 +983,17 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** n.d.
 - **Description:** Manufacturer lists the 61 × 92.44 mm module and 48.96 × 73.44 mm display area.
 - [Original documentation](https://www.waveshare.com/product/3.5inch-capacitive-touch-lcd.htm)
+
+### Lampert et al. · Robust, Low-Cost, Auditable Random Number Generation for Embedded System Security
+
+- **Category:** Physical entropy research
+- **Date:** 2016
+- **Description:** Discrete avalanche-noise entropy generator for embedded devices. Relevant to inspectable source design; the otpphone output rate and security assumptions require separate evaluation.
+- [Original documentation](https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf)
+
+### Barak et al. · Leftover Hash Lemma, Revisited
+
+- **Category:** Randomness extraction
+- **Date:** 2011
+- **Description:** Universal-hash extraction, entropy loss and seed length. Use only results with explicitly satisfied information-theoretic assumptions; deterministic expansion does not create new pad entropy.
+- [Original documentation](https://eprint.iacr.org/2011/088)

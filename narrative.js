@@ -367,7 +367,7 @@ window.OTPNarrative={
       "copyTime": "Bir kişinin iki yönlü rezervini aktarma süresi",
       "generateTime": "Bu rezervi sıfırdan üretme süresi",
       "mesh": "Herkes herkesle eşleşirse gerekli ayrı çift sayısı",
-      "note": "Örnek model: eşit kişi ve yön payları, ondalık GB/MB, canlı akışta bayta yuvarlanmış sabit yük; yazı ve dosyalarda belirtilen bayt boyutu ve parça başına maske. Aynı rezervin eşleşen kopyası her iki cihazda bulunur. Dosya/mesaj için ters yöndeki onay trafiği, hash anahtarı kurulumu, dolgu, protokol ekleri ve kayıp rezervler hariçtir. 0 bit seçeneği yalnızca OTP yükünü gösterir; doğrulanmış iletişim değildir. Görüntü bit hızları örnektir, ölçülmüş değildir.",
+      "note": "Kapasite kişi ve yönlere eşit bölünür; GB/MB ondalıktır. Doğrulama maskeleri dahil, hash anahtarı kurulumu, onay trafiği, dolgu ve diğer protokol ekleri hariçtir. Sıfır bit maske, yalnızca şifreleme maliyetini gösterir.",
       "invalid": "Geçerli aralıkta bir sayı gir.",
       "powerTitle": "Anahtar kapasitesi ile pil ömrü farklıdır",
       "powerIntro": "İki bağımsız pilin tahmini çalışma süresi. Ortalama yükü seçtiğin iletişim türüne göre değiştir; video işlemenin gerçek enerji maliyeti ölçülmelidir.",
@@ -424,7 +424,11 @@ window.OTPNarrative={
         "powerReserve": "Pilin kullanılmadan bırakılan yüzdesi.",
         "redCharge": "RED pilinin ortalama giriş şarj gücü.",
         "blackCharge": "BLACK pilinin ortalama giriş şarj gücü.",
-        "chargeEff": "Giriş enerjisinin pilde depolanan yüzdesi."
+        "chargeEff": "Giriş enerjisinin pilde depolanan yüzdesi.",
+        "genGb": "Üretilecek yerel gizli materyalin ondalık GB cinsinden miktarı.",
+        "genRate": "Çıkarım sonrasında saniyede elde edilen milyon gizli bit. Ham kaynak hızı değildir.",
+        "genWrite": "microSD karta saniyede yazılabilen milyon bayt.",
+        "genLink": "Fiziksel bağlantı üzerinden saniyede aktarılan milyon bit."
       },
       "info": "Açıklama",
       "close": "Kapat"
@@ -1210,7 +1214,7 @@ window.OTPNarrative={
       "copyTime": "Time to copy one contact's two-way reserve",
       "generateTime": "Time to generate that reserve from scratch",
       "mesh": "Distinct pairs if everyone pairs with everyone",
-      "note": "Illustrative model: equal allocations per contact and direction, decimal GB/MB, byte-rounded fixed live payload; specified byte size and per-chunk mask for messages and files. Both devices hold matching copies of the same pairwise reserve. Reverse acknowledgments for messages/files, hash-key setup, padding, protocol additions and discarded reservations are excluded. Zero-bit masks illustrate OTP payload only, not authenticated communication. Video bitrates are illustrative, not measured.",
+      "note": "Capacity is divided equally by contact and direction; GB/MB are decimal. Authentication masks are included; hash-key setup, acknowledgements, padding and other protocol overhead are excluded. A zero-bit mask shows encryption cost only.",
       "invalid": "Enter a number within the valid range.",
       "powerTitle": "Key capacity and battery life are different",
       "powerIntro": "Estimated runtime of two independent batteries. Adjust average loads for the selected communication type; real video processing energy must be measured.",
@@ -1267,7 +1271,11 @@ window.OTPNarrative={
         "powerReserve": "Percentage of battery energy kept unused.",
         "redCharge": "Average RED charging input power.",
         "blackCharge": "Average BLACK charging input power.",
-        "chargeEff": "Percentage of input energy stored in the battery."
+        "chargeEff": "Percentage of input energy stored in the battery.",
+        "genGb": "Amount of local secret material to generate, in decimal GB.",
+        "genRate": "Millions of secret bits per second after extraction, not raw source speed.",
+        "genWrite": "Millions of bytes written to microSD per second.",
+        "genLink": "Millions of bits transferred per second over the physical link."
       },
       "info": "Explanation",
       "close": "Close"

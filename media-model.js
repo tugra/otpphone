@@ -9,7 +9,9 @@ const storage=(gb,peers,reserve)=>{
  return {total,usable,direction,pair:2*direction,allocated:2*direction*peers,unallocated:total-2*direction*peers,relationships:peers,meshPairs:(peers+1)*peers/2};
 };
 const plan=o=>{
- if(!modes.includes(o.mode)||!integer(o.tag,0,256)||o.tag%8!==0||!integer(o.chunk,256,65536)||!integer(o.frame,10,100)||!finite(o.audio,1,512)||!finite(o.video,1,100000)||!finite(o.minutes,0.01,1440)||!finite(o.mb,0.000001,100000)||!integer(o.textBytes,1,10000000)||!integer(o.count,1,1000000))throw Error('plan');
+ if(!modes.includes(o.mode)||!integer(o.tag,0,256)||o.tag%8!==0||!integer(o.count,1,1000000))throw Error('plan');
+ const isLive=o.mode==='voice'||o.mode==='video',isAudio=isLive||o.mode==='recording',isFile=['photo','videoFile','file'].includes(o.mode);
+ if((isLive&&!integer(o.frame,10,100))||(!isLive&&!integer(o.chunk,256,65536))||(isAudio&&(!finite(o.audio,1,512)||!finite(o.minutes,.01,1440)))||(o.mode==='video'&&!finite(o.video,1,100000))||(isFile&&!finite(o.mb,.000001,100000))||(o.mode==='text'&&!integer(o.textBytes,1,10000000)))throw Error('plan');
  const s=storage(o.gb,o.peers,o.reserve),live=o.mode==='voice'||o.mode==='video',rate=o.audio+(o.mode==='video'?o.video:0),tagBytes=o.tag/8;
  let payload,frames,seconds,frameBytes;
  if(live){seconds=o.minutes*60;frames=Math.ceil(seconds*1000/o.frame);frameBytes=Math.ceil(rate*o.frame/8);payload=frames*frameBytes}
