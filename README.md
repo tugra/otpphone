@@ -18,6 +18,8 @@ Independent, noncommercial research into private voice communication.
 
 The whitepaper specifies the mathematical assumptions, trust model, candidate architecture, illustrative engineering budgets and verification gaps. It is a research whitepaper, not a finalized protocol specification or audit report. OTP means **one-time pad**, not one-time password or an SMS verification service.
 
+[Technical register](TECHNICAL-REGISTER.md) · [Readable web edition](https://tugrateng.com/otpphone/technical-register/): 12 proposed verification requirements, 15 candidate hardware records, 10 interfaces, 19 incident records and 64 source descriptions.
+
 ## Why otpphone?
 
 Modern encrypted messaging is valuable, but an encrypted channel alone cannot protect plaintext on a compromised endpoint. otpphone investigates whether a deliberately narrow, physically separated communication architecture can reduce this exposure while using a cryptographic model that does not depend on computational hardness for payload confidentiality.

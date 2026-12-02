@@ -52,6 +52,10 @@ All twelve verification records are proposed, not passed: HW-01–04 (hardware),
 
 Mathematical foundations are established literature. Hardware and protocol are research proposals. The public repository contains the website source, interactive educational models, candidate hardware records, source library and verification register. It does not contain independently audited device firmware or a finished hardware design. Reproducible criticism is welcome. Public documentation uses English; translated website content is clearly scoped. No software or hardware license has yet been selected.
 
+## Public technical register
+
+See [technical register](TECHNICAL-REGISTER.md) for the individual verification records, candidate parts, interfaces, documented cases and source library. [HTML edition](https://tugrateng.com/otpphone/technical-register/).
+
 ## References
 
 - [Shannon (1949), Communication Theory of Secrecy Systems](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x)
