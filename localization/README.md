@@ -13,4 +13,7 @@ Before enabling a full edition:
 4. Verify native browser layouts, navigation, interactive calculations, screen-reader labels, local search, right-to-left languages and CJK typography. Independently review translations.
 5. Mark a language as a full interactive edition only after these gates; never auto-publish a draft or call structural checks perfect translation.
 
-Private translation drafts are deliberately excluded from the public runtime allowlist.
+Translation drafts are public in this repository but deliberately excluded from the deployed runtime until verified.
+
+## R2.2 status
+German has 726 of 1,019 structured string leaves staged across all 16 interface dictionary groups. Six record-description groups, inline text, diagram labels, metadata, static references, runtime integration and browser/language review remain. This does not count as a full language. Public main is now canonical; continue localization here, not in the historical private website snapshot.
