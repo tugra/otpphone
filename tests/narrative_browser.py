@@ -105,7 +105,7 @@ with sync_playwright() as p:
                             assert trigger.locator('svg[aria-hidden="true"]').count()==1
                             box=trigger.bounding_box()
                             label=trigger.locator('xpath=preceding-sibling::label').bounding_box()
-                            assert box['width']>=32 and box['height']>=32,(name,viewport,'help target')
+                            assert box['width']>=32 and box['height']>=32,(name,viewport,'help target',box,trigger.get_attribute('data-info'))
                             assert 0<=box['x']-label['x']-label['width']<=8,(name,viewport,'help icon detached')
                             assert abs(box['y']+box['height']/2-label['y']-label['height']/2)<=2,(name,viewport,'help alignment')
                         page.locator('#media-mode').scroll_into_view_if_needed()
@@ -163,6 +163,13 @@ with sync_playwright() as p:
                         else:
                             assert page.locator('.document-section details').count()>0,(path,'document sections')
                         assert page.locator('.reference-related a').count()==3
+                        if path.startswith(('whitepaper','provisioning')):
+                            destination='../../research/'+lang+'/#verification-plan' if path!='whitepaper/' else '../research/en/#verification-plan'
+                            link=page.locator('main a[href="'+destination+'"]')
+                            assert link.count()==1,(name,path,'verification link')
+                            assert page.locator('.document-toc a').count()>=(6 if path.startswith('provisioning') else 14)
+                            link.locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
+                            assert link.is_visible()
                         if path.startswith('whitepaper'):
                             assert page.locator('.paper-equation').count()==1
                             assert page.locator('.paper-contents .document-toc a').count()>10

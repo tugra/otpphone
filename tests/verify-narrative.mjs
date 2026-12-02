@@ -87,4 +87,17 @@ sync();check(Number.isNaN(fake.audio)&&fake.gb===64&&fake.mode==='voice','read b
 fake.mode='text';sync();check(Number.isNaN(fake.audio)&&fake.mode==='text','preserve hidden blank on mode change');
 inputs['media-audio'].valueAsNumber=16;sync();check(fake.audio===16,'recover after valid edit');
 
+
+for(const l of ['en','tr']){
+ for(const path of [l==='en'?'whitepaper/index.html':'whitepaper/tr/index.html','provisioning/'+l+'/index.html']){
+  const h=read('../'+path),target=(path==='whitepaper/index.html'?'../':'../../')+'research/'+l+'/#verification-plan';
+  check(h.includes('href="'+target+'"'),'reference verification link '+path);
+  if(path.startsWith('provisioning'))check(!h.includes('<section id="verification-evidence">')&&(h.match(/<h2>/g)||[]).length===6,'provisioning headings preserved '+l);
+  else check(h.indexOf('id="verification-evidence"')<h.indexOf('</article>'),'whitepaper verification section in article '+l);
+ }
+}
+const readme=read('../README.md'),readmeArt=read('../assets/readme-device.svg');
+check(readme.includes('assets/readme-device.svg')&&readme.includes('assets/wordmark-dark.svg'),'repository illustration');
+check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&&readmeArt.includes('TRNG'),'four exploded layers');
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

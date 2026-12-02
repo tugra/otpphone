@@ -108,3 +108,31 @@
 - Validate only fields relevant to the selected media calculation; separate storage and physical preparation estimates from media input errors.
 - Add contextual explanations to the key-generation calculator.
 - Add five current research records: emergency protection, physical entropy module, physical pairing interface and two original research references. Align the controls inventory with the touchscreen concept.
+
+## R3.18
+- Redesign the repository introduction around current research, a static illustration derived from the touch-device model, a document index and evidence status.
+- Link the scientific paper and provisioning references to the physical verification plan in both current languages.
+
+## Earlier README edition notes (historical)
+
+## Localization status (R2.4)
+English and Turkish are the established interactive editions. German is an explicitly labeled interactive beta, with all 1,059 structured translation units populated; remaining inline and diagram copy and browser/linguistic review are pending. Nine other languages currently have translated overviews. The target is 41 full editions, not machine-translated fallback pages.
+
+## Localization update (R2.6)
+French and German are interactive betas with all structured translation groups populated. English and Turkish remain established editions. Browser, diagram, inline and linguistic review remain separate quality gates.
+
+## R3.2 research edition
+
+The main page presents a sequential English/Turkish introduction with paper-and-pencil OTP, XOR, a one-use authentication example, entropy, pairwise provisioning, multimedia capacity and battery estimates. All 41 language choices are available; unfinished narrative languages explicitly fall back to English. The earlier source edition retains the previous interactive engineering studies and language editions. These are educational models, not validated hardware or production communication software.
+
+## R3.3 design update
+
+The main narrative detects browser language when no explicit preference is set. The centered editorial layout restores the interactive layered assembly study and subtle viewport motion. The scientific paper and 125-record register now also have Turkish web editions; technical identifiers and original publication titles retain their original form.
+
+## R3.4 layout and reference navigation
+
+Main chapters, instruments and reference pages share a common content rail. The original red wordmark, shared language and theme preferences, and research footer are restored. The technical register supports category filtering and text search without removing its source records. The historical source edition is retained for reference, not linked from the deployed site.
+
+## R3.7
+
+The current narrative uses a touch-first layered device illustration, optional detailed experiments and a paginated technical register. The earlier source edition remains available in repository history; its former website URL leads to the current research navigation.
