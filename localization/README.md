@@ -23,3 +23,6 @@ German: all 23 structured groups (1,059 strings) populated and wired into the in
 
 ## R2.5
 New OTPMission dictionary (45 structured strings) in English and Turkish, German beta and French draft. German dictionary remains synchronized with its runtime copy. French is not a full edition. Inline/asset copy and browser review remain separate quality gates.
+
+## R2.5.1 — 2026-12-02
+French draft: 777/1104 structured units, 20/24 groups. Remaining COPY (177), OTPBuild (72), PartDescriptions (30), RequirementDescriptions (48). Draft is not an interactive edition; runtime integration and linguistic/visual/accessibility review remain. Existing EN/TR and DE beta unchanged. Structural catalog audit passed. The owner's R2.5 deployment log confirms native logic checks and live publication of R2.5.

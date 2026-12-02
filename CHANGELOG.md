@@ -16,3 +16,6 @@
 ## R2.5 — 2026-12-02
 - Research question, qualitative three-scenario adversary model and three evidence-gated research horizons in EN/TR/DE. Existing palette and hardware illustration retained.
 - Public research direction and crawlable security references updated; French mission translation draft added (not activated).
+
+## R2.5.1 — 2026-12-02
+- French translation draft expanded from 45 to 777 of 1,104 structured units (20 of 24 groups), including the source library, evidence atlas, threat explorer, key provisioning and engineering workbenches. No runtime activation or design changes.
