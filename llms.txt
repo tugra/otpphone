@@ -29,3 +29,6 @@
 
 - [German security reference](https://tugrateng.com/otpphone/research/de/)
 - [German provisioning reference](https://tugrateng.com/otpphone/provisioning/de/)
+
+- [French security reference](https://tugrateng.com/otpphone/research/fr/)
+- [French provisioning reference](https://tugrateng.com/otpphone/provisioning/fr/)

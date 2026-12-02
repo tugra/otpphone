@@ -142,3 +142,6 @@ Open http://localhost:8080/. The site requires no production credentials, networ
 
 ## Localization status (R2.4)
 English and Turkish are the established interactive editions. German is an explicitly labeled interactive beta, with all 1,059 structured translation units populated; remaining inline and diagram copy and browser/linguistic review are pending. Nine other languages currently have translated overviews. The target is 41 full editions, not machine-translated fallback pages.
+
+## Localization update (R2.6)
+French and German are interactive betas with all structured translation groups populated. English and Turkish remain established editions. Browser, diagram, inline and linguistic review remain separate quality gates.

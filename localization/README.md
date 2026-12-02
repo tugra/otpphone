@@ -26,3 +26,6 @@ New OTPMission dictionary (45 structured strings) in English and Turkish, German
 
 ## R2.5.1 — 2026-12-02
 French draft: 777/1104 structured units, 20/24 groups. Remaining COPY (177), OTPBuild (72), PartDescriptions (30), RequirementDescriptions (48). Draft is not an interactive edition; runtime integration and linguistic/visual/accessibility review remain. Existing EN/TR and DE beta unchanged. Structural catalog audit passed. The owner's R2.5 deployment log confirms native logic checks and live publication of R2.5.
+
+## R2.6
+French: all 1,104 structured units across 24 groups, connected to the same shared runtime as German. Both are interactive betas, not linguistically or visually certified editions. French static security and provisioning pages and reciprocal hreflang links added. Browser execution remains a review requirement. New languages require full structured packs, localized inline text and reference pages before activation.

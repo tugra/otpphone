@@ -19,3 +19,6 @@
 
 ## R2.5.1 — 2026-12-02
 - French translation draft expanded from 45 to 777 of 1,104 structured units (20 of 24 groups), including the source library, evidence atlas, threat explorer, key provisioning and engineering workbenches. No runtime activation or design changes.
+
+## R2.6
+- French interactive beta, 1,104 structured strings, localized search and numbers, static reference pages, shared translation runtime and regression coverage.

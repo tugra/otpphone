@@ -117,7 +117,7 @@ def audit(browser, origin, name, out):
 
 def audit_overviews(browser, origin, name, out):
     rows = []
-    for lang in ("fr","es","it","pt","ru","zh","ja","ko","ar"):
+    for lang in ("es","it","pt","ru","zh","ja","ko","ar"):
         for width,height in ((320,568),(1440,900)):
             for scheme in ("light","dark"):
                 context=browser.new_context(viewport={"width":width,"height":height},color_scheme=scheme)
@@ -195,6 +195,45 @@ def audit_german_beta(browser, origin, name, out):
                 print(label,"PASS" if row["passed"] else row.get("error"),flush=True)
     return rows
 
+def audit_french_beta(browser, origin, name, out):
+    rows=[]
+    for width,height in ((320,568),(1440,900)):
+        for scheme in ("light","dark"):
+            context=browser.new_context(viewport={"width":width,"height":height},color_scheme=scheme)
+            page=context.new_page()
+            errors=[]
+            page.on("pageerror",lambda err:errors.append(str(err)))
+            label=f"{name}-french-beta-{width}x{height}-{scheme}"
+            row={"case":label,"passed":False}
+            try:
+                page.goto(origin+"/otpphone/?lang=fr",wait_until="load")
+                assert page.locator("html").get_attribute("lang")=="fr"
+                assert page.locator(".chapter").count()==8
+                assert page.locator(".locale-beta").count()==1
+                assert page.locator("#case-detail").inner_text().find("Publicité et terminal")>=0
+                assert page.locator("#build-parts-grid").inner_text().find("Carte de développement STM32H743")>=0
+                page.locator("#source-search").fill("assainissement des supports")
+                assert "assainissement des supports" in page.locator("#sources").inner_text()
+                page.locator("#source-clear").click()
+                page.locator("#vision-mode-1").click()
+                assert "RED" in page.locator("#vision-phone-screen").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                page.screenshot(path=str(out/(label+".png")),animations="disabled")
+                page.locator("#lang").select_option("tr")
+                assert page.locator("html").get_attribute("lang")=="tr"
+                page.locator("#lang").select_option("en")
+                assert page.locator("html").get_attribute("lang")=="en"
+                assert not errors,errors
+                row["passed"]=True
+            except Exception as exc:
+                row["error"]=repr(exc)
+            finally:
+                row["page_errors"]=errors
+                rows.append(row)
+                context.close()
+                print(label,"PASS" if row["passed"] else row.get("error"),flush=True)
+    return rows
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium","firefox","webkit","all"), default="chromium")
@@ -220,6 +259,7 @@ def main():
                         all_rows.extend(audit(browser, origin, name, out))
                         all_rows.extend(audit_overviews(browser, origin, name, out))
                         all_rows.extend(audit_german_beta(browser, origin, name, out))
+                        all_rows.extend(audit_french_beta(browser, origin, name, out))
                     finally:
                         browser.close()
         finally:
