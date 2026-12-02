@@ -98,3 +98,8 @@
 - Preserve source documents and all 120 records; add related research navigation, filter reset and normalized catalog search.
 - Extend structural and browser checks for research navigation.
 - Rewrite public-facing headings and repeated demonstration disclaimers in direct explanatory language; use consistent contact names Alex, Emma and James across both primary languages.
+
+## R3.13
+- Replace metadata interaction with a passive diagram; introduce encrypted transport before the OTP worked example.
+- Keep teaching key and alternate message length synchronized on message edits. Explain the small authentication model and single-guess forgery probability.
+- Add contextual help for 24 calculator fields. Clarify physical interface ownership and emergency media protection requirements in both primary languages.

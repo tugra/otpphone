@@ -24,10 +24,10 @@ window.OTPNarrative={
         "n": "01",
         "id": "why",
         "label": "NEDEN",
-        "title": "Dijital gözetim ve yapay zekâ",
+        "title": "Dijital gözetim ve yapay zeka",
         "paragraphs": [
           "George Orwell'in 1984'ünde Büyük Birader'in gücü, yalnızca insanları izlemesinden değil, insanların her an izlenebileceklerini bilmelerinden geliyordu. Özel konuşma imkânı ortadan kalktığında özgür düşünce de baskı altına girer.",
-          "Yapay zekâ, dijital sistemleri analiz etme ve saldırı yeteneklerini geliştirebilir. Bir gün insanüstü siber yeteneklere sahip bir sistemin internete bağlı cihazları geniş ölçekte ele geçirebildiğini düşünelim. otpphone bu ihtimali bir araştırma varsayımı olarak alıyor: hesaplama gücü ne kadar artarsa artsın özel konuşmayı mümkün kılan bir mimari tasarlamak.",
+          "Yapay zeka, dijital sistemleri analiz etme ve saldırı yeteneklerini geliştirebilir. Bir gün insanüstü siber yeteneklere sahip bir sistemin internete bağlı cihazları geniş ölçekte ele geçirebildiğini düşünelim. otpphone bu ihtimali bir araştırma varsayımı olarak alıyor: hesaplama gücü ne kadar artarsa artsın özel konuşmayı mümkün kılan bir mimari tasarlamak.",
           "Bu sorunun iki ayrı boyutu var: konuşmayı taşıyan şifreli verinin güvenliği ve konuşmanın yapıldığı cihazın güvenliği. İkisini de çözmemiz gerekiyor."
         ]
       },
@@ -61,7 +61,7 @@ window.OTPNarrative={
         "paragraphs": [
           "OTP gizliliği sağlar, ancak saldırgan şifreli verinin bir kısmını değiştirdiğinde alıcının çözdüğü mesaj da değişebilir. Alıcının verinin gerçekten göndericiden geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir.",
           "Wegman–Carter yaklaşımı bunun için ayrı gizli doğrulama malzemesi kullanır. Gönderici mesajdan ve gizli malzemeden bir etiket üretir. Alıcı aynı kontrolü yapar; uyuşmayan veriyi kabul etmez.",
-          "Wegman–Carter'ın temel fikri, uygun bir hash fonksiyonunun sonucunu her mesaj için yeni bir gizli maskeyle korumaktır. Böylece saldırganın geçerli bir etiketi tahmin etme olasılığı hesaplama hızına değil, matematiksel sınırlara bağlıdır."
+          "Wegman–Carter mesajdan hesaplanan etiketi her mesajda yeni bir gizli maskeyle korur. Saldırganın mesajı değiştirmesi yetmez; doğru etiketi de üretmesi gerekir. Bu şifreyi çözme değil, sahte veriyi kabul ettirme problemidir."
         ]
       },
       {
@@ -70,7 +70,7 @@ window.OTPNarrative={
         "label": "DONANIM MİMARİSİ",
         "title": "RED ve BLACK donanım alanları",
         "paragraphs": [
-          "Bir cam bardağa internet yazılımı yüklemek onu ağa bağlamaz; bunun için gerekli donanımı yoktur. RED bilgisayarının ağ erişimine de aynı mantıkla yaklaşırız: doğrudan ağ bağlantısı için gereken radyo, anten ve ağ arayüzünü tasarımdan çıkarırız.",
+          "İnternete bağlanmak için fiziksel ağ donanımı gerekir. Ağ arayüzü ve kablosuz radyo bulunmayan bir bilgisayar yalnızca yazılımla doğrudan internete bağlanamaz. RED bu donanımlara sahip değildir; BLACK ise mikrofon, kamera, ses çıkışı ve anahtar depolamasına doğrudan bağlı değildir.",
           "BLACK bilgisayarının görevi veriyi taşımaktır. Konuşmayı kaydeden mikrofonu, görüntü alan kamerası, ses çıkışı ve gizli anahtar depolaması BLACK'e bağlı değildir. RED ve BLACK kendi işlemcilerine, belleklerine ve güç kaynaklarına sahiptir.",
           "İki bilgisayarı bakır veri kablosuyla birleştirmiyoruz. Bunun yerine, her yön için ayrı bir ışık vericisi ve alıcısı kullanıyoruz. RED şifreleyip doğrulama etiketi ekler; BLACK yalnızca okunamayan çerçeveleri taşır. Alıcı RED, gelen çerçeveyi biçim ve boyut açısından sınırlar, doğrular, sonra sesi çözer. Işık elektriksel ayrımı korur; kontrollü veri yolu olduğu için RED'i bütünüyle bağlantısız bir air-gap cihazı olarak adlandırmıyoruz."
         ]
@@ -130,7 +130,7 @@ window.OTPNarrative={
       "apply": "Alfabeyi uygula",
       "size": "Sembol sayısı",
       "msg": "Mesaj",
-      "key": "Örnek anahtar",
+      "key": "Eğitim anahtarı",
       "cipher": "Şifreli mesaj",
       "decoded": "Çözülen mesaj",
       "example": "Örneği yeniden yükle",
@@ -150,7 +150,8 @@ window.OTPNarrative={
       "prior": "Aynı şifreli metnin iki farklı mesajla uyumlu olduğunu gör. Önceden hangi mesajın daha olası olduğuna ilişkin bilgin değişmez; şifreli metin yeni bilgi sağlamaz.",
       "bitTitle": "Bilgisayarda aynı fikir: XOR",
       "bitText": "İkili sistemde alfabe sadece 0 ve 1'dir. Mod 2 toplama XOR ile aynıdır. Aynı anahtarı XOR işlemiyle ikinci kez uygulamak mesajı geri getirir. Gerçek iletişimde her mesaj biti için yeni bir gizli bit gerekir. Bu yüzden gerçek cihazda harf alfabesi yerine dijital bitlerle çalışıyoruz.",
-      "cipherInput": "Şifreli mesaj"
+      "cipherInput": "Şifreli mesaj",
+      "lengthHelp": "Mesajın uzunluğu değişince eğitim anahtarı ve alternatif mesaj da uyarlanır. İkisini de düzenleyebilirsin."
     },
     "archLabels": [
       "RED",
@@ -398,7 +399,35 @@ window.OTPNarrative={
       "blackCharge": "BLACK giriş şarj gücü (W)",
       "chargeEff": "Örnek şarj verimi (%)",
       "chargeResult": "İki pil paralel şarj edilirse ideal süre",
-      "chargeNote": "Sabit ortalama giriş gücü, ayrı şarj kaynakları, boş pilden tam doluma ideal hesap; şarj eğrisi, ısı, cihaz çalışırken tüketim ve batarya güvenliği hariç. Ortak güç bağlantısı varsayılmaz."
+      "chargeNote": "Sabit ortalama giriş gücü, ayrı şarj kaynakları, boş pilden tam doluma ideal hesap; şarj eğrisi, ısı, cihaz çalışırken tüketim ve batarya güvenliği hariç. Ortak güç bağlantısı varsayılmaz.",
+      "help": {
+        "mode": "İletişim türü, hangi verinin ve yönlerin anahtar tükettiğini belirler.",
+        "gb": "Kartın toplam kapasitesi. 1 GB = 1 milyar bayt.",
+        "peers": "Her kişiyle ayrı anahtar paylaşılır. Kullanılabilir kapasite kişilere eşit bölünür.",
+        "reserve": "Dosya sistemi ve diğer ihtiyaçlar için anahtara ayrılmayan yüzde.",
+        "audio": "Bir saniyelik sıkıştırılmış sesin bit miktarı. 16 kbps = saniyede 16.000 bit, yani 2.000 bayt. Daha yüksek hız genellikle daha çok veri ve anahtar tüketir. Canlı aramada her yön ayrı hesaplanır.",
+        "video": "Sese eklenen görüntü verisi. 1.000 kbps = saniyede 125.000 bayt görüntü; kalite kodeğe ve sahneye bağlıdır.",
+        "minutes": "Bir arama veya kaydın dakika cinsinden süresi.",
+        "mb": "Tek fotoğraf, video veya dosyanın boyutu. 1 MB = 1 milyon bayt.",
+        "textBytes": "Mesajın UTF-8 kodlamasındaki bayt sayısı. Bir harf birden fazla bayt olabilir.",
+        "count": "Belirtilen boyut veya süredeki işlemin kaç defa yapıldığı.",
+        "frame": "Canlı verinin çerçevelere ayrılma aralığı. 20 ms = saniyede 50 çerçeve.",
+        "tag": "Her çerçeve veya parçanın doğrulama etiketi için harcanan gizli maske. 128 bit = 16 bayt. Sıfır yalnız şifreleme maliyetini gösterir.",
+        "chunk": "Birlikte doğrulanan dosya veya mesaj parçasının bayt boyutu. Küçük parçalar daha çok etiket gerektirir.",
+        "linkMbps": "Fiziksel bağlantıda saniyede aktarılan milyon bit. 10 Mbps = 1,25 MB/s.",
+        "entropyMbps": "Fiziksel kaynaktan çıkarım sonrası net gizli bit hızı, ham örnekleme hızı değil.",
+        "redWh": "RED pilinin enerjisi. 15 Wh, ideal olarak 1 W yükü 15 saat besler.",
+        "blackWh": "BLACK pilinin enerjisi. 15 Wh, ideal olarak 1 W yükü 15 saat besler.",
+        "redW": "RED'in ortalama güç tüketimi.",
+        "blackW": "BLACK'in ortalama güç tüketimi.",
+        "eff": "Kullanılabilir enerjiye dönüşen yüzde.",
+        "powerReserve": "Pilin kullanılmadan bırakılan yüzdesi.",
+        "redCharge": "RED pilinin ortalama giriş şarj gücü.",
+        "blackCharge": "BLACK pilinin ortalama giriş şarj gücü.",
+        "chargeEff": "Giriş enerjisinin pilde depolanan yüzdesi."
+      },
+      "info": "Açıklama",
+      "close": "Kapat"
     },
     "pairing": {
       "title": "Kişi bazında fiziksel eşleştirme",
@@ -483,7 +512,7 @@ window.OTPNarrative={
           ],
           [
             "Acil koruma düğmesi",
-            "Korumalı, yanlışlıkla basılmayı önleyen aday kontrol. İletişimi durdurma, rezervi iptal etme ve doğrulanmış güvenli silme ayrı gereksinimlerdir."
+            "Korumalı acil koruma düğmesi iletişimi durdurmayı, rezervleri iptal etmeyi ve anahtar medyasının doğrulanabilir imhasını hedefler. Fiziksel imha dahil seçenekler araştırılmalı; tüm yerel anahtar kopyalarının geri getirilemezliği ve kullanıcı güvenliği doğrulanmalıdır."
           ],
           [
             "microSD / SIM",
@@ -540,7 +569,7 @@ window.OTPNarrative={
     },
     "learning": {
       "endpointTitle": "Aynı mesaj, üç farklı erişim noktası",
-      "endpointIntro": "Bir saldırganın nerede bulunduğunu seç. Ağdaki şifreli veri ile telefonun içindeki açık veri arasındaki farkı gör.",
+      "endpointIntro": "Gönderici mesajı şifreler; alıcı kendi anahtarıyla açar. Ağ üzerinden açık mesaj yerine şifreli veri geçer. Sonraki bölümde şifrelemenin nasıl çalıştığını göreceğiz.",
       "locations": [
         "Gönderici uç noktası",
         "İnternet",
@@ -555,12 +584,12 @@ window.OTPNarrative={
       "visible": "Saldırganın erişebildiği veri",
       "views": [
         "GEL",
-        "RAM",
+        "Şifreli veri",
         "GEL"
       ],
       "outcomes": [
         "Göndericinin açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj şifrelenmeden önce okunabilir.",
-        "Pasif ağ gözlemcisi yalnızca örnek şifreli metni görür. Doğru OTP kullanıldığında bu metin, içeriğe ilişkin ek bilgi vermez.",
+        "Ağ gözlemcisi açık mesajı değil, şifreli veriyi görür. Korumanın nasıl sağlandığını sonraki bölümde inceleyeceğiz.",
         "Alıcının açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj çözüldükten sonra okunabilir."
       ],
       "endpointTake": "Çözüm: şifreleme ile uç nokta ayrımını birlikte tasarlamak.",
@@ -572,7 +601,7 @@ window.OTPNarrative={
       "proofResult": "16 anahtar, 16 farklı mesaj. Şifreli veri hiçbir adayı diğerlerinden daha olası yapmaz.",
       "proofNote": "Önceden bilinen mesaj olasılıkları değişmez; adayların kendiliğinden eşit olasılıklı olması gerekmez. Örnek sabit uzunluklu, bağımsız ve uniform OTP anahtarı varsayar.",
       "maskTitle": "Wegman–Carter fikri: hash sonucunu gizle",
-      "maskIntro": "Bir doğrulama anahtarı a seçelim. Küçük modelimizde mesaj x için hₐ(x)=a×x mod 17 olsun. Her mesaj için bağımsız, yeni bir maske r kullanarak t=(hₐ(x)+r) mod 17 etiketini üretelim.",
+      "maskIntro": "Bu hesapta 0–16 arasındaki 17 olası değeri kullanıyoruz. 17 yalnızca küçük bir asal sayı örneği; mod 17, 17'ye bölündüğünde kalan sayıdır. hₐ(x)=a×x mod 17, etiket t=(hₐ(x)+r) mod 17.",
       "maskSteps": [
         "Gizli hash anahtarı",
         "Mesaj / çerçeve",
@@ -587,17 +616,18 @@ window.OTPNarrative={
         "Aynı maskeyi tekrar kullan"
       ],
       "maskObserve": "Saldırgan iki mesajı ve iki etiketi biliyor.",
-      "maskPossible": "Gözlemle uyumlu hash anahtarları",
+      "maskPossible": "Gözlemle uyumlu gizli hash anahtarları",
       "maskConclusion": [
-        "Her hash anahtarı için gözlemlerle uyumlu bir maske çifti vardır. İki gözlem hash anahtarını belirlemez.",
-        "Aynı maske iki farklı mesajda kullanılırsa etiket farkından maske yok olur. Bu küçük modelde hash anahtarı tek bir değere düşer."
+        "17 adayın tamamı mümkün. Bu şifre çözme olasılığı değildir. Bu modelde, değiştirilmiş bir mesaj için tek bir sahte etiket tahmini 1/17 olasılıkla başarılı olur.",
+        "Maske tekrarlandığında etiket farkı maskeyi ortadan kaldırır. 17 adaydan yalnızca biri kalır; saldırgan hash anahtarını öğrenir."
       ],
       "maskNote": "Mod 17, sabit uzunluklu tek sembollü mesaj modeli. Gerçek protokolde hash ailesi, bağımsız maskeler ve toplam doğrulama denemeleri sahtecilik sınırını belirler.",
-      "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini"
+      "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini",
+      "authPlain": "Alıcı, gizli doğrulama bilgisiyle beklenen etiketi hesaplar. Saldırgan mesajı değiştirirse doğru etiketi de tutturmalıdır. 17 eşit olasılıklı etiket içeren küçük modelde tek bir tahminin başarı olasılığı 1/17'dir. Gerçek sistemde etiket alanı çok daha büyük olur."
     },
     "story": {
       "title": "İletişim metaverisinin analizi",
-      "intro": "Bir ağ gözlemcisinin tek bir kayıttan başlayıp farklı kayıtları birleştirdiğini düşün. Daha güçlü analiz, daha fazla çıkarım yapabilir; fakat gözlemlenmemiş bir bilgiyi kesin olarak yaratamaz.",
+      "intro": "Mesajlar okunamasa bile bağlantı zamanları, sıklığı, ağ adresleri ve veri boyutları gözlemlenebilir. Bunlar iletişim alışkanlıkları hakkında tahminler üretir.",
       "stages": [
         "Gözlemle",
         "İlişkilendir",
@@ -874,7 +904,7 @@ window.OTPNarrative={
         "paragraphs": [
           "OTP provides confidentiality, but changing part of the ciphertext can change the message the receiver decrypts. The receiver must be able to check whether the data came from the sender and whether it has been altered.",
           "The Wegman–Carter approach uses separate secret authentication material. The sender generates a tag from the message and secret material. The receiver performs the corresponding check and rejects data that fails it.",
-          "The core idea of Wegman–Carter is to protect the output of an appropriate hash function with a fresh secret mask for each message. The probability of guessing a valid tag is then bounded mathematically, rather than by computing speed."
+          "Wegman–Carter protects a message-derived tag with a fresh secret mask per message. Changing the message is not enough; the attacker also needs a valid tag. This is a forgery problem, not a decryption problem."
         ]
       },
       {
@@ -883,7 +913,7 @@ window.OTPNarrative={
         "label": "HARDWARE ARCHITECTURE",
         "title": "RED and BLACK hardware domains",
         "paragraphs": [
-          "Installing internet software on a glass cannot give it a network connection; the hardware is missing. We approach RED's direct network access in the same way: remove the radio, antenna and network interface needed to connect directly to a network.",
+          "Connecting to the internet requires physical network hardware. A computer without a network interface or wireless radio cannot directly connect through software alone. RED lacks this hardware; BLACK has no direct connection to microphones, cameras, audio output or key storage.",
           "BLACK's role is to transport data. The microphone that records the conversation, the camera, audio output and secret key storage are not connected to BLACK. RED and BLACK have their own processors, memory and power systems.",
           "We do not join the computers with a copper data cable. Instead, each direction has its own light transmitter and receiver. RED encrypts and adds an authentication tag; BLACK transports opaque frames. The receiving RED bounds the incoming frame's format and size, verifies it and only then decodes audio. Light preserves electrical separation; the controlled data path means RED is not a completely disconnected air-gapped device."
         ]
@@ -943,7 +973,7 @@ window.OTPNarrative={
       "apply": "Apply alphabet",
       "size": "Number of symbols",
       "msg": "Message",
-      "key": "Example key",
+      "key": "Teaching key",
       "cipher": "Ciphertext",
       "decoded": "Recovered message",
       "example": "Reload example",
@@ -963,7 +993,8 @@ window.OTPNarrative={
       "prior": "See how one ciphertext fits two different messages. Prior knowledge about which message was more likely remains unchanged; the ciphertext adds no new information.",
       "bitTitle": "The same idea in a computer: XOR",
       "bitText": "In binary the alphabet contains only 0 and 1. Addition modulo 2 is XOR. Applying the same key with XOR a second time recovers the message. Real communication requires a fresh secret bit for every message bit. This is why the actual device uses digital bits rather than a letter alphabet.",
-      "cipherInput": "Ciphertext"
+      "cipherInput": "Ciphertext",
+      "lengthHelp": "When message length changes, the teaching key and alternate message resize too. Both remain editable."
     },
     "archLabels": [
       "RED",
@@ -1211,7 +1242,35 @@ window.OTPNarrative={
       "blackCharge": "BLACK charging input power (W)",
       "chargeEff": "Illustrative charging efficiency (%)",
       "chargeResult": "Ideal time if both batteries charge in parallel",
-      "chargeNote": "Constant average input power, separate charging sources, ideal empty-to-full calculation; excludes charging curves, heat, active device consumption and battery safety. No shared power connection assumed."
+      "chargeNote": "Constant average input power, separate charging sources, ideal empty-to-full calculation; excludes charging curves, heat, active device consumption and battery safety. No shared power connection assumed.",
+      "help": {
+        "mode": "Communication type determines which data and directions consume keys.",
+        "gb": "Total card capacity. 1 GB = one billion bytes.",
+        "peers": "Each contact has separate keys. Usable capacity is divided equally.",
+        "reserve": "Percentage kept for filesystem and other needs.",
+        "audio": "Bits in one second of compressed audio. 16 kbps = 16,000 bits or 2,000 bytes per second. Higher rates generally consume more data and keys. Live calls count each direction separately.",
+        "video": "Video data added to audio. 1,000 kbps = 125,000 bytes per second; quality depends on the codec and scene.",
+        "minutes": "Duration of one call or recording in minutes.",
+        "mb": "Size of one photo, video or file. 1 MB = one million bytes.",
+        "textBytes": "Message size in UTF-8 bytes. A character may occupy multiple bytes.",
+        "count": "Number of operations of the specified size or duration.",
+        "frame": "Interval between live frames. 20 ms = 50 frames per second.",
+        "tag": "Secret mask consumed per authentication tag. 128 bits = 16 bytes. Zero shows encryption cost alone.",
+        "chunk": "Size in bytes of each authenticated file or message chunk. Smaller chunks need more tags.",
+        "linkMbps": "Millions of bits transferred per second. 10 Mbps = 1.25 MB/s.",
+        "entropyMbps": "Net secret-bit rate after extraction, not raw sampling rate.",
+        "redWh": "RED battery energy. Ideally 15 Wh powers 1 W for 15 hours.",
+        "blackWh": "BLACK battery energy. Ideally 15 Wh powers 1 W for 15 hours.",
+        "redW": "Average RED power consumption.",
+        "blackW": "Average BLACK power consumption.",
+        "eff": "Percentage converted into usable energy.",
+        "powerReserve": "Percentage of battery energy kept unused.",
+        "redCharge": "Average RED charging input power.",
+        "blackCharge": "Average BLACK charging input power.",
+        "chargeEff": "Percentage of input energy stored in the battery."
+      },
+      "info": "Explanation",
+      "close": "Close"
     },
     "pairing": {
       "title": "Physical pairing per contact",
@@ -1296,7 +1355,7 @@ window.OTPNarrative={
           ],
           [
             "Emergency protection button",
-            "Guarded candidate control against accidental activation. Stopping communication, retiring reserves and verified secure erasure are distinct requirements."
+            "A guarded emergency control aims to stop communication, retire reserves and enable verifiable destruction of key media. Physical destruction is among the options to investigate; irrecoverability of all local key copies and user safety must be validated."
           ],
           [
             "microSD / SIM",
@@ -1353,7 +1412,7 @@ window.OTPNarrative={
     },
     "learning": {
       "endpointTitle": "One message, three observation points",
-      "endpointIntro": "Choose where an adversary has access. See the difference between encrypted network data and plaintext inside a phone.",
+      "endpointIntro": "The sender encrypts the message; the recipient recovers it with a key. Encrypted data, not plaintext, crosses the network. The next section explains encryption.",
       "locations": [
         "Sending endpoint",
         "Internet",
@@ -1368,12 +1427,12 @@ window.OTPNarrative={
       "visible": "Data accessible to the adversary",
       "views": [
         "GO ",
-        "QDA",
+        "Encrypted data",
         "GO "
       ],
       "outcomes": [
         "If the sender's plaintext-processing environment is fully compromised, the message can be read before encryption.",
-        "A passive network observer sees only the example ciphertext. Correct OTP reveals no additional information about its content.",
+        "The observer sees encrypted data rather than plaintext. The next section explains how this protection works.",
         "If the recipient's plaintext-processing environment is fully compromised, the message can be read after decryption."
       ],
       "endpointTake": "The solution: design encryption and endpoint separation together.",
@@ -1385,7 +1444,7 @@ window.OTPNarrative={
       "proofResult": "16 keys, 16 different messages. The ciphertext makes no candidate more likely than before.",
       "proofNote": "Prior message probabilities remain unchanged; messages themselves need not be equally probable. This example assumes a fixed-length, independent, uniform OTP key.",
       "maskTitle": "The Wegman–Carter idea: mask the hash",
-      "maskIntro": "Choose an authentication key a. In this small model, let hₐ(x)=a×x mod 17 for message x. For each message use a fresh independent mask r to form the tag t=(hₐ(x)+r) mod 17.",
+      "maskIntro": "We use 17 possible values, 0–16. 17 is just a small prime; modulo 17 is the remainder after division by 17. hₐ(x)=a×x mod 17, tag t=(hₐ(x)+r) mod 17.",
       "maskSteps": [
         "Secret hash key",
         "Message / frame",
@@ -1400,17 +1459,18 @@ window.OTPNarrative={
         "Reuse the same mask"
       ],
       "maskObserve": "The adversary knows both messages and both tags.",
-      "maskPossible": "Hash keys consistent with the observations",
+      "maskPossible": "Secret hash keys consistent with observations",
       "maskConclusion": [
-        "For every hash key, there is a compatible pair of masks. The two observations do not identify the hash key.",
-        "Reusing a mask on two different messages cancels the mask in the tag difference. In this small model the hash key is uniquely determined."
+        "All 17 candidates remain possible. This is not a decryption probability. In this model, one forged tag guess for a changed message succeeds with probability 1/17.",
+        "Reusing a mask cancels it in the tag difference. Only one of 17 candidates remains; the attacker learns the hash key."
       ],
       "maskNote": "Modulo-17 model for fixed-length, single-symbol messages. The hash family, independent masks and total verification attempts determine the real protocol's forgery bound.",
-      "advanced": "Mathematical detail: guessing a forged tag"
+      "advanced": "Mathematical detail: guessing a forged tag",
+      "authPlain": "The recipient calculates the expected tag using secret authentication material. An attacker changing a message must also guess the correct tag. In a small model with 17 equally likely tags, a single guess succeeds with probability 1/17. A real system uses a much larger tag space."
     },
     "story": {
       "title": "Analysis of communication metadata",
-      "intro": "Imagine a network observer starting with individual records and combining them. More capable analysis may draw more inferences, but cannot create certain knowledge of information that was never observed.",
+      "intro": "Even when messages cannot be read, connection times, frequency, network addresses and data sizes can be observed. These support inferences about communication habits.",
       "stages": [
         "Observe",
         "Correlate",

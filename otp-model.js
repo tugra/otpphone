@@ -17,5 +17,6 @@ const xor=(m,k)=>{if(!/^[01]{4}$/.test(m)||! /^[01]{4}$/.test(k))throw Error('bi
 const auth=(x,tag,changed,guess)=>{if(![x,tag,changed,guess].every(v=>Number.isInteger(v)&&v>=0&&v<17)||x===changed)throw Error('auth');const pairs=Array.from({length:17},(_,a)=>{const b=mod(tag-a*x,17),next=mod(a*changed+b,17);return {a,b,next,accept:next===guess}});return {pairs,matching:pairs.filter(p=>p.accept).length,possible:pairs.length}};
 const proof=c=>{if(!Number.isInteger(c)||c<0||c>15)throw Error('cipher');return Array.from({length:16},(_,m)=>({message:m,key:c^m,cipher:c}))};
 const maskLesson=reuse=>{if(typeof reuse!=='boolean')throw Error('mask');const a=7,x=[5,9],r=[7,reuse?7:4],hash=x.map(v=>mod(a*v,17)),tags=hash.map((h,i)=>mod(h+r[i],17));const candidates=Array.from({length:17},(_,k)=>{const masks=x.map((v,i)=>mod(tags[i]-k*v,17));return {key:k,masks}}).filter(o=>!reuse||o.masks[0]===o.masks[1]);return {a,x,r,hash,tags,candidates}};
-window.OTPLearning={proof,maskLesson,locales,get,split,parse,normalize,transform,matchingKey,sample,xor,auth};
+const resizeExample=(value,length,a,code,fold=true,offset=0)=>{if(!Number.isInteger(length)||length<0||length>64||a.length<2)throw Error('length');const v=split(fold?normalize(value,code):value).slice(0,length);return Array.from({length},(_,i)=>a.includes(v[i])?v[i]:a[(i*7+offset)%a.length]).join('')};
+window.OTPLearning={resizeExample,proof,maskLesson,locales,get,split,parse,normalize,transform,matchingKey,sample,xor,auth};
 })();

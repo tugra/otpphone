@@ -84,3 +84,8 @@ The primary design goal is one-touch offline key generation using a physical ent
 Ideal OTP requires independent, secret, uniform, single-use keys. Under suitable independent uniform seed and source assumptions, extraction using a universal hash family can bound statistical distance from ideal uniformity (leftover hash lemma). This bound need not be zero; composition across total production and adversarial side information must be considered. Health tests alone do not prove entropy or perfect secrecy. The source model, extractor, seed supply, output rate and overall security bound await independent validation.
 
 References: [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final), [Leftover Hash Lemma, Revisited](https://www.microsoft.com/en-us/research/video/leftover-hash-lemma-revisited/).
+
+
+## Emergency protection requirement
+
+Emergency protection requirement: a guarded physical control should stop communication, suspend local reserves and aim to make local secret material unrecoverable. Candidate methods, including physical destruction of microSD media, require independent validation accounting for memory and other storage copies, unintended activation, battery and user safety. An inoperable card is not evidence of unrecoverable data. Peer copies are managed separately. Reference: [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final).

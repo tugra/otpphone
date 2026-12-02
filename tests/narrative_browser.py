@@ -91,8 +91,16 @@ with sync_playwright() as p:
                     assert first.get_attribute('data-out')==str(old)
                     check_geometry(page,(name,'daily'))
                     screenshot(page,name+'-daily')
-                    page.locator('#story-stages button').nth(2).click()
+                    assert page.locator('#story-stages').count()==0
                     assert page.locator('.story-graphic').get_attribute('data-stage')=='2'
+                    page.locator('#message').fill('ABCDEF')
+                    assert len(page.locator('#key').input_value())==6
+                    assert len(page.locator('#alternative').input_value())==6
+                    page.locator('#media-audio').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
+                    page.locator('[data-info="audio"]').click()
+                    assert page.locator('dialog.field-help').is_visible()
+                    page.keyboard.press('Escape')
+                    assert not page.locator('dialog.field-help').is_visible()
                     page.locator('#reserve-scenario').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
                     page.locator('#reserve-scenario').select_option('rollback')
                     page.locator('#reserve-steps button').nth(3).click()
