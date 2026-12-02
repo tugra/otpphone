@@ -705,5 +705,352 @@
         "Testen Sie Unterspannung, Wiederherstellung nach Reset, Verlust optischer Daten und Erschöpfung öffentlicher Testpads. Gehen Sie nicht zur Verarbeitung sensibler Daten über."
       ]
     ]
+  },
+  "OTPExhibition": {
+    "journeyLabel": "SIGNALWEG / INTERAKTIVE STUDIE",
+    "journeyTitle": "Das Netzwerk muss Ihre Stimme niemals hören.",
+    "journeyIntro": "Verfolgen Sie ein beispielhaftes Byte vom sendenden zum empfangenden Gerät. Sowohl die physische Trennung als auch die kryptografischen Annahmen sind notwendig. Dies ist ein Konzeptmodell; es werden keine echten Nachrichten oder Schlüssel verwendet.",
+    "modes": [
+      "Normaler Transport",
+      "Netzwerk beobachtet",
+      "Paket verändert"
+    ],
+    "steps": [
+      "Erfassen",
+      "Verschlüsseln + authentifizieren",
+      "Optischen Link überqueren",
+      "Netzwerktransport",
+      "Prüfen + wiederherstellen"
+    ],
+    "red": "RED · vertrauenswürdig",
+    "black": "BLACK · nicht vertrauenswürdig",
+    "sender": "ABSENDER",
+    "receiver": "EMPFÄNGER",
+    "internet": "NICHT VERTRAUENSWÜRDIGES NETZWERK",
+    "boundary": "OPTISCH",
+    "plaintext": "Klartext",
+    "ciphertext": "Chiffrat",
+    "tampered": "Verändertes Chiffrat",
+    "rejected": "Abgewiesen",
+    "noData": "Nicht vorhanden",
+    "waiting": "Warten auf Datenrahmen",
+    "observer": "Beobachter",
+    "metadata": "Zeitpunkte und Größe bleiben sichtbar",
+    "tag": "Authentifizierungs-Tag (konzeptuell)",
+    "tagCheck": "Verifikation",
+    "status": [
+      "Die Eingabe gehört zum sendenden RED-Bereich.",
+      "Das beispielhafte XOR wird innerhalb von RED berechnet. Eine separate geheime Authentifizierungskonstruktion ist erforderlich.",
+      "Die ausgehende optische Schnittstelle trägt verschlüsselte, authentifizierte Daten, keine Sprachsamples oder Pad-Bytes.",
+      "BLACK und das Netzwerk verarbeiten den verschlüsselten Datenrahmen. Der Transport kann ihn untersuchen, verzögern, verwerfen oder verändern.",
+      "Der empfangende RED-Bereich prüft den Datenrahmen, bevor er den wiederhergestellten Klartext freigibt."
+    ],
+    "observed": "Ein Beobachter sieht Chiffrat und Netzwerkmetadaten; perfekte Geheimhaltung umfasst unter ihren Annahmen nur den Inhalt.",
+    "altered": "Ein veränderter Rahmen erreicht die Verifikationsgrenze. Die Veranschaulichung zeigt eine Abweisung; echte Authentifizierung hat eine konstruktionsabhängige, von null verschiedene Fälschungsschranke.",
+    "prev": "Zurück",
+    "next": "Nächster Schritt",
+    "restart": "Neu starten",
+    "caption": "Öffentliche Lehrwerte: M = 0x41, K = 0xAD, C = 0xEC. Keine echten Geheimnisse; Tag-Verhalten ist konzeptuell.",
+    "step": "Schritt",
+    "unknown": "Noch nicht erreicht",
+    "threatLabel": "BEDROHUNGSMODELL / EXPLORER",
+    "threatTitle": "Welche Schicht wird angegriffen?",
+    "threatIntro": "Vergleichen Sie Sicherheitsziele, statt einen absoluten Sicherheitswert zu vergeben. Jedes Szenario verändert, was der Angreifer beobachten oder kontrollieren kann.",
+    "scenarios": [
+      "Abgefangenes Chiffrat",
+      "Kompromittierter Netzwerkrechner",
+      "Kompromittiertes vertrauenswürdiges Endgerät",
+      "Verkehrsanalyse"
+    ],
+    "columns": [
+      "Herkömmliche E2EE",
+      "Hardwaretrennung + OTP",
+      "Restrisiko"
+    ],
+    "matrix": [
+      [
+        "Eine korrekt implementierte moderne Chiffre schützt den Inhalt unter ihren rechnerischen Annahmen.",
+        "Unter den genauen OTP-Annahmen liefert die Beobachtung des Chiffrats keine zusätzlichen Informationen über eine Nachricht fester Länge.",
+        "Nachrichtenlänge, Metadaten, Schlüsseloffenlegung und Implementierungsfehler bleiben relevant."
+      ],
+      [
+        "Ist das Nachrichtenendgerät kompromittiert, kann Klartext vor der Verschlüsselung oder nach der Entschlüsselung zugänglich sein.",
+        "Der vorgeschlagene BLACK-Bereich verarbeitet weder Klartext noch geheime Pads. Ein kompromittiertes BLACK liegt außerhalb der vorgesehenen Klartextgrenze.",
+        "Optische Eingabeparser, Dienstverweigerung, Zeitverhalten, Seitenkanäle und RED-Implementierung müssen validiert werden."
+      ],
+      [
+        "Das kompromittierte vertrauenswürdige Endgerät kann Klartext oder Schlüssel offenlegen.",
+        "Auch der vorgeschlagene RED-Bereich ist ein vertrauenswürdiges Endgerät. Ein kompromittiertes RED kann Klartext oder Schlüssel offenlegen.",
+        "Physischer Zugriff, bösartige Firmware, Lieferkette und Zwang werden durch OTP nicht gelöst."
+      ],
+      [
+        "Netzwerkprivatsphäre hängt vom Routingprotokoll, der Offenlegung von Metadaten und dem Angreifermodell ab.",
+        "OTP allein verbirgt weder Teilnehmer noch Verkehrsvolumen, Standort oder Zeitpunkte.",
+        "Padding, Routing und Anonymitätsschutz erfordern gesonderte Entwürfe und Abwägungen."
+      ]
+    ],
+    "verdicts": [
+      [
+        "Rechnerisch",
+        "Informationstheoretisch (bedingt)",
+        "Metadaten bleiben"
+      ],
+      [
+        "Endgeräteabhängig",
+        "Isolationsziel",
+        "Nicht validierte Grenze"
+      ],
+      [
+        "Nicht geschützt",
+        "Nicht geschützt",
+        "Vertrauenswürdiger Bereich kompromittiert"
+      ],
+      [
+        "Protokollabhängig",
+        "Nicht durch OTP bereitgestellt",
+        "Gesonderte Forschung"
+      ]
+    ],
+    "threatNote": "Der Vergleich erklärt die Entwurfsebene. Er ist weder ein Audit noch die Behauptung, bestehende Werkzeuge seien in jedem Bedrohungsmodell unsicher."
+  },
+  "OTPAtlas": {
+    "title": "Eine Geschichte, geschrieben in Belegen.",
+    "subtitle": "Ausgewählte dokumentierte Vorfälle, keine vollständige Liste und kein Maß für Häufigkeit. Erkunden Sie den Unterschied zwischen einem kompromittierten Endgerät und einer gebrochenen Chiffre.",
+    "kicker": "FALLSTUDIEN / 2016–2026",
+    "incident": "Vorfall oder Entdeckung",
+    "published": "Veröffentlichung",
+    "finding": "Was wurde dokumentiert?",
+    "layer": "Betroffene Schicht",
+    "lesson": "Was lässt sich daraus lernen?",
+    "limit": "Was wird dadurch nicht belegt?",
+    "read": "Originalbericht lesen",
+    "categories": [
+      "Alle Fälle",
+      "Zero-Click",
+      "Spionagesoftware",
+      "Browser",
+      "Phishing"
+    ],
+    "timeline": "Dokumentierten Fall auswählen",
+    "mathKicker": "SICHERHEITSMODELL / 02",
+    "mathTitle": "Zwei grundverschiedene Versprechen.",
+    "mathIntro": "Eine rechnerische Chiffre macht die Wiederherstellung der Nachricht unter bestimmten Annahmen unpraktikabel. Ein One-Time Pad offenbart bei Einhaltung seiner genauen Annahmen überhaupt keine zusätzliche Nachrichteninformation. Erkunden Sie ein bewusst kleines Modell.",
+    "budget": "Untersuchte Schlüsselkandidaten",
+    "candidates": "Verbleibende Schlüsselkandidaten",
+    "computational": "Beispielhafte Schlüsselsuche",
+    "otp": "One-Time-Pad-Likelihood",
+    "computationalNote": "Lehrmodell: Es wird angenommen, dass genau ein Schlüssel durch einen unabhängigen Gültigkeitstest erkennbar ist. Reale Chiffren, Angriffe und Validierungsverfahren sind komplexer; dies ist keine Prognose einer Angriffszeit.",
+    "otpNote": "Bei einem festen 4-Bit-Chiffrat bleiben alle 16 möglichen Klartexte mit jeweils genau einem Schlüssel vereinbar. Ihre A-priori-Wahrscheinlichkeiten müssen nicht gleich sein. Mehr Rechenleistung allein liefert keinen unabhängigen Gültigkeitstest.",
+    "fixed": "Festes Chiffrat",
+    "possible": "Mögliche Klartexte",
+    "checked": "Untersucht",
+    "unexamined": "Nicht untersucht",
+    "valid": "Identifizierbarer Kandidat",
+    "horizon": "Sicherheitshorizont",
+    "horizonText": "Quantenresistente rechnerische Kryptografie ist wertvoll. Die NIST-Standards von 2024 adressieren bekannte Quantenbedrohungen, bieten aber keine informationstheoretische Geheimhaltung. OTP verändert die mathematische Annahme; sichere Schlüsselverteilung, Implementierung und Endgerätesicherheit bleiben unerlässlich.",
+    "source": "NIST: Post-Quanten-Kryptografie",
+    "glossary": "Begriffe für den weiteren Inhalt",
+    "terms": [
+      [
+        "Zero-Click",
+        "Ein Exploit, der keine Interaktion des Opfers erfordert."
+      ],
+      [
+        "Zero-Day",
+        "Eine Schwachstelle, für die zum relevanten Zeitpunkt keine wirksame Korrektur verfügbar ist."
+      ],
+      [
+        "Endgerät",
+        "Das Gerät oder die Ausführungsumgebung, in der Klartext erzeugt oder verarbeitet wird."
+      ],
+      [
+        "Perfekte Geheimhaltung",
+        "Unter den Modellannahmen verändert das Chiffrat die Wahrscheinlichkeitsverteilung der Nachricht nicht."
+      ],
+      [
+        "Metadaten",
+        "Informationen über Kommunikation statt über ihren Inhalt, etwa Zeitpunkte oder Größe."
+      ],
+      [
+        "Vertrauenswürdige Rechenbasis",
+        "Hardware und Software, deren korrektes Verhalten für eine Sicherheitseigenschaft erforderlich ist."
+      ]
+    ]
+  },
+  "WireCopy": {
+    "title": "Welche Verbindung gehört wohin?",
+    "intro": "Schnittstellenzuordnung für den ersten Laboraufbau. Bewusst keine Pinbelegungstabelle: Vor der Verkabelung müssen exakte Platinenrevision, Spannungspegel, Taktsignale, Isolation und Konflikte bei der Pin-Multiplexierung geprüft werden.",
+    "headers": [
+      "Bereich",
+      "Verbindung",
+      "Schnittstelle",
+      "Entwurfsregel"
+    ],
+    "rule": "Kein Kabel, Debugger, Ladegerät oder metallischer Montagepfad darf eine unbeabsichtigte Brücke zwischen RED und BLACK erzeugen."
+  },
+  "OTPBuild": {
+    "kicker": "PROTOTYPENENTWICKLUNG / V0.1",
+    "title": "Vom Konzept zum funktionsfähigen Prototyp.",
+    "intro": "Was wäre tatsächlich nötig, um zwei Geräte zu bauen? Beginnen Sie mit einem instrumentierten Laboraufbau und ersetzen Sie dann inkompatible Entwicklungshardware durch einen eigenen Entwurf. Dies ist ein vorgeschlagener Aufbauplan, kein getestetes Produkt und keine Kaufgarantie.",
+    "callout": "Ein Demonstrator aus zwei Laborgeräten ist der erste Meilenstein. Bis die Kryptografie-, Isolations- und Schlüsselspeichertests bestanden sind, dürfen nur öffentliche Testvektoren und synthetische Audiodaten verwendet werden.",
+    "assembly": "Den Aufbau verfolgen",
+    "assemblyIntro": "Wählen Sie eine Stufe, um zu sehen, wo sich die einzelnen Bauteile befinden. Die Zeichnung zeigt funktionale Anordnung, keine Fertigungszeichnung und keinen Schaltplan auf Pin-Ebene.",
+    "prev": "Zurück",
+    "next": "Nächste Stufe",
+    "partsTitle": "Die Bauteilübersicht",
+    "partsIntro": "Mengen gelten für ein Gehäuse bzw. ein Gerätepaar; alternative Platinen sind nicht zu addieren. Kandidaten müssen vor der Bestellung auf elektrische Kompatibilität geprüft werden. Herstellerlinks beschreiben Bauteile, keine Zertifizierung von otpphone.",
+    "groups": [
+      "Alle Bauteile",
+      "RED",
+      "Optischer Link",
+      "BLACK",
+      "Stromversorgung & Gehäuse"
+    ],
+    "statuses": {
+      "lab": "Nur Labor",
+      "target": "Entwurfsalternative",
+      "candidate": "Kandidat",
+      "deferred": "Zurückgestellt"
+    },
+    "qty": "Pro Gerät",
+    "pair": "Zwei Geräte",
+    "interface": "Schnittstelle",
+    "verify": "Vor der Integration",
+    "data": "Herstellerdokumentation",
+    "softwareTitle": "Zwei Software-Stacks. Eine schmale Grenze.",
+    "softwareIntro": "Der Netzwerkprozessor sollte nicht wissen müssen, wie ein Sprachdatenrahmen verschlüsselt wird. RED übernimmt die sicherheitskritische Logik. BLACK transportiert ausschließlich undurchsichtige Datenrahmen.",
+    "checkTitle": "Prüfmeilensteine statt Sicherheitsversprechen.",
+    "checkIntro": "Jeder Meilenstein hat eine ausdrückliche Bestehensbedingung. Eine fehlgeschlagene Prüfung blockiert den Fortschritt und ist nicht bloß ein Kontrollkästchen in einem Dokument.",
+    "steps": [
+      [
+        "Zwei isolierte Bereiche vorbereiten",
+        "Montieren Sie RED- und BLACK-Platinen auf getrennten isolierenden Vorrichtungen. Prüfen Sie jede mit ihrer eigenen Stromquelle; verbinden Sie sie nicht über einen gemeinsamen USB-Hub, Oszilloskop-Masseanschluss oder Programmieradapter."
+      ],
+      [
+        "RED lokal in Betrieb nehmen",
+        "Schließen Sie Display, Tasten, Audio-Codec und ausschließlich für Tests vorgesehenes Schlüsselmedium an RED an. Weisen Sie lokale Aufnahme, Wiedergabe und einen XOR-Test mit bekanntem Ergebnis nach, bevor ein optischer Empfänger angeschlossen wird."
+      ],
+      [
+        "Zwei optische Wege einbauen",
+        "Jede Platine erhält ihren eigenen Sender und Empfänger. Führen Sie zwei unabhängige Fasern in entgegengesetzter Richtung durch die isolierende Trennwand. Prüfen Sie die elektrische Grenze mit einer qualifizierten Prüfanordnung."
+      ],
+      [
+        "BLACK-Transport in Betrieb nehmen",
+        "Verwenden Sie eine Linux-Entwicklungsplatine, um öffentliche Testdatenrahmen zwischen zwei Laboraufbauten weiterzuleiten. Audio- und Schlüsselmedien bleiben von BLACK getrennt; die Sicherheit darf nicht von der Netzwerkseite abhängen."
+      ],
+      [
+        "Integrieren und messen",
+        "Testen Sie bidirektionale synthetische Sprache, beschädigte Rahmen, Stromunterbrechungen und erschöpfte Testschlüssel. Erfassen Sie Latenz, Datenverlust, Schlüsselverbrauch und Isolationsfehler; überarbeiten Sie den Entwurf vor sensibler Nutzung."
+      ]
+    ],
+    "labels": [
+      "Separate Stromversorgung",
+      "Lokale RED-E/A",
+      "Optische Grenze",
+      "BLACK-Transport",
+      "Zwei-Geräte-Test"
+    ],
+    "phase": [
+      "Laboranordnung",
+      "Lokale RED-Funktionen",
+      "Optische Links",
+      "Netzwerkweiterleitung",
+      "Integrierter Test"
+    ],
+    "soft": [
+      [
+        "RED / vertrauenswürdige Firmware",
+        "Teilmenge von STM32CubeH7 HAL; kein Netzwerk-Stack. UI, Audio, Pad-Allokator, Authentifizierung und begrenzter Rahmenparser werden getrennt. Debug- und Produktionsprofile bleiben getrennt."
+      ],
+      [
+        "Ausgehender Pfad",
+        "Mikrofon → Audio-Codec → kodierte Nutzdaten fester Größe → frisches richtungsbezogenes Pad → Header und Chiffrat authentifizieren → optischer Sender. Zunächst öffentliche Testvektoren mit bekanntem Ergebnis verwenden."
+      ],
+      [
+        "Eingehender Pfad",
+        "Optischer Empfänger → begrenzter Rahmenparser → Länge und authentifizierte Header validieren → Tag und Replay-Zustand prüfen → reserviertes Pad verbrauchen → entschlüsseln → dekodieren → kabelgebundene Kopfhörer. Ungültige Daten vor der Dekodierung abweisen."
+      ],
+      [
+        "BLACK / nicht vertrauenswürdiger Dienst",
+        "Minimales Linux-Abbild, möglicher Rust- oder Go-Relay, Netzwerktransport, begrenzte Warteschlangen und Ratenlimits. Nur undurchsichtige Rahmen, öffentliche Adressierung und Transportmetadaten; niemals RED-Schlüssel, dekodiertes Audio oder sensible Protokolle."
+      ],
+      [
+        "Schlüssellebenszyklus",
+        "Offline-Bereitstellung in disjunkten richtungsbezogenen Pad- und Authentifizierungsvorräten, dauerhafte Reservierung vor dem Senden, Verwerfen unsicherer Bereiche nach Unterbrechung, Verweigerung bei Wiederverwendung und Erschöpfung. Schutz gegen Flash-Rollback bleibt ein Entwurfsproblem."
+      ],
+      [
+        "Booten und Updates",
+        "Signierte RED-Firmware und Offline-Updateprozess; Vertrauensanker und Rollback-Prävention prüfen. BLACK separat aktualisieren. Im ersten Prototyp keine Firmware-Übertragung von BLACK an RED."
+      ]
+    ],
+    "gates": [
+      [
+        "Lokale Peripherie",
+        "Audio und Display funktionieren unabhängig; RED hat keine angeschlossene Netzwerk- oder BLACK-Peripherie."
+      ],
+      [
+        "Elektrische Isolation",
+        "Kein leitender Pfad über die Trennwand in vorgesehenen Betriebs-, Lade- und Debugzuständen; qualifizierter Labortest erforderlich."
+      ],
+      [
+        "Optische Rahmung",
+        "Bidirektionaler Testverkehr innerhalb vereinbarter Fehler- und Latenzgrenzen; fehlerhafte und übergroße Rahmen werden sicher abgewiesen."
+      ],
+      [
+        "Kryptografisches Verhalten",
+        "Unabhängige Tests mit bekannten Ergebnissen; ungültige Tags und Replay werden abgewiesen; unterbrochene Allokation verwendet nie einen Pad-Bereich erneut. Konstruktion und kumulative Fälschungsschranke prüfen."
+      ],
+      [
+        "Ende-zu-Ende-Sprache",
+        "Zwei Laboraufbauten kommunizieren mit synthetischem Audio bei der Zielbitrate; Latenz, Jitter, Verlust, Puffergröße und tatsächlichen Pad-Overhead erfassen."
+      ],
+      [
+        "Physische und Implementierungsprüfung",
+        "Unabhängige Firmware-Prüfung, Entropiebewertung, Speicher-/Rollback-Experimente, elektromagnetische, akustische und thermische Messungen. Keine sensible Nutzung bis zur Risikoprüfung."
+      ]
+    ]
+  },
+  "OTPGuide": {
+    "kicker": "FORSCHUNGSWEGWEISER / 001",
+    "title": "Finden Sie Ihren eigenen Weg durch die Forschung.",
+    "intro": "Lesen Sie von Anfang an oder springen Sie direkt zu einer technischen Frage. Jedes Thema bleibt im selben Dokument.",
+    "search": "Themen suchen",
+    "placeholder": "Versuchen Sie Raspberry Pi, Entropie, Batterie…",
+    "clear": "Löschen",
+    "groups": [
+      "Warum es wichtig ist",
+      "Mathematik & Belege",
+      "Prototyp aufbauen",
+      "Technisches Labor"
+    ],
+    "all": "Alle Themen",
+    "empty": "Keine passenden Themen. Versuchen Sie einen allgemeineren Begriff.",
+    "count": "Themen",
+    "jump": "Themenverzeichnis",
+    "registry": "VERIFIKATIONSREGISTER / V0.1",
+    "regTitle": "Ein Entwurf ist kein Testergebnis.",
+    "regIntro": "Zwölf vorgeschlagene Abnahmeanforderungen verbinden die Forschung mit den noch benötigten Nachweisen. Kein Eintrag wurde an einem physischen Prototyp verifiziert. Das Register beschreibt geplante Verifikation, keine Ergebnisse.",
+    "categories": [
+      "Hardware",
+      "Kryptografie",
+      "Software",
+      "Betrieb"
+    ],
+    "pending": "Verifikation ausstehend",
+    "requirement": "Anforderung",
+    "method": "Verifikationsmethode",
+    "evidence": "Erforderlicher Nachweis",
+    "related": "Zugehöriger Entwurfsabschnitt",
+    "regCount": "Anforderungen",
+    "select": "Eine Anforderung untersuchen",
+    "allReq": "Alle Anforderungen"
+  },
+  "ThemeCopy": {
+    "light": "Hell",
+    "dark": "Dunkel",
+    "switchLight": "Zu hellem Design wechseln",
+    "switchDark": "Zu dunklem Design wechseln",
+    "system": "Systemdesign verwenden",
+    "active": "Aktuelles Design: "
   }
 }
