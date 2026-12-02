@@ -1488,5 +1488,141 @@
         "Examen indépendant du micrologiciel, évaluation de l’entropie, essais de stockage et de restauration d’état, mesures électromagnétiques, acoustiques et thermiques. Aucun déploiement sensible avant l’examen des risques."
       ]
     ]
-  }
+  },
+  "PartDescriptions": [
+    [
+      "Carte de développement STM32H743 pour les essais isolés du micrologiciel, de l’audio et de l’interface. La carte Nucleo expose du matériel Ethernet et de débogage ; ce n’est pas la carte RED finale.",
+      "Consulter UM2407 rév. 6, notamment l’implantation de la carte et le conflit de broches Ethernet/I2S. Vérifier le multiplexage des broches MB1364 ; ne pas utiliser Ethernet, le réseau USB ni d’hôte de débogage partagé pendant les essais d’isolation."
+    ],
+    [
+      "Microcontrôleur candidat pour une carte RED dédiée, sans PHY Ethernet, antenne, connecteur réseau ou port de données exposé. Un périphérique MAC interne n’est pas une interface réseau équipée.",
+      "Examiner le schéma, les horloges, l’alimentation, la mémoire, le démarrage et l’affectation des broches périphériques avant fabrication."
+    ],
+    [
+      "Écran IPS 320 × 480, contrôleur ST7796S et contrôleur tactile FT6336U. L’écran et le bus tactile appartiennent exclusivement à RED.",
+      "Confirmer la révision du module, les tensions, la bande passante de l’écran, la mémoire de l’interface et le brochage des connecteurs."
+    ],
+    [
+      "Module codec audio pour l’entrée microphone et la sortie casque. Utiliser un casque filaire ; le microphone et les bus audio ne sont jamais connectés à BLACK.",
+      "Mesurer la compatibilité des horloges, le fonctionnement bidirectionnel simultané, le bruit et la latence ; qualifier un casque filaire."
+    ],
+    [
+      "Stockage local amovible des masques pour les essais sur banc. La carte n’est pas un élément sécurisé et sa résistance à la restauration d’état ou à la récupération forensique n’est pas démontrée.",
+      "Choisir un support de qualité industrielle après des essais d’interruption, de rétention et de cycle de vie des clés. Aucun secret réel dans les premiers prototypes."
+    ],
+    [
+      "Commandes locales d’appel, de navigation et de verrouillage. Choisir des interrupteurs passifs et un accessoire audio filaire compatible.",
+      "Confirmer le brochage audio, l’antirebond et le verrouillage en cas de défaillance."
+    ],
+    [
+      "Émetteur optique distinct dans chaque domaine ; jamais de liaison de données en cuivre à travers la cloison.",
+      "Confirmer la disponibilité, la tension d’alimentation, les seuils logiques, le couplage et la temporisation de la liaison à partir de la fiche technique exacte."
+    ],
+    [
+      "Récepteur optique correspondant dans chaque domaine. Chaque voie dispose d’un émetteur et d’un récepteur distincts, orientés en sens opposés.",
+      "Mesurer le taux d’erreur, l’état de repos du récepteur, le traitement des trames malformées et l’isolation électrique ; vérifier la révision exacte du module."
+    ],
+    [
+      "Deux courtes fibres indépendantes à l’intérieur du boîtier. Aucune masse électrique commune à travers la barrière.",
+      "Confirmer le rayon de courbure, la fixation mécanique et le budget optique."
+    ],
+    [
+      "Carte pratique de test du transport Linux, avec Wi-Fi et Bluetooth intégrés. Le matériel Bluetooth et CSI est incompatible avec l’objectif plus strict ; désactiver des services ne constitue pas un retrait physique.",
+      "Données synthétiques uniquement. Le candidat de production doit disposer d’un inventaire des périphériques examiné."
+    ],
+    [
+      "Autre plateforme de banc sans radio intégrée ; exige un adaptateur Wi-Fi qualifié séparément ou un autre transport. CSI et d’autres interfaces inutilisées restent présentes : ce n’est pas le matériel final.",
+      "Choisir une carte BLACK dédiée sans capteurs ni radios indésirables ; mesurer le transport et examiner les périphériques du modem."
+    ],
+    [
+      "Ancien candidat cellulaire incluant le GNSS. Reporter l’intégration cellulaire jusqu’à la sélection d’un modem conforme ; commencer par un transport synthétique uniquement Wi-Fi.",
+      "Vérifier les bandes régionales, la puissance de pointe, l’antenne et les capacités GNSS/audio. Ne pas prétendre que désactiver le GNSS supprime son matériel."
+    ],
+    [
+      "Stockage indépendant du système BLACK, ne contenant ni masques RED ni texte clair.",
+      "Utiliser des images reproductibles et minimiser les journaux de trafic persistants."
+    ],
+    [
+      "Deux alimentations protégées indépendamment, régulateurs et voies de charge. Ni masse ni chargeur communs pendant la validation.",
+      "Commencer avec des alimentations de laboratoire certifiées ou batteries externes indépendantes ; faire examiner professionnellement l’intégration des batteries et les protections de courant et de température."
+    ],
+    [
+      "Cloison mécanique isolante, fixations distinctes et cheminement protégé des câbles. Les dimensions finales exigent une implantation réelle des composants.",
+      "Vérifier l’absence de ponts conducteurs par les fixations, blindages, connecteurs ou accessoires. Tester les couplages thermique et électromagnétique."
+    ]
+  ],
+  "RequirementDescriptions": [
+    [
+      "Domaines électriques indépendants",
+      "Aucune connexion conductrice involontaire dans les configurations de fonctionnement, de débogage et de charge déclarées.",
+      "Examiner le schéma et l’assemblage mécanique ; un laboratoire dûment qualifié contrôle l’isolation dans tous les états pris en charge.",
+      "Rapport d’isolation incluant dispositifs d’essai, étalonnage des instruments, états testés et limites mesurées."
+    ],
+    [
+      "Inventaire des périphériques",
+      "RED ne comporte aucune interface réseau équipée. BLACK n’a aucun accès direct à l’audio sensible, aux supports de clés ni aux radios ou capteurs non autorisés.",
+      "Auditer le schéma, la nomenclature, les révisions des cartes et les interfaces physiques par rapport à l’inventaire autorisé. Les cartes de banc sont explicitement exclues de l’approbation de production.",
+      "Inventaire examiné, images annotées des cartes et compte rendu d’examen signé."
+    ],
+    [
+      "Alimentations indépendantes et arrêt sûr",
+      "La perte de l’une des alimentations interrompt la communication sensible sans introduire de pont électrique ni de réutilisation dangereuse des clés.",
+      "Mesurer les charges et baisses de tension indépendamment avec des données de test publiques. Vérifier séparément le redémarrage et la sécurité des batteries.",
+      "Traces d’alimentation, journaux de défauts et conception de charge et de protection examinée."
+    ],
+    [
+      "Faisabilité physique et environnementale",
+      "L’assemblage réel des composants satisfait les dégagements déclarés et les conditions de fonctionnement sûres ; les dimensions actuelles du boîtier ne sont que des objectifs.",
+      "Créer une CAO dimensionnelle à partir des composants mesurés et examiner les couplages thermiques, mécaniques, acoustiques et électromagnétiques selon un plan d’essai défini.",
+      "CAO versionnée, rapport de dégagements, rapport d’essais environnementaux et risques résiduels documentés."
+    ],
+    [
+      "Matériel de clés secrètes indépendant",
+      "Chaque sens et chaque usage d’authentification dispose de matériel secret disjoint. Aucun PRNG à graine courte n’est présenté comme un OTP.",
+      "Examiner la source d’entropie, les hypothèses de conditionnement, le provisionnement et la séparation des clés ; quantifier les écarts et hypothèses de confiance plutôt que déduire l’uniformité exacte de tests statistiques.",
+      "Évaluation de l’entropie, modèle de menace du provisionnement et conception de l’inventaire des clés examinée."
+    ],
+    [
+      "Aucune réutilisation après interruption",
+      "Les plages secrètes incertaines ne sont pas réallouées après interruption. Une restauration de l’état persistant est détectée ou l’appareil refuse toute opération sensible.",
+      "Effectuer des injections de défauts sur un allocateur réel avec des masques publics de test, notamment des mises à jour interrompues et des images de stockage restaurées. Le registre pédagogique existant n’est pas une preuve de protection physique.",
+      "Invariants de l’allocateur, journaux d’essais de défauts reproductibles et examen indépendant des hypothèses anti-restauration."
+    ],
+    [
+      "Authentification avant décodage sensible",
+      "La construction d’authentification choisie et examinée lie les en-têtes prévus et le texte chiffré ; les trames invalides ou rejouées sont rejetées avant décodage sensible.",
+      "Examiner la construction, le calendrier des étiquettes et clés et la borne cumulée de falsification ; effectuer des tests indépendants à réponse connue et à entrées invalides. La taille d’une étiquette ne constitue pas à elle seule une borne.",
+      "Examen cryptographique, hypothèses de sécurité explicites, vecteurs de test et dossiers de vérification."
+    ],
+    [
+      "Traitement borné des entrées RED",
+      "Les entrées optiques non fiables ne peuvent dépasser les limites déclarées d’analyse, de tampons et de traitement ; les données malformées échouent de manière sûre.",
+      "Utiliser du code d’analyse examiné, l’analyse statique, les essais guidés par la couverture et les contrôles de ressources sur des entrées synthétiques publiques.",
+      "Spécification versionnée de l’analyseur, résultats de couverture et mesures d’utilisation des ressources."
+    ],
+    [
+      "Cycle de vie indépendant des micrologiciels",
+      "RED et BLACK disposent de processus de publication et de mise à jour distincts. Les changements du micrologiciel RED nécessitent une voie d’autorisation hors ligne explicite et examinée.",
+      "Examiner la confiance au démarrage, l’autorisation des mises à jour, la reproductibilité, les retours de version et la désactivation des interfaces de débogage de production.",
+      "Manifestes de compilation, empreintes de publication, dossiers de tests de démarrage et de mise à jour et hypothèses documentées de racine de confiance."
+    ],
+    [
+      "Budget de ressources du transport et de l’audio",
+      "L’appel synthétique à deux appareils fonctionne dans les limites mesurées de latence, mémoire, débit et files d’attente définies avant les essais.",
+      "Mesurer le codec et la liaison, inspecter la carte de l’éditeur de liens et les régions DMA, mesurer les pertes, la gigue et les maxima de ressources. Définir les limites d’acceptation avant les essais.",
+      "Configuration de mesure, traces brutes et rapport versionné ; les calculateurs actuels fournissent des estimations."
+    ],
+    [
+      "Comprendre l’exposition résiduelle",
+      "Les utilisateurs comprennent que le secret des charges utiles OTP ne masque pas les métadonnées, ne garantit pas la disponibilité et ne protège pas les terminaux compromis.",
+      "Examiner le modèle de menace, les textes de l’interface et la documentation ; tester la compréhension auprès de lecteurs représentatifs sans collecter d’informations sensibles.",
+      "Examen du modèle de menace, limites documentées et constats d’utilisabilité."
+    ],
+    [
+      "Examen indépendant avant utilisation de confiance",
+      "Un prototype ne doit pas être présenté comme un appareil de communication sécurisé certifié au seul motif que son principe mathématique est solide.",
+      "Rassembler les examens du matériel, du micrologiciel, de l’entropie, de l’authentification et des opérations ; suivre les constats non résolus et définir explicitement les critères de publication.",
+      "Rapports d’examen indépendant, artefacts de tests reproductibles, registre des risques et décision explicite de publication."
+    ]
+  ]
 }
