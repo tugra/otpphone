@@ -32,3 +32,6 @@ French: all 1,104 structured units across 24 groups, connected to the same share
 
 ## R2.7 Spanish draft
 Spanish: 296/1104 structured strings across 12/24 groups. Includes the research motivation, offline provisioning, voice validation, core narrative, themes, interface and topic records. Shape and nonempty checks against the existing French pack passed. This is a draft; Spanish is not enabled as an interactive edition. Remaining groups, English-source comparison, inline/static integration and independent language/browser review are pending.
+
+## R2.7.1 Spanish draft expansion
+Spanish: 696/1104 structured strings, 20/24 groups (+400). Added cryptographic models, engineering workbenches, threat explorer, evidence interface, candidate parts and verification requirements. Remaining: SourceDescriptions, CaseDescriptions, COPY, OTPBuild. Draft remains inactive. Shape and nonempty checks against French pack passed; full English comparison, native audit and browser/linguistic QA pending.

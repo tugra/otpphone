@@ -464,5 +464,569 @@
       "Estado y límites de la investigación",
       "prototipo no verificado riesgo"
     ]
+  ],
+  "OTPResearch": {
+    "hardware": "Dentro de una sola carcasa",
+    "sub": "Vista conceptual interactiva en corte. Selecciona una capa para examinar su frontera de confianza. No es un diseño CAD ni un esquema validado eléctricamente.",
+    "layers": [
+      "Interfaz frontal",
+      "Procesador RED",
+      "Barrera óptica",
+      "Procesador BLACK",
+      "Fuentes de alimentación independientes"
+    ],
+    "descs": [
+      "La pantalla, los botones físicos, el micrófono y el audio por cable pertenecen a RED. La captura de vídeo es un objetivo de investigación posterior.",
+      "El procesador de confianza recibe los datos en claro y el material de claves. La microSD es solo un soporte candidato; no se presupone su resistencia a la manipulación.",
+      "Vías ópticas separadas de transmisión y recepción transportan datos en tramas. El aislamiento óptico elimina una vía conductora, no la superficie de ataque lógica.",
+      "El transporte de red se considera comprometido. Por diseño, no dispone de micrófono, cámara, salida de audio ni acceso a las claves secretas.",
+      "Dos fuentes de alimentación aisladas, sin masa común ni bus eléctrico de datos. Las vías de carga independientes y exclusivas para alimentación deben verificarse físicamente."
+    ],
+    "labels": [
+      "Pantalla / entrada",
+      "CPU RED / clave",
+      "TX / RX ópticos",
+      "CPU BLACK / radio",
+      "Baterías separadas"
+    ],
+    "caption": "VISTA CONCEPTUAL EN CORTE · NO A ESCALA",
+    "selected": "Componente seleccionado",
+    "send": "Seguir una trama de llamada",
+    "steps": [
+      "Capturar y codificar el audio en RED.",
+      "Consumir nuevos bits de clave y autenticar la trama cifrada.",
+      "Enviar la trama a BLACK a través de la frontera óptica.",
+      "Transportarla por la red no confiable; el destinatario verifica y descifra en su propio RED."
+    ],
+    "step": "Paso",
+    "next": "Paso siguiente",
+    "reset": "Reiniciar",
+    "reuseTitle": "¿Qué ocurre si se reutiliza una clave?",
+    "reuseHelp": "Se cifran dos bytes distintos de datos en claro. Alterna entre claves nuevas e independientes y una clave reutilizada. El observador solo ve los bytes cifrados, pero, si se reutiliza la clave, su XOR revela el XOR de los mensajes originales.",
+    "reuseModes": [
+      "Claves nuevas",
+      "Clave reutilizada"
+    ],
+    "reuseLabels": [
+      "Mensaje 1",
+      "Mensaje 2",
+      "Clave 1",
+      "Clave 2",
+      "Texto cifrado 1",
+      "Texto cifrado 2",
+      "C₁ XOR C₂",
+      "M₁ XOR M₂"
+    ],
+    "reuseSafe": "Claves independientes: el XOR aún contiene aleatoriedad secreta independiente. Puede producirse una igualdad por azar, pero no es una identidad general.",
+    "reuseBad": "Clave reutilizada: C₁ XOR C₂ = M₁ XOR M₂. Los términos de clave secreta se cancelan y revelan una relación entre los mensajes en claro.",
+    "macTitle": "Un pequeño modelo matemático de autenticación",
+    "macHelp": "En el cuerpo de los enteros módulo 17, elige a y b de forma independiente y uniforme. Una etiqueta didáctica t = ax+b mod 17 autentica un valor. Dado un par válido (x,t), para otro valor x′ existe exactamente una clave compatible por cada etiqueta posible. El modelo ilustra el hash universal de un solo uso, no el protocolo Wegman–Carter de producción.",
+    "macGuess": "Etiqueta propuesta para el valor modificado",
+    "macOriginal": "Par observado (x,t)",
+    "macChanged": "Valor modificado x′",
+    "macKeys": "Claves secretas compatibles",
+    "macSuccess": "Claves que aceptan la etiqueta propuesta",
+    "macBound": "Probabilidad de un intento",
+    "macNote": "Cada punto representa una clave secreta equiprobable compatible con la etiqueta observada. El punto resaltado acepta la falsificación elegida. El atacante no ve una clave secreta real. Los intentos repetidos y la reutilización de claves requieren cotas distintas.",
+    "futureTitle": "Tres futuros distintos, una distinción",
+    "future": [
+      [
+        "Computación cuántica",
+        "Un ordenador cuántico suficientemente potente amenazaría RSA y ECC. El NIST ha normalizado algoritmos resistentes a ataques cuánticos; siguen dependiendo de supuestos computacionales."
+      ],
+      [
+        "Recopilar ahora, descifrar después",
+        "Un adversario puede almacenar textos cifrados interceptados e intentar descifrarlos si aparecen nuevas capacidades criptoanalíticas pertinentes. Los secretos duraderos requieren un horizonte explícito de confidencialidad."
+      ],
+      [
+        "IA avanzada",
+        "La IA podría acelerar la búsqueda de vulnerabilidades y el criptoanálisis. Esta posibilidad no permite establecer un calendario ni garantizar avances criptanalíticos."
+      ]
+    ],
+    "futureConclusion": "Un OTP correcto elimina el supuesto de dificultad computacional para la confidencialidad, no la necesidad de proteger las claves, los dispositivos, los metadatos y las implementaciones.",
+    "enumerateTitle": "Todos los mensajes posibles de cuatro bits",
+    "enumerateHelp": "Fijamos el texto cifrado en 1010. Para cada mensaje posible de cuatro bits existe exactamente una clave correspondiente de cuatro bits. Con una clave uniforme e independiente, todos tienen la misma probabilidad de producir ese texto cifrado.",
+    "enumerateLabels": [
+      "Mensaje",
+      "Clave correspondiente",
+      "P(C=c | M=m)"
+    ],
+    "enumNote": "Dieciséis posibilidades. Se trata de una verosimilitud, no de afirmar que todos los mensajes reales tienen la misma probabilidad a priori."
+  },
+  "OTPGuide": {
+    "kicker": "GUÍA DE INVESTIGACIÓN / 001",
+    "title": "Encuentra tu propio recorrido por la investigación.",
+    "intro": "Lee desde el principio o accede directamente a una cuestión de ingeniería. Todos los temas permanecen en el mismo documento.",
+    "search": "Buscar temas",
+    "placeholder": "Prueba Raspberry Pi, entropía, batería…",
+    "clear": "Borrar",
+    "groups": [
+      "Por qué importa",
+      "Matemáticas y pruebas",
+      "Construir el prototipo",
+      "Taller de ingeniería"
+    ],
+    "all": "Todos los temas",
+    "empty": "No hay temas coincidentes. Prueba un término más general.",
+    "count": "temas",
+    "jump": "Índice de temas",
+    "registry": "REGISTRO DE VERIFICACIÓN / V0.1",
+    "regTitle": "Un diseño no es un resultado de ensayo.",
+    "regIntro": "Doce requisitos de aceptación propuestos vinculan la investigación con las pruebas que aún hacen falta. Ninguno se ha verificado en un prototipo físico. El registro describe verificaciones previstas, no resultados.",
+    "categories": [
+      "Hardware",
+      "Criptografía",
+      "Software",
+      "Operación"
+    ],
+    "pending": "Verificación pendiente",
+    "requirement": "Requisito",
+    "method": "Método de verificación",
+    "evidence": "Evidencia requerida",
+    "related": "Sección de diseño relacionada",
+    "regCount": "requisitos",
+    "select": "Examinar un requisito",
+    "allReq": "Todos los requisitos"
+  },
+  "OTPLink": {
+    "kicker": "TALLER DE INGENIERÍA / 02",
+    "title": "Hacer visibles los costes invisibles.",
+    "intro": "Un enlace de voz real tiene una carga útil, material de autenticación, tramas y restricciones temporales. Modifica los supuestos para explorar el presupuesto de ingeniería, no un protocolo definitivo.",
+    "params": "Supuestos del modelo",
+    "rate": "Voz codificada por sentido",
+    "frame": "Intervalo de tramas",
+    "tag": "Longitud ilustrativa de la etiqueta",
+    "header": "Cabecera pública",
+    "transport": "Sobrecarga adicional de transporte",
+    "capacity": "Almacenamiento secreto total utilizable por dispositivo",
+    "reserve": "Almacenamiento conservado en reserva",
+    "baud": "Velocidad de línea serie óptica candidata",
+    "metrics": [
+      "Velocidad de enlace / sentido",
+      "Consumo secreto / hora",
+      "Duración de llamada bidireccional equilibrada",
+      "Utilización de la línea serie"
+    ],
+    "payload": "Datos de voz cifrados",
+    "head": "Cabecera pública",
+    "auth": "Etiqueta de autenticación",
+    "over": "Otra sobrecarga de transporte",
+    "packet": "Una trama ilustrativa",
+    "wire": "Bytes transmitidos por trama",
+    "secret": "Bytes secretos por trama",
+    "fps": "Tramas por segundo",
+    "serialization": "Serialización por sentido",
+    "warning": "El transporte serie 8N1 supuesto usa 10 bits de línea por byte. No implica una velocidad medida, retardo del códec, temporización óptica ni rendimiento de red.",
+    "pool": "GB/MB decimales. Opus es un códec candidato; deben medirse los tamaños reales de las tramas y los costes de CPU/RAM en sistemas embebidos. El almacenamiento total incluye ambos sentidos independientes y las máscaras ilustrativas de autenticación de un solo uso. Se excluyen la preparación de claves de hash, la sobrecarga de aprovisionamiento, las retransmisiones, el relleno de metadatos y el almacenamiento inutilizable. La longitud de una etiqueta no constituye por sí sola una cota demostrada de falsificación.",
+    "limit": "Presupuesto de línea superado",
+    "ok": "Dentro del presupuesto de línea supuesto",
+    "life": "Nunca gastar dos veces la misma clave.",
+    "lifeIntro": "Explora un pequeño asignador sintético. Reservar un intervalo antes de usarlo impide que una recuperación ordinaria tras un fallo lo reasigne si el estado persistente es de confianza. Restaurar un estado persistente antiguo invalida este supuesto.",
+    "reserveAction": "Reservar antes de enviar",
+    "normal": "Envío normal",
+    "crash": "Corte de alimentación",
+    "rollback": "Estado antiguo restaurado",
+    "reset": "Reiniciar el modelo didáctico",
+    "states": [
+      "Sin usar",
+      "Reservado",
+      "Consumido / descartado",
+      "Reutilizado (fallo)"
+    ],
+    "cursor": "Cursor de reserva persistente",
+    "eventTitle": "Registro de eventos",
+    "eventNames": {
+      "reserve": "Reservar intervalo",
+      "emit": "Emitir / consumir",
+      "crash": "Fallo / descartar",
+      "rollback": "Restaurar cursor antiguo"
+    },
+    "eventCursor": "Cursor",
+    "explain": [
+      "Reservar de forma persistente un intervalo antes de enviar. Tras el envío simulado, ese intervalo queda consumido.",
+      "Después de consumir los cuatro primeros bloques, reservar otros cuatro. Un fallo antes de confirmar la finalización obliga a descartar también esos cuatro bloques. La recuperación comienza en el bloque nueve.",
+      "Restaurar un cursor de reserva antiguo puede exponer un intervalo ya consumido. El modelo señala la reutilización. Un dispositivo real debe detectar la restauración y detenerse."
+    ],
+    "failure": "No seguro: el estado antiguo permite la reutilización. Un diseño real debe bloquear las operaciones sensibles ante el fallo.",
+    "safe": "No hay reutilización en este escenario simplificado. No es una prueba de seguridad del almacenamiento físico.",
+    "reserved": "Los cuatro primeros bloques están reservados de forma persistente, pero aún no se han emitido. Si se interrumpe la alimentación, descartar la reserva.",
+    "pending": "Elige un escenario. Todos los valores son contadores didácticos públicos.",
+    "note": "Solo ilustra la seguridad de la asignación, no una construcción criptográfica, un mecanismo antirrestauración ni una garantía de borrado. No uses estos valores didácticos como claves."
+  },
+  "OTPPhysical": {
+    "kicker": "TALLER DE INGENIERÍA / 03",
+    "title": "¿Puede caber el diseño en tu mano?",
+    "intro": "Un dispositivo portátil exige más que un cifrado funcional. Las baterías independientes, los límites de memoria y las holguras mecánicas determinan si la arquitectura puede convertirse en un dispositivo práctico.",
+    "power": "Dos fuentes de alimentación, no una.",
+    "powerIntro": "Presupuesto energético ilustrativo. Todas las cargas son supuestos ajustables, no mediciones ni recomendaciones de baterías. Cada fuente independiente debe alimentar su propio dominio; la primera que se agote pone fin a la llamada.",
+    "redCap": "Energía de la batería RED",
+    "blackCap": "Energía de la batería BLACK",
+    "redLoad": "Carga media RED",
+    "blackLoad": "Carga media BLACK",
+    "eff": "Eficiencia de conversión",
+    "reserve": "Reserva energética",
+    "redTime": "Autonomía RED",
+    "blackTime": "Autonomía BLACK",
+    "runtime": "Autonomía combinada",
+    "limiting": "Dominio limitante",
+    "heat": "Potencia de entrada estimada",
+    "powerNote": "Modelo de carga media únicamente. La corriente de pico, la protección de baterías, la eficiencia de conversión según la carga, el aislamiento durante la carga, el envejecimiento de las celdas y el comportamiento térmico requieren mediciones profesionales. La energía no puede compartirse entre dominios.",
+    "memory": "La pantalla y el audio compiten por la RAM.",
+    "memoryIntro": "El STM32H743ZI ofrece hasta 480 MHz, 2 MB de flash y 1 MB de RAM. La memoria se distribuye en bancos distintos. Este cálculo es un presupuesto de planificación, no un mapa del enlazador ni una prueba de compatibilidad DMA.",
+    "display": "Estrategia de búfer de pantalla",
+    "displayOptions": [
+      "Bloque de 20 filas, doble búfer",
+      "Un búfer de imagen RGB565",
+      "Dos búferes de imagen RGB565"
+    ],
+    "audio": "Frecuencia de muestreo PCM",
+    "frame": "Duración del búfer PCM",
+    "codec": "Presupuesto de RAM del códec / trabajo",
+    "system": "Presupuesto de RAM del resto del firmware",
+    "memTotal": "RAM asignada estimada",
+    "memLeft": "RAM nominal sin asignar",
+    "memLabels": [
+      "Pantalla",
+      "Búferes PCM",
+      "Códec / trabajo",
+      "Presupuesto de firmware"
+    ],
+    "memNote": "RGB565 = 2 bytes/píxel. Supuesto PCM: mono, 16 bits, dos sentidos, dos búferes por sentido. Los presupuestos del códec y firmware son estimaciones que deben sustituirse por mediciones; hay que comprobar la pila, la alineación de caché, las regiones accesibles por DMA y la ubicación del enlazador. Un resto negativo significa que ya se ha superado el total nominal.",
+    "fit": "Espacio ocupado, antes de diseñar la carcasa.",
+    "fitIntro": "Compara las dimensiones bidimensionales publicadas con la cara exterior propuesta de 185 × 95 mm. No es una solución de distribución: se excluyen grosor, tabiques internos, baterías, conectores, recorrido de fibras y tolerancias de montaje.",
+    "fitNote": "La profundidad de 58 mm y la masa de 450 a 650 g siguen siendo objetivos de diseño anteriores, no dimensiones validadas. Las placas de laboratorio no son el hardware definitivo. El contorno del módulo LCD supera su zona activa.",
+    "caseLabel": "Exterior objetivo",
+    "screenLabel": "Módulo LCD",
+    "activeLabel": "Pantalla activa",
+    "piLabel": "Pi Zero 2 W",
+    "notFit": "Presupuesto nominal de RAM superado",
+    "fitRam": "Dentro de la RAM nominal únicamente",
+    "both": "Ambos dominios",
+    "bench": "Próximas mediciones",
+    "checks": [
+      [
+        "Alimentación / carga de pico",
+        "Medir RED y BLACK de forma independiente durante el arranque, en reposo, al actualizar la pantalla, durante audio continuo y ráfagas de red."
+      ],
+      [
+        "Memoria / DMA",
+        "Generar un mapa del enlazador, registrar los máximos de uso de pila, comprobar las regiones DMA y medir la RAM y los ciclos reales del códec."
+      ],
+      [
+        "Mecánica / térmica",
+        "Medir alturas de placas montadas, holguras de conectores, curvaturas de fibras y temperaturas sobre un soporte no conductor antes del diseño de la carcasa."
+      ],
+      [
+        "Comportamiento ante fallos",
+        "Probar caídas de tensión, recuperación tras reinicio, pérdida de datos ópticos y agotamiento de claves públicas de prueba. No pasar a un uso sensible."
+      ]
+    ]
+  },
+  "OTPExhibition": {
+    "journeyLabel": "RECORRIDO DE LA SEÑAL / ESTUDIO INTERACTIVO",
+    "journeyTitle": "La red nunca necesita escuchar tu voz.",
+    "journeyIntro": "Sigue un byte ilustrativo desde el dispositivo emisor hasta el receptor. Tanto la separación física como los supuestos criptográficos son necesarios. Es un modelo conceptual; no se usan mensajes ni claves reales.",
+    "modes": [
+      "Transporte normal",
+      "Red observada",
+      "Paquete modificado"
+    ],
+    "steps": [
+      "Capturar",
+      "Cifrar y autenticar",
+      "Cruzar el enlace óptico",
+      "Transporte de red",
+      "Verificar y recuperar"
+    ],
+    "red": "RED · de confianza",
+    "black": "BLACK · no confiable",
+    "sender": "EMISOR",
+    "receiver": "RECEPTOR",
+    "internet": "RED NO CONFIABLE",
+    "boundary": "ÓPTICA",
+    "plaintext": "Datos en claro",
+    "ciphertext": "Datos cifrados",
+    "tampered": "Datos cifrados modificados",
+    "rejected": "Rechazado",
+    "noData": "Ausente",
+    "waiting": "Esperando trama",
+    "observer": "Observador",
+    "metadata": "Los tiempos y el tamaño siguen visibles",
+    "tag": "Etiqueta de autenticación (conceptual)",
+    "tagCheck": "Verificación",
+    "status": [
+      "La entrada pertenece al dominio RED emisor.",
+      "El XOR del ejemplo se calcula en RED. Se requiere una construcción secreta de autenticación independiente.",
+      "La interfaz óptica saliente transporta datos cifrados y autenticados, no muestras de voz ni bytes de la clave.",
+      "BLACK y la red manejan la trama cifrada. El transporte puede inspeccionarla, retrasarla, descartarla o modificarla.",
+      "El RED receptor verifica la trama antes de liberar los datos en claro recuperados."
+    ],
+    "observed": "Un observador puede ver los datos cifrados y los metadatos de red; bajo sus supuestos, el secreto perfecto solo cubre el contenido.",
+    "altered": "Una trama modificada alcanza la frontera de verificación. La ilustración muestra su rechazo; una autenticación real tiene una cota de falsificación no nula que depende de la construcción.",
+    "prev": "Anterior",
+    "next": "Paso siguiente",
+    "restart": "Reiniciar",
+    "caption": "Valores didácticos públicos: M = 0x41, K = 0xAD, C = 0xEC. Sin secretos reales; el comportamiento de la etiqueta es conceptual.",
+    "step": "Paso",
+    "unknown": "Aún no alcanzado",
+    "threatLabel": "MODELO DE AMENAZAS / EXPLORADOR",
+    "threatTitle": "¿Qué capa se está atacando?",
+    "threatIntro": "Compara los objetivos de seguridad en lugar de asignar una puntuación absoluta. Cada escenario cambia lo que el adversario puede observar o controlar.",
+    "scenarios": [
+      "Datos cifrados interceptados",
+      "Ordenador de red comprometido",
+      "Dispositivo de confianza comprometido",
+      "Análisis de tráfico"
+    ],
+    "columns": [
+      "Cifrado de extremo a extremo convencional",
+      "Separación de hardware + OTP",
+      "Riesgo residual"
+    ],
+    "matrix": [
+      [
+        "Un cifrado moderno correctamente implementado protege el contenido bajo sus supuestos computacionales.",
+        "Bajo los supuestos exactos del OTP, observar los datos cifrados no añade información sobre un mensaje de longitud fija.",
+        "La longitud del mensaje, los metadatos, la exposición de claves y los fallos de implementación siguen siendo relevantes."
+      ],
+      [
+        "Si el dispositivo de mensajería está comprometido, los datos en claro pueden ser accesibles antes del cifrado o después del descifrado.",
+        "El dominio BLACK propuesto no procesa datos en claro ni claves secretas. Un BLACK comprometido queda fuera de la frontera prevista de datos en claro.",
+        "El análisis de entradas ópticas, la denegación de servicio, la temporización, los canales laterales y la implementación RED requieren validación."
+      ],
+      [
+        "Un dispositivo de confianza comprometido puede revelar los datos en claro o las claves.",
+        "El dominio RED propuesto sigue siendo un dispositivo de confianza. Un RED comprometido puede revelar los datos en claro o las claves.",
+        "El acceso físico, el firmware malicioso, la cadena de suministro y la coacción no se resuelven mediante OTP."
+      ],
+      [
+        "La privacidad de red depende del protocolo de encaminamiento, la exposición de metadatos y el modelo de adversario.",
+        "El OTP por sí solo no oculta participantes, volumen de tráfico, ubicación ni horarios.",
+        "El relleno, el encaminamiento y las protecciones de anonimato requieren diseños y compromisos distintos."
+      ]
+    ],
+    "verdicts": [
+      [
+        "Computacional",
+        "Teórico-informacional (condicionado)",
+        "Metadatos visibles"
+      ],
+      [
+        "Depende del dispositivo",
+        "Objetivo de aislamiento",
+        "Frontera sin validar"
+      ],
+      [
+        "Sin protección",
+        "Sin protección",
+        "Dominio de confianza comprometido"
+      ],
+      [
+        "Depende del protocolo",
+        "No proporcionado por OTP",
+        "Investigación separada"
+      ]
+    ],
+    "threatNote": "La comparación explica el nivel de diseño; no es una auditoría ni afirma que las herramientas existentes sean inseguras en todos los modelos de amenazas."
+  },
+  "OTPAtlas": {
+    "title": "Una historia respaldada por pruebas.",
+    "subtitle": "Selección de incidentes documentados, no una lista exhaustiva ni una medida de prevalencia. Explora la diferencia entre comprometer un dispositivo y romper un cifrado.",
+    "kicker": "NOTAS DE CAMPO / 2016–2026",
+    "incident": "Incidente o descubrimiento",
+    "published": "Publicación",
+    "finding": "Lo que se documentó",
+    "layer": "Capa afectada",
+    "lesson": "Qué aprendemos",
+    "limit": "Lo que no demuestra",
+    "read": "Leer el informe original",
+    "categories": [
+      "Todos los casos",
+      "Zero-click",
+      "Software espía",
+      "Navegador",
+      "Phishing"
+    ],
+    "timeline": "Elegir un caso documentado",
+    "mathKicker": "MODELO DE SEGURIDAD / 02",
+    "mathTitle": "Dos promesas fundamentalmente distintas.",
+    "mathIntro": "El cifrado computacional hace inviable recuperar el mensaje bajo determinados supuestos. Un OTP, utilizado bajo sus supuestos exactos, no revela información adicional sobre el mensaje. Explora un modelo deliberadamente diminuto.",
+    "budget": "Claves candidatas examinadas",
+    "candidates": "Claves candidatas restantes",
+    "computational": "Búsqueda ilustrativa de claves",
+    "otp": "Verosimilitud del OTP",
+    "computationalNote": "Modelo didáctico: supongamos que una prueba de validez independiente permite identificar exactamente una clave. Un cifrado, un ataque y una validación reales son más complejos; no es una predicción de duración de un ataque.",
+    "otpNote": "Para un texto cifrado fijo de 4 bits, los 16 mensajes en claro posibles siguen siendo compatibles con exactamente una clave cada uno. Sus probabilidades a priori no son necesariamente iguales. Más cálculo no proporciona por sí solo una prueba de validez independiente.",
+    "fixed": "Texto cifrado fijo",
+    "possible": "Mensajes en claro posibles",
+    "checked": "Examinado",
+    "unexamined": "Sin examinar",
+    "valid": "Candidato identificable",
+    "horizon": "Horizonte de seguridad",
+    "horizonText": "La criptografía computacional resistente a ataques cuánticos es valiosa. Las normas NIST de 2024 abordan amenazas cuánticas conocidas, pero no proporcionan secreto teórico-informacional. El OTP cambia el supuesto matemático; la distribución segura de claves, la implementación y la seguridad de los dispositivos siguen siendo indispensables.",
+    "source": "NIST: criptografía poscuántica",
+    "glossary": "Vocabulario para el resto del sitio",
+    "terms": [
+      [
+        "Zero-click",
+        "Explotación que no requiere interacción de la víctima."
+      ],
+      [
+        "Zero-day",
+        "Vulnerabilidad sin una corrección eficaz disponible en el momento considerado."
+      ],
+      [
+        "Dispositivo de extremo",
+        "Dispositivo o entorno de ejecución donde se crean o utilizan datos en claro."
+      ],
+      [
+        "Secreto perfecto",
+        "Bajo los supuestos del modelo, el texto cifrado no modifica la distribución de probabilidad del mensaje."
+      ],
+      [
+        "Metadatos",
+        "Información sobre la comunicación, no sobre su contenido, como el horario o el tamaño."
+      ],
+      [
+        "Base de computación de confianza",
+        "Hardware y software cuyo comportamiento correcto es necesario para una propiedad de seguridad."
+      ]
+    ]
+  },
+  "PartDescriptions": [
+    [
+      "Placa de desarrollo STM32H743 para pruebas aisladas de firmware, audio e interfaz. La Nucleo expone hardware Ethernet y de depuración; no es la placa RED definitiva.",
+      "Consultar UM2407 rev. 6, en particular la distribución de la placa y el conflicto de pines Ethernet/I2S. Verificar la multiplexación de pines MB1364; no usar Ethernet, red USB ni un host de depuración compartido durante las pruebas de aislamiento."
+    ],
+    [
+      "Microcontrolador candidato para una placa RED dedicada, sin PHY Ethernet, antena, conector de red ni puerto de datos expuesto. Un periférico MAC interno no es una interfaz de red equipada.",
+      "Revisar el esquema, los relojes, la alimentación, la memoria, el arranque y la asignación de pines de periféricos antes de fabricar."
+    ],
+    [
+      "Pantalla IPS de 320 × 480, controlador ST7796S y controlador táctil FT6336U. La pantalla y el bus táctil pertenecen exclusivamente a RED.",
+      "Confirmar revisión del módulo, tensiones, ancho de banda de pantalla, memoria de interfaz y asignación de pines de conectores."
+    ],
+    [
+      "Módulo de códec de audio para entrada de micrófono y salida de auriculares. Usar auriculares con cable; el micrófono y los buses de audio nunca se conectan a BLACK.",
+      "Medir compatibilidad de relojes, funcionamiento bidireccional simultáneo, ruido y latencia; cualificar unos auriculares con cable."
+    ],
+    [
+      "Almacenamiento local extraíble de claves para ensayos de laboratorio. La tarjeta no es un elemento seguro y no se ha demostrado su resistencia a la restauración de estado ni a la recuperación forense.",
+      "Elegir un soporte de calidad industrial tras ensayos de interrupción, retención y ciclo de vida de claves. No usar secretos reales en los primeros prototipos."
+    ],
+    [
+      "Controles locales de llamada, navegación y bloqueo. Elegir interruptores pasivos y un accesorio de audio con cable compatible.",
+      "Confirmar el patillaje de audio, la supresión de rebotes y el bloqueo ante fallos."
+    ],
+    [
+      "Emisor óptico separado en cada dominio; nunca un enlace de datos de cobre a través del tabique.",
+      "Confirmar disponibilidad, tensión de alimentación, umbrales lógicos, acoplamiento y temporización del enlace según la ficha técnica exacta."
+    ],
+    [
+      "Receptor óptico correspondiente en cada dominio. Cada vía tiene emisor y receptor distintos, orientados en sentidos opuestos.",
+      "Medir tasa de errores, estado de reposo del receptor, tratamiento de tramas malformadas y aislamiento eléctrico; verificar la revisión exacta del módulo."
+    ],
+    [
+      "Dos fibras cortas independientes dentro de la carcasa. Ninguna masa eléctrica común atraviesa la barrera.",
+      "Confirmar radio de curvatura, fijación mecánica y presupuesto óptico."
+    ],
+    [
+      "Placa práctica para probar el transporte Linux, con Wi-Fi y Bluetooth integrados. El hardware Bluetooth y CSI es incompatible con el objetivo más estricto; desactivar servicios no equivale a retirarlo físicamente.",
+      "Solo datos sintéticos. El candidato de producción debe contar con un inventario de periféricos revisado."
+    ],
+    [
+      "Otra plataforma de laboratorio sin radio integrada; requiere un adaptador Wi-Fi cualificado por separado u otro transporte. CSI y otras interfaces sin usar siguen presentes: no es el hardware definitivo.",
+      "Elegir una placa BLACK dedicada sin sensores ni radios no deseados; medir el transporte y revisar los periféricos del módem."
+    ],
+    [
+      "Candidato celular anterior que incluye GNSS. Aplazar la integración celular hasta seleccionar un módem conforme; comenzar con transporte sintético solo por Wi-Fi.",
+      "Verificar bandas regionales, potencia de pico, antena y capacidades GNSS/audio. No afirmar que desactivar GNSS elimina su hardware."
+    ],
+    [
+      "Almacenamiento independiente del sistema BLACK, sin claves RED ni datos en claro.",
+      "Usar imágenes reproducibles y minimizar los registros persistentes de tráfico."
+    ],
+    [
+      "Dos fuentes protegidas de forma independiente, reguladores y vías de carga. Sin masa ni cargador comunes durante la validación.",
+      "Comenzar con fuentes de laboratorio certificadas o baterías externas independientes; someter la integración de baterías y las protecciones de corriente y temperatura a revisión profesional."
+    ],
+    [
+      "Tabique mecánico aislante, fijaciones separadas y recorrido protegido de cables. Las dimensiones finales requieren una distribución real de componentes.",
+      "Verificar la ausencia de puentes conductores por fijaciones, blindajes, conectores o accesorios. Probar el acoplamiento térmico y electromagnético."
+    ]
+  ],
+  "RequirementDescriptions": [
+    [
+      "Dominios eléctricos independientes",
+      "Ninguna conexión conductora involuntaria en las configuraciones declaradas de funcionamiento, depuración y carga.",
+      "Revisar el esquema y el montaje mecánico; un laboratorio debidamente cualificado comprueba el aislamiento en todos los estados admitidos.",
+      "Informe de aislamiento con equipos de ensayo, calibración de instrumentos, estados probados y límites medidos."
+    ],
+    [
+      "Inventario de periféricos",
+      "RED no dispone de ninguna interfaz de red equipada. BLACK no tiene acceso directo al audio sensible, a los soportes de claves ni a radios o sensores no autorizados.",
+      "Auditar esquema, lista de materiales, revisiones de placas e interfaces físicas frente al inventario permitido. Las placas de laboratorio quedan explícitamente excluidas de la aprobación de producción.",
+      "Inventario revisado, imágenes anotadas de las placas y acta de revisión firmada."
+    ],
+    [
+      "Alimentaciones independientes y parada segura",
+      "La pérdida de una fuente interrumpe la comunicación sensible sin introducir un puente eléctrico ni una reutilización peligrosa de claves.",
+      "Medir de forma independiente las cargas y caídas de tensión con datos públicos de prueba. Verificar por separado el reinicio y la seguridad de las baterías.",
+      "Registros de alimentación, registros de fallos y diseño de carga y protección revisado."
+    ],
+    [
+      "Viabilidad física y ambiental",
+      "El montaje real de componentes cumple las holguras declaradas y las condiciones seguras de funcionamiento; las dimensiones actuales de carcasa solo son objetivos.",
+      "Crear un CAD dimensional a partir de componentes medidos y examinar los acoplamientos térmicos, mecánicos, acústicos y electromagnéticos según un plan de ensayos definido.",
+      "CAD versionado, informe de holguras, informe de ensayos ambientales y riesgos residuales documentados."
+    ],
+    [
+      "Material de claves secretas independiente",
+      "Cada sentido y uso de autenticación dispone de material secreto disjunto. Ningún PRNG con semilla corta se presenta como OTP.",
+      "Revisar la fuente de entropía, supuestos de acondicionamiento, aprovisionamiento y separación de claves; cuantificar desviaciones y supuestos de confianza en lugar de deducir uniformidad exacta de pruebas estadísticas.",
+      "Evaluación de entropía, modelo de amenazas de aprovisionamiento y diseño revisado del inventario de claves."
+    ],
+    [
+      "Sin reutilización tras interrupciones",
+      "Los intervalos secretos inciertos no se reasignan tras una interrupción. Se detecta la restauración del estado persistente o el dispositivo rechaza toda operación sensible.",
+      "Realizar inyección de fallos en un asignador real con claves públicas de prueba, incluidas actualizaciones interrumpidas e imágenes de almacenamiento restauradas. El registro didáctico existente no demuestra protección física.",
+      "Invariantes del asignador, registros reproducibles de ensayos de fallos y revisión independiente de supuestos antirrestauración."
+    ],
+    [
+      "Autenticación antes de la decodificación sensible",
+      "La construcción de autenticación elegida y revisada vincula las cabeceras previstas y el texto cifrado; las tramas inválidas o repetidas se rechazan antes de la decodificación sensible.",
+      "Revisar la construcción, el calendario de etiquetas y claves y la cota acumulada de falsificación; realizar pruebas independientes de respuesta conocida y entradas inválidas. El tamaño de la etiqueta no es por sí solo una cota.",
+      "Revisión criptográfica, supuestos de seguridad explícitos, vectores de prueba y registros de verificación."
+    ],
+    [
+      "Procesamiento acotado de entradas RED",
+      "Las entradas ópticas no confiables no pueden superar los límites declarados de análisis, búferes y procesamiento; los datos malformados fallan de manera segura.",
+      "Usar código de análisis revisado, análisis estático, pruebas guiadas por cobertura y controles de recursos con entradas sintéticas públicas.",
+      "Especificación versionada del analizador, resultados de cobertura y mediciones de recursos."
+    ],
+    [
+      "Ciclos de vida independientes del firmware",
+      "RED y BLACK tienen procesos separados de publicación y actualización. Los cambios de firmware RED requieren una vía explícita y revisada de autorización sin conexión.",
+      "Revisar la confianza de arranque, autorización de actualizaciones, reproducibilidad, retrocesos de versión y desactivación de interfaces de depuración de producción.",
+      "Manifiestos de compilación, hashes de versiones, registros de pruebas de arranque y actualización y supuestos documentados de raíz de confianza."
+    ],
+    [
+      "Presupuesto de recursos de transporte y audio",
+      "La llamada sintética entre dos dispositivos funciona dentro de los límites medidos de latencia, memoria, velocidad y colas definidos antes de los ensayos.",
+      "Medir el códec y el enlace, inspeccionar mapa del enlazador y regiones DMA, medir pérdidas, fluctuación temporal y máximos de recursos. Definir los límites de aceptación antes de las pruebas.",
+      "Configuración de medición, trazas brutas e informe versionado; las calculadoras actuales proporcionan estimaciones."
+    ],
+    [
+      "Comprender la exposición residual",
+      "Los usuarios entienden que el secreto de las cargas útiles OTP no oculta metadatos, no garantiza disponibilidad ni protege dispositivos comprometidos.",
+      "Revisar modelo de amenazas, textos de interfaz y documentación; comprobar la comprensión con lectores representativos sin recopilar información sensible.",
+      "Revisión del modelo de amenazas, limitaciones documentadas y resultados de usabilidad."
+    ],
+    [
+      "Revisión independiente antes de un uso de confianza",
+      "Un prototipo no debe presentarse como dispositivo de comunicación seguro certificado solo porque su principio matemático sea sólido.",
+      "Reunir revisiones de hardware, firmware, entropía, autenticación y operaciones; seguir los hallazgos pendientes y definir explícitamente criterios de publicación.",
+      "Informes de revisión independiente, artefactos de pruebas reproducibles, registro de riesgos y decisión explícita de publicación."
+    ]
   ]
 }

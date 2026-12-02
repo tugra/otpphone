@@ -30,3 +30,7 @@
 - Stage 296 Spanish structured strings in 12 groups, with no runtime activation.
 - Correct obsolete localization guide wording; preserve existing interactive editions.
 - Validate draft shapes and nonempty leaves against the existing French pack; native audit pending.
+
+## R2.7.1
+- Expand inactive Spanish draft to 696/1104 structured strings, 20/24 groups.
+- Preserve runtime, technical identifiers and existing language availability.
