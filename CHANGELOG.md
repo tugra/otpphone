@@ -12,3 +12,7 @@
 
 ## R2.4 — 2026-12-02
 - German interactive beta with all 1,059 structured units, localized records and search, German reference pages and language switching checks. Final linguistic and browser validation pending.
+
+## R2.5 — 2026-12-02
+- Research question, qualitative three-scenario adversary model and three evidence-gated research horizons in EN/TR/DE. Existing palette and hardware illustration retained.
+- Public research direction and crawlable security references updated; French mission translation draft added (not activated).

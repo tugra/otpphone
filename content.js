@@ -25,7 +25,7 @@ window.COPY={
       "Privacy.",
       "Proven by math."
     ],
-    "lead": "A phone concept that separates your conversations from the internet, built on the mathematical principle of perfect secrecy.",
+    "lead": "Can private communication survive an adversary with superhuman computational and cyber capabilities? A research concept combining one-time pads with physically separated hardware.",
     "cta": "Discover the architecture",
     "status": "Open research · Design concept",
     "stage": "CONCEPTUAL SYSTEM / NOT A SCHEMATIC",
@@ -298,7 +298,7 @@ window.COPY={
       "Mahremiyet,",
       "matematikle korunur."
     ],
-    "lead": "Konuşmalarınızı internetten ayırmayı hedefleyen, mükemmel gizliliğin matematiksel temeline dayanan bir telefon tasarımı.",
+    "lead": "Özel iletişim, insanüstü hesaplama ve siber saldırı kapasitesine sahip bir düşman karşısında varlığını sürdürebilir mi? Tek kullanımlık anahtarları fiziksel olarak ayrılmış donanımla birleştiren bir araştırma.",
     "cta": "Mimariyi keşfedin",
     "status": "Açık araştırma · Konsept tasarım",
     "stage": "KAVRAMSAL SİSTEM / DEVRE ŞEMASI DEĞİL",

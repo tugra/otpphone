@@ -26,6 +26,12 @@ The whitepaper specifies the mathematical assumptions, trust model, candidate ar
 
 The research proposes a disconnected entropy-generation station and in-person key provisioning between two compatible devices. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. This is a proposed extension, not current device functionality.
 
+## Research direction
+
+**Can private human communication survive an adversary with superhuman computational and cyber capabilities?**
+
+[Research direction and threat model](RESEARCH-DIRECTION.md). The investigation treats advanced AI as a possible capability scenario, not a forecast. Conditional perfect secrecy does not rely on computational hardness; it does not protect a compromised trusted endpoint. Dedicated devices, practical hardware and interoperable communication form three evidence-gated research horizons.
+
 ## Why otpphone?
 
 Modern encrypted messaging is valuable, but an encrypted channel alone cannot protect plaintext on a compromised endpoint. otpphone investigates whether a deliberately narrow, physically separated communication architecture can reduce this exposure while using a cryptographic model that does not depend on computational hardness for payload confidentiality.

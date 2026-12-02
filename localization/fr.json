@@ -1,0 +1,71 @@
+{
+  "OTPMission": {
+    "kicker": "LA QUESTION DE RECHERCHE",
+    "title": "Et si l’adversaire pouvait réfléchir plus vite que le défenseur ?",
+    "intro": "La communication privée entre humains peut-elle résister à un adversaire doté de capacités de calcul et de cyberattaque surhumaines ? L’intelligence artificielle générale (IAG) et la superintelligence artificielle (ASI) sont des scénarios possibles, non des prédictions. La recherche examine quelles garanties demeurent pertinentes si le calcul cesse d’être une limite fiable.",
+    "contextTitle": "Le panoptique numérique",
+    "context": "Big Brother d’Orwell et le panoptique sont des métaphores culturelles de la manière dont la possibilité d’être observé peut restreindre la liberté. Ils ne prouvent pas un avenir inévitable. La surveillance automatisée et des cyberattaques plus puissantes motivent la recherche sur une communication indépendante.",
+    "evidence": "Les évaluations contrôlées de l’AI Security Institute britannique documentent les progrès des capacités cyber des IA. Elles ne déterminent ni un calendrier de l’ASI ni le résultat d’attaques réelles. L’article 17 du Pacte international relatif aux droits civils et politiques protège la vie privée et la correspondance contre les ingérences arbitraires ou illégales.",
+    "sources": [
+      "AI Security Institute : rapport sur les tendances de l’IA de pointe",
+      "Pacte international relatif aux droits civils et politiques, article 17"
+    ],
+    "model": "Trois modèles d’adversaire distincts",
+    "note": "Scénarios qualitatifs, ni test de l’appareil, ni prévision, ni score de sécurité. Les hypothèses varient selon le scénario.",
+    "modes": [
+      "Calcul illimité",
+      "BLACK compromis",
+      "RED compromis"
+    ],
+    "labels": [
+      "Texte chiffré",
+      "BLACK",
+      "RED"
+    ],
+    "remaining": "Exposition résiduelle",
+    "outcomes": [
+      [
+        "Résultat mathématique",
+        "Secret parfait conditionnel",
+        "Avec des clés uniformément aléatoires, indépendantes, secrètes, à usage unique et de longueur suffisante, un calcul illimité ne révèle aucune information additionnelle sur un texte clair de longueur fixe à partir du seul texte chiffré.",
+        "La longueur, les métadonnées de trafic, la sécurité des clés et l’implémentation sont hors du théorème."
+      ],
+      [
+        "Objectif technique",
+        "Confinement par conception",
+        "Un domaine réseau BLACK compromis ne devrait avoir aucun accès direct au texte clair ni aux clés. La séparation électrique et les liens optiques n’éliminent pas les entrées malveillantes.",
+        "L’analyseur RED, le micrologiciel, la frontière physique et les canaux auxiliaires exigent une vérification indépendante."
+      ],
+      [
+        "Hors du modèle de protection",
+        "Aucune garantie de confidentialité",
+        "Si RED est compromis ou que l’adversaire obtient la clé pertinente ou le texte clair, le masque jetable ne protège pas cette information.",
+        "Les implants, les émissions acoustiques et électromagnétiques, la coercition et le provisionnement compromis restent des risques distincts."
+      ]
+    ],
+    "roadTitle": "Du matériel dédié à la communication interopérable.",
+    "roadIntro": "Trois horizons conditionnels, guidés par les preuves plutôt que par un calendrier de lancement.",
+    "horizons": [
+      [
+        "01 / COURT TERME",
+        "Appareils dédiés",
+        "Des appareils vocaux séparés pour des correspondants compatibles ayant provisionné en personne des réserves secrètes finies. Les téléphones ordinaires restent séparés. L’usage de niche est un choix de conception.",
+        "Condition : démontrer l’isolation, l’authentification, le cycle de vie des clés et les performances vocales mesurées."
+      ],
+      [
+        "02 / MOYEN TERME",
+        "Matériel pratique",
+        "Étudier des appareils plus petits et plus simples à utiliser ainsi qu’un smartphone généraliste doté d’un sous-système privé protégé. Les microphones, caméras et capteurs ordinaires peuvent observer l’activité privée même sans pont électrique.",
+        "Condition : qualifier les interfaces communes et voisines, les émissions acoustiques et électromagnétiques, l’alimentation et les entrées-sorties de confiance sans affaiblir le modèle."
+      ],
+      [
+        "03 / LONG TERME",
+        "Écosystème de communication ouvert",
+        "Explorer des protocoles ouverts documentés, des modules sécurisés, une gestion des clés auditable et des frontières physiques communes. L’interopérabilité et le transport décentralisé ne résolvent pas seuls la distribution des clés ni les métadonnées.",
+        "Condition : spécifications examinées, implémentations compatibles et évaluation indépendante."
+      ]
+    ],
+    "closing": "La capacité de l’humanité à communiquer en privé ne devrait pas dépendre uniquement des limites de calcul de ses adversaires. C’est une motivation de recherche, non une affirmation de sécurité physique universelle.",
+    "link": "Lire l’orientation de recherche (en anglais)"
+  }
+}

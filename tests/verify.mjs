@@ -148,6 +148,10 @@ vm.runInContext(read('vision.js'),ctx);
 const vision=ctx.window.OTPVision;
 assert.equal(JSON.stringify(shape(vision.locales.en)),JSON.stringify(shape(vision.locales.tr)));
 assert.match(vision.markup('en'),/id="provisioning"/);assert.match(vision.markup('tr'),/id="smartphone-vision"/);
+vm.runInContext(read('mission.js'),ctx);
+const mission=ctx.window.OTPMission;
+assert.equal(JSON.stringify(shape(mission.locales.en)),JSON.stringify(shape(mission.locales.tr)));
+assert.equal(mission.model(-1),0);assert.equal(mission.model(100),2);assert.equal(mission.model(1.5),0);
 vm.runInContext(read('translations-de.js'),ctx);
 assert.equal(JSON.stringify(ctx.window.OTPTranslationData),JSON.stringify(JSON.parse(read('localization/de.json'))));
 vm.runInContext(read('translation-runtime.js'),ctx);
@@ -206,4 +210,5 @@ node("source-all").onclick();assert.equal((node("sources").innerHTML.match(/clas
 node("source-all").onclick();assert.equal((node("sources").innerHTML.match(/class="source"/g)||[]).length,12);
 assert.match(node("main").innerHTML,/data-heading=/);assert.match(node("flow").innerHTML,/flow-symbol/);
 node('lang').value='de';node('lang').onchange();assert.equal(document.documentElement.lang,'de');assert.equal((node('main').innerHTML.match(/class="chapter /g)||[]).length,8);assert.match(node('main').innerHTML,/Interaktive Vorschau/);assert.match(node('case-detail').innerHTML,/Werbung und Endgerät/);assert.match(node('build-parts-grid').innerHTML,/Entwicklungsplatine/);assert.match(node('vision-mode-description').textContent,/Gewöhnliche Anwendungen/);node('source-search').value='Datenträgern';node('source-search').oninput();assert.match(node('sources').innerHTML,/Bereinigung von Datenträgern/);node('source-clear').onclick();node('lang').value='en';node('lang').onchange();assert.equal(document.documentElement.lang,'en');
+for(const lang of ['en','tr','de']){node('lang').value=lang;node('lang').onchange();assert.match(node('main').innerHTML,/id="research-question"/);assert.match(node('main').innerHTML,/id="research-horizons"/);for(let i=0;i<3;i++){node('mission-mode-'+i).onclick();assert.match(node('mission-result').innerHTML,new RegExp('data-scenario="'+i+'"'));assert.ok(node('mission-result').innerHTML.includes(mission.locales[lang].outcomes[i][1]));}}node('lang').value='en';node('lang').onchange();
 console.log('Logic smoke tests passed: locale shapes, source records, initial render, language switch, fixed ciphertext, authentication illustration, key budget and progress. Not a browser test.');

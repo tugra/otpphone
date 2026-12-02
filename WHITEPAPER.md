@@ -12,6 +12,12 @@ otpphone is independent, noncommercial research into a dedicated private voice c
 
 Network confidentiality and endpoint confidentiality are distinct. A network observer may be unable to decrypt intercepted traffic while a compromised endpoint can read plaintext. The project treats the network computer as potentially hostile and aims to reduce the trusted computing base for audio and secret keys. Initial scope is two-party voice; video is a later research target. Availability, anonymity and traffic-analysis resistance are not implied.
 
+### Long-term research motivation
+
+Can private human communication survive an adversary with superhuman computational and cyber capabilities? Artificial general intelligence (AGI) and artificial superintelligence (ASI) are possible future scenarios, not predictions. The question is which guarantees remain meaningful when computation is no longer a reliable limiting assumption. Orwell’s Big Brother and the panopticon are cultural metaphors for how the possibility of observation can constrain freedom. They are not evidence of an inevitable future. Automated surveillance and more capable cyberattacks motivate research into independent communication. Controlled evaluations by the UK AI Security Institute document advances in AI cyber capabilities. These evaluations neither establish an ASI timeline nor predict the outcome of real attacks. Article 17 of the International Covenant on Civil and Political Rights protects privacy and correspondence against arbitrary or unlawful interference.
+
+Computationally unbounded and physically unbounded adversaries are distinct. See [the research direction](RESEARCH-DIRECTION.md) for threat-model distinctions and research horizons.
+
 ## 2. Perfect secrecy
 
 Let M and K be n-bit strings, K uniform and independent of M, secret and used once. C=M⊕K; M=C⊕K. For every fixed m,c there is exactly one matching k=m⊕c. Thus Pr(C=c|M=m)=2^(-n), and by Bayes Pr(M=m|C=c)=Pr(M=m) whenever defined. Equivalently, I(M;C)=0 for the fixed-length model. No encryption can leak less than zero mutual information; this is optimal payload confidentiality under these assumptions, not unconditional security of a physical product. Quantum computation cannot improve inference from ciphertext alone in this model. Message length, traffic timing, key exposure and implementation leaks lie outside the theorem.

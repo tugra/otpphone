@@ -20,3 +20,6 @@ German has 726 of 1,019 structured string leaves staged across all 16 interface 
 
 ## R2.4 — 2026-12-02
 German: all 23 structured groups (1,059 strings) populated and wired into the interactive preview. Explicit beta label, not a completed linguistic/browser review. English and Turkish stay established editions. The generated runtime dictionary is checked against de.json. German static research/provisioning references added. Remaining work: SVG/asset labels, remaining inline copy, linguistic and browser validation; next language French. No claim of perfect translation.
+
+## R2.5
+New OTPMission dictionary (45 structured strings) in English and Turkish, German beta and French draft. German dictionary remains synchronized with its runtime copy. French is not a full edition. Inline/asset copy and browser review remain separate quality gates.
