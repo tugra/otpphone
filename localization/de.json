@@ -1052,5 +1052,185 @@
     "switchDark": "Zu dunklem Design wechseln",
     "system": "Systemdesign verwenden",
     "active": "Aktuelles Design: "
-  }
+  },
+  "TopicDescriptions": [
+    [
+      "Im Inneren des Geräts",
+      "Gehäuse Konzept Schichten RED BLACK optisch"
+    ],
+    [
+      "Kompromittiertes Endgerät",
+      "Spionagesoftware Zero-Click Telefon"
+    ],
+    [
+      "Überwachung und Metadaten",
+      "KI Zukunft Panoptikum"
+    ],
+    [
+      "Perfekte Geheimhaltung",
+      "OTP Shannon XOR Beweis"
+    ],
+    [
+      "Das feste Chiffrat ausprobieren",
+      "Nachricht Schlüssel Lehrversuch"
+    ],
+    [
+      "RED / BLACK-Grenze",
+      "Hardware optische Isolation"
+    ],
+    [
+      "Aufbaureihenfolge",
+      "Prototyp Labor Animation"
+    ],
+    [
+      "Bauteilkatalog",
+      "BOM STM32 Nucleo Raspberry Pi Zero LCD WM8960 Broadcom SIM7600"
+    ],
+    [
+      "Schnittstellenzuordnung",
+      "SPI I2C SAI UART SDMMC Faser"
+    ],
+    [
+      "Firmware und Transport",
+      "Software Linux RED BLACK Code"
+    ],
+    [
+      "Abnahmekriterien für den Aufbau",
+      "Verifikation Labor Prototyp"
+    ],
+    [
+      "Grundlegendes Schlüsselbudget",
+      "Speicher Audio Video Kapazität"
+    ],
+    [
+      "Sprach- und optisches Verbindungsbudget",
+      "Opus seriell Rahmung Bitrate Paket"
+    ],
+    [
+      "Reservierung und Rollback",
+      "Absturz Schlüsselwiederverwendung Pad Zustand"
+    ],
+    [
+      "Unabhängiges Energiebudget",
+      "Batterie Energie Betriebsdauer Wh"
+    ],
+    [
+      "RAM-Planung",
+      "Speicher Display PCM DMA Codec"
+    ],
+    [
+      "Physische Abmessungen",
+      "Größe Gewicht Gehäuse Maße CAD"
+    ],
+    [
+      "Messung von Sprachlatenz und Verlust",
+      "synthetisch Audio Latenz Frist Messung Perzentil"
+    ],
+    [
+      "Anforderungen und Verifikation",
+      "Test Nachweis Validierung Sicherheit"
+    ],
+    [
+      "Sicherheitswerkzeuge vergleichen",
+      "Signal SimpleX Qubes Tor"
+    ],
+    [
+      "Dokumentierte Fälle",
+      "Pegasus Predator Vorfall Forschung"
+    ],
+    [
+      "Quellenbibliothek",
+      "Referenzen Dokumentation Standards"
+    ],
+    [
+      "Forschungsstand und Grenzen",
+      "nicht validierter Prototyp Risiko"
+    ]
+  ],
+  "ConnectionDescriptions": [
+    "Displaybefehle und Pixel; die Touch-Steuerung ist separat.",
+    "Steuerbus, getrennte Geräteadressen und kompatible Logikpegel.",
+    "Getaktetes digitales Vollduplex-Audio. MCLK, Bittakt und Rahmenzeit prüfen.",
+    "Zugriff auf Test-Pads und Reservierungszustand bleiben auf RED. Speichermedien physisch vom BLACK-Bootspeicher trennen.",
+    "Nur lokale Anruf-, Navigations- und Sperrsteuerung.",
+    "Ausgehender Pfad. Keine Kupferdatenleitung oder gemeinsame Masse überquert die Grenze.",
+    "Eingehender Pfad; feindliche Daten annehmen und die Verarbeitung auf RED strikt begrenzen.",
+    "Möglicher Byte-Transport innerhalb von BLACK; Leitungscodierung, Spannung und Timing vor der Treiberauswahl prüfen.",
+    "Nur Weiterleitung synthetischer Rahmen; Mobilfunkintegration zurückgestellt.",
+    "Zwei getrennte geregelte Versorgungen, Rückleitungen und Ladewege. Keine gemeinsame elektrische Verbindung."
+  ],
+  "RequirementDescriptions": [
+    [
+      "Unabhängige elektrische Bereiche",
+      "Keine unbeabsichtigte leitende Verbindung in den vorgesehenen Betriebs-, Debug- und Ladekonfigurationen.",
+      "Schaltplan und mechanischen Aufbau prüfen; ein entsprechend qualifiziertes Labor prüft die Isolation in allen unterstützten Zuständen.",
+      "Isolationsbericht mit Prüfvorrichtungen, Gerätekalibrierung, Testzuständen und gemessenen Grenzwerten."
+    ],
+    [
+      "Peripherieinventar",
+      "RED besitzt keine bestückte Netzwerkschnittstelle. BLACK hat keinen direkten Zugriff auf sensibles Audio, Schlüsselmedien oder nicht genehmigte Funkmodule und Sensoren.",
+      "Schaltplan, Stückliste, Platinenrevisionen und physische Schnittstellen mit dem erlaubten Peripherieinventar abgleichen. Laborplatinen sind ausdrücklich von der Produktionsfreigabe ausgeschlossen.",
+      "Geprüftes Peripherieinventar, beschriftete Platinenbilder und unterzeichneter Prüfvermerk."
+    ],
+    [
+      "Unabhängige Stromversorgung und sicheres Abschalten",
+      "Der Ausfall einer Versorgung beendet die sensible Kommunikation, ohne eine elektrische Brücke oder unsichere Schlüsselwiederverwendung zu verursachen.",
+      "Unabhängige Lasten und Unterspannungen mit öffentlichen Testdaten messen. Neustartverhalten und Batteriesicherheit separat prüfen.",
+      "Leistungsverläufe, Fehlerprotokolle und geprüfter Lade- und Schutzentwurf."
+    ],
+    [
+      "Physische und umgebungsbezogene Machbarkeit",
+      "Der reale Bauteilaufbau erfüllt die festgelegten Freiräume und sicheren Betriebsbedingungen; aktuelle Gehäuseabmessungen sind nur Ziele.",
+      "Maßhaltiges CAD anhand gemessener Komponenten erstellen und thermische, mechanische, akustische sowie elektromagnetische Kopplung nach einem definierten Prüfplan untersuchen.",
+      "Versioniertes CAD, Freiraumbericht, Umgebungsprüfbericht und dokumentierte Restrisiken."
+    ],
+    [
+      "Unabhängiges geheimes Schlüsselmaterial",
+      "Jede Richtung und jeder Authentifizierungszweck besitzt disjunktes geheimes Material. Kein kurz initialisierter PRNG wird als OTP dargestellt.",
+      "Entropiequelle, Konditionierungsannahmen, Bereitstellung und Schlüsseltrennung prüfen; Abweichungen und Vertrauensannahmen quantifizieren, statt aus statistischen Tests exakte Gleichverteilung abzuleiten.",
+      "Entropiebewertung, Bedrohungsmodell der Bereitstellung und geprüftes Schlüsselinventarkonzept."
+    ],
+    [
+      "Keine Wiederverwendung nach Unterbrechung",
+      "Unsichere geheime Bereiche werden nach einer Unterbrechung nicht erneut zugewiesen. Rollback des dauerhaften Zustands wird erkannt oder das Gerät verweigert den sensiblen Betrieb.",
+      "Fehlerinjektion an einem realen Allokator mit öffentlichen Test-Pads, einschließlich unterbrochener Aktualisierungen und wiederhergestellter Speicherabbilder. Das Lehrmodell belegt keinen physischen Schutz.",
+      "Allokatorinvarianten, reproduzierbare Fehlertestprotokolle und unabhängige Prüfung der Rollback-Annahmen."
+    ],
+    [
+      "Authentifizierung vor sensibler Dekodierung",
+      "Die gewählte geprüfte Authentifizierungskonstruktion bindet die vorgesehenen Header und das Chiffrat; ungültige oder erneut eingespielte Rahmen werden vor sensibler Dekodierung abgewiesen.",
+      "Konstruktion, Tag-/Schlüsselschema und kumulative Fälschungsschranke prüfen; unabhängige Tests mit bekannten Ergebnissen und ungültigen Eingaben durchführen. Eine Tag-Größe allein ist keine Schranke.",
+      "Kryptografische Prüfung, ausdrückliche Sicherheitsannahmen, Testvektoren und Verifikationsunterlagen."
+    ],
+    [
+      "Begrenzte Eingabeverarbeitung auf RED",
+      "Nicht vertrauenswürdige optische Eingaben können die festgelegten Grenzen für Parsing, Puffer und Verarbeitung nicht überschreiten; fehlerhafte Daten führen zu sicherem Fehlerverhalten.",
+      "Geprüften Parsercode, statische Analyse, abdeckungsgeleitete Tests und Ressourcenprüfungen mit öffentlichen synthetischen Eingaben verwenden.",
+      "Versionierte Parser-Spezifikation, Abdeckungsergebnisse und Messungen des Ressourcenverbrauchs."
+    ],
+    [
+      "Unabhängiger Firmware-Lebenszyklus",
+      "RED und BLACK verfügen über getrennte Freigabe- und Aktualisierungsprozesse. RED-Firmwareänderungen erfordern einen ausdrücklich geprüften Offline-Autorisierungspfad.",
+      "Bootvertrauen, Updateautorisierung, Reproduzierbarkeit, Downgrade-Verhalten und deaktivierte Produktions-Debugschnittstellen prüfen.",
+      "Build-Manifeste, Release-Hashes, Boot-/Update-Testunterlagen und dokumentierte Vertrauensankerannahmen."
+    ],
+    [
+      "Transport- und Audioressourcenbudget",
+      "Der synthetische Anruf zwischen zwei Geräten bleibt innerhalb vorab festgelegter, gemessener Grenzen für Latenz, Speicher, Durchsatz und Warteschlangen.",
+      "Codec und Link vermessen, Linker-Map und DMA-Bereiche prüfen, Verlust/Jitter und maximale Ressourcenbelegung messen. Abnahmekriterien vor den Versuchen festlegen.",
+      "Benchmark-Konfiguration, Rohdaten und versionierter Prüfbericht; aktuelle Rechner liefern Schätzungen."
+    ],
+    [
+      "Verbleibende Exposition verstehen",
+      "Nutzer verstehen, dass OTP-Nutzdatenvertraulichkeit weder Metadaten verbirgt noch Verfügbarkeit garantiert oder kompromittierte Endgeräte schützt.",
+      "Bedrohungsmodell, Oberflächentexte und Dokumentation prüfen; Verständnis mit repräsentativen Lesern testen, ohne sensible Informationen zu erheben.",
+      "Prüfung des Bedrohungsmodells, dokumentierte Grenzen und Erkenntnisse zur Nutzbarkeit."
+    ],
+    [
+      "Unabhängige Prüfung vor vertrauensvoller Nutzung",
+      "Ein Prototyp darf nicht allein aufgrund seines mathematischen Prinzips als zertifiziertes sicheres Kommunikationsgerät dargestellt werden.",
+      "Prüfungen von Hardware, Firmware, Entropie, Authentifizierung und Betrieb zusammentragen; offene Befunde verfolgen und Freigabekriterien ausdrücklich definieren.",
+      "Unabhängige Prüfberichte, reproduzierbare Testartefakte, Risikoregister und ausdrückliche Freigabeentscheidung."
+    ]
+  ]
 }
