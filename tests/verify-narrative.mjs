@@ -68,4 +68,23 @@ check(P.dailyCost(0).out===516&&P.dailyCost(0).in===0,'text cost');check(P.daily
 for(const l of ['tr','en']){check(S.referenceOverview('whitepaper',l).includes('paper-equation'),'paper equation');check((S.referenceOverview('research',l).match(/class="threat-title"/g)||[]).length===5,'threat matrix');check((S.referenceOverview('provisioning',l).match(/<li>/g)||[]).length===4,'provision steps');}
 for(const l of ['tr','en']){const a=M.get(l).symbols;for(let n=0;n<=64;n++){const z=M.resizeExample('ABC',n,a,l,true,2);check(M.split(z).length===n&&M.split(z).every(s=>a.includes(s)),'resize example');}check(Object.keys(C[l].media.help).length===28,'field explanations');}
 for(const mode of P.modes){const active=new Set(['gb','peers','reserve','tag','count',...(mode==='voice'||mode==='video'?['frame','audio','minutes']:['chunk']),...(mode==='video'?['video']:[]),...(mode==='recording'?['audio','minutes']:[]),...(mode==='text'?['textBytes']:[]),...(['photo','videoFile','file'].includes(mode)?['mb']:[])]);const base=P.plan({...defaults,mode});for(const key of Object.keys(defaults).filter(k=>k!=='mode')){const input={...defaults,mode,[key]:NaN};if(active.has(key)){assert.throws(()=>P.plan(input));checks++}else check(P.plan(input).totalUsed===base.totalUsed,'irrelevant field ignored '+mode+' '+key)}}
+
+const gateRecords=[...read('../REPRODUCIBILITY.md').matchAll(/^\| (G[1-6]):[^|]+\| ([^|]+) \|/gm)].map(m=>[m[1],m[2].trim()]);
+check(gateRecords.length===6,'verification plan source gates');
+for(const l of ['en','tr']){
+ const h=read('../research/'+l+'/index.html'),section=h.match(/<section id="verification-plan">([\s\S]*?)<\/section>/)?.[1]||'';
+ const rows=[...section.matchAll(/<li data-gate="(G[1-6])">[\s\S]*?<p class="verification-records">([^<]+)<\/p><dl><dt>[^<]+<\/dt><dd>([^<]+)<\/dd><dt>[^<]+<\/dt><dd>([^<]+)<\/dd><\/dl><\/li>/g)];
+ check(rows.length===6,'six readable verification gates '+l);
+ check(JSON.stringify(rows.map(m=>[m[1],m[2]]))===JSON.stringify(gateRecords),'verification gate IDs and records '+l);
+ check(rows.every(m=>m[3].trim()&&m[4].trim()),'evidence and rejection criteria '+l);
+ check(section.includes('REPRODUCIBILITY.md')&&section.includes('technical-register/'),'verification references '+l);
+}
+const readFields=read('../app.js').match(/function readBudgetFields\(\)\{[^\n]+\}/)?.[0];
+check(Boolean(readFields),'budget state reader exists');
+const fake={mode:'voice',audio:16,gb:128},inputs={'media-audio':{valueAsNumber:NaN},'media-gb':{valueAsNumber:64}};
+const sync=new Function('budgetState','$',readFields+';return readBudgetFields;')(fake,id=>inputs[id]);
+sync();check(Number.isNaN(fake.audio)&&fake.gb===64&&fake.mode==='voice','read blank and changed numeric fields');
+fake.mode='text';sync();check(Number.isNaN(fake.audio)&&fake.mode==='text','preserve hidden blank on mode change');
+inputs['media-audio'].valueAsNumber=16;sync();check(fake.audio===16,'recover after valid edit');
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

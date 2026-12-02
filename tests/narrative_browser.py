@@ -126,10 +126,13 @@ with sync_playwright() as p:
                     assert not page.locator('dialog.field-help').is_visible()
                     assert audio_help.evaluate('(e)=>e===document.activeElement')
                     page.locator('#media-audio').fill('')
+                    assert page.locator('#media-audio').input_value()==''
+                    assert page.locator('#budget-result .budget-metrics').count()==0,(name,'empty active audio')
                     page.locator('#media-mode').select_option('text')
                     assert page.locator('#budget-result .budget-metrics').count()==1
                     assert page.locator('#pair-network .pair-graph').count()==1
                     page.locator('#media-mode').select_option('voice')
+                    assert page.locator('#media-audio').input_value()=='',(name,'audio value changed on mode switch')
                     assert page.locator('#budget-result .budget-metrics').count()==0
                     assert page.locator('#pair-network .pair-graph').count()==1
                     page.locator('#media-audio').fill('16')
@@ -167,6 +170,12 @@ with sync_playwright() as p:
                             assert page.locator('.document-section details:not([open])').count()==0
                         elif path.startswith('research'):
                             assert page.locator('.threat-matrix article').count()==5
+                            page.locator('.document-toc a[href="#verification-plan"]').click()
+                            assert page.locator('#verification-plan details').get_attribute('open') is not None
+                            assert page.locator('#verification-plan [data-gate]').count()==6
+                            assert page.locator('#verification-plan [data-gate]:visible').count()==6
+                            check_geometry(page,(name,'verification-plan'))
+                            screenshot(page,name+'-verification')
                             page.locator('.threat-title a').last.click()
                             assert page.locator('#limitations details').get_attribute('open') is not None
                         elif path.startswith('provisioning'):
