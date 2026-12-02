@@ -40,4 +40,8 @@ for(const mode of P.modes)for(const direction of ['out','in','both'])for(const c
 const mixed=P.mixed(defaults,[{mode:'voice',minutes:60,count:2,direction:'both'},{mode:'file',mb:5,count:3,direction:'out'},{mode:'text',textBytes:500,count:10,direction:'in'}]);check(mixed.outgoing===35218608&&mixed.incoming===20165160,'mixed known vector');
 check(Math.abs(P.charge(15,15,5,5,85).parallelHours-15/4.25)<1e-9,'parallel charge');
 assert.throws(()=>P.plan({...defaults,mode:'video',video:100000,minutes:1440,count:1000000}));checks++;
+check(C.tr.library.cards.length===C.en.library.cards.length,'research paths');
+check(C.tr.library.cards[0][2]==='whitepaper/tr/'&&C.tr.library.cards[3][2]==='technical-register/tr/','Turkish deep links');
+check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===120,'Turkish register count');
+check((read('../whitepaper/tr/index.html').match(/<section id="section-/g)||[]).length===12,'Turkish whitepaper sections');
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

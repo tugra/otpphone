@@ -42,3 +42,8 @@
 - Introduce a sequential English/Turkish research narrative with multilingual alphabet selection, interactive OTP and authentication, entropy and call models.
 - Add seven media types, pairwise and mixed directional key budgets, candidate physical provisioning and independent power estimates.
 - Preserve the previous research explorer and technical references. All 41 language choices are available; unfinished narrative languages explicitly fall back to English.
+
+## R3.3
+- Restore the interactive assembly drawing, responsive opening and centered chapter layout.
+- Detect browser language, respect explicit selection and improve research navigation.
+- Add Turkish scientific paper and 120 technical register records, with reciprocal language links.

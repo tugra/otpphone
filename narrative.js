@@ -14,8 +14,8 @@ window.OTPNarrative={
     "skip": "İçeriğe geç",
     "fallback": "Bu dil henüz hazırlanmadı. İngilizce anlatıyı okuyorsun; deneyin alfabesini bağımsız olarak değiştirebilirsin.",
     "eyebrow": "BAĞIMSIZ KRİPTOGRAFİ VE DONANIM ARAŞTIRMASI",
-    "hero": "Özel konuşabilmek, kimsenin hesaplama gücüne bağlı olmamalı.",
-    "lead": "İnternete bağlı bilgisayarlara güvenemediğimiz bir dünyada iki insan nasıl özel olarak konuşabilir? otpphone, matematiksel olarak mükemmel gizliliği fiziksel olarak ayrılmış donanımla birleştiren bir araştırma projesi.",
+    "hero": "Mahremiyet, hesaplama gücüne bağlı olmamalı.",
+    "lead": "İnternete bağlı cihazlara güvenemediğimiz bir dünyada bile özel iletişim mümkün mü? otpphone, mükemmel gizliliğin matematiğini fiziksel olarak ayrılmış donanımla birleştiren bağımsız bir araştırma.",
     "start": "Nasıl çalıştığını öğren",
     "expert": "Teknik araştırmayı incele",
     "concept": "Önerilen cihazın konsept çizimi",
@@ -428,6 +428,64 @@ window.OTPNarrative={
         ]
       ],
       "note": "Bu bir aday eşleştirme mimarisi, tamamlanmış bir donanım veya protokol değildir. Özel konektör tek başına güvenlik sağlamaz: sınırlandırılmış veri işleme, güvenilir kaynak, fiziksel erişim, aktarım bütünlüğü, iki uçta tutarlı durum ve kalıntı kopyaların yönetimi doğrulanmalıdır."
+    },
+    "visual": {
+      "caption": "Bir kasa, iki bağımsız bilgisayar.",
+      "assembled": "Birleştirilmiş",
+      "exploded": "Katmanlarına ayrılmış",
+      "slider": "Montajın ayrılma düzeyi",
+      "layers": [
+        [
+          "Ön yüz",
+          "Ekran, tuşlar ve güvenilen kullanıcı arayüzü RED'e aittir."
+        ],
+        [
+          "RED",
+          "Açık veri, gizli anahtar, işlemci ve bağımsız güç."
+        ],
+        [
+          "Optik sınır",
+          "İki ayrı yönde ışıkla veri aktarımı; ortak elektriksel veri yolu yok."
+        ],
+        [
+          "BLACK",
+          "Ağ işlemcisi ve bağımsız güç. Açık konuşmayı işlemez."
+        ]
+      ],
+      "note": "Kavramsal endüstriyel tasarım; üretim çizimi değildir.",
+      "scroll": "Araştırmayı keşfet"
+    },
+    "library": {
+      "title": "Araştırmanın derinliklerine in",
+      "intro": "Ana hikâyenin ardından merak ettiğin konuyu seç.",
+      "cards": [
+        [
+          "Matematik ve bilimsel makale",
+          "Shannon'ın teoremi, doğrulama ve mühendislik varsayımları.",
+          "whitepaper/tr/"
+        ],
+        [
+          "Güvenlik modeli",
+          "Mimari, araştırma hedefleri ve doğrulama sınırları.",
+          "research/tr/"
+        ],
+        [
+          "Anahtar temini ve geleceğin cihazı",
+          "Fiziksel buluşma, çevrimdışı üretim ve akıllı telefon vizyonu.",
+          "provisioning/tr/"
+        ],
+        [
+          "Teknik kayıtlar ve kaynaklar",
+          "Donanım, olay kayıtları, kaynaklar ve doğrulama gereksinimleri.",
+          "technical-register/tr/"
+        ],
+        [
+          "Etkileşimli araştırma laboratuvarı",
+          "Önceki deneyler, optik bağlantı ve mühendislik hesapları.",
+          "?lang=tr#topic-guide"
+        ]
+      ],
+      "open": "İncele"
     }
   },
   "en": {
@@ -444,8 +502,8 @@ window.OTPNarrative={
     "skip": "Skip to content",
     "fallback": "This language is not ready yet. You are reading the English edition; the experiment's alphabet can be changed separately.",
     "eyebrow": "INDEPENDENT CRYPTOGRAPHY AND HARDWARE RESEARCH",
-    "hero": "Private conversation should not depend on anyone's computing power.",
-    "lead": "How can two people speak privately in a world where connected computers cannot be trusted? otpphone is a research project combining mathematically perfect secrecy with physically separated hardware.",
+    "hero": "Privacy should not depend on computing power.",
+    "lead": "Can private communication survive a world of untrusted connected devices? otpphone is independent research combining the mathematics of perfect secrecy with physically separated hardware.",
     "start": "Learn how it works",
     "expert": "Explore the technical research",
     "concept": "Concept illustration of the proposed device",
@@ -858,6 +916,64 @@ window.OTPNarrative={
         ]
       ],
       "note": "This is a candidate pairing architecture, not completed hardware or a protocol. A special connector alone does not provide security: bounded data handling, trusted origin, physical access, transfer integrity, consistent state and residual copy management require verification."
+    },
+    "visual": {
+      "caption": "One enclosure, two independent computers.",
+      "assembled": "Assembled",
+      "exploded": "Exploded view",
+      "slider": "Assembly separation",
+      "layers": [
+        [
+          "Front",
+          "Display, controls and trusted user interface belong to RED."
+        ],
+        [
+          "RED",
+          "Plaintext, secret keys, processor and independent power."
+        ],
+        [
+          "Optical boundary",
+          "Light carries data in two separate directions; no shared electrical data path."
+        ],
+        [
+          "BLACK",
+          "Network processor and independent power. Does not process plaintext conversation."
+        ]
+      ],
+      "note": "Conceptual industrial design, not manufacturing drawings.",
+      "scroll": "Explore the research"
+    },
+    "library": {
+      "title": "Explore the research in depth",
+      "intro": "After the main story, choose the topic you want to explore.",
+      "cards": [
+        [
+          "Mathematics and whitepaper",
+          "Shannon's theorem, authentication and engineering assumptions.",
+          "whitepaper/"
+        ],
+        [
+          "Security model",
+          "Architecture, research goals and verification boundaries.",
+          "research/en/"
+        ],
+        [
+          "Provisioning and the future device",
+          "Physical meetings, offline generation and smartphone vision.",
+          "provisioning/en/"
+        ],
+        [
+          "Technical records and sources",
+          "Hardware, documented cases, sources and verification requirements.",
+          "technical-register/"
+        ],
+        [
+          "Interactive research laboratory",
+          "Earlier experiments, optical links and engineering models.",
+          "?lang=en#topic-guide"
+        ]
+      ],
+      "open": "Explore"
     }
   }
 };
