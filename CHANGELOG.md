@@ -53,3 +53,8 @@
 - Restore the original wordmark, shared footer, theme and language controls on reference pages.
 - Improve the technical register with structured records and search/filter controls.
 - Add an optional browser regression suite for responsive geometry and reference navigation.
+
+## R3.5
+- Add an endpoint observation exercise, exhaustive four-bit OTP example and fresh versus reused authentication-mask demonstration in English and Turkish.
+- Preserve the previous one-use affine tag experiment as an optional mathematical detail.
+- Refine left alignment and responsive layout for the new studies.

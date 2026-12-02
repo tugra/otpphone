@@ -57,11 +57,11 @@ window.OTPNarrative={
         "n": "04",
         "id": "authentication",
         "label": "MESAJ DOĞRULAMA",
-        "title": "Okuyamadığınız bir mesajı yine de değiştirebilirsiniz.",
+        "title": "Gizlilik ve doğrulama birbirini tamamlar.",
         "paragraphs": [
           "OTP gizliliği sağlar, ancak saldırgan şifreli verinin bir kısmını değiştirdiğinde alıcının çözdüğü mesaj da değişebilir. Alıcının verinin gerçekten göndericiden geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir.",
           "Wegman–Carter yaklaşımı bunun için ayrı gizli doğrulama malzemesi kullanır. Gönderici mesajdan ve gizli malzemeden bir etiket üretir. Alıcı aynı kontrolü yapar; uyuşmayan veriyi kabul etmez.",
-          "Uygun bilgi teorik doğrulama yapısında sahtecilik olasılığı saldırganın hesaplama gücüne değil, seçilen matematiksel yapıya ve kullanılan gizli malzemeye bağlı olarak sınırlandırılır. Tek kullanımlık küçük matematik deneyinden başlayıp gerçek doğrulama tasarımına ulaşacağız."
+          "Wegman–Carter'ın temel fikri, uygun bir hash fonksiyonunun sonucunu her mesaj için yeni bir gizli maskeyle korumaktır. Böylece saldırganın geçerli bir etiketi tahmin etme olasılığı hesaplama hızına değil, matematiksel sınırlara bağlıdır."
         ]
       },
       {
@@ -486,6 +486,63 @@ window.OTPNarrative={
         ]
       ],
       "open": "İncele"
+    },
+    "learning": {
+      "endpointTitle": "Aynı mesaj, üç farklı erişim noktası",
+      "endpointIntro": "Bir saldırganın nerede bulunduğunu seç. Ağdaki şifreli veri ile telefonun içindeki açık veri arasındaki farkı gör.",
+      "locations": [
+        "Gönderici uç noktası",
+        "İnternet",
+        "Alıcı uç noktası"
+      ],
+      "nodes": [
+        "Gönderici",
+        "Şifreli taşıma",
+        "Alıcı"
+      ],
+      "sample": "GEL",
+      "visible": "Saldırganın erişebildiği veri",
+      "views": [
+        "GEL",
+        "RAM",
+        "GEL"
+      ],
+      "outcomes": [
+        "Göndericinin açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj şifrelenmeden önce okunabilir.",
+        "Pasif ağ gözlemcisi yalnızca örnek şifreli metni görür. Doğru OTP kullanıldığında bu metin, içeriğe ilişkin ek bilgi vermez.",
+        "Alıcının açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj çözüldükten sonra okunabilir."
+      ],
+      "endpointTake": "Çözüm: şifreleme ile uç nokta ayrımını birlikte tasarlamak.",
+      "proofTitle": "Sınırsız hesaplama neden yetmiyor?",
+      "proofIntro": "Dört bitlik sabit bir şifreli metin düşün. Saldırgan bütün 16 anahtarı denesin. Her olası dört bitlik mesaj tam bir kez ortaya çıkar.",
+      "cipher": "Şifreli metin",
+      "message": "Olası mesaj",
+      "key": "Onu üreten anahtar",
+      "proofResult": "16 anahtar, 16 farklı mesaj. Şifreli veri hiçbir adayı diğerlerinden daha olası yapmaz.",
+      "proofNote": "Önceden bilinen mesaj olasılıkları değişmez; adayların kendiliğinden eşit olasılıklı olması gerekmez. Örnek sabit uzunluklu, bağımsız ve uniform OTP anahtarı varsayar.",
+      "maskTitle": "Wegman–Carter fikri: hash sonucunu gizle",
+      "maskIntro": "Bir doğrulama anahtarı a seçelim. Küçük modelimizde mesaj x için hₐ(x)=a×x mod 17 olsun. Her mesaj için bağımsız, yeni bir maske r kullanarak t=(hₐ(x)+r) mod 17 etiketini üretelim.",
+      "maskSteps": [
+        "Gizli hash anahtarı",
+        "Mesaj / çerçeve",
+        "Hash sonucu",
+        "Tek kullanımlık gizli maske",
+        "Gönderilen etiket"
+      ],
+      "maskFirst": "İlk mesaj",
+      "maskSecond": "İkinci mesaj",
+      "maskModes": [
+        "Yeni maske kullan",
+        "Aynı maskeyi tekrar kullan"
+      ],
+      "maskObserve": "Saldırgan iki mesajı ve iki etiketi biliyor.",
+      "maskPossible": "Gözlemle uyumlu hash anahtarları",
+      "maskConclusion": [
+        "Her hash anahtarı için gözlemlerle uyumlu bir maske çifti vardır. İki gözlem hash anahtarını belirlemez.",
+        "Aynı maske iki farklı mesajda kullanılırsa etiket farkından maske yok olur. Bu küçük modelde hash anahtarı tek bir değere düşer."
+      ],
+      "maskNote": "Bu mod 17 eğitim modeli, sabit uzunluklu tek sembollü mesajlar içindir. Gerçek Wegman–Carter tasarımında uygun hash ailesi, bağımsız maske rezervi ve doğrulama denemelerine bağlı sahtecilik sınırı gerekir. Örnek değerler gizli değildir.",
+      "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini"
     }
   },
   "en": {
@@ -545,11 +602,11 @@ window.OTPNarrative={
         "n": "04",
         "id": "authentication",
         "label": "MESSAGE AUTHENTICATION",
-        "title": "You can change a message without being able to read it.",
+        "title": "Confidentiality and authentication work together.",
         "paragraphs": [
           "OTP provides confidentiality, but changing part of the ciphertext can change the message the receiver decrypts. The receiver must be able to check whether the data came from the sender and whether it has been altered.",
           "The Wegman–Carter approach uses separate secret authentication material. The sender generates a tag from the message and secret material. The receiver performs the corresponding check and rejects data that fails it.",
-          "In an appropriate information-theoretic authentication construction, the forgery probability can be bounded independently of the attacker's computing power. We will connect a small one-use mathematical example to the real authentication design."
+          "The core idea of Wegman–Carter is to protect the output of an appropriate hash function with a fresh secret mask for each message. The probability of guessing a valid tag is then bounded mathematically, rather than by computing speed."
         ]
       },
       {
@@ -974,6 +1031,63 @@ window.OTPNarrative={
         ]
       ],
       "open": "Explore"
+    },
+    "learning": {
+      "endpointTitle": "One message, three observation points",
+      "endpointIntro": "Choose where an adversary has access. See the difference between encrypted network data and plaintext inside a phone.",
+      "locations": [
+        "Sending endpoint",
+        "Internet",
+        "Receiving endpoint"
+      ],
+      "nodes": [
+        "Sender",
+        "Encrypted transport",
+        "Receiver"
+      ],
+      "sample": "GO ",
+      "visible": "Data accessible to the adversary",
+      "views": [
+        "GO ",
+        "QDA",
+        "GO "
+      ],
+      "outcomes": [
+        "If the sender's plaintext-processing environment is fully compromised, the message can be read before encryption.",
+        "A passive network observer sees only the example ciphertext. Correct OTP reveals no additional information about its content.",
+        "If the recipient's plaintext-processing environment is fully compromised, the message can be read after decryption."
+      ],
+      "endpointTake": "The solution: design encryption and endpoint separation together.",
+      "proofTitle": "Why is unlimited computation not enough?",
+      "proofIntro": "Consider a fixed four-bit ciphertext. Let an adversary try all 16 keys. Every possible four-bit message appears exactly once.",
+      "cipher": "Ciphertext",
+      "message": "Possible message",
+      "key": "Matching key",
+      "proofResult": "16 keys, 16 different messages. The ciphertext makes no candidate more likely than before.",
+      "proofNote": "Prior message probabilities remain unchanged; messages themselves need not be equally probable. This example assumes a fixed-length, independent, uniform OTP key.",
+      "maskTitle": "The Wegman–Carter idea: mask the hash",
+      "maskIntro": "Choose an authentication key a. In this small model, let hₐ(x)=a×x mod 17 for message x. For each message use a fresh independent mask r to form the tag t=(hₐ(x)+r) mod 17.",
+      "maskSteps": [
+        "Secret hash key",
+        "Message / frame",
+        "Hash result",
+        "One-use secret mask",
+        "Transmitted tag"
+      ],
+      "maskFirst": "First message",
+      "maskSecond": "Second message",
+      "maskModes": [
+        "Use fresh masks",
+        "Reuse the same mask"
+      ],
+      "maskObserve": "The adversary knows both messages and both tags.",
+      "maskPossible": "Hash keys consistent with the observations",
+      "maskConclusion": [
+        "For every hash key, there is a compatible pair of masks. The two observations do not identify the hash key.",
+        "Reusing a mask on two different messages cancels the mask in the tag difference. In this small model the hash key is uniquely determined."
+      ],
+      "maskNote": "This mod-17 teaching model is for fixed-length, single-symbol messages. A real Wegman–Carter design needs an appropriate hash family, independent mask reserves and a forgery bound accounting for verification attempts. The example values are public.",
+      "advanced": "Mathematical detail: guessing a forged tag"
     }
   }
 };
