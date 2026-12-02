@@ -1,0 +1,468 @@
+{
+  "OTPMission": {
+    "kicker": "LA PREGUNTA DE INVESTIGACIÓN",
+    "title": "¿Y si el adversario pudiera pensar más rápido que quien se defiende?",
+    "intro": "¿Puede la comunicación privada entre seres humanos sobrevivir a un adversario con capacidades de cálculo y ciberataque sobrehumanas? La inteligencia artificial general (AGI) y la superinteligencia artificial (ASI) son posibles escenarios futuros, no predicciones. Investigamos qué garantías siguen siendo válidas cuando la capacidad de cálculo deja de ser una limitación fiable.",
+    "contextTitle": "El panóptico digital",
+    "context": "El Gran Hermano de Orwell y el panóptico son metáforas culturales de cómo la posibilidad de ser observado puede restringir la libertad. No constituyen pruebas de un futuro inevitable. La vigilancia automatizada y los ciberataques más avanzados motivan la investigación sobre comunicación independiente.",
+    "evidence": "Las evaluaciones controladas del AI Security Institute británico documentan avances en las capacidades cibernéticas de la IA. No establecen un calendario para la ASI ni predicen el resultado de ataques reales. El artículo 17 del Pacto Internacional de Derechos Civiles y Políticos protege la vida privada y la correspondencia frente a injerencias arbitrarias o ilegales.",
+    "sources": [
+      "AI Security Institute: informe de tendencias de la IA de frontera",
+      "Pacto Internacional de Derechos Civiles y Políticos, artículo 17"
+    ],
+    "model": "Tres modelos de adversario distintos",
+    "note": "Escenarios cualitativos, no pruebas del dispositivo, predicciones ni puntuaciones de seguridad. Cada escenario modifica los supuestos.",
+    "modes": [
+      "Cálculo ilimitado",
+      "BLACK comprometido",
+      "RED comprometido"
+    ],
+    "labels": [
+      "Texto cifrado",
+      "BLACK",
+      "RED"
+    ],
+    "remaining": "Exposición residual",
+    "outcomes": [
+      [
+        "Resultado matemático",
+        "Secreto perfecto condicionado",
+        "Con claves uniformemente aleatorias, independientes, secretas, de un solo uso y de longitud suficiente, ni siquiera un cálculo ilimitado revela por sí solo información adicional sobre un mensaje de longitud fija a partir del texto cifrado.",
+        "La longitud, los metadatos de tráfico, la seguridad de las claves y la implementación quedan fuera del teorema."
+      ],
+      [
+        "Objetivo de ingeniería",
+        "Contención desde el diseño",
+        "Un dominio de red BLACK comprometido no debería tener acceso directo a los datos en claro ni a las claves. La separación eléctrica y los enlaces ópticos no eliminan las entradas maliciosas.",
+        "El analizador de RED, el firmware, la frontera física y los canales laterales requieren verificación independiente."
+      ],
+      [
+        "Fuera del modelo de protección",
+        "Sin garantía de confidencialidad",
+        "Si RED está comprometido o el adversario obtiene la clave pertinente o los datos en claro, el OTP no puede proteger esa información.",
+        "Los implantes, las emisiones acústicas y electromagnéticas, la coacción y el aprovisionamiento comprometido siguen siendo riesgos distintos."
+      ]
+    ],
+    "roadTitle": "Del hardware dedicado a la comunicación interoperable.",
+    "roadIntro": "Tres horizontes de investigación condicionados por la evidencia, no por un calendario de lanzamiento.",
+    "horizons": [
+      [
+        "01 / CORTO PLAZO",
+        "Dispositivos dedicados",
+        "Dispositivos de voz separados para interlocutores compatibles que hayan aprovisionado en persona reservas secretas finitas. Los teléfonos cotidianos permanecen separados. El uso especializado es una decisión deliberada.",
+        "Condición: demostrar el aislamiento, la autenticación, el ciclo de vida de las claves y el rendimiento de voz medido."
+      ],
+      [
+        "02 / MEDIO PLAZO",
+        "Hardware práctico",
+        "Investigar dispositivos más pequeños y fáciles de usar, y un teléfono inteligente de uso general con un subsistema privado protegido. Los micrófonos, cámaras y sensores ordinarios pueden observar la actividad privada sin un puente eléctrico.",
+        "Condición: evaluar interfaces compartidas y cercanas, exposición acústica y electromagnética, alimentación y entradas y salidas de confianza sin debilitar el modelo de seguridad."
+      ],
+      [
+        "03 / LARGO PLAZO",
+        "Ecosistema de comunicación abierto",
+        "Explorar protocolos abiertos documentados, módulos seguros, gestión de claves auditable y fronteras físicas comunes. La interoperabilidad y el transporte descentralizado no resuelven por sí solos la distribución de claves ni los metadatos.",
+        "Condición: especificaciones revisadas, implementaciones compatibles y evaluación independiente."
+      ]
+    ],
+    "closing": "La capacidad de la humanidad para comunicarse en privado no debería depender únicamente de las limitaciones de cálculo de sus adversarios. Es una motivación de investigación, no una afirmación de seguridad física universal.",
+    "link": "Leer la orientación de la investigación (en inglés)"
+  },
+  "OTPStudio": {
+    "image": "Ilustración conceptual de la parte frontal del dispositivo otpphone propuesto",
+    "product": "DISEÑO INDUSTRIAL / V0.1",
+    "concept": "Ilustración conceptual",
+    "primary": "Explorar el diseño",
+    "secondary": "¿Por qué importa?",
+    "scroll": "Explorar",
+    "principle": "La privacidad no debería depender de la capacidad de cálculo de un adversario.",
+    "pillar": [
+      "Matemáticas, no capacidad de cálculo.",
+      "Separación física, no otra aplicación.",
+      "La comunicación privada como derecho."
+    ],
+    "statusTitle": "Estado de la investigación",
+    "statusText": "La propiedad matemática del OTP está demostrada. otpphone es un diseño de investigación de hardware, no un dispositivo fabricado ni auditado de forma independiente. El secreto perfecto exige claves uniformemente aleatorias, independientes, secretas, de un solo uso y de longitud suficiente. La autenticación tiene una probabilidad de falsificación acotada. La distribución de claves, la implementación, la seguridad física y los metadatos necesitan protecciones distintas.",
+    "statusLink": "Explorar la ingeniería",
+    "caption": "Dos dominios. Dos sistemas de alimentación. Enlaces ópticos de datos.",
+    "labels": [
+      "Datos sensibles / RED",
+      "Transporte de red / BLACK"
+    ]
+  },
+  "OTPVision": {
+    "kicker": "ESTABLECER LA CONFIANZA / 01",
+    "title": "Reunirse en persona. Establecer la confianza sin conexión.",
+    "intro": "Dos dispositivos compatibles y una reserva secreta compartida finita. El diseño inicial sacrifica deliberadamente la comodidad de un intercambio en línea a favor de un aprovisionamiento de claves bajo control físico.",
+    "steps": [
+      [
+        "Generación sin conexión",
+        "Una estación dedicada y desconectada de la red recoge entropía física, caracteriza la fuente, acondiciona las muestras y realiza pruebas de funcionamiento. Una grabación de audio convencional o una expansión seudoaleatoria no basta para demostrar que los bits de la clave son uniformes e independientes."
+      ],
+      [
+        "Preparar soportes coincidentes",
+        "Preparar copias coincidentes de las dos claves direccionales independientes y material de autenticación separado en soportes extraíbles. La estación de aprovisionamiento debe ser de confianza y no conservar copias involuntarias."
+      ],
+      [
+        "Reunirse y aprovisionar",
+        "Las dos personas se reúnen, verifican sus identidades e instalan el material coincidente directamente en sus dominios RED. No hay intercambio de claves secretas por la red. Cada pareja necesita su propia reserva."
+      ],
+      [
+        "Comunicarse y reponer",
+        "Los dispositivos usan cada bit secreto reservado una sola vez. Cuando se agota la reserva, la comunicación se detiene hasta aprovisionar material nuevo de forma segura. Una reunión solo basta durante la vida útil de esa reserva finita."
+      ]
+    ],
+    "diagram": [
+      "Estación sin conexión",
+      "Entropía física",
+      "Soportes microSD coincidentes",
+      "Persona A",
+      "Persona B",
+      "RED",
+      "BLACK",
+      "Solo tramas cifradas"
+    ],
+    "futureKicker": "CONCEPTO DE PRODUCTO FUTURO / 02",
+    "futureTitle": "Un teléfono inteligente cotidiano. Un teléfono privado separado en su interior.",
+    "futureIntro": "Imagina un dispositivo futuro con un entorno convencional similar a Android para navegar, usar mapas y aplicaciones, junto a un subsistema de comunicación privada realmente separado. Es una extensión de la visión de investigación, no el prototipo actual.",
+    "modes": [
+      "Modo cotidiano",
+      "Modo privado"
+    ],
+    "modeText": [
+      "Las aplicaciones convencionales usan el dominio de red. Sus datos y llamadas tienen las propiedades de seguridad de ese entorno, no el secreto perfecto del OTP.",
+      "Una interfaz RED de confianza mostraría solo interlocutores compatibles aprovisionados localmente. La voz, los mensajes, las imágenes, los vídeos y los archivos privados consumirían material secreto independiente y de un solo uso en ambos extremos."
+    ],
+    "apps": [
+      "Web",
+      "Mapas",
+      "Aplicaciones",
+      "Cámara",
+      "Voz",
+      "Mensajes",
+      "Multimedia",
+      "Archivos"
+    ],
+    "peer": "Interlocutor aprovisionado",
+    "peerStatus": "Material coincidente instalado",
+    "phoneLabel": "Concepto de interfaz, no un dispositivo funcional",
+    "boundary": "Son imprescindibles entradas, salidas, audio y almacenamiento independientes y de confianza. Una aplicación Android convencional no puede mostrar de forma segura contenido privado descifrado a través de un sistema Android comprometido. El modo privado requiere interfaces propias de RED o aisladas independientemente; no puede darse por segura una pantalla o cámara compartida.",
+    "limits": "El diseño no puede crear capacidad secreta ilimitada, garantizar el anonimato ni proteger un dominio RED comprometido. Deben verificarse el manejo físico de claves, la entropía, la seguridad del analizador, la autenticación, el aislamiento eléctrico y los canales laterales. Ningún hardware ha superado todavía estas comprobaciones.",
+    "ref": "Leer la nota de investigación sobre aprovisionamiento y arquitectura futura"
+  },
+  "OTPVoice": {
+    "kicker": "VALIDACIÓN EN BANCO / SW-03",
+    "title": "Medir la llamada, no solo la tasa de bits.",
+    "intro": "Los cálculos de almacenamiento y velocidad de línea no demuestran la calidad de voz. Define un límite de medición, un plazo y una prueba repetible antes de evaluar el prototipo.",
+    "steps": [
+      [
+        "01",
+        "Definir el límite",
+        "Para medir la voz de extremo a extremo, utiliza un estímulo audible sintético y observa la salida de forma independiente. Utiliza una referencia temporal común calibrada o caracteriza por separado el error de los relojes; nunca unas las masas de RED y BLACK con equipos de medición."
+      ],
+      [
+        "02",
+        "Registrar el ensayo",
+        "Registra el sentido, los hashes del firmware, los ajustes del códec, el intervalo de trama, las condiciones de red, el número de ensayos programados y el tiempo de espera. Cuenta explícitamente las observaciones ausentes; no las descartes."
+      ],
+      [
+        "03",
+        "Evaluar y conservar",
+        "Conserva las observaciones brutas, la incertidumbre temporal y los fallos, compara con los límites declarados previamente y repite bajo carga y en ambos estados de alimentación independiente. Un resultado de latencia no es una certificación de seguridad."
+      ]
+    ],
+    "input": "Observaciones de latencia (milisegundos)",
+    "help": "Un valor no negativo por línea, o loss para un ensayo programado sin resultado observado. Se acepta punto o coma decimal. Máximo 10 000 observaciones. Utiliza únicamente datos públicos de prueba sintéticos.",
+    "deadline": "Plazo ilustrativo",
+    "reset": "Restaurar el ejemplo sintético",
+    "sample": "Ejemplo sintético, no medido",
+    "edited": "Observaciones introducidas por el usuario, sin verificación independiente",
+    "invalid": "Introduce al menos una observación válida: de 0 a 600000 ms o loss, una por línea.",
+    "metrics": [
+      "Ensayos programados",
+      "Recibidos",
+      "Ausentes",
+      "Mediana (rango más próximo)",
+      "Percentil 95",
+      "Máximo",
+      "Tasa de pérdida",
+      "Incumplimientos del plazo"
+    ],
+    "note": "Los percentiles describen solo las observaciones recibidas, mediante el método del rango más próximo. Los incumplimientos incluyen todos los ensayos ausentes y todas las observaciones recibidas que superan el plazo seleccionado. Una muestra pequeña no implica confianza estadística ni aceptación.",
+    "scope": "SW-03 · presupuesto de recursos de transporte y audio",
+    "link": "Ver los requisitos de verificación",
+    "unit": "ms",
+    "chart": [
+      "Dentro del plazo",
+      "Tardíos",
+      "Ausentes"
+    ],
+    "privacy": "Los cálculos se realizan localmente. Los datos introducidos no se guardan ni se envían. No introduzcas contenido real de conversaciones, identificadores ni claves secretas."
+  },
+  "StoryPlain": {
+    "title": "Un mensaje cifrado. Varios significados posibles.",
+    "intro": "Imagina un mensaje interceptado. Con un OTP correctamente utilizado, cualquier mensaje de igual longitud puede generar el mismo texto cifrado mediante una clave correspondiente.",
+    "message": "Mensaje posible",
+    "cipher": "Los mismos datos cifrados",
+    "key": "Clave correspondiente",
+    "note": "Valores didácticos públicos, no claves secretas reales. Bajo los supuestos del OTP, el mensaje no puede identificarse únicamente a partir del texto cifrado.",
+    "options": [
+      "MEET",
+      "WAIT"
+    ]
+  },
+  "OTPStory": {
+    "kicker": "OTRA CLASE DE TELÉFONO",
+    "title": "¿Y si la red nunca pudiera escucharte?",
+    "intro": "Tres ideas explican el diseño de otpphone. Descúbrelas a lo largo de la página.",
+    "steps": [
+      [
+        "Hablar con libertad",
+        "Tu conversación comienza en la parte privada del dispositivo. Allí están el micrófono, la pantalla y las claves secretas."
+      ],
+      [
+        "Separar los secretos",
+        "Dos ordenadores independientes comparten una carcasa. Un enlace óptico transfiere tramas cifradas entre ellos, sin una conexión eléctrica de datos común."
+      ],
+      [
+        "Solo circulan datos cifrados",
+        "El ordenador de red está diseñado para ver únicamente datos cifrados, no tu conversación ni su clave. El ordenador privado del destinatario verifica y descifra los datos."
+      ]
+    ],
+    "nodes": [
+      "Tu voz",
+      "Ordenador privado",
+      "Ordenador de red",
+      "Internet"
+    ],
+    "labels": [
+      "Legible",
+      "Cifrado",
+      "Enlace óptico"
+    ],
+    "caption": "Diseño conceptual · La voz primero",
+    "more": "Explorar la arquitectura técnica",
+    "advanced": "Explorar las matemáticas y los experimentos",
+    "advancedDesc": "Demostraciones interactivas, operaciones binarias y autenticación de mensajes.",
+    "eng": "Diagramas detallados de hardware y tramas",
+    "engDesc": "Explorar componentes, fronteras y flujo de mensajes.",
+    "theme": "El tema sigue la configuración de tu dispositivo"
+  },
+  "ThemeCopy": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "switchLight": "Cambiar al tema claro",
+    "switchDark": "Cambiar al tema oscuro",
+    "system": "Usar el tema del sistema",
+    "active": "Tema actual: "
+  },
+  "OTPDevice": {
+    "caption": "Una carcasa. Dominios de hardware independientes.",
+    "a": "Hardware privado",
+    "b": "Enlace óptico de datos",
+    "c": "Hardware de red",
+    "steps": [
+      "Tu voz permanece en RED.",
+      "Alimentación, procesamiento y almacenamiento separados.",
+      "Solo las tramas cifradas y autenticadas deberían cruzar la frontera."
+    ]
+  },
+  "OTPExperience": {
+    "menu": "Menú",
+    "close": "Cerrar menú",
+    "product": "ESTUDIO DE DISEÑO INDUSTRIAL / 01",
+    "concept": "Ilustración conceptual · Dispositivo no construido",
+    "labels": [
+      "RED · interfaz sensible",
+      "Aislamiento óptico",
+      "BLACK · interfaz de red"
+    ],
+    "overview": "Elige tu recorrido",
+    "paths": [
+      [
+        "01 / PARA EMPEZAR",
+        "Comprender el problema",
+        "Una introducción visual al compromiso de dispositivos y a la vigilancia digital.",
+        "threat"
+      ],
+      [
+        "02 / LA CIENCIA",
+        "Explorar las matemáticas",
+        "Comprende el secreto perfecto, la reutilización de claves y la autenticación con experimentos interactivos.",
+        "math"
+      ],
+      [
+        "03 / EL SISTEMA",
+        "Examinar la arquitectura",
+        "Sigue la frontera entre dominios de hardware de confianza y no confiables.",
+        "architecture"
+      ]
+    ],
+    "networkTitle": "De la observación a la inferencia",
+    "networkIntro": "Un modelo conceptual de cómo las observaciones se convierten en un perfil. Selecciona una etapa. No se recogen datos reales ni se representa un sistema de vigilancia concreto.",
+    "networkSteps": [
+      "Recopilar",
+      "Relacionar",
+      "Inferir"
+    ],
+    "networkNodes": [
+      [
+        "Horarios",
+        "Ubicación",
+        "Contacto",
+        "Dispositivo"
+      ],
+      [
+        "Patrón temporal",
+        "Lugar compartido",
+        "Grafo de contactos",
+        "Vínculo entre dispositivos"
+      ],
+      [
+        "Hábitos",
+        "Relaciones",
+        "Posibles intereses",
+        "Identidad incierta"
+      ]
+    ],
+    "networkText": [
+      "Las observaciones individuales pueden revelar fragmentos del comportamiento. El contenido cifrado y los metadatos son distintos.",
+      "Correlacionar observaciones separadas puede revelar patrones que no aparecen en cada registro aislado. La solidez de la inferencia depende de los datos.",
+      "Los modelos pueden inferir posibles atributos o comportamientos, pero las inferencias son probabilísticas y a veces erróneas. No son pruebas de vigilancia universal."
+    ],
+    "networkCenter": [
+      "Observaciones",
+      "Correlación",
+      "Perfil probabilístico"
+    ],
+    "mobileProcessing": [
+      "Las observaciones permanecen separadas",
+      "Surgen patrones entre los registros",
+      "El modelo infiere posibles atributos"
+    ],
+    "networkCaption": "Modelo ilustrativo, no un conjunto de datos ni una estimación cuantitativa del riesgo.",
+    "search": "Buscar en la biblioteca de fuentes",
+    "searchPlaceholder": "Buscar un título, tema o institución",
+    "results": "fuentes mostradas",
+    "empty": "No hay fuentes coincidentes. Prueba otra búsqueda o categoría.",
+    "clear": "Borrar búsqueda",
+    "sourceDates": "Fechas de publicación, salvo indicación contraria."
+  },
+  "WireCopy": {
+    "title": "¿Dónde va cada conexión?",
+    "intro": "Asignación de interfaces para el primer montaje de laboratorio. No es una tabla de pines: antes de cablear deben revisarse las revisiones exactas de las placas, los niveles de tensión, los relojes, el aislamiento y los conflictos de multiplexación de pines.",
+    "headers": [
+      "Dominio",
+      "Conexión",
+      "Interfaz",
+      "Regla de diseño"
+    ],
+    "rule": "Ningún cable, depurador, cargador o elemento metálico de fijación debe crear un puente involuntario entre RED y BLACK."
+  },
+  "ConnectionDescriptions": [
+    "Comandos de pantalla y píxeles; el control táctil es independiente.",
+    "Bus de control, direcciones distintas para los dispositivos y niveles lógicos compatibles.",
+    "Audio digital síncrono bidireccional simultáneo. Verificar MCLK, el reloj de bits y la temporización de tramas.",
+    "El acceso a claves de prueba y el estado de reserva permanecen en RED. Separar físicamente estos soportes del almacenamiento de arranque de BLACK.",
+    "Solo controles locales de llamada, navegación y bloqueo.",
+    "Vía saliente. Ningún cable de datos de cobre ni masa común atraviesa la frontera.",
+    "Vía entrante; considerar hostiles los datos e imponer un análisis acotado en RED.",
+    "Transporte de bytes candidato dentro de BLACK; verificar codificación de línea, tensión y temporización antes de seleccionar controladores.",
+    "Solo retransmisión de tramas sintéticas; integración móvil aplazada.",
+    "Dos fuentes reguladas, retornos y vías de carga separados. Ninguna conexión eléctrica común."
+  ],
+  "TopicDescriptions": [
+    [
+      "Dentro del dispositivo",
+      "concepto carcasa capas RED BLACK óptica"
+    ],
+    [
+      "Dispositivo comprometido",
+      "software espía zero-click teléfono"
+    ],
+    [
+      "Vigilancia y metadatos",
+      "IA futuro panóptico"
+    ],
+    [
+      "Secreto perfecto",
+      "OTP Shannon XOR demostración"
+    ],
+    [
+      "Probar texto cifrado fijo",
+      "mensaje clave experimento didáctico"
+    ],
+    [
+      "Frontera RED / BLACK",
+      "hardware aislamiento óptico"
+    ],
+    [
+      "Secuencia de montaje",
+      "prototipo banco animación"
+    ],
+    [
+      "Catálogo de componentes",
+      "lista de materiales BOM STM32 Nucleo Raspberry Pi Zero LCD WM8960 Broadcom SIM7600"
+    ],
+    [
+      "Asignación de interfaces",
+      "SPI I2C SAI UART SDMMC fibra"
+    ],
+    [
+      "Firmware y transporte",
+      "software Linux RED BLACK código"
+    ],
+    [
+      "Criterios de aceptación del montaje",
+      "verificación banco prototipo"
+    ],
+    [
+      "Presupuesto básico de claves",
+      "almacenamiento audio vídeo capacidad"
+    ],
+    [
+      "Presupuesto de voz y enlace óptico",
+      "Opus tramas serie velocidad paquete"
+    ],
+    [
+      "Reserva y restauración de estado",
+      "fallo reutilización clave estado rollback"
+    ],
+    [
+      "Presupuesto de alimentación independiente",
+      "batería energía autonomía Wh"
+    ],
+    [
+      "Planificación de RAM",
+      "memoria pantalla PCM DMA códec"
+    ],
+    [
+      "Dimensiones físicas",
+      "tamaño peso carcasa dimensiones CAD"
+    ],
+    [
+      "Medición de latencia y pérdida de voz",
+      "audio sintético latencia plazo medición percentil"
+    ],
+    [
+      "Requisitos y verificación",
+      "ensayo evidencia validación seguridad"
+    ],
+    [
+      "Comparar herramientas de seguridad",
+      "Signal SimpleX Qubes Tor"
+    ],
+    [
+      "Casos documentados",
+      "Pegasus Predator incidente investigación"
+    ],
+    [
+      "Biblioteca de fuentes",
+      "referencias documentación normas"
+    ],
+    [
+      "Estado y límites de la investigación",
+      "prototipo no verificado riesgo"
+    ]
+  ]
+}

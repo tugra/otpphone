@@ -2,7 +2,7 @@
 
 Target: all 41 languages supported by the personal landing site.
 
-Do not treat the ten R2.0 research overviews as fully localized interactive editions. German `de.json` is a staged translation draft, **not loaded by the runtime**. Existing English and Turkish interactive editions remain in production.
+Do not treat the ten R2.0 research overviews as fully localized interactive editions. German and French are interactive betas. English and Turkish are established interactive editions. Incomplete drafts, including Spanish, are not loaded by the runtime.
 
 Run `node scripts/localization-audit.mjs` to inspect structured coverage, `--json` for a report and `--catalog` to extract the current English source catalog. The catalog covers module dictionaries and bilingual record descriptions. Shapes, missing keys, and empty strings are checked; proper names, technical identifiers, formulas and fixed ASCII teaching tokens may legitimately remain unchanged. Counts include structural strings, so they are not word counts or linguistic quality ratings.
 
@@ -29,3 +29,6 @@ French draft: 777/1104 structured units, 20/24 groups. Remaining COPY (177), OTP
 
 ## R2.6
 French: all 1,104 structured units across 24 groups, connected to the same shared runtime as German. Both are interactive betas, not linguistically or visually certified editions. French static security and provisioning pages and reciprocal hreflang links added. Browser execution remains a review requirement. New languages require full structured packs, localized inline text and reference pages before activation.
+
+## R2.7 Spanish draft
+Spanish: 296/1104 structured strings across 12/24 groups. Includes the research motivation, offline provisioning, voice validation, core narrative, themes, interface and topic records. Shape and nonempty checks against the existing French pack passed. This is a draft; Spanish is not enabled as an interactive edition. Remaining groups, English-source comparison, inline/static integration and independent language/browser review are pending.

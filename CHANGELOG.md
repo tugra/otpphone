@@ -25,3 +25,8 @@
 
 ## R2.6.1
 - Fix standalone topic search before translation-runtime initialization; retain localized search after initialization and add regression tests.
+
+## R2.7 Spanish localization draft
+- Stage 296 Spanish structured strings in 12 groups, with no runtime activation.
+- Correct obsolete localization guide wording; preserve existing interactive editions.
+- Validate draft shapes and nonempty leaves against the existing French pack; native audit pending.
