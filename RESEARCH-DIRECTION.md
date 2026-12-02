@@ -56,10 +56,16 @@ Sources reviewed 3 December 2026. Scope and limitations:
 - [Qubes OS · Security goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization is a security design with an explicit domain boundary.
 - [Tails · Limitations](https://tails.net/doc/about/warnings/index.en.html): The project describes limits including untrusted hardware and network anonymity.
 - [Tor Project · Safe use](https://support.torproject.org/tor-browser/security/using-tb-safely/): Best practices and anonymity limitations; not a guarantee against endpoint compromise.
-- [Shannon · Perfect secrecy (1949)](https://www.nokia.com/bell-labs/publications-and-media/publications/communication-theory-of-secrecy-systems/): Mathematical foundation for conditional perfect secrecy, not whole-device security.
+- [Shannon · Perfect secrecy (1949)](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x): Mathematical foundation for conditional perfect secrecy, not whole-device security.
 - [Citizen Lab · Graphite forensic confirmation (June 2025)](https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/): Independent forensic finding of Graphite infection on a journalist's device, not universal compromise.
 - [Classen et al. · Evil Never Sleeps (2022)](https://arxiv.org/abs/2205.06114): Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown.
 - [SimpleX · Security audit and process (21 November 2026)](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Vendor report on an external audit; review does not prove absence of future flaws.
+
+### Firmware, future scenarios and human control
+
+- [ESET · LoJax (27 September 2018)](https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/): ESET documented a UEFI rootkit used in real attacks. Persistence below the operating system can survive ordinary OS reinstallation; this does not establish that every device is compromised.
+- [Kokotajlo et al. · AI 2027 (2025)](https://ai-2027.com/): Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline.
+- [United Nations · Security Council debate on AI (19 December 2024)](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered): The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation.
 
 ## Three distinct adversary models
 

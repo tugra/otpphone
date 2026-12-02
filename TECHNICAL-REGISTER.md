@@ -997,3 +997,101 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2011
 - **Description:** Universal-hash extraction, entropy loss and seed length. Use only results with explicitly satisfied information-theoretic assumptions; deterministic expansion does not create new pad entropy.
 - [Original documentation](https://eprint.iacr.org/2011/088)
+
+### PCLOB · US surveillance oversight
+
+- **Category:** Oversight archive
+- **Date:** 2013 onward (oversight archive)
+- **Description:** Official oversight reports distinguish telephone records from other surveillance programs.
+- [Original documentation](https://www.pclob.gov/Oversight)
+
+### Microsoft · WannaCrypt guidance (2017)
+
+- **Category:** Vendor incident response
+- **Date:** 2017-05-13
+- **Description:** A documented outbreak after a patch was available; not proof that all zero-days are discovered.
+- [Original documentation](https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks)
+
+### Anthropic · Cryptographic weaknesses (July 2026)
+
+- **Category:** Cryptanalysis research
+- **Date:** 2026-07-28
+- **Description:** Candidate HAWK and a reduced-round AES variant; neither result breaks production cryptography.
+- [Original documentation](https://www.anthropic.com/research/discovering-cryptographic-weaknesses)
+
+### NCSC · Post-quantum research assessment (1 Dec 2026)
+
+- **Category:** Government technical assessment
+- **Date:** 2026-12-01
+- **Description:** Independent government assessment: theoretical lattice advance, not a practical attack against deployed ML-KEM or ML-DSA.
+- [Original documentation](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)
+
+### Clay Mathematics Institute · P versus NP
+
+- **Category:** Open mathematical problem
+- **Date:** Undated
+- **Description:** Unresolved mathematical question; no claim that P=NP has been proved.
+- [Original documentation](https://www.claymath.org/millennium/p-vs-np/)
+
+### METR · Task time horizons
+
+- **Category:** Capability benchmark
+- **Date:** Live dataset
+- **Description:** Benchmark-specific task success; not a general measure of intelligence or a timeline for ASI.
+- [Original documentation](https://metr.org/time-horizons/)
+
+### Dario Amodei · The Adolescence of Technology
+
+- **Category:** Expert perspective
+- **Date:** 2026-01
+- **Description:** A company leader's perspective on risks and opportunities, not an experimental finding.
+- [Original documentation](https://darioamodei.com/essay/the-adolescence-of-technology)
+
+### Future of Life Institute · Pause letter (2023)
+
+- **Category:** Policy appeal
+- **Date:** 2023-03-22
+- **Description:** A policy appeal for a pause, not evidence that laboratories actually paused.
+- [Original documentation](https://futureoflife.org/open-letter/pause-giant-ai-experiments/)
+
+### Tails · Limitations
+
+- **Category:** Security documentation
+- **Date:** Undated
+- **Description:** The project describes limits including untrusted hardware and network anonymity.
+- [Original documentation](https://tails.net/doc/about/warnings/index.en.html)
+
+### Classen et al. · Evil Never Sleeps (2022)
+
+- **Category:** Peer-reviewed research
+- **Date:** 2022-05-12
+- **Description:** Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown.
+- [Original documentation](https://arxiv.org/abs/2205.06114)
+
+### SimpleX · Security audit and process (21 November 2026)
+
+- **Category:** Vendor audit report
+- **Date:** 2026-11-21
+- **Description:** Vendor report on an external audit; review does not prove absence of future flaws.
+- [Original documentation](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html)
+
+### ESET · LoJax (27 September 2018)
+
+- **Category:** Observed firmware compromise
+- **Date:** 2018-09-27
+- **Description:** ESET documented a UEFI rootkit used in real attacks. Persistence below the operating system can survive ordinary OS reinstallation; this does not establish that every device is compromised.
+- [Original documentation](https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/)
+
+### Kokotajlo et al. · AI 2027 (2025)
+
+- **Category:** Conditional scenario
+- **Date:** 2025
+- **Description:** Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline.
+- [Original documentation](https://ai-2027.com/)
+
+### United Nations · Security Council debate on AI (19 December 2024)
+
+- **Category:** Governance and human rights
+- **Date:** 2024-12-19
+- **Description:** The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation.
+- [Original documentation](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered)

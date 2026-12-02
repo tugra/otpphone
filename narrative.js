@@ -184,7 +184,7 @@ window.OTPNarrative={
         "provisioning/tr/"
       ],
       [
-        "125 kayıtlı teknik araştırma dizini",
+        "139 kayıtlı teknik araştırma dizini",
         "technical-register/"
       ],
       [
@@ -931,7 +931,7 @@ window.OTPNarrative={
         ],
         [
           "Shannon · Mükemmel gizlilik (1949)",
-          "https://www.nokia.com/bell-labs/publications-and-media/publications/communication-theory-of-secrecy-systems/"
+          "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
         ],
         [
           "Citizen Lab · Graphite adli bilişim doğrulaması (Haziran 2025)",
@@ -944,6 +944,18 @@ window.OTPNarrative={
         [
           "SimpleX · Güvenlik denetimi ve süreç (21 Kasım 2026)",
           "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+        ],
+        [
+          "ESET · LoJax (27 Eylül 2018)",
+          "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+        ],
+        [
+          "Kokotajlo ve diğerleri · AI 2027 (2025)",
+          "https://ai-2027.com/"
+        ],
+        [
+          "Birleşmiş Milletler · Güvenlik Konseyi yapay zeka konuşması (19 Aralık 2024)",
+          "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
         ]
       ]
     }
@@ -1132,7 +1144,7 @@ window.OTPNarrative={
         "provisioning/en/"
       ],
       [
-        "Technical research register: 125 records",
+        "Technical research register: 139 records",
         "technical-register/"
       ],
       [
@@ -1879,7 +1891,7 @@ window.OTPNarrative={
         ],
         [
           "Shannon · Perfect secrecy (1949)",
-          "https://www.nokia.com/bell-labs/publications-and-media/publications/communication-theory-of-secrecy-systems/"
+          "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
         ],
         [
           "Citizen Lab · Graphite forensic confirmation (June 2025)",
@@ -1892,6 +1904,18 @@ window.OTPNarrative={
         [
           "SimpleX · Security audit and process (21 November 2026)",
           "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+        ],
+        [
+          "ESET · LoJax (27 September 2018)",
+          "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+        ],
+        [
+          "Kokotajlo et al. · AI 2027 (2025)",
+          "https://ai-2027.com/"
+        ],
+        [
+          "United Nations · Security Council debate on AI (19 December 2024)",
+          "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
         ]
       ]
     }

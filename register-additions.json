@@ -247,5 +247,551 @@
       ],
       "link": "https://eprint.iacr.org/2011/088"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "PCLOB · US surveillance oversight",
+      "fields": [
+        [
+          "Category",
+          "Oversight archive"
+        ],
+        [
+          "Date",
+          "2013 onward (oversight archive)"
+        ],
+        [
+          "Description",
+          "Official oversight reports distinguish telephone records from other surveillance programs."
+        ]
+      ],
+      "link": "https://www.pclob.gov/Oversight"
+    },
+    "tr": {
+      "title": "PCLOB · ABD gözetim denetimi",
+      "fields": [
+        [
+          "Kategori",
+          "Denetim arşivi"
+        ],
+        [
+          "Tarih",
+          "2013 sonrası (denetim arşivi)"
+        ],
+        [
+          "Açıklama",
+          "Resmi denetim raporları telefon kayıtları ile diğer gözetim programlarını ayırır."
+        ]
+      ],
+      "link": "https://www.pclob.gov/Oversight"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Microsoft · WannaCrypt guidance (2017)",
+      "fields": [
+        [
+          "Category",
+          "Vendor incident response"
+        ],
+        [
+          "Date",
+          "2017-05-13"
+        ],
+        [
+          "Description",
+          "A documented outbreak after a patch was available; not proof that all zero-days are discovered."
+        ]
+      ],
+      "link": "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+    },
+    "tr": {
+      "title": "Microsoft · WannaCrypt açıklaması (2017)",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici olay müdahalesi"
+        ],
+        [
+          "Tarih",
+          "2017-05-13"
+        ],
+        [
+          "Açıklama",
+          "Yama yayımlandıktan sonraki belgelenmiş salgın; tüm açıkların keşfedileceği anlamına gelmez."
+        ]
+      ],
+      "link": "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Anthropic · Cryptographic weaknesses (July 2026)",
+      "fields": [
+        [
+          "Category",
+          "Cryptanalysis research"
+        ],
+        [
+          "Date",
+          "2026-07-28"
+        ],
+        [
+          "Description",
+          "Candidate HAWK and a reduced-round AES variant; neither result breaks production cryptography."
+        ]
+      ],
+      "link": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+    },
+    "tr": {
+      "title": "Anthropic · Kriptografik zayıflıklar (Temmuz 2026)",
+      "fields": [
+        [
+          "Kategori",
+          "Kriptanaliz araştırması"
+        ],
+        [
+          "Tarih",
+          "2026-07-28"
+        ],
+        [
+          "Açıklama",
+          "HAWK adayı ve azaltılmış turlu AES; iki sonuç da üretimdeki kriptografiyi kırmıyor."
+        ]
+      ],
+      "link": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "NCSC · Post-quantum research assessment (1 Dec 2026)",
+      "fields": [
+        [
+          "Category",
+          "Government technical assessment"
+        ],
+        [
+          "Date",
+          "2026-12-01"
+        ],
+        [
+          "Description",
+          "Independent government assessment: theoretical lattice advance, not a practical attack against deployed ML-KEM or ML-DSA."
+        ]
+      ],
+      "link": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+    },
+    "tr": {
+      "title": "NCSC · Kuantum sonrası araştırma değerlendirmesi (1 Aralık 2026)",
+      "fields": [
+        [
+          "Kategori",
+          "Resmi teknik değerlendirme"
+        ],
+        [
+          "Tarih",
+          "2026-12-01"
+        ],
+        [
+          "Açıklama",
+          "Resmi değerlendirme: teorik kafes ilerlemesi, kullanılan ML-KEM veya ML-DSA'ya pratik saldırı değil."
+        ]
+      ],
+      "link": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Clay Mathematics Institute · P versus NP",
+      "fields": [
+        [
+          "Category",
+          "Open mathematical problem"
+        ],
+        [
+          "Date",
+          "Undated"
+        ],
+        [
+          "Description",
+          "Unresolved mathematical question; no claim that P=NP has been proved."
+        ]
+      ],
+      "link": "https://www.claymath.org/millennium/p-vs-np/"
+    },
+    "tr": {
+      "title": "Clay Matematik Enstitüsü · P ve NP",
+      "fields": [
+        [
+          "Kategori",
+          "Açık matematik problemi"
+        ],
+        [
+          "Tarih",
+          "Tarihsiz"
+        ],
+        [
+          "Açıklama",
+          "Çözülmemiş matematik problemi; P=NP ispatlandı iddiası yok."
+        ]
+      ],
+      "link": "https://www.claymath.org/millennium/p-vs-np/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "METR · Task time horizons",
+      "fields": [
+        [
+          "Category",
+          "Capability benchmark"
+        ],
+        [
+          "Date",
+          "Live dataset"
+        ],
+        [
+          "Description",
+          "Benchmark-specific task success; not a general measure of intelligence or a timeline for ASI."
+        ]
+      ],
+      "link": "https://metr.org/time-horizons/"
+    },
+    "tr": {
+      "title": "METR · Görev zaman ufukları",
+      "fields": [
+        [
+          "Kategori",
+          "Yetenek ölçümü"
+        ],
+        [
+          "Tarih",
+          "Güncellenen veri kümesi"
+        ],
+        [
+          "Açıklama",
+          "Belirli görevlerde başarı ölçümü; genel zeka ölçüsü veya süper zeka takvimi değil."
+        ]
+      ],
+      "link": "https://metr.org/time-horizons/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Dario Amodei · The Adolescence of Technology",
+      "fields": [
+        [
+          "Category",
+          "Expert perspective"
+        ],
+        [
+          "Date",
+          "2026-01"
+        ],
+        [
+          "Description",
+          "A company leader's perspective on risks and opportunities, not an experimental finding."
+        ]
+      ],
+      "link": "https://darioamodei.com/essay/the-adolescence-of-technology"
+    },
+    "tr": {
+      "title": "Dario Amodei · The Adolescence of Technology",
+      "fields": [
+        [
+          "Kategori",
+          "Uzman görüşü"
+        ],
+        [
+          "Tarih",
+          "2026-01"
+        ],
+        [
+          "Açıklama",
+          "Bir şirket yöneticisinin fırsatlar ve riskler hakkındaki görüşleri; deneysel bulgu değil."
+        ]
+      ],
+      "link": "https://darioamodei.com/essay/the-adolescence-of-technology"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Future of Life Institute · Pause letter (2023)",
+      "fields": [
+        [
+          "Category",
+          "Policy appeal"
+        ],
+        [
+          "Date",
+          "2023-03-22"
+        ],
+        [
+          "Description",
+          "A policy appeal for a pause, not evidence that laboratories actually paused."
+        ]
+      ],
+      "link": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+    },
+    "tr": {
+      "title": "Future of Life Institute · Duraklatma mektubu (2023)",
+      "fields": [
+        [
+          "Kategori",
+          "Politika çağrısı"
+        ],
+        [
+          "Tarih",
+          "2023-03-22"
+        ],
+        [
+          "Açıklama",
+          "Duraklatma çağrısı; laboratuvarların gerçekten durduğunun kanıtı değil."
+        ]
+      ],
+      "link": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Tails · Limitations",
+      "fields": [
+        [
+          "Category",
+          "Security documentation"
+        ],
+        [
+          "Date",
+          "Undated"
+        ],
+        [
+          "Description",
+          "The project describes limits including untrusted hardware and network anonymity."
+        ]
+      ],
+      "link": "https://tails.net/doc/about/warnings/index.en.html"
+    },
+    "tr": {
+      "title": "Tails · Sınırlamalar",
+      "fields": [
+        [
+          "Kategori",
+          "Güvenlik belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarihsiz"
+        ],
+        [
+          "Açıklama",
+          "Güvenilmeyen donanım ve ağ anonimliğine ilişkin sınırlamalar açıklanır."
+        ]
+      ],
+      "link": "https://tails.net/doc/about/warnings/index.en.html"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Classen et al. · Evil Never Sleeps (2022)",
+      "fields": [
+        [
+          "Category",
+          "Peer-reviewed research"
+        ],
+        [
+          "Date",
+          "2022-05-12"
+        ],
+        [
+          "Description",
+          "Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown."
+        ]
+      ],
+      "link": "https://arxiv.org/abs/2205.06114"
+    },
+    "tr": {
+      "title": "Classen ve diğerleri · Evil Never Sleeps (2022)",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel araştırma"
+        ],
+        [
+          "Tarih",
+          "2022-05-12"
+        ],
+        [
+          "Açıklama",
+          "Belirli düşük güç kablosuz davranışları üzerine araştırma; kapalı cihazda her türlü kayıt veya ağ erişiminin kanıtı değil."
+        ]
+      ],
+      "link": "https://arxiv.org/abs/2205.06114"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "SimpleX · Security audit and process (21 November 2026)",
+      "fields": [
+        [
+          "Category",
+          "Vendor audit report"
+        ],
+        [
+          "Date",
+          "2026-11-21"
+        ],
+        [
+          "Description",
+          "Vendor report on an external audit; review does not prove absence of future flaws."
+        ]
+      ],
+      "link": "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+    },
+    "tr": {
+      "title": "SimpleX · Güvenlik denetimi ve süreç (21 Kasım 2026)",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici denetim raporu"
+        ],
+        [
+          "Tarih",
+          "2026-11-21"
+        ],
+        [
+          "Açıklama",
+          "Harici denetim hakkında üreticinin raporu; gelecekte açık olmayacağının kanıtı değil."
+        ]
+      ],
+      "link": "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "ESET · LoJax (27 September 2018)",
+      "fields": [
+        [
+          "Category",
+          "Observed firmware compromise"
+        ],
+        [
+          "Date",
+          "2018-09-27"
+        ],
+        [
+          "Description",
+          "ESET documented a UEFI rootkit used in real attacks. Persistence below the operating system can survive ordinary OS reinstallation; this does not establish that every device is compromised."
+        ]
+      ],
+      "link": "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+    },
+    "tr": {
+      "title": "ESET · LoJax (27 Eylül 2018)",
+      "fields": [
+        [
+          "Kategori",
+          "Belgelenmiş firmware ihlali"
+        ],
+        [
+          "Tarih",
+          "2018-09-27"
+        ],
+        [
+          "Açıklama",
+          "ESET gerçek saldırılarda kullanılan bir UEFI rootkit belgeledi. İşletim sisteminin altındaki kalıcılık sıradan işletim sistemi yeniden kurulumundan etkilenmeyebilir; bu, her cihazın ele geçirildiği anlamına gelmez."
+        ]
+      ],
+      "link": "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Kokotajlo et al. · AI 2027 (2025)",
+      "fields": [
+        [
+          "Category",
+          "Conditional scenario"
+        ],
+        [
+          "Date",
+          "2025"
+        ],
+        [
+          "Description",
+          "Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline."
+        ]
+      ],
+      "link": "https://ai-2027.com/"
+    },
+    "tr": {
+      "title": "Kokotajlo ve diğerleri · AI 2027 (2025)",
+      "fields": [
+        [
+          "Kategori",
+          "Koşullu senaryo"
+        ],
+        [
+          "Tarih",
+          "2025"
+        ],
+        [
+          "Açıklama",
+          "Daniel Kokotajlo ve ortak yazarları varsayımsal hızlı yapay zeka ilerlemesini ve farklı sonuçları anlatır. Bu, değerlendirilmesi gereken bir öngörüdür; gözlemlenmiş süper zeka veya kesin takvim değildir."
+        ]
+      ],
+      "link": "https://ai-2027.com/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "United Nations · Security Council debate on AI (19 December 2024)",
+      "fields": [
+        [
+          "Category",
+          "Governance and human rights"
+        ],
+        [
+          "Date",
+          "2024-12-19"
+        ],
+        [
+          "Description",
+          "The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation."
+        ]
+      ],
+      "link": "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+    },
+    "tr": {
+      "title": "Birleşmiş Milletler · Güvenlik Konseyi yapay zeka konuşması (19 Aralık 2024)",
+      "fields": [
+        [
+          "Kategori",
+          "Yönetişim ve insan hakları"
+        ],
+        [
+          "Tarih",
+          "2024-12-19"
+        ],
+        [
+          "Açıklama",
+          "Genel Sekreter gözetim, insan hakları ve güç kullanımı üzerinde insan kontrolünü ele aldı; ölümcül otonom silahlara ilişkin kısıtlamalar istedi. Bu bir politika tutumudur; kriptografik test veya belirli gizli operasyon kanıtı değildir."
+        ]
+      ],
+      "link": "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+    }
   }
 ]
