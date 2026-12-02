@@ -20,6 +20,12 @@ The whitepaper specifies the mathematical assumptions, trust model, candidate ar
 
 [Technical register](TECHNICAL-REGISTER.md) · [Readable web edition](https://tugrateng.com/otpphone/technical-register/): 12 proposed verification requirements, 15 candidate hardware records, 10 interfaces, 19 incident records and 64 source descriptions.
 
+## Offline pairing and future smartphone vision
+
+[Provisioning and smartphone architecture](PROVISIONING.md) · [Web reference](https://tugrateng.com/otpphone/provisioning/en/)
+
+The research proposes a disconnected entropy-generation station and in-person key provisioning between two compatible devices. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. This is a proposed extension, not current device functionality.
+
 ## Why otpphone?
 
 Modern encrypted messaging is valuable, but an encrypted channel alone cannot protect plaintext on a compromised endpoint. otpphone investigates whether a deliberately narrow, physically separated communication architecture can reduce this exposure while using a cryptographic model that does not depend on computational hardness for payload confidentiality.

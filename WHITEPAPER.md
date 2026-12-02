@@ -28,6 +28,10 @@ RED contains microphone, wired audio output, display, controls, processor, memor
 
 Matching, independent directional secret pools must be provisioned securely offline. True entropy must be characterized; a short seed expanded deterministically is not an OTP. Reserve and durably record allocations before use; burn uncertain allocations after interruption and fail closed on exhaustion or suspected rollback. A restored persistent cursor can defeat ordinary crash safety, so rollback resistance needs independent verification. microSD is a candidate, not assumed tamper-resistant. Wear leveling and remnants make secure sanitization difficult. No actual pad material is published in this repository.
 
+### Physical provisioning and future architecture
+
+The research proposes a disconnected entropy-generation station and in-person key provisioning between two compatible devices. A single meeting provisions a finite reserve, not a lifetime guarantee. The future smartphone concept keeps Android-like apps outside the trusted RED subsystem; private communication requires independent trusted input/output and matching peer keys. A sound recording is not by itself a validated source of uniform entropy. A separate station must characterize physical entropy, conditioning, health tests and residual copies. See [the provisioning research note](PROVISIONING.md) for the full concept and constraints.
+
 ## 6. Illustrative engineering budget
 
 At 16 kbit/s encoded voice per direction and 20 ms frames, the payload is 40 bytes per frame. With illustrative 16-byte authentication tag and mask, 16-byte public header, and 8-byte additional overhead, the wire frame is 80 bytes; 56 secret bytes are consumed per direction per frame. At 50 frames/s, combined secret use is 20.16 decimal MB/h. An assumed 115200 bit/s 8N1 line uses 40,000 bit/s per direction (34.72%) and serializes a frame in 6.94 ms. With 128 decimal GB total secret storage and 10% reserve, the ideal balanced call budget is approximately 5,714 h. These calculations omit setup, retries, padding, real codec/transport costs and unusable storage. They are not measurements, latency predictions or a forgery bound.

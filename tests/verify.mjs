@@ -144,7 +144,12 @@ vm.runInContext(read('locale.js'),ctx);
 const localeLib=ctx.window.OTPLocale;
 assert.equal(localeLib.codes.length,12);assert.equal(localeLib.normalize("pt-BR"),"pt");assert.equal(localeLib.normalize("unknown"),null);
 for(const code of localeLib.codes.filter(c=>!localeLib.isFull(c))){const p=localeLib.packs[code];assert.equal(p.length,24);assert.ok(p.every(v=>typeof v==="string"&&v.length>0));const html=localeLib.markup(code);assert.ok(html.includes(p[6])&&html.includes('?lang=en')&&html.includes('?lang=tr'));assert.equal((html.match(/class="chapter locale-chapter"/g)||[]).length,4);}
+vm.runInContext(read('vision.js'),ctx);
+const vision=ctx.window.OTPVision;
+assert.equal(JSON.stringify(shape(vision.locales.en)),JSON.stringify(shape(vision.locales.tr)));
+assert.match(vision.markup('en'),/id="provisioning"/);assert.match(vision.markup('tr'),/id="smartphone-vision"/);
 vm.runInContext(read('site.js'),ctx);
+assert.match(node('main').innerHTML,/id="provisioning"/);assert.match(node('vision-phone-screen').innerHTML,/BLACK/);node('vision-mode-1').onclick();assert.match(node('vision-phone-screen').innerHTML,/RED/);node('vision-mode-0').onclick();
 assert.match(node('main').innerHTML,/id="voice-validation"/);assert.match(node('voice-output').innerHTML,/25%/);
 node('voice-data').value="loss\n100";node('voice-data').oninput();assert.match(node('voice-output').innerHTML,/50%/);node('voice-reset').onclick();assert.match(node('voice-output').innerHTML,/25%/);
 assert.match(node('main').innerHTML,/editorial-note/);assert.match(node('main').innerHTML,/proof-note/);assert.ok(!node('main').innerHTML.includes("<details>"));assert.match(node('math-extra').innerHTML,/enumeration-visible/);assert.ok(!node('math-extra').innerHTML.includes("<details"));

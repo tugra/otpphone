@@ -1,0 +1,48 @@
+# Offline provisioning and future smartphone architecture
+
+Research proposal, not a validated device or operational security procedure.
+
+## Meet in person. Establish trust offline.
+
+Two compatible devices and a finite shared secret reserve. The initial design deliberately exchanges online convenience for a physically controlled key-provisioning ceremony.
+
+### Offline generation
+
+A dedicated, disconnected station collects physical entropy, characterizes the source, conditions samples and performs health checks. An ordinary sound recording or a pseudorandom expansion is not sufficient evidence of uniform independent pad bits.
+
+### Prepare matching media
+
+Prepare matching copies of the two independent directional pads and separate authentication material on removable media. The provisioning station itself is trusted and must not retain unintended copies.
+
+### Meet and provision
+
+The two people meet, establish each other's identity and install their matching material directly into their RED domains. No online exchange of the secret pads. Each pair needs its own reserve.
+
+### Communicate and replenish
+
+The devices use each reserved secret bit once. When the reserve is exhausted, communication stops until fresh material is provisioned securely. One meeting is enough only for the lifetime of its finite reserve.
+
+## An everyday smartphone. A separate private phone inside.
+
+Imagine a future device with an ordinary Android-like environment for browsing, maps and apps, alongside a genuinely separate private communication subsystem. This is an extension of the research vision, not the present prototype.
+
+### Everyday mode
+
+Ordinary applications use the network domain. Their data and calls have the security properties of that environment, not OTP perfect secrecy.
+
+### Private mode
+
+A trusted RED interface would show only locally provisioned compatible peers. Private voice, messages, images, video and files would use independent, single-use secret material at both endpoints.
+
+Independent trusted input, output, audio and storage are essential. A normal Android app cannot safely display decrypted private content through a compromised Android system. Secure mode requires RED-owned or independently isolated interfaces; a shared screen or camera cannot simply be assumed safe.
+
+The design cannot create unlimited secret capacity, guarantee anonymity, or protect a compromised RED domain. Physical key handling, entropy, parser safety, authentication, electrical isolation and side channels must be verified. No hardware has yet passed these checks.
+
+## Additional research constraints
+
+- An isolated Raspberry Pi-class station is a candidate platform, not an entropy source by itself. Remove or physically exclude network interfaces and verify the configuration. Physical noise sources require a justified min-entropy model, conditioning and continuous health tests. Sound can be correlated, externally influenced or predictable; never assume recorded bytes are uniform random bits. See [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final).
+- Pairwise matching keys are finite. Adding peers increases provisioning/storage demand. A future contact list identifies locally provisioned peer associations, not everyone on the internet with compatible hardware.
+- A full smartphone must preserve separate trusted I/O even if its ordinary OS is completely compromised. A secure-mode indicator must not be spoofable by BLACK. A shared screen, touch controller, microphone, camera, charger or debug path is an unresolved boundary design question.
+- Voice and media bitrate determine pad consumption. Higher-rate video and file transfer consume more secret material; there is no computational expansion shortcut that preserves perfect secrecy.
+
+[Whitepaper](WHITEPAPER.md) · [Website](https://tugrateng.com/otpphone/) · [Static reference](https://tugrateng.com/otpphone/provisioning/en/)

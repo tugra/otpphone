@@ -6,3 +6,6 @@
 - Private deployment and historical notes are not published.
 
 - Publish plain HTML and Markdown copies of all technical records from the public website data.
+
+## R2.3 — 2026-12-02
+- EN/TR visual offline provisioning and future dual-domain smartphone concept, interactive mode illustration, static reference and public research note. No device capability claimed.

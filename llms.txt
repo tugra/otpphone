@@ -13,6 +13,8 @@
 - [Technical register](https://tugrateng.com/otpphone/technical-register/): 12 proposed requirements, 15 hardware records, 10 interfaces, 19 documented cases and 64 source descriptions.
 - [Technical register Markdown](https://github.com/tugra/otpphone/blob/main/TECHNICAL-REGISTER.md)
 
+- [Offline provisioning and future smartphone architecture](https://tugrateng.com/otpphone/provisioning/en/): physical meeting, finite pairwise secret reserves, entropy qualification and trusted private I/O.
+
 ## Key distinctions
 
 - Can encryption provide stronger payload confidentiality than a one-time pad? In Shannon's perfect-secrecy model, an encryption scheme cannot reveal less than zero additional information about a message. A correctly used OTP achieves this limit: P(M=m | C=c) = P(M=m), whenever that conditional probability is defined. The key must be uniformly random, independent of the message, secret, at least as long as the encrypted message and never reused. Length and other metadata are not covered by this statement.
