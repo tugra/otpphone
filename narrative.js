@@ -756,6 +756,61 @@ window.OTPNarrative={
       "idle": "Bekliyor",
       "done": "Örnek adım tamam",
       "blocked": "Durduruldu"
+    },
+    "daily": {
+      "title": "Her kişiyle ayrı bir gizli rezerv.",
+      "intro": "Önerilen cihazda kişilerini seçip mesaj gönderebilir veya görüşme başlatabilirsin. Uygulama ilgili eşleşmenin kalan iki yönlü rezervini denetler. Bir kişinin rezervi diğerine aktarılmaz.",
+      "features": [
+        [
+          "Sesli görüşme",
+          "İlk prototip hedefi"
+        ],
+        [
+          "Görüntülü görüşme",
+          "Gelecek hedefi"
+        ],
+        [
+          "Mesaj ve ses kaydı",
+          "Gelecek hedefi"
+        ],
+        [
+          "Fotoğraf, video ve dosya",
+          "Gelecek hedefi"
+        ]
+      ],
+      "open": "Örnek cihaz arayüzünü deneyimle",
+      "contacts": "Eşleşmeler",
+      "names": [
+        "Deniz",
+        "Ece",
+        "Mert"
+      ],
+      "out": "Gönderme",
+      "in": "Alma",
+      "actions": [
+        "1 kısa mesaj gönder",
+        "10 dk sesli görüşme",
+        "5 MB dosya gönder",
+        "5 MB dosya al"
+      ],
+      "actionNames": [
+        "Kısa mesaj",
+        "Sesli görüşme",
+        "Dosya gönderimi",
+        "Dosya alımı"
+      ],
+      "status": [
+        "Bir kişi ve örnek işlem seç.",
+        "Örnek işlem rezervden düşüldü.",
+        "Yetersiz rezerv. İşlem başlamadı; başka kişinin anahtarı kullanılmadı."
+      ],
+      "reset": "Örneği sıfırla",
+      "note": "Kurgusal kişiler ve örnek rezervler. Gerçek iletişim yok. 500 bayt mesaj, 16 kbps ses/yön, 20 ms çerçeve, 128 bit maske ve 4096 bayt parça varsayımları; protokol ekleri hariç. Gönderme ve alma rezervleri eşin cihazındaki karşılıklarıyla eşleşmelidir. Yenileme fiziksel eşleşme gerektirir.",
+      "detail": "Bir çerçevenin ağdaki yolculuğunu incele",
+      "low": "Rezerv az",
+      "ready": "Eşleşti",
+      "used": "Son işlemde harcanan",
+      "none": "Henüz işlem yok"
     }
   },
   "en": {
@@ -1514,6 +1569,61 @@ window.OTPNarrative={
       "idle": "Waiting",
       "done": "Illustrative step complete",
       "blocked": "Stopped"
+    },
+    "daily": {
+      "title": "A separate secret reserve for every contact.",
+      "intro": "On the proposed device, select a contact to send a message or start a call. The interface checks the two directional reserves of that pairing. One contact's reserve cannot be transferred to another.",
+      "features": [
+        [
+          "Voice call",
+          "First prototype target"
+        ],
+        [
+          "Video call",
+          "Future target"
+        ],
+        [
+          "Messages and recordings",
+          "Future target"
+        ],
+        [
+          "Photos, video and files",
+          "Future target"
+        ]
+      ],
+      "open": "Explore the example device interface",
+      "contacts": "Pairings",
+      "names": [
+        "Deniz",
+        "Ece",
+        "Mert"
+      ],
+      "out": "Send",
+      "in": "Receive",
+      "actions": [
+        "Send one short message",
+        "10 min voice call",
+        "Send a 5 MB file",
+        "Receive a 5 MB file"
+      ],
+      "actionNames": [
+        "Short message",
+        "Voice call",
+        "File transmission",
+        "File reception"
+      ],
+      "status": [
+        "Choose a contact and an example operation.",
+        "Illustrative operation deducted from the reserve.",
+        "Insufficient reserve. Operation did not start; no other contact's keys were used."
+      ],
+      "reset": "Reset example",
+      "note": "Fictional contacts and illustrative reserves. No real communication. Assumes 500-byte messages, 16 kbps voice per direction, 20 ms frames, 128-bit masks and 4096-byte chunks; excludes protocol overhead. Send and receive reserves must match corresponding copies on the peer device. Replenishment requires physical pairing.",
+      "detail": "Follow a frame across the network",
+      "low": "Low reserve",
+      "ready": "Paired",
+      "used": "Last operation cost",
+      "none": "No operation yet"
     }
   }
 };

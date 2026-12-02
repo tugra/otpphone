@@ -75,6 +75,22 @@ with sync_playwright() as p:
                     assert page.locator('#generation-budget .budget-metrics > div').count()==4
                     check_geometry(page,(name,'generation'))
                     screenshot(page,name+'-generation')
+                    page.locator('#daily-contacts').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
+                    first=page.locator('#daily-reserves article').nth(0)
+                    other=page.locator('#daily-reserves article').nth(1)
+                    old=int(first.get_attribute('data-out'))
+                    untouched=other.get_attribute('data-out')
+                    page.locator('#daily-actions button').nth(0).click()
+                    assert int(first.get_attribute('data-out'))==old-516
+                    assert other.get_attribute('data-out')==untouched
+                    page.locator('#daily-contacts button').nth(2).click()
+                    page.locator('#daily-actions button').nth(0).click()
+                    assert page.locator('#daily-status').get_attribute('data-result')=='blocked'
+                    assert page.locator('#daily-reserves article').nth(2).get_attribute('data-out')=='400'
+                    page.locator('#daily-reset').click()
+                    assert first.get_attribute('data-out')==str(old)
+                    check_geometry(page,(name,'daily'))
+                    screenshot(page,name+'-daily')
                     page.locator('#story-stages button').nth(2).click()
                     assert page.locator('.story-graphic').get_attribute('data-stage')=='2'
                     page.locator('#reserve-scenario').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')

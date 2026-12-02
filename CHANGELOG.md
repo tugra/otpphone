@@ -86,3 +86,9 @@
 - Keep illustrative failures latched until the simulation is reset; separate generation, local writing and physical copy estimates.
 - Align the CR-01 verification requirement and both language registers with the RED-local entropy design; clarify external stations are an alternative research setup.
 - Extend real-browser regression checks for the new controls.
+
+## R3.11
+- Show the everyday communication concept, distinguishing voice-first prototype scope from future media features.
+- Add an optional device interface study with fictional contacts, independent directional reserves and example message, call and file costs using the existing media model.
+- Reject unaffordable example operations without changing any reserve. Keep the frame-level study available as optional depth.
+- Extend structural and real-browser regression checks for contact selection, isolated consumption and exhaustion.

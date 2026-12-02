@@ -38,5 +38,18 @@ const mixed=(o,items)=>{
  return {...s,outgoing,incoming,totalUsed:outgoing+incoming,outRemaining:Math.max(0,s.direction-outgoing),inRemaining:Math.max(0,s.direction-incoming),fits:outgoing<=s.direction&&incoming<=s.direction};
 };
 const charge=(redWh,blackWh,redChargeW,blackChargeW,eff)=>{if(!finite(redWh,.1,1000)||!finite(blackWh,.1,1000)||!finite(redChargeW,.01,1000)||!finite(blackChargeW,.01,1000)||!finite(eff,1,100))throw Error('charge');const redHours=redWh/(redChargeW*eff/100),blackHours=blackWh/(blackChargeW*eff/100);return {redHours,blackHours,parallelHours:Math.max(redHours,blackHours)}};
-window.OTPMedia={modes,storage,plan,provisioning,power,mixed,charge};
+
+// Illustrative contact ledger: immutable directional byte accounting, no actual pads.
+const dailyInitial=()=>[{out:24e6,in:18e6},{out:2e6,in:8e6},{out:400,in:400}];
+const dailyCost=action=>{
+ if(!integer(action,0,3))throw Error('daily action');
+ const o={mode:['text','voice','file','file'][action],gb:1,peers:1,reserve:0,audio:16,video:1000,minutes:10,mb:5,textBytes:500,count:1,frame:20,tag:128,chunk:4096};
+ const z=plan(o);return action===3?{out:0,in:z.used}:{out:z.used,in:z.reverse};
+};
+const dailySpend=(pools,index,action)=>{
+ if(!Array.isArray(pools)||pools.length!==3||!integer(index,0,2)||!pools.every(p=>p&&integer(p.out,0,2048e9)&&integer(p.in,0,2048e9)))throw Error('daily pools');
+ const cost=dailyCost(action),p=pools[index],fits=p.out>=cost.out&&p.in>=cost.in;
+ return {cost,fits,pools:pools.map((v,i)=>i===index&&fits?{out:v.out-cost.out,in:v.in-cost.in}:{out:v.out,in:v.in})};
+};
+window.OTPMedia={dailyInitial,dailyCost,dailySpend,modes,storage,plan,provisioning,power,mixed,charge};
 })();
