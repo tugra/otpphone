@@ -148,6 +148,9 @@ vm.runInContext(read('vision.js'),ctx);
 const vision=ctx.window.OTPVision;
 assert.equal(JSON.stringify(shape(vision.locales.en)),JSON.stringify(shape(vision.locales.tr)));
 assert.match(vision.markup('en'),/id="provisioning"/);assert.match(vision.markup('tr'),/id="smartphone-vision"/);
+vm.runInContext(read('translations-de.js'),ctx);
+assert.equal(JSON.stringify(ctx.window.OTPTranslationData),JSON.stringify(JSON.parse(read('localization/de.json'))));
+vm.runInContext(read('translation-runtime.js'),ctx);
 vm.runInContext(read('site.js'),ctx);
 assert.match(node('main').innerHTML,/id="provisioning"/);assert.match(node('vision-phone-screen').innerHTML,/BLACK/);node('vision-mode-1').onclick();assert.match(node('vision-phone-screen').innerHTML,/RED/);node('vision-mode-0').onclick();
 assert.match(node('main').innerHTML,/id="voice-validation"/);assert.match(node('voice-output').innerHTML,/25%/);
@@ -201,4 +204,5 @@ node("source-more").onclick();assert.equal((node("sources").innerHTML.match(/cla
 node("source-all").onclick();assert.equal((node("sources").innerHTML.match(/class="source"/g)||[]).length,SOURCES.length);
 node("source-all").onclick();assert.equal((node("sources").innerHTML.match(/class="source"/g)||[]).length,12);
 assert.match(node("main").innerHTML,/data-heading=/);assert.match(node("flow").innerHTML,/flow-symbol/);
+node('lang').value='de';node('lang').onchange();assert.equal(document.documentElement.lang,'de');assert.equal((node('main').innerHTML.match(/class="chapter /g)||[]).length,8);assert.match(node('main').innerHTML,/Interaktive Vorschau/);assert.match(node('case-detail').innerHTML,/Werbung und Endgerät/);assert.match(node('build-parts-grid').innerHTML,/Entwicklungsplatine/);assert.match(node('vision-mode-description').textContent,/Gewöhnliche Anwendungen/);node('source-search').value='Datenträgern';node('source-search').oninput();assert.match(node('sources').innerHTML,/Bereinigung von Datenträgern/);node('source-clear').onclick();node('lang').value='en';node('lang').onchange();assert.equal(document.documentElement.lang,'en');
 console.log('Logic smoke tests passed: locale shapes, source records, initial render, language switch, fixed ciphertext, authentication illustration, key budget and progress. Not a browser test.');

@@ -5,3 +5,5 @@
 @media(max-width:350px){#site-header .nav-actions #lang{width:40px;min-width:40px;padding:0 2px;height:36px}}
 
 #main>.reference-article{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,60px);line-height:1.7}#main>.reference-article a{color:var(--theme-accent)}
+
+.locale-beta{max-width:1240px;margin:12px auto 0;padding:10px 20px;color:var(--theme-muted);font-size:13px;border-bottom:1px solid var(--theme-line)}html[lang=de] .chapter h2,html[lang=de] .vision-intro h2{overflow-wrap:anywhere}

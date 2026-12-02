@@ -14,5 +14,5 @@ function choose(next){choice=valid(next);try{localStorage.setItem(key,choice)}ca
 function mount(locale){lang=locale;apply()}
 if(root.setAttribute)root.setAttribute("data-theme",resolve(choice,dark()));
 if(system?.addEventListener)system.addEventListener("change",()=>apply());else if(system?.addListener)system.addListener(()=>apply());
-window.OTPTheme={mount,choose,resolve,valid,current:()=>resolve(choice,dark()),preference:()=>choice};
+window.OTPTheme={mount,choose,resolve,valid,current:()=>resolve(choice,dark()),preference:()=>choice};window.OTPTheme.locales=L;
 })();

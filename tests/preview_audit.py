@@ -117,7 +117,7 @@ def audit(browser, origin, name, out):
 
 def audit_overviews(browser, origin, name, out):
     rows = []
-    for lang in ("de","fr","es","it","pt","ru","zh","ja","ko","ar"):
+    for lang in ("fr","es","it","pt","ru","zh","ja","ko","ar"):
         for width,height in ((320,568),(1440,900)):
             for scheme in ("light","dark"):
                 context=browser.new_context(viewport={"width":width,"height":height},color_scheme=scheme)

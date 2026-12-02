@@ -13,13 +13,13 @@ const run=(p,patch=s=>s)=>vm.runInContext(patch(read(p)),ctx,{filename:p});
 run('content.js');
 catalog.COPY=w.COPY.en;
 for(const [key,p] of Object.entries({OTPStudio:'studio.js',OTPStory:'story.js',OTPExperience:'experience.js',OTPResearch:'research.js',OTPExhibition:'exhibition.js',OTPAtlas:'atlas.js',OTPBuild:'build.js',OTPLink:'link-lab.js',OTPPhysical:'physical.js',OTPVoice:'voice.js',OTPVision:'vision.js',OTPGuide:'guide.js'})){
- run(p,s=>key==='OTPStory'?s.replace('window.OTPStory={markup,','window.StoryPlain={locales:plain};window.OTPStory={markup,'):key==='OTPBuild'?s.replace('window.OTPBuild={markup,','window.WireCopy={locales:WIRE_COPY};window.OTPBuild={markup,'):s);
+ run(p);
  catalog[key]=w[key].locales.en;
 }
-run('device.js',s=>s.replace('window.OTPDevice={markup,update,scene};','window.OTPDevice={markup,update,scene,locales:copy};'));
+run('device.js');
 catalog.OTPDevice=w.OTPDevice.locales.en;catalog.StoryPlain=w.StoryPlain.locales.en;catalog.WireCopy=w.WireCopy.locales.en;
-run('theme.js',s=>s.replace('window.OTPTheme={mount,','window.ThemeCopy={locales:L};window.OTPTheme={mount,'));
-catalog.ThemeCopy=w.ThemeCopy.locales.en;
+run('theme.js');
+catalog.ThemeCopy=w.OTPTheme.locales.en;
 // Preserve record IDs, source URLs, dates, manufacturers, formulas and other non-translatable identities in runtime data.
 catalog.SourceDescriptions=w.SOURCES.map(s=>s[3]);
 catalog.CaseDescriptions=w.OTPAtlas.cases.map(c=>[c[4],c[7],c[9],c[11],c[13]]);
@@ -43,7 +43,7 @@ for(const code of codes){
   covered+=count(draft[key]);
  }
  for(const key of Object.keys(draft))if(!Object.hasOwn(catalog,key))throw Error(code+' unknown group: '+key);
- result.push({code,stagedUnits:covered,totalUnits:total,completeGroups:Object.keys(catalog).length-missing.length,totalGroups:Object.keys(catalog).length,missing,status:code==='en'||code==='tr'?'existing interactive edition':missing.length?'incomplete draft':'structured groups filled; integration and language QA still required'});
+ result.push({code,stagedUnits:code==='en'||code==='tr'?total:covered,totalUnits:total,completeGroups:code==='en'||code==='tr'?Object.keys(catalog).length:Object.keys(catalog).length-missing.length,totalGroups:Object.keys(catalog).length,missing:code==='en'||code==='tr'?[]:missing,status:code==='en'||code==='tr'?'existing interactive edition':missing.length?'incomplete draft':code==='de'?'interactive beta; browser and linguistic QA pending':'structured groups filled; integration and language QA still required'});
 }
 if(process.argv.includes('--catalog'))console.log(JSON.stringify(catalog,null,2));
 else if(process.argv.includes('--json'))console.log(JSON.stringify({total,groups:Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,count(v)])),locales:result},null,2));
