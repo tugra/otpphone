@@ -12,7 +12,7 @@ const ctx=vm.createContext({window:w,document:{documentElement:{setAttribute(){}
 const run=(p,patch=s=>s)=>vm.runInContext(patch(read(p)),ctx,{filename:p});
 run('content.js');
 catalog.COPY=w.COPY.en;
-for(const [key,p] of Object.entries({OTPStudio:'studio.js',OTPStory:'story.js',OTPExperience:'experience.js',OTPResearch:'research.js',OTPExhibition:'exhibition.js',OTPAtlas:'atlas.js',OTPBuild:'build.js',OTPLink:'link-lab.js',OTPPhysical:'physical.js',OTPVoice:'voice.js',OTPGuide:'guide.js'})){
+for(const [key,p] of Object.entries({OTPStudio:'studio.js',OTPStory:'story.js',OTPExperience:'experience.js',OTPResearch:'research.js',OTPExhibition:'exhibition.js',OTPAtlas:'atlas.js',OTPBuild:'build.js',OTPLink:'link-lab.js',OTPPhysical:'physical.js',OTPVoice:'voice.js',OTPVision:'vision.js',OTPGuide:'guide.js'})){
  run(p,s=>key==='OTPStory'?s.replace('window.OTPStory={markup,','window.StoryPlain={locales:plain};window.OTPStory={markup,'):key==='OTPBuild'?s.replace('window.OTPBuild={markup,','window.WireCopy={locales:WIRE_COPY};window.OTPBuild={markup,'):s);
  catalog[key]=w[key].locales.en;
 }
