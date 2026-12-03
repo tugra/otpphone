@@ -185,7 +185,7 @@ window.OTPNarrative={
         "provisioning/tr/"
       ],
       [
-        "146 kayıtlı teknik araştırma dizini",
+        "149 kayıtlı teknik araştırma dizini",
         "technical-register/"
       ],
       [
@@ -396,10 +396,10 @@ window.OTPNarrative={
         "Alınan",
         "Her iki yön"
       ],
-      "outgoing": "A → B tüketimi",
-      "incoming": "B → A tüketimi",
-      "outRemaining": "A → B kalan",
-      "inRemaining": "B → A kalan",
+      "outgoing": "Alice → Bob tüketimi",
+      "incoming": "Bob → Alice tüketimi",
+      "outRemaining": "Alice → Bob kalan",
+      "inRemaining": "Bob → Alice kalan",
       "mixedNote": "Canlı aramalar her iki yönde aynı süre ve bit hızıyla hesaplanır. Diğer türlerde adet her seçili yön için ayrı ayrı uygulanır. Her satırdaki boyut bir işlem içindir. Aynı bit hızı, çerçeve ve maske varsayımları geçerlidir. Bu plan bir kişinin rezervini hesaplar; diğer kişilerin anahtarları kullanılmaz.",
       "redCharge": "RED giriş şarj gücü (W)",
       "blackCharge": "BLACK giriş şarj gücü (W)",
@@ -1158,7 +1158,7 @@ window.OTPNarrative={
         "provisioning/en/"
       ],
       [
-        "Technical research register: 146 records",
+        "Technical research register: 149 records",
         "technical-register/"
       ],
       [
@@ -1369,10 +1369,10 @@ window.OTPNarrative={
         "Received",
         "Both directions"
       ],
-      "outgoing": "A → B consumption",
-      "incoming": "B → A consumption",
-      "outRemaining": "A → B remaining",
-      "inRemaining": "B → A remaining",
+      "outgoing": "Alice → Bob consumption",
+      "incoming": "Bob → Alice consumption",
+      "outRemaining": "Alice → Bob remaining",
+      "inRemaining": "Bob → Alice remaining",
       "mixedNote": "Live calls use the same duration and bitrate in both directions. For other types, the count applies separately to each selected direction. Each size is per operation. The same bitrate, frame and mask assumptions apply. This plans one contact's reserve; other contacts' keys are not used.",
       "redCharge": "RED charging input power (W)",
       "blackCharge": "BLACK charging input power (W)",

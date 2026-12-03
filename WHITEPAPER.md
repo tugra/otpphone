@@ -52,6 +52,12 @@ Key recycling is a separate research option. Portmann's 2014 composable analysis
 
 RED contains microphone, wired audio output, display, controls, processor, memory and secret storage. No network radio is intended. BLACK contains network transport and a separate processor, memory and power supply; no plaintext audio or pad access is intended. Two directional optical links cross the boundary, with no shared conductive data path or ground in the target architecture. This is controlled electrical isolation with two explicitly defined optical data interfaces. The proposed boundary must survive charging, debugging, fault and enclosure states. The network domain can still inject malformed inputs, replay, delay, drop or observe frames. A parser or firmware defect can compromise RED.
 
+### Security design principles
+
+Saltzer and Schroeder's 1975 design principles provide useful review criteria for RED: minimize the trusted mechanism, deny operations on uncertain state, mediate each sensitive access, and grant each component only the authority it requires. The proposed optical boundary must be evaluated together with these software properties. A minimal parser, explicit frame authorization and narrowly scoped key access are design objectives. Review must include firmware, debug and recovery paths as well as the normal communication path.
+
+[Saltzer & Schroeder (1975)](https://doi.org/10.1109/PROC.1975.9939).
+
 ## 5. Keys and lifecycle
 
 Matching, independent directional secret pools must be provisioned securely offline. True entropy must be characterized; a short seed expanded deterministically is not an OTP. Reserve and durably record allocations before use; burn uncertain allocations after interruption and fail closed on exhaustion or suspected rollback. A restored persistent cursor can defeat ordinary crash safety, so rollback resistance needs independent verification. A journal on replaceable storage alone cannot establish freshness against restoration of every state input. Continued use under that threat model requires an independent trustworthy freshness anchor or retirement of the affected reserve. See the [qualification scenarios](REPRODUCIBILITY.md#concrete-qualification-scenarios). microSD is a candidate, not assumed tamper-resistant. Wear leveling and remnants make secure sanitization difficult. No actual pad material is published in this repository.
@@ -65,6 +71,12 @@ The primary research design proposes one-touch physical entropy generation withi
 For a finite classical source X and adversary side information Z, let k be a justified lower bound on conditional min-entropy (defined through average optimal guessing probability). With an independent uniform seed selecting a two-universal hash and an m-bit output, the strong leftover hash lemma gives statistical distance at most ½·2^((m−k)/2) from independent uniform output, including the public seed and Z in the comparison. Conservatively allocating 128 bits of entropy loss gives distance at most 2⁻⁶⁵ per extraction; this is an illustrative mathematical budget, not an entropy estimate for the proposed hardware. If each of N sequential extraction steps meets its bound conditioned on the relevant previous transcript and secret output history, a hybrid argument gives total distance at most the sum of the bounds. For example, one million steps at 2⁻⁶⁵ give a total below 2⁻⁴⁵. These bounds also constrain the change in any classical event probability when the ideal keys are replaced by the real keys. A separate quantum-side-information analysis and a validated seed supply are required for the broader adversary model. A deterministic generator cannot supply missing information-theoretic entropy.
 
 [Leftover Hash Lemma, Revisited](https://www.microsoft.com/en-us/research/video/leftover-hash-lemma-revisited/).
+
+### Quantum side information
+
+Quantum side information changes the entropy model. Tomamichel, Schaffner, Smith and Renner (2011) extend privacy amplification by hashing to a setting where an adversary holds a quantum system correlated with the classical source. The appropriate comparison is trace distance from a uniform output independent of that system and the public seed. Conditional quantum min-entropy is needed to justify the extraction rate. The classical example above is retained as an illustration; a device-specific quantum bound must establish the source model, seed independence and sequential composition. No physical entropy measurements are available yet.
+
+[Tomamichel et al. (2011)](https://doi.org/10.1109/TIT.2011.2158473).
 
 ## 6. Illustrative engineering budget
 

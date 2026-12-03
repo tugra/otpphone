@@ -154,3 +154,8 @@ The current narrative uses a touch-first layered device illustration, optional d
 - Standardize active EN/TR educational examples on Alice, Bob, Eve, Mallory, Carol and Dave; align endpoint, OTP, authentication, reserve and contact lessons.
 - Clarify confidentiality, authenticity and availability roles in the whitepaper; add the key-recycling research alternative with Portmann's 2014 publication. Preserve the independent candidate and its budget.
 - Add terminology and browser regression checks; no layout or localization expansion.
+
+## R3.31
+- Index Portmann, Tomamichel et al. and Saltzer/Schroeder in the bilingual technical register; 149 records, 90 sources.
+- Extend EN/TR whitepaper with quantum-side-information research and secure design review criteria; expand provisioning research note.
+- Align mixed-media direction labels with Alice/Bob and add source parity checks. No measured entropy or device qualification claims.

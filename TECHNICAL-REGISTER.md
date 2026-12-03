@@ -1144,3 +1144,24 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2026-12-02
 - **Description:** Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly support accelerating adoption of NIST post-quantum standards across the internet.
 - [Original documentation](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+
+### Christopher Portmann · Key Recycling in Authentication
+
+- **Category:** Scientific foundation
+- **Date:** 2014
+- **Description:** Composable analysis of authentication with reused hash keys, fresh masks and verification feedback. Relevant to comparing key consumption and cumulative security.
+- [Original documentation](https://doi.org/10.1109/TIT.2014.2317312)
+
+### Tomamichel, Schaffner, Smith & Renner · Leftover Hashing Against Quantum Side Information
+
+- **Category:** Scientific foundation
+- **Date:** 2011
+- **Description:** Extends the leftover hash lemma to quantum side information, using conditional quantum min-entropy and trace distance. Physical source assumptions remain necessary.
+- [Original documentation](https://doi.org/10.1109/TIT.2011.2158473)
+
+### Saltzer & Schroeder · The Protection of Information in Computer Systems
+
+- **Category:** Scientific foundation
+- **Date:** 1975
+- **Description:** Foundational security design principles, including economy of mechanism, fail-safe defaults, complete mediation and least privilege. Applied here as design-review criteria.
+- [Original documentation](https://doi.org/10.1109/PROC.1975.9939)

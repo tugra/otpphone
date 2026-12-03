@@ -42,7 +42,7 @@ check(Math.abs(P.charge(15,15,5,5,85).parallelHours-15/4.25)<1e-9,'parallel char
 assert.throws(()=>P.plan({...defaults,mode:'video',video:100000,minutes:1440,count:1000000}));checks++;
 check(C.tr.library.cards.length===C.en.library.cards.length,'research paths');
 check(C.tr.library.cards[0][2]==='whitepaper/tr/'&&C.tr.library.cards[3][2]==='technical-register/tr/','Turkish deep links');
-check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===146,'Turkish register count');
+check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===149,'Turkish register count');
 check((read('../whitepaper/tr/index.html').match(/<section id="section-/g)||[]).length===12,'Turkish whitepaper sections');
 new vm.Script(read('../shared-ui.js'));
 vm.runInContext(read('../shared-ui.js'),context);
@@ -105,9 +105,9 @@ check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&
 const registerDataWindow={};new Function('window',read('../register-data.js'))(registerDataWindow);
 const rr=registerDataWindow.OTPRegisterData,counts=[rr.requirements.length,rr.parts.length,rr.connections.length,rr.cases.length,rr.sources.length];
 for(const x of JSON.parse(read('../register-additions.json')))counts[x.group]++;
-check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,87]),'current technical record counts');
+check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,90]),'current technical record counts');
 const totalRecords=counts.reduce((a,b)=>a+b,0);
-check(totalRecords===146,'technical record total');
+check(totalRecords===149,'technical record total');
 for(const l of ['en','tr']){
  const page=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html'),sec5=page.match(/<section id="section-5">([\s\S]*?)<\/section>/)?.[1]||'',sec6=page.match(/<section id="section-6">([\s\S]*?)<\/section>/)?.[1]||'';
  check(sec5.includes(l==='en'?'RED-local physical entropy generation':'RED içinde üretilen materyal'),'primary offline generation model '+l);
@@ -116,8 +116,8 @@ for(const l of ['en','tr']){
  check(page.includes('HW-01–05')&&page.includes('ENT-01')&&page.includes('PAIR-01'),'whitepaper verification scope '+l);
 }
 check(read('../WHITEPAPER.md').includes('All 13 verification requirements')&&read('../WHITEPAPER.md').includes('REPRODUCIBILITY.md'),'Markdown verification scope');
-check(read('../llms.txt').includes('146 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 87 source descriptions.'),'machine-readable record counts');
-check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 146 records'),'narrative record counts');
+check(read('../llms.txt').includes('149 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 90 source descriptions.'),'machine-readable record counts');
+check(read('../narrative.js').includes('149 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 149 records'),'narrative record counts');
 
 }
 
@@ -234,6 +234,21 @@ check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini'
   check(html.includes('id="communication-roles"')&&html.includes('id="key-recycling"'),'named roles and recycling research '+l);
  }
  check(!/\b(?:Alex|Emma|James)\b/.test(read('../narrative.js')),'retired arbitrary sample names');
+}
+
+{
+ const additions=JSON.parse(read('../register-additions.json'));
+ const links=['https://doi.org/10.1109/TIT.2014.2317312','https://doi.org/10.1109/TIT.2011.2158473','https://doi.org/10.1109/PROC.1975.9939'];
+ for(const link of links){
+   const hits=additions.filter(x=>x.en.link===link);
+   check(hits.length===1&&hits[0].tr.link===link,'bilingual academic source unique '+link);
+   check(read('../technical-register/index.html').includes(link)&&read('../technical-register/tr/index.html').includes(link),'static academic source parity '+link);
+ }
+ for(const l of ['en','tr']){
+  const n=C[l],h=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html');
+  check(h.includes('id="quantum-side-information"')&&h.includes('id="design-principles"'),'research foundations '+l);
+  check(n.media.outgoing.startsWith('Alice → Bob')&&n.media.incoming.startsWith('Bob → Alice'),'mixed media named directions '+l);
+ }
 }
 
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

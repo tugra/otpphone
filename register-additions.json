@@ -1066,5 +1066,122 @@
       ],
       "link": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Christopher Portmann · Key Recycling in Authentication",
+      "fields": [
+        [
+          "Category",
+          "Scientific foundation"
+        ],
+        [
+          "Date",
+          "2014"
+        ],
+        [
+          "Description",
+          "Composable analysis of authentication with reused hash keys, fresh masks and verification feedback. Relevant to comparing key consumption and cumulative security."
+        ]
+      ],
+      "link": "https://doi.org/10.1109/TIT.2014.2317312"
+    },
+    "tr": {
+      "title": "Christopher Portmann · Key Recycling in Authentication",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel temel"
+        ],
+        [
+          "Tarih",
+          "2014"
+        ],
+        [
+          "Açıklama",
+          "Hash anahtarlarının yeniden kullanımı, yeni maskeler ve doğrulama geri bildirimi için bileşimsel güvenlik analizi. Anahtar tüketimi ve toplam güvenlik karşılaştırmasına temel sağlar."
+        ]
+      ],
+      "link": "https://doi.org/10.1109/TIT.2014.2317312"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Tomamichel, Schaffner, Smith & Renner · Leftover Hashing Against Quantum Side Information",
+      "fields": [
+        [
+          "Category",
+          "Scientific foundation"
+        ],
+        [
+          "Date",
+          "2011"
+        ],
+        [
+          "Description",
+          "Extends the leftover hash lemma to quantum side information, using conditional quantum min-entropy and trace distance. Physical source assumptions remain necessary."
+        ]
+      ],
+      "link": "https://doi.org/10.1109/TIT.2011.2158473"
+    },
+    "tr": {
+      "title": "Tomamichel, Schaffner, Smith & Renner · Leftover Hashing Against Quantum Side Information",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel temel"
+        ],
+        [
+          "Tarih",
+          "2011"
+        ],
+        [
+          "Açıklama",
+          "Leftover hash lemma yöntemini kuantum yan bilgisine genişletir; koşullu kuantum min-entropisi ve iz uzaklığını kullanır. Fiziksel kaynağın varsayımları ayrıca gerekçelendirilmelidir."
+        ]
+      ],
+      "link": "https://doi.org/10.1109/TIT.2011.2158473"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Saltzer & Schroeder · The Protection of Information in Computer Systems",
+      "fields": [
+        [
+          "Category",
+          "Scientific foundation"
+        ],
+        [
+          "Date",
+          "1975"
+        ],
+        [
+          "Description",
+          "Foundational security design principles, including economy of mechanism, fail-safe defaults, complete mediation and least privilege. Applied here as design-review criteria."
+        ]
+      ],
+      "link": "https://doi.org/10.1109/PROC.1975.9939"
+    },
+    "tr": {
+      "title": "Saltzer & Schroeder · The Protection of Information in Computer Systems",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel temel"
+        ],
+        [
+          "Tarih",
+          "1975"
+        ],
+        [
+          "Açıklama",
+          "Mekanizma sadeliği, güvenli varsayılanlar, her erişimin denetlenmesi ve minimum yetki dahil temel güvenlik tasarım ilkeleri. Burada tasarım inceleme ölçütü olarak kullanılır."
+        ]
+      ],
+      "link": "https://doi.org/10.1109/PROC.1975.9939"
+    }
   }
 ]
