@@ -38,7 +38,7 @@
       "label": "SÉCURITÉ DES TERMINAUX",
       "title": "Sécurité des terminaux",
       "paragraphs": [
-        "Quand Alice appelle Bob, son téléphone capte sa voix, la chiffre et l'envoie sur le réseau. Le téléphone de Bob déchiffre les données et restitue le son. Le [[e2ee]] protège le contenu en transit. Les deux appareils manipulent du [[plaintext]] : leur [[endpoint]] est donc tout aussi importante. Eve observe passivement le trafic réseau ; Mallory est un adversaire actif capable de modifier, bloquer ou rejouer les messages.",
+        "Quand Alice appelle Bob, son téléphone capte sa voix, la chiffre et l'envoie sur le réseau. Le téléphone de Bob déchiffre les données et restitue le son. Le [[e2ee]] protège le contenu en transit. Les deux appareils manipulent du [[plaintext]] : la [[endpoint]] est donc tout aussi importante. Eve observe passivement le trafic réseau ; Mallory est un adversaire actif capable de modifier, bloquer ou rejouer les messages.",
         "Android, iOS, Windows, macOS et Linux offrent des mécanismes de sécurité utiles. Signal, SimpleX et Session protègent les messages, Qubes OS sépare les domaines de sécurité, tandis que Tails et Tor Browser améliorent la confidentialité et l'anonymat. Toutes ces approches dépendent de l'intégrité des composants qui manipulent les données lisibles. Un attaquant contrôlant cet environnement peut capter une conversation à sa source.",
         "Un microphone compromis, un composant du micrologiciel ou un processus privilégié peut capter une conversation avant son chiffrement. Les mises à jour et le cloisonnement réduisent l'exposition aux attaques connues. La séparation physique, inspirée du principe d'[[airgap]], permet de supprimer l'accès direct au réseau depuis le matériel sensible lui-même.",
         "L'environnement physique compte également. Les téléphones, montres, ordinateurs portables et microphones à proximité peuvent enregistrer les paroles. Un appareil compromis sous tension pourrait conserver les enregistrements hors ligne et les transmettre lors de sa reconnexion. Les pochettes de blindage radio agissent sur les signaux radio ; la confidentialité acoustique exige des précautions distinctes, notamment éloigner les appareils d'enregistrement inutiles.",
@@ -265,7 +265,7 @@
     ],
     "e2ee": [
       "chiffrement de bout en bout",
-      "Chiffrement dans lequel les terminaux qui communiquent chiffrent et déchiffrent le contenu. La sécurité du texte en clair dépend de l'intégrité de ces appareils."
+      "Chiffrement dans lequel les terminaux participants chiffrent et déchiffrent le contenu. La sécurité du texte en clair dépend de l'intégrité de ces appareils."
     ],
     "pqc": [
       "cryptographie post-quantique",
