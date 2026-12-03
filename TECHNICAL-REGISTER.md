@@ -1165,3 +1165,24 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 1975
 - **Description:** Foundational security design principles, including economy of mechanism, fail-safe defaults, complete mediation and least privilege. Applied here as design-review criteria.
 - [Original documentation](https://doi.org/10.1109/PROC.1975.9939)
+
+### Bruce Schneier · The NSA Is Breaking Most Encryption on the Internet
+
+- **Category:** Expert commentary
+- **Date:** 2013-09-05
+- **Description:** Commentary on the Snowden disclosures emphasizing attacks on the systems and institutions around cryptography. Historical expert interpretation.
+- [Original documentation](https://www.schneier.com/blog/archives/2013/09/the_nsa_is_brea.html)
+
+### Joanna Rutkowska · Introducing Qubes 1.0!
+
+- **Category:** Expert commentary
+- **Date:** 2012-09-03
+- **Description:** The Qubes founder explains isolation between Xen virtual machines, minimizing trusted code and the role of user-defined security domains.
+- [Original documentation](https://blog.invisiblethings.org/2012/09/03/introducing-qubes-10.html)
+
+### Matthew Green · WhatsApp Encryption, a Lawsuit, and a Lot of Noise
+
+- **Category:** Expert commentary
+- **Date:** 2026-02-02
+- **Description:** Technical commentary on end-to-end encryption, client trust, backups and metadata. Green considers the sweeping lawsuit allegations unsupported by the evidence presented.
+- [Original documentation](https://blog.cryptographyengineering.com/2026/02/02/whatsapp-encryption-a-lawsuit-and-a-lot-of-noise/)

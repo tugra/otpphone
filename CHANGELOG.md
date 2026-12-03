@@ -159,3 +159,8 @@ The current narrative uses a touch-first layered device illustration, optional d
 - Index Portmann, Tomamichel et al. and Saltzer/Schroeder in the bilingual technical register; 149 records, 90 sources.
 - Extend EN/TR whitepaper with quantum-side-information research and secure design review criteria; expand provisioning research note.
 - Align mixed-media direction labels with Alice/Bob and add source parity checks. No measured entropy or device qualification claims.
+
+## R3.32
+- Add primary authored expert commentary on cryptographic trust and compartmentalization to both research editions and the indexed source library (152 records, 93 sources).
+- Align static endpoint examples with Alice, Bob, Eve and Mallory; remove repeated Session V2 wording.
+- Regenerate the bilingual register and extend source parity checks.

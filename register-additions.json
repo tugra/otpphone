@@ -1183,5 +1183,122 @@
       ],
       "link": "https://doi.org/10.1109/PROC.1975.9939"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Bruce Schneier · The NSA Is Breaking Most Encryption on the Internet",
+      "fields": [
+        [
+          "Category",
+          "Expert commentary"
+        ],
+        [
+          "Date",
+          "2013-09-05"
+        ],
+        [
+          "Description",
+          "Commentary on the Snowden disclosures emphasizing attacks on the systems and institutions around cryptography. Historical expert interpretation."
+        ]
+      ],
+      "link": "https://www.schneier.com/blog/archives/2013/09/the_nsa_is_brea.html"
+    },
+    "tr": {
+      "title": "Bruce Schneier · The NSA Is Breaking Most Encryption on the Internet",
+      "fields": [
+        [
+          "Kategori",
+          "Uzman değerlendirmesi"
+        ],
+        [
+          "Tarih",
+          "2013-09-05"
+        ],
+        [
+          "Açıklama",
+          "Snowden ifşaatları üzerine, kriptografinin çevresindeki sistemlere ve kurumlara yönelik saldırıları öne çıkaran tarihsel uzman değerlendirmesi."
+        ]
+      ],
+      "link": "https://www.schneier.com/blog/archives/2013/09/the_nsa_is_brea.html"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Joanna Rutkowska · Introducing Qubes 1.0!",
+      "fields": [
+        [
+          "Category",
+          "Expert commentary"
+        ],
+        [
+          "Date",
+          "2012-09-03"
+        ],
+        [
+          "Description",
+          "The Qubes founder explains isolation between Xen virtual machines, minimizing trusted code and the role of user-defined security domains."
+        ]
+      ],
+      "link": "https://blog.invisiblethings.org/2012/09/03/introducing-qubes-10.html"
+    },
+    "tr": {
+      "title": "Joanna Rutkowska · Introducing Qubes 1.0!",
+      "fields": [
+        [
+          "Kategori",
+          "Uzman değerlendirmesi"
+        ],
+        [
+          "Tarih",
+          "2012-09-03"
+        ],
+        [
+          "Açıklama",
+          "Qubes'un kurucusu Xen sanal makineleri arasındaki izolasyonu, güvenilen kodu azaltmayı ve kullanıcının belirlediği güvenlik alanlarını açıklıyor."
+        ]
+      ],
+      "link": "https://blog.invisiblethings.org/2012/09/03/introducing-qubes-10.html"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Matthew Green · WhatsApp Encryption, a Lawsuit, and a Lot of Noise",
+      "fields": [
+        [
+          "Category",
+          "Expert commentary"
+        ],
+        [
+          "Date",
+          "2026-02-02"
+        ],
+        [
+          "Description",
+          "Technical commentary on end-to-end encryption, client trust, backups and metadata. Green considers the sweeping lawsuit allegations unsupported by the evidence presented."
+        ]
+      ],
+      "link": "https://blog.cryptographyengineering.com/2026/02/02/whatsapp-encryption-a-lawsuit-and-a-lot-of-noise/"
+    },
+    "tr": {
+      "title": "Matthew Green · WhatsApp Encryption, a Lawsuit, and a Lot of Noise",
+      "fields": [
+        [
+          "Kategori",
+          "Uzman değerlendirmesi"
+        ],
+        [
+          "Tarih",
+          "2026-02-02"
+        ],
+        [
+          "Açıklama",
+          "Uçtan uca şifreleme, istemciye duyulan güven, yedekler ve meta veri üzerine teknik değerlendirme. Green, davadaki geniş kapsamlı iddiaların sunulan kanıtlarla desteklenmediğini değerlendiriyor."
+        ]
+      ],
+      "link": "https://blog.cryptographyengineering.com/2026/02/02/whatsapp-encryption-a-lawsuit-and-a-lot-of-noise/"
+    }
   }
 ]

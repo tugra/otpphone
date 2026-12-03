@@ -77,7 +77,7 @@ No deterministic expansion can create additional OTP entropy. The physical sourc
 | **[Scientific whitepaper](WHITEPAPER.md)** · [Web](https://tugrateng.com/otpphone/whitepaper/) | Mathematical assumptions, threat model, architecture and engineering budgets |
 | **[Security model](https://tugrateng.com/otpphone/research/en/)** · [Research direction](RESEARCH-DIRECTION.md) | Adversary scenarios, trusted boundary, remaining exposure and long-term objectives |
 | **[Offline provisioning](PROVISIONING.md)** · [Web](https://tugrateng.com/otpphone/provisioning/en/) | Entropy, physical pairing, finite reserves and future smartphone research |
-| **[Technical register](TECHNICAL-REGISTER.md)** · [Web](https://tugrateng.com/otpphone/technical-register/) | 149 records: 13 requirements, 17 hardware entries, 10 interfaces, 19 incidents and 90 sources |
+| **[Technical register](TECHNICAL-REGISTER.md)** · [Web](https://tugrateng.com/otpphone/technical-register/) | 152 records: 13 requirements, 17 hardware entries, 10 interfaces, 19 incidents and 93 sources |
 | **[Reproducibility plan](REPRODUCIBILITY.md)** · [Web](https://tugrateng.com/otpphone/research/en/#verification-plan) | Evidence and rejection criteria for six physical verification gates |
 
 The interactive website provides paper-and-pencil OTP, binary XOR, authentication, key generation and reserve demonstrations, the layered device illustration and capacity models for seven communication types. Voice is the first proposed prototype scope; other media are research extensions.
