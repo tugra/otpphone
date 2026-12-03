@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Pourquoi ?",
+      "Mathématiques",
+      "Appareil",
+      "Clés",
+      "Recherche"
+    ],
+    "menu": "Menu",
+    "language": "Langue du site",
+    "theme": "Changer de thème",
+    "system": "Utiliser le thème du système",
+    "project": "Recherche indépendante",
+    "description": "Explorer le secret parfait et la séparation physique du matériel.",
+    "resources": "Recherche",
+    "paper": "Article scientifique",
+    "security": "Modèle de sécurité",
+    "provision": "Mise à disposition des clés",
+    "records": "Registre technique",
+    "lab": "Laboratoire de recherche",
+    "source": "Code source",
+    "home": "Présentation principale",
+    "top": "Retour en haut",
+    "status": "Phase de recherche et de conception",
+    "search": "Rechercher des fiches techniques",
+    "filter": "Catégorie de fiche",
+    "all": "Toutes les catégories",
+    "count": "Fiches correspondantes",
+    "empty": "Aucune fiche correspondante.",
+    "fallback": "Ce document n'est pas encore traduit dans la langue sélectionnée. La version anglaise est affichée."
+  },
+  "overview": {
+    "paper": [
+      "Secret parfait et recherche matérielle",
+      "Le théorème idéal du masque jetable et la validation de l'appareil proposé sont des questions distinctes.",
+      "Secret parfait · lorsque la probabilité conditionnelle est définie",
+      [
+        [
+          "Principe démontré",
+          "Clé indépendante, secrète, uniforme et à usage unique."
+        ],
+        [
+          "Recherche sur le protocole",
+          "Authentification informationnellement sûre, matériel secret distinct."
+        ],
+        [
+          "Recherche matérielle",
+          "Frontières physiques, entropie et cycle de vie des clés."
+        ]
+      ]
+    ],
+    "security": [
+      "Menace, réponse de conception et vérification",
+      "Réduire une surface d'attaque n'établit pas la sécurité d'un appareil entier.",
+      "Réponse proposée",
+      "Éléments probants nécessaires",
+      [
+        [
+          "Observation du réseau",
+          "Confidentialité du contenu par OTP",
+          "Hypothèses sur les clés et distribution",
+          "perfect-secrecy"
+        ],
+        [
+          "Ordinateur réseau compromis",
+          "Séparation RED / BLACK",
+          "Examen des interfaces et de l'isolation",
+          "red-black"
+        ],
+        [
+          "Trames falsifiées ou rejouées",
+          "Authentification et contrôle des compteurs",
+          "Tests de protocole et de panne",
+          "auth"
+        ],
+        [
+          "Faible entropie physique",
+          "Tests de source et arrêt sûr de la génération",
+          "Borne d'entropie et examen de l'extracteur",
+          "integrated-entropy"
+        ],
+        [
+          "Compromission de RED ou de l'environnement physique",
+          "Réduire le domaine de confiance",
+          "Évaluation physique et des canaux auxiliaires",
+          "limitations"
+        ]
+      ],
+      "Les métadonnées, la disponibilité et un domaine RED compromis ne sont pas automatiquement protégés par cette architecture."
+    ],
+    "provision": [
+      "Génération, appairage et renouvellement des clés",
+      "Le matériel secret est préparé dans l'appareil ; une réserve commune n'existe qu'après un transfert physique de confiance.",
+      [
+        [
+          "Générer",
+          "Entropie physique et microSD locale dans RED"
+        ],
+        [
+          "Attribuer",
+          "Réserves indépendantes par contact et par sens"
+        ],
+        [
+          "Se rencontrer",
+          "Vérification d'identité et transfert physique réservé à RED"
+        ],
+        [
+          "Utiliser / renouveler",
+          "Usage unique ; arrêter à épuisement et partager du matériel neuf"
+        ]
+      ],
+      "Vision future : un environnement réseau quotidien et un domaine de confiance distinct pour la communication privée."
+    ],
+    "register": [
+      "Catégories de fiches techniques",
+      "Exigences, composants candidats, interfaces, incidents documentés et sources. Le nombre de fiches n'est pas un résultat de validation.",
+      "Fiches",
+      "Catégories",
+      "Par page",
+      "Effacer les filtres"
+    ],
+    "related": "Continuer à explorer",
+    "contents": "Sommaire"
+  },
+  "inline": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "whitepaper": "ARTICLE SCIENTIFIQUE",
+    "research": "MODÈLE DE SÉCURITÉ",
+    "provisioning": "MISE À DISPOSITION DES CLÉS",
+    "technical-register": "REGISTRE TECHNIQUE",
+    "back": "← Retour à la recherche",
+    "contents": "Sommaire",
+    "sections": "Sections de recherche",
+    "expand": "Tout ouvrir",
+    "collapse": "Tout fermer",
+    "navigation": "Navigation"
+  }
+}
