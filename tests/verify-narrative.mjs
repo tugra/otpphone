@@ -184,4 +184,21 @@ check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini'
  check(reserve(restored,8).cursor===after.cursor,'local cursor alone permits duplicate range');
 }
 
+{
+ const distance=(k,m)=>0.5*2**((m-k)/2);
+ check(distance(1024,896)===2**-65,'128-bit entropy loss example');
+ check(1000000*distance(1024,896)<2**-45,'composed illustrative distance');
+ for(const l of ['en','tr']){
+  const page=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html');
+  check(page.includes('id="entropy-distance"')&&page.includes('2⁻⁶⁵')&&page.includes('2⁻⁴⁵'),'secrecy budget '+l);
+ }
+ const body=read('../app.js').match(/dialog\.addEventListener\('close',\(\)=>\{([^\n]+)\}\);/)?.[1];
+ check(Boolean(body),'dialog close handler');
+ const make=new Function('dialog','document','opener','return ()=>{'+body+'}');
+ let focused=0;const target={isConnected:true,focus:()=>focused++},dialog={open:false,contains:()=>false},document={body:{},activeElement:{}};
+ make(dialog,document,target)();check(focused===0,'close does not steal subsequent focus');
+ document.activeElement=document.body;make(dialog,document,target)();check(focused===1,'close restores lost focus');
+ dialog.open=true;make(dialog,document,target)();check(focused===1,'stale close does not restore while reopened');
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

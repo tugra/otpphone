@@ -60,3 +60,10 @@ References: [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final), [Le
 ## Emergency protection requirement
 
 Emergency protection requirement: a guarded physical control should stop communication, suspend local reserves and aim to make local secret material unrecoverable. Candidate methods, including physical destruction of microSD media, require independent validation accounting for memory and other storage copies, unintended activation, battery and user safety. Sanitization must be assessed through data-recovery testing. Peer copies are managed separately. Reference: [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final).
+
+
+## Statistical secrecy budget
+
+For a finite classical source X and adversary side information Z, let k be a justified lower bound on conditional min-entropy (defined through average optimal guessing probability). With an independent uniform seed selecting a two-universal hash and an m-bit output, the strong leftover hash lemma gives statistical distance at most ½·2^((m−k)/2) from independent uniform output, including the public seed and Z in the comparison. Conservatively allocating 128 bits of entropy loss gives distance at most 2⁻⁶⁵ per extraction; this is an illustrative mathematical budget, not an entropy estimate for the proposed hardware. If each of N sequential extraction steps meets its bound conditioned on the relevant previous transcript and secret output history, a hybrid argument gives total distance at most the sum of the bounds. For example, one million steps at 2⁻⁶⁵ give a total below 2⁻⁴⁵. These bounds also constrain the change in any classical event probability when the ideal keys are replaced by the real keys. A separate quantum-side-information analysis and a validated seed supply are required for the broader adversary model. A deterministic generator cannot supply missing information-theoretic entropy.
+
+See the [whitepaper](WHITEPAPER.md#from-entropy-to-an-explicit-secrecy-budget) and [Leftover Hash Lemma, Revisited](https://www.microsoft.com/en-us/research/video/leftover-hash-lemma-revisited/).

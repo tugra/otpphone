@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 parser=argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--engine',action='append',choices=['chromium','firefox','webkit'])
@@ -137,10 +137,12 @@ with sync_playwright() as p:
                     page.locator('dialog.field-help button').click()
                     assert not page.locator('dialog.field-help').is_visible()
                     assert audio_help.evaluate('(e)=>e===document.activeElement')
-                    page.locator('#media-audio').focus()
-                    page.locator('#media-audio').press('ControlOrMeta+a')
-                    page.locator('#media-audio').press('Backspace')
-                    assert page.locator('#media-audio').input_value()==''
+                    audio=page.locator('#media-audio')
+                    audio.click()
+                    expect(audio).to_be_focused()
+                    audio.fill('')
+                    expect(audio).to_have_value('')
+                    expect(audio).to_be_focused()
                     assert page.locator('#budget-result .budget-metrics').count()==0,(name,'empty active audio')
                     page.locator('#media-mode').select_option('text')
                     assert page.locator('#budget-result .budget-metrics').count()==1
@@ -199,6 +201,7 @@ with sync_playwright() as p:
                             assert page.locator('#verification-plan details').get_attribute('open') is not None
                             assert page.locator('#verification-plan [data-gate]').count()==6
                             assert page.locator('#verification-plan [data-gate]:visible').count()==6
+                            assert page.locator('#verification-plan [data-scenario]:visible').count()==6
                             check_geometry(page,(name,'verification-plan'))
                             screenshot(page,name+'-verification')
                             page.locator('.threat-title a').last.click()

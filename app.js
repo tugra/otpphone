@@ -54,7 +54,7 @@ function bindFieldInfo(){
  $('main').querySelectorAll('[data-info],[data-term]').forEach(button=>button.addEventListener('click',()=>{
   opener=button;const g=button.dataset.term?t().glossary[button.dataset.term]:null;dialog.querySelector('h3').textContent=g?g[0]:button.dataset.label;dialog.querySelector('p').textContent=g?g[1]:t().media.help[button.dataset.info];dialog.showModal()
  }));
- dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();opener=null});
+ dialog.addEventListener('close',()=>{if(dialog.open)return;const target=opener;opener=null;const active=document.activeElement;if(target?.isConnected&&(active===document.body||active===dialog||dialog.contains(active)))target.focus()});
  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}})
 }
 function mediaNumber(id,label,value,min,max,step){return '<div data-field="'+id+'">'+infoLabel(id,label,id==='p-reserve'?'powerReserve':id.replace(/^p-/,''))+'<input id="media-'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(Number.isFinite(value)?value:'')+'"></div>'}

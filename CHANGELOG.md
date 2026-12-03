@@ -141,3 +141,7 @@ The current narrative uses a touch-first layered device illustration, optional d
 - Expand all six physical verification gates into concrete bilingual experiment families with explicit rejection conditions.
 - Explain the complete-state rollback limitation and separate firmware-update trust from payload confidentiality; reference NIST SP 800-193.
 - Add structural crosswalk tests and an abstract snapshot-restore counterexample. No physical tests performed.
+
+## R3.28
+- Prevent delayed help-dialog close events from stealing subsequent input focus; preserve fallback focus restoration. Keep empty-input and mode-switch browser assertions, and check all six new qualification scenarios.
+- Add a conditional statistical-distance extraction budget to the bilingual whitepaper and provisioning note, with explicit seed, side-information and composition assumptions. No measured entropy claim.
