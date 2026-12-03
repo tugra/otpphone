@@ -1,0 +1,331 @@
+{
+  "title": "otpphone | De toekomst van privécommunicatie",
+  "nav": [
+    "Waarom?",
+    "Wiskunde",
+    "Hardware",
+    "Sleutels",
+    "Onderzoek"
+  ],
+  "language": "Taal van de website",
+  "theme": "Thema wijzigen",
+  "skip": "Naar de inhoud",
+  "fallback": "Deze taal is nog niet beschikbaar. U leest de Engelse editie; het alfabet van het experiment kan afzonderlijk worden gewijzigd.",
+  "eyebrow": "ONAFHANKELIJK TECHNISCH PROJECT · ONDERZOEKSFASE",
+  "hero": "Een telefoon ontworpen voor privégesprekken",
+  "lead": "otpphone is een telefoonconcept dat is ontworpen om afluisteren tegen te gaan. Met correct gebruikte eenmalige sleutels kunnen zelfs supercomputers en quantumcomputers het versleutelde gesprek niet ontcijferen. Om spywarerisico's te beperken, scheidt het ontwerp spraak en geheime sleutels fysiek van hardware die met internet is verbonden.",
+  "start": "Bekijk hoe het werkt",
+  "expert": "Verken het onderzoek",
+  "concept": "Apparaatconcept · nog niet gebouwd",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "WAAROM",
+      "title": "Digitale surveillance en kunstmatige intelligentie",
+      "paragraphs": [
+        "De roman 1984 van George Orwell beschrijft een samenleving waarin de mogelijkheid van voortdurende observatie verandert hoe mensen denken en spreken. De onthullingen van Edward Snowden in 2013 brachten surveillanceprogramma's van overheden in het publieke debat. De Amerikaanse Privacy and Civil Liberties Oversight Board onderzocht de grootschalige verzameling van telefoongegevens en andere surveillancebevoegdheden. Zelfs de [[metadata]] van een gesprek kunnen relaties en gewoonten blootleggen.",
+        "De krachtigste aanvallen kunnen jarenlang geheim blijven. EternalBlue werd in 2017 algemeen bekend en werd gebruikt in WannaCry nadat Microsoft een patch had uitgebracht. In 2021 documenteerde Citizen Lab FORCEDENTRY, een [[zero-click]]-exploit voor iMessage waarmee spyware werd afgeleverd. Een [[zero-day]] kan al lang worden uitgebuit voordat de ontdekking openbaar wordt. Zolang we afhankelijk zijn van verbonden apparaten, blijven onbekende kwetsbaarheden deel van ons dreigingsmodel.",
+        "Kunstmatige intelligentie opent nieuwe mogelijkheden in de cryptanalyse. In juli 2026 rapporteerde Anthropic vooruitgang bij de kandidaat-handtekeningregeling HAWK en AES met een beperkt aantal rondes. Het onderzoek van eind november betrof de roosteraannames die ten grondslag liggen aan [[pqc]]. Het Britse NCSC beoordeelde het theoretische resultaat op 1 december en handhaafde zijn vertrouwen in de gebruikte ML-KEM en ML-DSA. Toekomstige wiskundige ontdekkingen kunnen de beveiligingsaannames veranderen waarvan financiële systemen en privécommunicatie afhankelijk zijn.",
+        "Op 2 december 2026 meldde de NSA dat bedrijven die werken aan geavanceerde AI ontdekkingen hadden gemeld die bepaalde cryptografische systemen in gebruik raken. De NSA drong bij beheerders van nationale veiligheidssystemen aan op een snellere overstap naar postkwantumcryptografie. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI en Oracle steunden gezamenlijk een snellere migratie naar NIST-standaarden. Het tempo van wiskundige ontdekkingen is inmiddels een concrete zorg voor overheden en de technologiesector. Hoe kan privécommunicatie veilig blijven bij opeenvolgende generaties rekenkracht?",
+        "METR volgt de duur en complexiteit van taken die AI-agenten kunnen voltooien. Het International AI Safety Report 2026 bundelt bewijs over groeiende cybercapaciteiten en uiteenlopende wetenschappelijke beoordelingen van mogelijk toekomstig controleverlies. De essays van Dario Amodei en de open brief van het Future of Life Institute uit 2023 vestigen eveneens de aandacht op de gevolgen van deze technologieën. Wie zal de doorbraken beheersen die door de concurrentie tussen laboratoria, bedrijven en staten worden versneld?",
+        "Stel dat een toekomstige [[asi]], een staat of een onderzoekslaboratorium een veel efficiënter wiskundig algoritme ontdekt. Zo'n doorbraak kan geheim worden gehouden om strategisch voordeel te behalen. Het onopgeloste [[pnp]]-probleem illustreert diepere vragen over berekeningen; ook zonder dit probleem op te lossen kan een ontdekking een specifieke cryptografische aanname ontkrachten. Privécommunicatie verdient een fundament dat geldig blijft, zelfs als de rekenkracht van een tegenstander onbeperkt wordt."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "BEVEILIGING VAN EINDPUNTEN",
+      "title": "Beveiliging van eindpunten",
+      "paragraphs": [
+        "Wanneer Alice Bob belt, vangt haar telefoon haar stem op, versleutelt deze en verstuurt de gegevens via het netwerk. Bobs telefoon ontsleutelt de gegevens en speelt het geluid af. [[e2ee]] beschermt de inhoud tijdens het transport. Beide apparaten verwerken [[plaintext]], dus hun [[endpoint]] is even belangrijk. Eve is een passieve waarnemer van netwerkverkeer; Mallory is een actieve tegenstander die berichten kan wijzigen, blokkeren of opnieuw afspelen.",
+        "Android, iOS, Windows, macOS en Linux bieden waardevolle beveiligingsmechanismen. Signal, SimpleX en Session beschermen berichten, Qubes OS scheidt beveiligingsdomeinen en Tails en Tor Browser verbeteren privacy en anonimiteit. Al deze benaderingen zijn afhankelijk van de integriteit van de componenten die leesbare gegevens verwerken. Een aanvaller die deze omgeving beheerst, kan een gesprek bij de bron opvangen.",
+        "Een gecompromitteerde microfoon, firmwarecomponent of geprivilegieerd proces kan een gesprek vóór versleuteling opvangen. Updates en compartimentering verminderen blootstelling aan bekende aanvallen. Fysieke scheiding, geïnspireerd door het [[airgap]]-principe, biedt een manier om directe netwerktoegang uit de gevoelige hardware zelf te verwijderen.",
+        "Ook de fysieke omgeving telt. Telefoons, horloges, laptops en microfoons in de buurt kunnen spraak opnemen. Een gecompromitteerd apparaat met voeding kan opnamen offline opslaan en versturen zodra het weer verbinding maakt. Radioafschermende tassen richten zich op radiosignalen; akoestische privacy vereist afzonderlijke voorzorgsmaatregelen, waaronder het weghouden van onnodige opnameapparaten.",
+        "otpphone past dit principe toe met een elektrisch geïsoleerd RED-domein met een eigen processor, voeding, audio-interfaces en geheime opslag. BLACK verzorgt de netwerkcommunicatie. Twee afzonderlijke directionele optische verbindingen vervoeren geauthenticeerde versleutelde frames tussen de domeinen. Het ontvangende RED controleert de framestructuur, actualiteit en Wegman–Carter-authenticatietag voordat het onversleutelde gegevens vrijgeeft. Deze combinatie beoogt de toegang van de netwerkcomputer tot gevoelige handelingen sterk te beperken; de parser, firmware en fysieke grens zijn expliciete doelen voor technische verificatie."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Perfecte geheimhouding met de one-time pad",
+      "paragraphs": [
+        "In 1949 formaliseerde Claude Shannon een eigenschap die bekendstaat als perfecte geheimhouding. Een correct gebruikte [[otp]] bereikt [[its]]: onder de precieze sleutelaannames geeft de cijfertekst van een bericht met vaste lengte een tegenstander nul extra informatie over de inhoud, zelfs met onbeperkte rekenkracht.",
+        "Probeer het zonder computer. Kies een alfabet en nummer elk symbool vanaf nul. Tel bij elk berichtnummer het bijbehorende geheime sleutelnummer op en begin bij het einde van het alfabet weer vooraan. De ontvanger trekt dezelfde sleutelnummers af.",
+        "Voor elk bericht van gelijke lengte bestaat precies één passende sleutel. Als de pad uniform, onafhankelijk van het bericht, geheim en nooit hergebruikt is, heeft de waargenomen cijfertekst dezelfde aannemelijkheid voor elk mogelijk bericht. De aanvaller leert niets extra over welk bericht is verzonden.",
+        "De taak van otpphone is deze wiskundige eigenschap in hardware te verwezenlijken. Offline sleutelgeneratie, veilige koppeling, informatietheoretische authenticatie en fysieke scheiding vormen de technische basis van het voorgestelde apparaat."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "BERICHTAUTHENTICATIE",
+      "title": "Berichtauthenticatie",
+      "paragraphs": [
+        "Als Mallory een deel van Alices cijfertekst verandert, kan het bericht dat Bob ontsleutelt eveneens veranderen. Bob moet controleren of het bericht van Alice komt en niet is gewijzigd. Berichtauthenticatie biedt deze aanvullende bescherming.",
+        "De Wegman–Carter-benadering gebruikt afzonderlijk geheim authenticatiemateriaal. De afzender genereert een tag uit het bericht en het geheime materiaal. De ontvanger voert de bijbehorende controle uit en weigert gegevens die deze niet doorstaan.",
+        "Wegman–Carter-authenticatie beschermt een uit het bericht afgeleide tag met een nieuw geheim masker. Een aanvaller die een frame verandert, moet ook een geldige tag produceren. De gekozen hashfamilie, taglengte en toegestane verificatiepogingen bepalen de bovengrens voor vervalsing."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "HARDWAREARCHITECTUUR",
+      "title": "RED- en BLACK-hardwaredomeinen",
+      "paragraphs": [
+        "Het voorgestelde RED-domein heeft geen netwerkinterface of draadloze communicatiehardware. Internetconnectiviteit behoort tot BLACK. Gegevens die de grens passeren, zijn beperkt tot aangewezen optische interfaces.",
+        "RED beheert de microfoon, bedrade audio-uitgang, het scherm en de opslag van geheime sleutels. Een camera zou tot RED behoren als toekomstige videocommunicatie wordt onderzocht. RED en BLACK hebben onafhankelijke processoren, geheugens en voedingen.",
+        "Elke richting gebruikt een eigen optische zender en ontvanger, zodat de elektrische scheiding tussen de computers behouden blijft. RED versleutelt de payload en voegt een authenticatietag toe. BLACK vervoert het resulterende ondoorzichtige frame. Aan de andere kant handhaaft RED framegrootte en -formaat, controleert het actualiteit en authenticatie en decodeert het vervolgens de audio. Deze beperkte optische interfaces zijn de enige beoogde gegevenspaden tijdens normale communicatie."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "LEVENSCYCLUS VAN SLEUTELS",
+      "title": "Offline sleutelgeneratie en koppeling",
+      "paragraphs": [
+        "In de beoogde werkwijze drukt Alice op één knop. Een fysieke toevalsbronmodule in RED genereert offline geheim materiaal en schrijft dit naar de eigen microSD-kaart. Het doel is deze handeling zonder aparte computer uit te voeren.",
+        "De fysieke bron moet voldoende geheime entropie leveren. Gezondheidstests van de bron en geschikte wiskundige extractie worden toegepast; een korte seed wordt nooit uitgebreid tot een lange pad. Als de bron faalt, stopt de generatie zonder terugval op computationele cryptografie.",
+        "Alice en Bob ontmoeten elkaar persoonlijk en delen via de RED-verbinding paarspecifieke directionele reserves en afzonderlijk authenticatiemateriaal. Geheime bits die aan elke richting zijn toegewezen, worden slechts één keer gebruikt."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "DE REIS VAN EEN GESPREK",
+      "title": "Privécommunicatie en sleutelverbruik",
+      "paragraphs": [
+        "Na veilige koppeling gaan Alice en Bob ieder hun eigen weg. Wanneer Alice spreekt, codeert haar RED-domein de audio, versleutelt deze met nieuwe sleutelbits en voegt een authenticatietag toe.",
+        "Alices BLACK-computer vervoert het frame via het netwerk naar Bobs BLACK-computer. Bobs RED-domein controleert het frame, ontsleutelt het met de passende sleutel en speelt de audio af via een bedrade hoofdtelefoon. Verkeer van Bob naar Alice gebruikt een afzonderlijke reserve.",
+        "Het doel is een communicatiearchitectuur die geen vertrouwde netwerkoperator vereist. In de praktijk betekent dit zorgvuldig beheer van eindige geheime reserves en bescherming van de vertrouwde hardware.",
+        "Spraak is het eerste hardwaredoel. Videogesprekken, tekstberichten, spraakopnamen, foto's, video's en bestandsoverdrachten kunnen hetzelfde OTP-principe gebruiken; het zijn latere doelen voor interfaces, opslag en prestaties."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "ONDERZOEK",
+      "title": "Wetenschappelijk en technisch onderzoek",
+      "paragraphs": [
+        "otpphone bevindt zich in de onderzoeks- en ontwerpfase. Sleutelgeneratie, fysieke scheiding en authenticatie worden gezamenlijk ontwikkeld om de wiskundige resultaten in een communicatieapparaat te realiseren.",
+        "Ons verificatieprogramma richt zich op vertrouwde hardware, de levenscyclus van sleutels, firmware, parser, herkomst van componenten, fysieke en elektromagnetische lekkage en verkeersmetadata. Zes fysieke verificatiefasen bepalen het benodigde bewijs voordat de voorgestelde architectuur kan worden gekwalificeerd.",
+        "De onderzoeksbibliotheek brengt wiskundige bewijzen, kandidaatcomponenten, protocolontwerp, technische tegenmaatregelen en de voor hun beoordeling benodigde experimenten samen."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alices telefoon",
+    "Netwerk",
+    "Bobs telefoon",
+    "Platte tekst",
+    "Cijfertekst",
+    "Platte tekst",
+    "Een gecompromitteerde telefoon kan platte tekst blootleggen."
+  ],
+  "otp": {
+    "title": "Probeer het met pen en papier",
+    "intro": "De symboolvolgorde en alfabetgrootte bepalen de berekening. Dit is een gedeelde verzameling symbolen, geen fysieke toetsenbordindeling. Gebruik uw eigen toetsenbord of kies een andere verzameling.",
+    "alphabet": "Versleutelingsalfabet",
+    "custom": "Mijn eigen symboolverzameling",
+    "follow": "Volg de websitetaal",
+    "sample": "Illustratieve symboolverzameling voor dit schrift, geen volledig schrift. Voeg zo nodig eigen symbolen toe.",
+    "customLabel": "Voer symbolen op volgorde in (spaties zijn toegestaan)",
+    "apply": "Alfabet toepassen",
+    "size": "Aantal symbolen",
+    "msg": "Bericht",
+    "key": "Voorbeeldsleutel",
+    "cipher": "Cijfertekst",
+    "decoded": "Hersteld bericht",
+    "example": "Voorbeeld opnieuw laden",
+    "mode": "Bewerking",
+    "encrypt": "Versleutelen",
+    "decrypt": "Ontsleutelen",
+    "alternative": "Geef dezelfde cijfertekst een andere betekenis",
+    "alternativeInput": "Ander bericht van gelijke lengte",
+    "alternateKey": "Sleutel die dit bericht oplevert",
+    "formula": "Tel per kolom op of trek af en begin bij de alfabetgrootte weer vooraan.",
+    "invalid": "Gebruik symbolen uit het alfabet; invoer en sleutel moeten even lang zijn (1–64 symbolen).",
+    "invalidAlphabet": "Gebruik 2–256 verschillende, geldige symbolen.",
+    "privacy": "De berekening gebeurt in uw browser. Voer geen echte geheime sleutels in.",
+    "inputRow": "Invoer",
+    "keyRow": "Sleutel",
+    "outputRow": "Resultaat",
+    "prior": "Bekijk hoe één cijfertekst bij twee verschillende berichten past. Voorkennis over welk bericht waarschijnlijker was, blijft onveranderd; de cijfertekst voegt geen nieuwe informatie toe.",
+    "bitTitle": "Hetzelfde idee in een computer: XOR",
+    "bitText": "Binair bevat het alfabet alleen 0 en 1. Optelling modulo 2 is XOR. Dezelfde sleutel opnieuw toepassen met XOR herstelt het bericht. Echte communicatie vereist voor elke berichtbit een nieuwe geheime bit. Daarom gebruikt het werkelijke apparaat digitale bits in plaats van een letteralfabet.",
+    "cipherInput": "Cijfertekst",
+    "lengthHelp": "Wanneer de berichtlengte verandert, passen ook de voorbeeldsleutel en het alternatieve bericht zich aan. Beide blijven bewerkbaar."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Microfoon, hoofdtelefoon, scherm",
+    "Fysieke entropie, geheime sleutels, processor",
+    "Onafhankelijke batterij",
+    "Netwerkprocessor",
+    "Wi-Fi / mobiel netwerk",
+    "Onafhankelijke batterij",
+    "Twee optische richtingen",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Wiskunde en wetenschappelijk artikel",
+      "whitepaper/"
+    ],
+    [
+      "Technisch beveiligingsmodel",
+      "research/en/"
+    ],
+    [
+      "Sleuteldistributie en toekomstige architectuur",
+      "provisioning/en/"
+    ],
+    [
+      "Technisch onderzoeksregister: 155 vermeldingen",
+      "technical-register/"
+    ],
+    [
+      "Alle technische experimenten en hulpmiddelen",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Onafhankelijk, niet-commercieel onderzoek. Geen tracking. Geen accounts.",
+  "bits": {
+    "title": "Verander een bit en bekijk het resultaat",
+    "msg": "Berichtbits",
+    "key": "Sleutelbits",
+    "cipher": "Cijfertekstbits",
+    "decoded": "Herstelde bits",
+    "click": "Tik op de bits in de eerste twee rijen. XOR geeft 1 bij verschillende bits en 0 bij gelijke bits."
+  },
+  "auth": {
+    "title": "Kan de aanvaller de juiste tag raden?",
+    "intro": "Een bewust klein leermodel, geen productie-MAC: 17 waarden, geheime a en b, tag t = (a × x + b) mod 17. Kies a en b onafhankelijk en uniform. De aanvaller ziet een geldig paar x = 5, t = 8 en probeert x te vervangen door 9.",
+    "guess": "Door de aanvaller geraden tag",
+    "pairs": "Geheime sleutelparen die passen bij de waarneming",
+    "match": "Paren die de gok accepteren",
+    "prob": "Eén gok in het leermodel",
+    "explain": "Alle 17 mogelijke geheime paren zijn even waarschijnlijk. Welke tag ook wordt geraden, precies één paar accepteert deze. Alle paren berekenen vertelt de aanvaller niet welk paar is gebruikt.",
+    "detail": "Het resultaat 1/17 geldt uitsluitend voor dit affiene model met één waarneming. Een echte Wegman–Carter-constructie vereist een geschikte hashfamilie, onafhankelijke maskers en een bovengrens over alle verificatiepogingen.",
+    "table": [
+      "Geheime a",
+      "Geheime b",
+      "Nieuwe tag",
+      "Gok"
+    ],
+    "yes": "Accepteren",
+    "no": "Weigeren",
+    "tableToggle": "Bekijk alle 17 mogelijke sleutelparen"
+  },
+  "method": {
+    "title": "Beveiliging ontwerpen als een keten",
+    "items": [
+      [
+        "Sleutels kunnen via een netwerk worden gestolen",
+        "Uitsluitend offline generatie binnen RED en vertrouwde fysieke overdracht."
+      ],
+      [
+        "Willekeur kan voorspelbaar zijn",
+        "Model van de fysieke bron, ondergrens voor entropie, onafhankelijkheid, geschikte extractie en gezondheidstests. Stoppen bij een storing; geen deterministische uitbreiding."
+      ],
+      [
+        "Een sleutel kan worden hergebruikt",
+        "Afzonderlijke directionele en authenticatiereserves; persistente reservering vóór verbruik, onzekere bereiken afschrijven en stoppen bij gedetecteerde rollback."
+      ],
+      [
+        "Een pakket wordt gewijzigd of opnieuw verzonden",
+        "Afzonderlijk geheim authenticatiemateriaal, geauthenticeerde tellers en geen vrijgave van platte tekst vóór verificatie."
+      ],
+      [
+        "Een apparaat of sleutel wordt fysiek gecompromitteerd",
+        "Fysieke bewaring, vertrouwde opslag, getroffen reserves na een incident buiten gebruik stellen en persoonlijk nieuwe sleutels distribueren. Deze maatregelen vereisen verificatie."
+      ]
+    ],
+    "toggle": "Bekijk risico's en technische tegenmaatregelen"
+  },
+  "entropy": {
+    "title": "Waar komt willekeur vandaan?",
+    "intro": "Stel u twee onafhankelijke, eerlijke zeszijdige dobbelstenen voor. Samen hebben ze 36 even waarschijnlijke uitkomsten. Nummer deze van 0 tot 35; accepteer waarden 0–31 en schrijf ze als vijf bits, verwerp de overige vier en gooi opnieuw.",
+    "dice1": "Eerste dobbelsteen",
+    "dice2": "Tweede dobbelsteen",
+    "value": "Uitkomstnummer",
+    "bits": "Vijf resulterende bits",
+    "discard": "Verwerp deze uitkomst en gooi opnieuw.",
+    "accept": "Elk van de 32 geaccepteerde uitkomsten vertegenwoordigt precies één verschillende reeks van vijf bits.",
+    "explain": "Onafhankelijke eerlijke dobbelstenen hebben 36 even waarschijnlijke uitkomsten. De eerste 32 leveren vijf uniforme bits; de overige vier worden verworpen.",
+    "tech": "Hoe is dit van toepassing op generatie in het apparaat?",
+    "steps": [
+      [
+        "Kies een fysieke bron",
+        "Elektronische lawineruis of quantumgebeurtenissen zijn kandidaatbronnen binnen RED. Gebruikers hoeven geen omgevingsgeluid te verzamelen."
+      ],
+      [
+        "Karakteriseer de entropie",
+        "Beoordeel ruwe monsters, afhankelijkheden en voorspelbaarheid; stel een gerechtvaardigde ondergrens vast. Een bibliotheekaanroep of uitvoer die willekeurig lijkt, is onvoldoende bewijs."
+      ],
+      [
+        "Conditioneer en bewaak",
+        "Gebruik geschikte extractie of conditionering met expliciete aannames en continue gezondheidstests. Deterministische uitbreiding van een korte seed creëert geen nieuwe geheime entropie."
+      ],
+      [
+        "Bereid geheime reserves voor",
+        "Rechtvaardig de doelverdeling met voldoende bronentropie; bereid afzonderlijke directionele en authenticatiereserves voor en verspreid overeenkomende kopieën via vertrouwde fysieke overdracht."
+      ]
+    ],
+    "note": "Het resultaat met eerlijke dobbelstenen is exact; echte fysieke bronnen vereisen metingen, een bronmodel en beveiligingsanalyse in plaats van een aanname van uniformiteit. Statistische tests alleen bewijzen geen perfecte geheimhouding.",
+    "source": "NIST SP 800-90B: entropiebronnen"
+  },
+  "budget": {
+    "title": "Hoeveel sleutelmateriaal verbruikt een gesprek?",
+    "intro": "OTP verbruikt sleutelmateriaal naar verhouding van het gegevensvolume. Dit voorbeeld gebruikt de gecombineerde reserve voor beide richtingen per apparaat en veronderstelt een afzonderlijk authenticatiemasker per frame.",
+    "capacity": "Totale reserve per apparaat",
+    "rate": "Spraakbitrate per richting",
+    "frame": "Frameduur",
+    "tag": "Illustratief geheim authenticatiemasker per frame",
+    "payload": "Spraakverbruik per uur",
+    "auth": "Verbruik van authenticatiemaskers per uur",
+    "hours": "Geschatte duur van een tweerichtingsgesprek",
+    "note": "Decimale GB/MB; continue tweerichtingsspraak, payload afgerond op bytes. Exclusief voorbereiding van hashsleutels, padding, afgeschreven reserves en protocoloverhead."
+  },
+  "journey": {
+    "title": "Volg één frame tussen de twee apparaten",
+    "intro": "Vier bits die Alices stem voorstellen, worden in RED versleuteld. Volg het frame naar Bob en bekijk wat er gebeurt wanneer Mallory het wijzigt of opnieuw verzendt.",
+    "modes": [
+      "Normaal transport",
+      "Gewijzigd frame",
+      "Opnieuw verzonden frame"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Het geluidsmonster en de nieuwe geheime bits bevinden zich in Alices RED-domein. Cijfertekst en tag worden hier berekend.",
+      "Het optische frame bevat geen onversleutelde audio of sleutels die BLACK kan lezen.",
+      "Eve kan het versleutelde frame waarnemen. Mallory kan het wijzigen, vertragen of opnieuw verzenden.",
+      "Bobs BLACK-computer stuurt het frame door naar RED. Inkomende gegevens worden als onvertrouwd behandeld.",
+      "RED controleert formaat, tag en anti-replaystatus van het frame; alleen bij succes herstelt het het audiomonster."
+    ],
+    "normal": "Het netwerk vervoert het oorspronkelijke frame.",
+    "tamper": "Mallory keert één cijfertekstbit om en behoudt de oorspronkelijke tag.",
+    "replay": "Mallory verstuurt een eerder geaccepteerd frame opnieuw.",
+    "accepted": "Geaccepteerd: onversleutelde audio hersteld binnen RED.",
+    "rejected": "Tag komt niet overeen: geen onversleutelde audio vrijgegeven.",
+    "duplicate": "Teller al geaccepteerd: herhaling geweigerd.",
+    "plain": "Onversleuteld monster",
+    "key": "OTP-voorbeeldsleutel",
+    "cipher": "Versleuteld monster",
+    "tag": "Tag",
+    "counter": "Teller",
+    "output": "Onversleutelde uitvoer van ontvangend RED",
+    "none": "Geen",
+    "prev": "Vorige stap",
+    "next": "Volgende stap",
+    "note": "Uitsluitend een didactische demonstratie: XOR met vier bits, tag modulo 257 en tellercontrole. Noch 257 noch de voorbeeldtag zijn beveiligingsparameters voor productie."
+  }
+}
