@@ -8,3 +8,6 @@ German is the first new draft: opening copy, eight chapters, glossary, endpoint 
 
 ## R3.37
 German narrative 657/657; complete translated main content of whitepaper (78 text leaves) and provisioning (31), plus shared UI labels and overview. Stored as inactive drafts under localization/de/; source markup preserved. Research and technical register remain, plus runtime integration and review.
+
+## R3.39
+German security model and research reference: all 306 text leaves translated and structurally checked. The partial draft is superseded. Remaining reference: technical register; runtime integration and linguistic/browser review still required.

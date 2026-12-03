@@ -185,3 +185,6 @@ The current narrative uses a touch-first layered device illustration, optional d
 ## R3.38
 - Remove the nested alphabet scroll and height restriction across viewports. Add responsive full-grid regression checks.
 - Refine conceptual device edge geometry and provide a shared annotated side inspection on hero and assembly views. Existing exterior/exploded controls and engineering labels retained; no claim of CAD or a validated device.
+
+## R3.39
+- Complete German security-model and research document, including expert perspectives and all six physical verification gates and qualification scenarios. Keep draft inactive pending full locale readiness.
