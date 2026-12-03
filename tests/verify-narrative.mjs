@@ -165,4 +165,23 @@ check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini'
  }
 }
 
+{
+ const ids=['G1-A','G2-A','G3-A','G4-A','G5-A','G6-A'];
+ const pages=['en','tr'].map(l=>read('../research/'+l+'/index.html'));
+ for(const page of pages){
+   const actual=[...page.matchAll(/data-scenario="([^"]+)"/g)].map(m=>m[1]);
+   check(JSON.stringify(actual)===JSON.stringify(ids),'qualification scenarios and order');
+   check(page.includes('https://csrc.nist.gov/pubs/sp/800/193/final'),'firmware resilience reference');
+ }
+ const plan=read('../REPRODUCIBILITY.md');
+ check(ids.every(id=>plan.includes('| '+id+':')),'qualification plan crosswalk');
+ // Abstract counterexample: a complete snapshot restore hides a prior reservation.
+ // This is not a persistent-storage implementation or hardware test.
+ const initial=Object.freeze({cursor:0});
+ const reserve=(s,n)=>({cursor:s.cursor+n});
+ const after=reserve(initial,8),restored={...initial};
+ check(after.cursor===8&&restored.cursor===initial.cursor,'snapshot restore indistinguishable to local cursor');
+ check(reserve(restored,8).cursor===after.cursor,'local cursor alone permits duplicate range');
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

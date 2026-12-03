@@ -32,7 +32,7 @@ RED contains microphone, wired audio output, display, controls, processor, memor
 
 ## 5. Keys and lifecycle
 
-Matching, independent directional secret pools must be provisioned securely offline. True entropy must be characterized; a short seed expanded deterministically is not an OTP. Reserve and durably record allocations before use; burn uncertain allocations after interruption and fail closed on exhaustion or suspected rollback. A restored persistent cursor can defeat ordinary crash safety, so rollback resistance needs independent verification. microSD is a candidate, not assumed tamper-resistant. Wear leveling and remnants make secure sanitization difficult. No actual pad material is published in this repository.
+Matching, independent directional secret pools must be provisioned securely offline. True entropy must be characterized; a short seed expanded deterministically is not an OTP. Reserve and durably record allocations before use; burn uncertain allocations after interruption and fail closed on exhaustion or suspected rollback. A restored persistent cursor can defeat ordinary crash safety, so rollback resistance needs independent verification. A journal on replaceable storage alone cannot establish freshness against restoration of every state input. Continued use under that threat model requires an independent trustworthy freshness anchor or retirement of the affected reserve. See the [qualification scenarios](REPRODUCIBILITY.md#concrete-qualification-scenarios). microSD is a candidate, not assumed tamper-resistant. Wear leveling and remnants make secure sanitization difficult. No actual pad material is published in this repository.
 
 ### Physical provisioning and future architecture
 

@@ -11,6 +11,27 @@ The [technical register](TECHNICAL-REGISTER.md) defines proposed requirements an
 | G5: Local retirement | HW-05 | Media inventory, residual-copy assessment, independent recovery and safety review with non-secret samples, remote peer retirement policy | Retired material can be reused; declared sanitization objective unverified or control creates unacceptable hazard |
 | G6: Firmware lifecycle, voice and integration | SW-02, SW-03, OP-01, OP-02 | Separate firmware build and release manifests, offline RED update authorization and rollback tests, codec configuration, sustained throughput, latency/loss distributions, power and thermal measurements, attack-surface review, user comprehension and independent review | Unapproved RED update accepted, declared budgets missed or earlier security gate undermined |
 
+## Concrete qualification scenarios
+
+These are proposed experiment families. Declare numerical thresholds and equipment before testing. All inputs used during development must be non-secret.
+
+| Scenario | Experiment | Reject if |
+| --- | --- | --- |
+| G1-A: Boundary states | Inspect independent power, charging, service and fault states; measure isolation with suitable calibrated equipment. Compare against the versioned schematic and interface inventory. | An unintended conductive or peripheral path exists. |
+| G2-A: Entropy failure | Use synthetic input fixtures for stuck, repeated and interrupted source output; independently characterize the physical source across its declared operating envelope. | New secret reserve is approved after a detected failure, or the entropy bound lacks justification. |
+| G3-A: Frame rejection | With synthetic keys, test truncated, duplicated, out-of-order and invalid-tag frames. Instrument the boundary between authentication and sensitive decoding; track failed attempts against the chosen construction's budget. | Unauthenticated payload reaches sensitive decoding, replay is accepted or attempt accounting can be bypassed. |
+| G4-A: Interrupted reservations | Interrupt before and after persistent reservation, encryption and transmission. Restore an earlier storage snapshot and test duplicate provisioning. Record every allocated range using synthetic identifiers. | Any previously reserved range becomes available again, or unverified state allows communication to resume. |
+| G5-A: Retirement and recovery | Use non-secret sample media, inventory all copies and inspect retirement across reboot, recovery and peer re-pairing. Independently evaluate residual data and safe handling. | Retired material becomes eligible for use or the declared residual-data objective is unverified. |
+| G6-A: Firmware lifecycle | Test unauthorized, corrupted, older and interrupted RED update candidates with non-secret fixtures. Verify independent release authorization, recovery state and preservation of key retirement. Treat boot code, debug interfaces and update tooling as part of RED trust. | Unauthorized code executes, uncertain reserve state is reused or recovery bypasses authorization. |
+
+### Crash consistency and rollback resistance
+
+A journal on the same replaceable medium can help recover from a power loss. If an attacker restores every state input to an earlier snapshot, software reading only those inputs cannot distinguish that snapshot from the original state. For this threat model, continued use requires an independent trustworthy freshness anchor or retirement of the affected reserve. The anchor, its endurance and its recovery behavior remain design questions.
+
+### Firmware trust across generations
+
+A firmware signature scheme has its own assumptions. The RED update path must be isolated, explicitly authorized and reviewed independently from payload confidentiality. NIST SP 800-193 organizes firmware resilience around protection, detection and recovery. We adopt those categories as research guidance; the device-specific trust root and update policy remain open. [NIST SP 800-193](https://csrc.nist.gov/pubs/sp/800/193/final).
+
 ## Measurement record
 
 Retain the requirement identifier, device and board revisions, firmware and test-harness commits, configuration, equipment and calibration, predeclared acceptance criteria, raw non-secret observations, analysis script, result, deviations and reviewer. Report failed runs and exclusions as well as successful runs.

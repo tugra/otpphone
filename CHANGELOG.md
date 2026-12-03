@@ -136,3 +136,8 @@ Main chapters, instruments and reference pages share a common content rail. The 
 ## R3.7
 
 The current narrative uses a touch-first layered device illustration, optional detailed experiments and a paginated technical register. The earlier source edition remains available in repository history; its former website URL leads to the current research navigation.
+
+## R3.27
+- Expand all six physical verification gates into concrete bilingual experiment families with explicit rejection conditions.
+- Explain the complete-state rollback limitation and separate firmware-update trust from payload confidentiality; reference NIST SP 800-193.
+- Add structural crosswalk tests and an abstract snapshot-restore counterexample. No physical tests performed.
