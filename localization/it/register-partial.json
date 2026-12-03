@@ -1,0 +1,642 @@
+{
+  "source": "R3.34",
+  "kind": "technical-register",
+  "totalRecords": 155,
+  "translatedRecords": 13,
+  "labels": {
+    "Requirement": "Requisito",
+    "Verification method": "Metodo di verifica",
+    "Required evidence": "Evidenze richieste",
+    "Related design section": "Sezione progettuale correlata",
+    "Domain": "Dominio",
+    "Per device / pair": "Per dispositivo / coppia",
+    "Status": "Stato",
+    "Role and caveats": "Ruolo e avvertenze",
+    "Interface": "Interfaccia",
+    "Before integration": "Prima dell'integrazione",
+    "Design rule": "Regola progettuale",
+    "Institution": "Istituzione",
+    "Incident / discovery": "Incidente / scoperta",
+    "Publication": "Pubblicazione",
+    "Finding": "Risultato",
+    "Affected layer": "Livello interessato",
+    "Lesson": "Insegnamento",
+    "Limitation": "Limitazione",
+    "Category": "Categoria",
+    "Date": "Data",
+    "Description": "Descrizione"
+  },
+  "entries": [
+    {
+      "index": 0,
+      "source": {
+        "title": "HW-01 · Independent electrical domains",
+        "fields": [
+          [
+            "Requirement",
+            "No unintended conductive connection in the declared operating, debug and charging configurations."
+          ],
+          [
+            "Verification method",
+            "Review the schematic and mechanical assembly; an appropriately qualified lab checks isolation across all supported states."
+          ],
+          [
+            "Required evidence",
+            "Isolation report with fixtures, instrument calibration, test states and measured limits."
+          ],
+          [
+            "Related design section",
+            "build-wiring"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-01 · Domini elettrici indipendenti",
+        "fields": [
+          [
+            "Requisito",
+            "Nessun collegamento conduttivo involontario nelle configurazioni dichiarate di funzionamento, debug e ricarica."
+          ],
+          [
+            "Metodo di verifica",
+            "Revisionare schema e assemblaggio meccanico; un laboratorio adeguatamente qualificato verifica l'isolamento in tutti gli stati supportati."
+          ],
+          [
+            "Evidenze richieste",
+            "Rapporto di isolamento con configurazioni di prova, calibrazione degli strumenti, stati testati e limiti misurati."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "build-wiring"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 1,
+      "source": {
+        "title": "HW-02 · Peripheral inventory",
+        "fields": [
+          [
+            "Requirement",
+            "RED has no populated network interface. BLACK has no direct access to sensitive audio, key media or unauthorized radios/sensors."
+          ],
+          [
+            "Verification method",
+            "Audit schematic, BOM, board revisions and physical interfaces against the allowed-peripheral inventory. Bench boards are explicitly excluded from production approval."
+          ],
+          [
+            "Required evidence",
+            "Reviewed peripheral inventory, annotated board images and signed review record."
+          ],
+          [
+            "Related design section",
+            "build-parts"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-02 · Inventario delle periferiche",
+        "fields": [
+          [
+            "Requisito",
+            "RED non dispone di interfacce di rete installate. BLACK non ha accesso diretto ad audio sensibile, supporti di chiavi o radio e sensori non autorizzati."
+          ],
+          [
+            "Metodo di verifica",
+            "Verificare schema, distinta materiali, revisioni delle schede e interfacce fisiche rispetto all'inventario delle periferiche consentite. Le schede da laboratorio sono esplicitamente escluse dall'approvazione di produzione."
+          ],
+          [
+            "Evidenze richieste",
+            "Inventario revisionato delle periferiche, immagini annotate delle schede e verbale di revisione firmato."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "build-parts"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 2,
+      "source": {
+        "title": "HW-03 · Independent power and safe shutdown",
+        "fields": [
+          [
+            "Requirement",
+            "Loss of either supply stops sensitive communication without introducing an electrical bridge or unsafe key reuse."
+          ],
+          [
+            "Verification method",
+            "Measure independent loads and brownouts using public test data. Verify restart behavior and battery safety separately."
+          ],
+          [
+            "Required evidence",
+            "Power traces, fault logs, reviewed charging and protection design."
+          ],
+          [
+            "Related design section",
+            "physical-budget"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-03 · Alimentazione indipendente e arresto sicuro",
+        "fields": [
+          [
+            "Requisito",
+            "La perdita di una delle alimentazioni interrompe la comunicazione sensibile senza introdurre ponti elettrici o riutilizzi non sicuri delle chiavi."
+          ],
+          [
+            "Metodo di verifica",
+            "Misurare carichi indipendenti e cali di tensione usando dati di prova pubblici. Verificare separatamente il comportamento al riavvio e la sicurezza delle batterie."
+          ],
+          [
+            "Evidenze richieste",
+            "Tracce di alimentazione, registri di guasto e progetto di ricarica e protezione revisionato."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "physical-budget"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 3,
+      "source": {
+        "title": "HW-04 · Physical and environmental feasibility",
+        "fields": [
+          [
+            "Requirement",
+            "The actual component assembly satisfies declared clearances and safe operating conditions; the current enclosure dimensions are only targets."
+          ],
+          [
+            "Verification method",
+            "Create dimensional CAD from measured components and review thermal, mechanical, acoustic and electromagnetic coupling under a defined test plan."
+          ],
+          [
+            "Required evidence",
+            "Versioned CAD, clearance report, environmental test report and documented remaining risks."
+          ],
+          [
+            "Related design section",
+            "footprint-study"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-04 · Fattibilità fisica e ambientale",
+        "fields": [
+          [
+            "Requisito",
+            "L'assemblaggio reale dei componenti soddisfa le distanze dichiarate e le condizioni operative sicure; le attuali dimensioni dell'involucro sono solo obiettivi."
+          ],
+          [
+            "Metodo di verifica",
+            "Creare un CAD dimensionale da componenti misurati e valutare accoppiamenti termici, meccanici, acustici ed elettromagnetici secondo un piano di prova definito."
+          ],
+          [
+            "Evidenze richieste",
+            "CAD versionato, rapporto sulle distanze, rapporto di prove ambientali e rischi residui documentati."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "footprint-study"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 4,
+      "source": {
+        "title": "CR-01 · Independent secret key material",
+        "fields": [
+          [
+            "Requirement",
+            "Each direction and authentication purpose has disjoint secret material. RED generates local material from a characterized physical source; no deterministic expansion or computational fallback. Source or storage failure blocks approval of new material."
+          ],
+          [
+            "Verification method",
+            "Review raw-source characterization, adversarial side information, entropy bounds, extractor and independent seed supply, cumulative statistical error, and key separation. Test startup and continuous health checks, storage failures and interrupted writes; verify no unapproved material becomes usable."
+          ],
+          [
+            "Required evidence",
+            "Raw-source assessment and reproducible measurements; extractor/seed review and statistical-security budget; source and storage fault logs; provisioning threat model and reviewed key inventory."
+          ],
+          [
+            "Related design section",
+            "math"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "CR-01 · Materiale di chiave segreto indipendente",
+        "fields": [
+          [
+            "Requisito",
+            "Ogni direzione e finalità di autenticazione dispone di materiale segreto disgiunto. RED genera materiale locale da una sorgente fisica caratterizzata; nessuna espansione deterministica o alternativa computazionale. Un guasto della sorgente o della memoria blocca l'approvazione di nuovo materiale."
+          ],
+          [
+            "Metodo di verifica",
+            "Revisionare caratterizzazione della sorgente grezza, informazioni ausiliarie avversarie, limiti di entropia, estrattore e disponibilità indipendente dei semi, errore statistico cumulativo e separazione delle chiavi. Testare controlli di integrità iniziali e continui, guasti di memoria e scritture interrotte; verificare che nessun materiale non approvato diventi utilizzabile."
+          ],
+          [
+            "Evidenze richieste",
+            "Valutazione della sorgente grezza e misurazioni riproducibili; revisione di estrattore e semi e budget di sicurezza statistica; registri dei guasti della sorgente e memoria; modello di minaccia della distribuzione e inventario delle chiavi revisionato."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "math"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 5,
+      "source": {
+        "title": "CR-02 · No reuse after interruption",
+        "fields": [
+          [
+            "Requirement",
+            "Uncertain secret ranges are not allocated again after interruption. Rollback of durable state is detected or the device refuses sensitive operation."
+          ],
+          [
+            "Verification method",
+            "Run fault injection against a real allocator with public test pads, including interrupted updates and restored storage snapshots. The existing teaching ledger is not evidence of physical protection."
+          ],
+          [
+            "Required evidence",
+            "Allocator invariants, reproducible fault-test logs and independent review of rollback assumptions."
+          ],
+          [
+            "Related design section",
+            "allocator-lab"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "CR-02 · Nessun riutilizzo dopo un'interruzione",
+        "fields": [
+          [
+            "Requisito",
+            "Gli intervalli segreti incerti non vengono assegnati di nuovo dopo un'interruzione. Il rollback dello stato persistente viene rilevato oppure il dispositivo rifiuta le operazioni sensibili."
+          ],
+          [
+            "Metodo di verifica",
+            "Eseguire iniezioni di guasti su un allocatore reale con chiavi OTP pubbliche di prova, compresi aggiornamenti interrotti e istantanee di memoria ripristinate. Il registro didattico esistente non costituisce evidenza di protezione fisica."
+          ],
+          [
+            "Evidenze richieste",
+            "Invarianti dell'allocatore, registri riproducibili delle prove di guasto e revisione indipendente delle ipotesi di resistenza al rollback."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "allocator-lab"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 6,
+      "source": {
+        "title": "CR-03 · Authentication before sensitive decoding",
+        "fields": [
+          [
+            "Requirement",
+            "The chosen reviewed authentication construction binds the intended headers and ciphertext; invalid or replayed frames are rejected before sensitive decoding."
+          ],
+          [
+            "Verification method",
+            "Review the construction, tag/key schedule and cumulative forgery bound; use independent known-answer and invalid-input tests. A tag size alone is not a bound."
+          ],
+          [
+            "Required evidence",
+            "Cryptographic review, explicit security assumptions, test vectors and verification records."
+          ],
+          [
+            "Related design section",
+            "link-budget"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "CR-03 · Autenticazione prima della decodifica sensibile",
+        "fields": [
+          [
+            "Requisito",
+            "La costruzione di autenticazione scelta e revisionata vincola le intestazioni previste e il testo cifrato; frame non validi o ritrasmessi vengono rifiutati prima della decodifica sensibile."
+          ],
+          [
+            "Metodo di verifica",
+            "Revisionare costruzione, pianificazione di tag e chiavi e limite cumulativo di falsificazione; usare test indipendenti a risposta nota e con input non validi. La sola dimensione del tag non costituisce un limite."
+          ],
+          [
+            "Evidenze richieste",
+            "Revisione crittografica, ipotesi di sicurezza esplicite, vettori di prova e registri di verifica."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "link-budget"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 7,
+      "source": {
+        "title": "SW-01 · Bounded RED input processing",
+        "fields": [
+          [
+            "Requirement",
+            "Untrusted optical input cannot exceed declared parsing, buffer and processing limits; malformed data fails safely."
+          ],
+          [
+            "Verification method",
+            "Use reviewed parser code, static analysis, coverage-guided testing and resource-bound checks on public synthetic input."
+          ],
+          [
+            "Required evidence",
+            "Versioned parser specification, coverage results and resource-use measurements."
+          ],
+          [
+            "Related design section",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "SW-01 · Elaborazione limitata degli input RED",
+        "fields": [
+          [
+            "Requisito",
+            "Gli input ottici non fidati non possono superare i limiti dichiarati di parsing, buffer ed elaborazione; i dati malformati vengono gestiti in sicurezza."
+          ],
+          [
+            "Metodo di verifica",
+            "Usare codice del parser revisionato, analisi statica, test guidati dalla copertura e controlli sui limiti delle risorse con input sintetici pubblici."
+          ],
+          [
+            "Evidenze richieste",
+            "Specifica versionata del parser, risultati di copertura e misure dell'utilizzo delle risorse."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 8,
+      "source": {
+        "title": "SW-02 · Independent firmware lifecycle",
+        "fields": [
+          [
+            "Requirement",
+            "RED and BLACK have separate release/update workflows. RED firmware changes require an explicit reviewed offline authorization path."
+          ],
+          [
+            "Verification method",
+            "Review boot trust, update authorization, reproducibility, downgrade behavior and disabled production debug interfaces."
+          ],
+          [
+            "Required evidence",
+            "Build manifests, release hashes, boot/update test records and documented root-of-trust assumptions."
+          ],
+          [
+            "Related design section",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "SW-02 · Ciclo di vita indipendente del firmware",
+        "fields": [
+          [
+            "Requisito",
+            "RED e BLACK hanno flussi separati di rilascio e aggiornamento. Le modifiche del firmware RED richiedono un percorso esplicito e revisionato di autorizzazione offline."
+          ],
+          [
+            "Metodo di verifica",
+            "Revisionare fiducia nell'avvio, autorizzazione degli aggiornamenti, riproducibilità, comportamento al downgrade e disabilitazione delle interfacce di debug in produzione."
+          ],
+          [
+            "Evidenze richieste",
+            "Manifesti di compilazione, hash di rilascio, registri dei test di avvio e aggiornamento e ipotesi documentate sulla radice di fiducia."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 9,
+      "source": {
+        "title": "SW-03 · Transport and audio resource budget",
+        "fields": [
+          [
+            "Requirement",
+            "The two-device synthetic call operates inside measured latency, memory, throughput and queue limits established before testing."
+          ],
+          [
+            "Verification method",
+            "Benchmark codec and link, inspect linker map and DMA regions, measure loss/jitter and resource high-water marks. Define acceptance limits before trials."
+          ],
+          [
+            "Required evidence",
+            "Benchmark configuration, raw traces and versioned test report; current calculators are estimates."
+          ],
+          [
+            "Related design section",
+            "voice-validation"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "SW-03 · Budget delle risorse di trasporto e audio",
+        "fields": [
+          [
+            "Requisito",
+            "La chiamata sintetica tra due dispositivi opera entro limiti misurati di latenza, memoria, throughput e code stabiliti prima dei test."
+          ],
+          [
+            "Metodo di verifica",
+            "Misurare le prestazioni di codec e collegamento, ispezionare la mappa del linker e le regioni DMA, misurare perdite, jitter e picchi di utilizzo delle risorse. Definire i limiti di accettazione prima delle prove."
+          ],
+          [
+            "Evidenze richieste",
+            "Configurazione di riferimento, tracce grezze e rapporto di prova versionato; i calcolatori attuali sono stime."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "voice-validation"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 10,
+      "source": {
+        "title": "OP-01 · Understand the remaining exposure",
+        "fields": [
+          [
+            "Requirement",
+            "Users understand that OTP payload secrecy does not conceal metadata, guarantee availability or defeat compromised endpoints."
+          ],
+          [
+            "Verification method",
+            "Review threat model, interface wording and user documentation; test comprehension with representative readers without collecting sensitive information."
+          ],
+          [
+            "Required evidence",
+            "Threat-model review, documented limitations and usability findings."
+          ],
+          [
+            "Related design section",
+            "threat"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "OP-01 · Comprendere l'esposizione residua",
+        "fields": [
+          [
+            "Requisito",
+            "Gli utenti comprendono che la segretezza del carico utile mediante OTP non nasconde i metadati, non garantisce disponibilità e non protegge da terminali compromessi."
+          ],
+          [
+            "Metodo di verifica",
+            "Revisionare modello di minaccia, testi dell'interfaccia e documentazione utente; verificare la comprensione con lettori rappresentativi senza raccogliere informazioni sensibili."
+          ],
+          [
+            "Evidenze richieste",
+            "Revisione del modello di minaccia, limitazioni documentate e risultati di usabilità."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "threat"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 11,
+      "source": {
+        "title": "OP-02 · Independent review before reliance",
+        "fields": [
+          [
+            "Requirement",
+            "A prototype must not be represented as a certified secure communication device merely because its mathematical principle is sound."
+          ],
+          [
+            "Verification method",
+            "Collect hardware, firmware, entropy, authentication and operational reviews; track unresolved findings and define release criteria explicitly."
+          ],
+          [
+            "Required evidence",
+            "Independent review reports, reproducible test artifacts, risk register and explicit release decision."
+          ],
+          [
+            "Related design section",
+            "research-status"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "OP-02 · Revisione indipendente prima di affidarsi al dispositivo",
+        "fields": [
+          [
+            "Requisito",
+            "Un prototipo non deve essere presentato come dispositivo di comunicazione sicura certificato soltanto perché il suo principio matematico è valido."
+          ],
+          [
+            "Metodo di verifica",
+            "Raccogliere revisioni di hardware, firmware, entropia, autenticazione e operazioni; registrare i risultati irrisolti e definire esplicitamente i criteri di rilascio."
+          ],
+          [
+            "Evidenze richieste",
+            "Rapporti di revisione indipendente, artefatti di prova riproducibili, registro dei rischi e decisione esplicita di rilascio."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "research-status"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 12,
+      "source": {
+        "title": "HW-05 · Emergency protection and media sanitization",
+        "fields": [
+          [
+            "Requirement",
+            "A guarded local control stops sensitive communication and prevents further use of retired reserves. Local key-media sanitization must be verified against a declared recovery threat."
+          ],
+          [
+            "Verification method",
+            "Review the media inventory, memory and residual copies, fail-closed behavior, accidental activation and physical safety. Commission independent recovery testing with non-secret samples."
+          ],
+          [
+            "Required evidence",
+            "Media-specific assessment, independent verification of residual-data risk, safety review and peer-reserve handling."
+          ],
+          [
+            "Related design section",
+            "whitepaper · keys and lifecycle"
+          ]
+        ],
+        "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+      },
+      "target": {
+        "title": "HW-05 · Protezione di emergenza e sanitizzazione dei supporti",
+        "fields": [
+          [
+            "Requisito",
+            "Un comando locale protetto interrompe la comunicazione sensibile e impedisce ulteriore uso delle riserve ritirate. La sanitizzazione dei supporti locali delle chiavi deve essere verificata rispetto a una minaccia di recupero dichiarata."
+          ],
+          [
+            "Metodo di verifica",
+            "Revisionare inventario dei supporti, memoria e copie residue, comportamento di arresto sicuro, attivazione accidentale e sicurezza fisica. Commissionare prove indipendenti di recupero con campioni non segreti."
+          ],
+          [
+            "Evidenze richieste",
+            "Valutazione specifica del supporto, verifica indipendente del rischio di dati residui, revisione di sicurezza e gestione delle riserve dei partecipanti."
+          ],
+          [
+            "Sezione progettuale correlata",
+            "documento scientifico · chiavi e ciclo di vita"
+          ]
+        ],
+        "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+      }
+    }
+  ]
+}
