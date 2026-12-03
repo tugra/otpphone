@@ -1,0 +1,2023 @@
+{
+  "source": "R3.34",
+  "kind": "technical-register",
+  "totalRecords": 155,
+  "translatedRecords": 40,
+  "labels": {
+    "Requirement": "Vereiste",
+    "Verification method": "Verificatiemethode",
+    "Required evidence": "Vereist bewijs",
+    "Related design section": "Gerelateerd ontwerponderdeel",
+    "Domain": "Domein",
+    "Per device / pair": "Per apparaat / paar",
+    "Status": "Status",
+    "Role and caveats": "Rol en kanttekeningen",
+    "Interface": "Interface",
+    "Before integration": "Vóór integratie",
+    "Design rule": "Ontwerpregel",
+    "Institution": "Instelling",
+    "Incident / discovery": "Incident / ontdekking",
+    "Publication": "Publicatie",
+    "Finding": "Bevinding",
+    "Affected layer": "Getroffen laag",
+    "Lesson": "Les",
+    "Limitation": "Beperking",
+    "Category": "Categorie",
+    "Date": "Datum",
+    "Description": "Beschrijving"
+  },
+  "entries": [
+    {
+      "index": 0,
+      "source": {
+        "title": "HW-01 · Independent electrical domains",
+        "fields": [
+          [
+            "Requirement",
+            "No unintended conductive connection in the declared operating, debug and charging configurations."
+          ],
+          [
+            "Verification method",
+            "Review the schematic and mechanical assembly; an appropriately qualified lab checks isolation across all supported states."
+          ],
+          [
+            "Required evidence",
+            "Isolation report with fixtures, instrument calibration, test states and measured limits."
+          ],
+          [
+            "Related design section",
+            "build-wiring"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-01 · Onafhankelijke elektrische domeinen",
+        "fields": [
+          [
+            "Vereiste",
+            "Geen onbedoelde geleidende verbinding in de opgegeven bedrijfs-, debug- en laadconfiguraties."
+          ],
+          [
+            "Verificatiemethode",
+            "Beoordeel het schema en de mechanische assemblage; een geschikt gekwalificeerd laboratorium controleert de isolatie in alle ondersteunde toestanden."
+          ],
+          [
+            "Vereist bewijs",
+            "Isolatierapport met testopstellingen, instrumentkalibratie, testtoestanden en gemeten grenzen."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "build-wiring"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 1,
+      "source": {
+        "title": "HW-02 · Peripheral inventory",
+        "fields": [
+          [
+            "Requirement",
+            "RED has no populated network interface. BLACK has no direct access to sensitive audio, key media or unauthorized radios/sensors."
+          ],
+          [
+            "Verification method",
+            "Audit schematic, BOM, board revisions and physical interfaces against the allowed-peripheral inventory. Bench boards are explicitly excluded from production approval."
+          ],
+          [
+            "Required evidence",
+            "Reviewed peripheral inventory, annotated board images and signed review record."
+          ],
+          [
+            "Related design section",
+            "build-parts"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-02 · Inventaris van randapparatuur",
+        "fields": [
+          [
+            "Vereiste",
+            "RED heeft geen geïnstalleerde netwerkinterface. BLACK heeft geen directe toegang tot gevoelige audio, sleutelmedia of niet-geautoriseerde radio's en sensoren."
+          ],
+          [
+            "Verificatiemethode",
+            "Controleer schema, stuklijst, bordrevisies en fysieke interfaces aan de hand van de inventaris van toegestane randapparatuur. Testborden zijn expliciet uitgesloten van productiegoedkeuring."
+          ],
+          [
+            "Vereist bewijs",
+            "Beoordeelde inventaris, geannoteerde bordafbeeldingen en ondertekend beoordelingsverslag."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "build-parts"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 2,
+      "source": {
+        "title": "HW-03 · Independent power and safe shutdown",
+        "fields": [
+          [
+            "Requirement",
+            "Loss of either supply stops sensitive communication without introducing an electrical bridge or unsafe key reuse."
+          ],
+          [
+            "Verification method",
+            "Measure independent loads and brownouts using public test data. Verify restart behavior and battery safety separately."
+          ],
+          [
+            "Required evidence",
+            "Power traces, fault logs, reviewed charging and protection design."
+          ],
+          [
+            "Related design section",
+            "physical-budget"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-03 · Onafhankelijke voeding en veilig uitschakelen",
+        "fields": [
+          [
+            "Vereiste",
+            "Verlies van een van beide voedingen stopt gevoelige communicatie zonder een elektrische brug of onveilig sleutelhergebruik te introduceren."
+          ],
+          [
+            "Verificatiemethode",
+            "Meet onafhankelijke belastingen en spanningsdalingen met openbare testgegevens. Verifieer herstartgedrag en batterijveiligheid afzonderlijk."
+          ],
+          [
+            "Vereist bewijs",
+            "Voedingsmetingen, storingslogboeken en beoordeeld laad- en beveiligingsontwerp."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "physical-budget"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 3,
+      "source": {
+        "title": "HW-04 · Physical and environmental feasibility",
+        "fields": [
+          [
+            "Requirement",
+            "The actual component assembly satisfies declared clearances and safe operating conditions; the current enclosure dimensions are only targets."
+          ],
+          [
+            "Verification method",
+            "Create dimensional CAD from measured components and review thermal, mechanical, acoustic and electromagnetic coupling under a defined test plan."
+          ],
+          [
+            "Required evidence",
+            "Versioned CAD, clearance report, environmental test report and documented remaining risks."
+          ],
+          [
+            "Related design section",
+            "footprint-study"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "HW-04 · Fysieke en omgevingshaalbaarheid",
+        "fields": [
+          [
+            "Vereiste",
+            "De werkelijke componentassemblage voldoet aan opgegeven afstanden en veilige bedrijfsomstandigheden; de huidige behuizingsafmetingen zijn slechts doelen."
+          ],
+          [
+            "Verificatiemethode",
+            "Maak maatvaste CAD van gemeten componenten en beoordeel thermische, mechanische, akoestische en elektromagnetische koppeling volgens een gedefinieerd testplan."
+          ],
+          [
+            "Vereist bewijs",
+            "Versiebeheerde CAD, afstandsrapport, omgevingstestrapport en gedocumenteerde restrisico's."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "footprint-study"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 4,
+      "source": {
+        "title": "CR-01 · Independent secret key material",
+        "fields": [
+          [
+            "Requirement",
+            "Each direction and authentication purpose has disjoint secret material. RED generates local material from a characterized physical source; no deterministic expansion or computational fallback. Source or storage failure blocks approval of new material."
+          ],
+          [
+            "Verification method",
+            "Review raw-source characterization, adversarial side information, entropy bounds, extractor and independent seed supply, cumulative statistical error, and key separation. Test startup and continuous health checks, storage failures and interrupted writes; verify no unapproved material becomes usable."
+          ],
+          [
+            "Required evidence",
+            "Raw-source assessment and reproducible measurements; extractor/seed review and statistical-security budget; source and storage fault logs; provisioning threat model and reviewed key inventory."
+          ],
+          [
+            "Related design section",
+            "math"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "CR-01 · Onafhankelijk geheim sleutelmateriaal",
+        "fields": [
+          [
+            "Vereiste",
+            "Elke richting en authenticatiedoel heeft disjunct geheim materiaal. RED genereert lokaal materiaal uit een gekarakteriseerde fysieke bron; geen deterministische uitbreiding of computationele terugval. Bron- of opslagstoring blokkeert goedkeuring van nieuw materiaal."
+          ],
+          [
+            "Verificatiemethode",
+            "Beoordeel karakterisering van de ruwe bron, neveninformatie van de tegenstander, entropiegrenzen, extractor en onafhankelijke seedvoorziening, cumulatieve statistische fout en sleutelscheiding. Test initiële en continue brontests, opslagstoringen en onderbroken schrijfbewerkingen; verifieer dat geen niet-goedgekeurd materiaal bruikbaar wordt."
+          ],
+          [
+            "Vereist bewijs",
+            "Beoordeling van de ruwe bron en reproduceerbare metingen; beoordeling van extractor en seed en statistisch beveiligingsbudget; bron- en opslagstoringslogboeken; dreigingsmodel voor sleuteldistributie en beoordeelde sleutelinventaris."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "math"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 5,
+      "source": {
+        "title": "CR-02 · No reuse after interruption",
+        "fields": [
+          [
+            "Requirement",
+            "Uncertain secret ranges are not allocated again after interruption. Rollback of durable state is detected or the device refuses sensitive operation."
+          ],
+          [
+            "Verification method",
+            "Run fault injection against a real allocator with public test pads, including interrupted updates and restored storage snapshots. The existing teaching ledger is not evidence of physical protection."
+          ],
+          [
+            "Required evidence",
+            "Allocator invariants, reproducible fault-test logs and independent review of rollback assumptions."
+          ],
+          [
+            "Related design section",
+            "allocator-lab"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "CR-02 · Geen hergebruik na onderbreking",
+        "fields": [
+          [
+            "Vereiste",
+            "Onzekere geheime bereiken worden na onderbreking niet opnieuw toegewezen. Rollback van persistente toestand wordt gedetecteerd of het apparaat weigert gevoelige handelingen."
+          ],
+          [
+            "Verificatiemethode",
+            "Voer foutinjectie uit op een werkelijke allocator met openbare testpads, inclusief onderbroken updates en herstelde opslagsnapshots. Het bestaande onderwijsregister vormt geen bewijs van fysieke bescherming."
+          ],
+          [
+            "Vereist bewijs",
+            "Allocatorinvarianten, reproduceerbare storingstestlogboeken en onafhankelijke beoordeling van rollbackaannames."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "allocator-lab"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 6,
+      "source": {
+        "title": "CR-03 · Authentication before sensitive decoding",
+        "fields": [
+          [
+            "Requirement",
+            "The chosen reviewed authentication construction binds the intended headers and ciphertext; invalid or replayed frames are rejected before sensitive decoding."
+          ],
+          [
+            "Verification method",
+            "Review the construction, tag/key schedule and cumulative forgery bound; use independent known-answer and invalid-input tests. A tag size alone is not a bound."
+          ],
+          [
+            "Required evidence",
+            "Cryptographic review, explicit security assumptions, test vectors and verification records."
+          ],
+          [
+            "Related design section",
+            "link-budget"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "CR-03 · Authenticatie vóór gevoelige decodering",
+        "fields": [
+          [
+            "Vereiste",
+            "De gekozen, beoordeelde authenticatieconstructie bindt de beoogde headers en cijfertekst; ongeldige of herhaalde frames worden vóór gevoelige decodering afgewezen."
+          ],
+          [
+            "Verificatiemethode",
+            "Beoordeel constructie, tag- en sleutelplanning en cumulatieve vervalsingsgrens; gebruik onafhankelijke tests met bekende antwoorden en ongeldige invoer. Alleen taggrootte vormt geen bovengrens."
+          ],
+          [
+            "Vereist bewijs",
+            "Cryptografische beoordeling, expliciete beveiligingsaannames, testvectoren en verificatieverslagen."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "link-budget"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 7,
+      "source": {
+        "title": "SW-01 · Bounded RED input processing",
+        "fields": [
+          [
+            "Requirement",
+            "Untrusted optical input cannot exceed declared parsing, buffer and processing limits; malformed data fails safely."
+          ],
+          [
+            "Verification method",
+            "Use reviewed parser code, static analysis, coverage-guided testing and resource-bound checks on public synthetic input."
+          ],
+          [
+            "Required evidence",
+            "Versioned parser specification, coverage results and resource-use measurements."
+          ],
+          [
+            "Related design section",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "SW-01 · Begrensde RED-invoerverwerking",
+        "fields": [
+          [
+            "Vereiste",
+            "Onvertrouwde optische invoer kan de opgegeven parser-, buffer- en verwerkingsgrenzen niet overschrijden; ongeldige gegevens worden veilig afgehandeld."
+          ],
+          [
+            "Verificatiemethode",
+            "Gebruik beoordeelde parsercode, statische analyse, dekkingsgestuurde tests en controles van resourcegrenzen met openbare synthetische invoer."
+          ],
+          [
+            "Vereist bewijs",
+            "Versiebeheerde parserspecificatie, dekkingsresultaten en metingen van resourcegebruik."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 8,
+      "source": {
+        "title": "SW-02 · Independent firmware lifecycle",
+        "fields": [
+          [
+            "Requirement",
+            "RED and BLACK have separate release/update workflows. RED firmware changes require an explicit reviewed offline authorization path."
+          ],
+          [
+            "Verification method",
+            "Review boot trust, update authorization, reproducibility, downgrade behavior and disabled production debug interfaces."
+          ],
+          [
+            "Required evidence",
+            "Build manifests, release hashes, boot/update test records and documented root-of-trust assumptions."
+          ],
+          [
+            "Related design section",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "SW-02 · Onafhankelijke firmwarelevenscyclus",
+        "fields": [
+          [
+            "Vereiste",
+            "RED en BLACK hebben afzonderlijke release- en updateprocessen. Wijzigingen van RED-firmware vereisen een expliciet beoordeeld offline autorisatiepad."
+          ],
+          [
+            "Verificatiemethode",
+            "Beoordeel opstartvertrouwen, updateautorisatie, reproduceerbaarheid, gedrag bij downgrade en uitgeschakelde debuginterfaces in productie."
+          ],
+          [
+            "Vereist bewijs",
+            "Buildmanifesten, releasehashes, opstart- en updatetestverslagen en gedocumenteerde aannames over de vertrouwenswortel."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "build-software"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 9,
+      "source": {
+        "title": "SW-03 · Transport and audio resource budget",
+        "fields": [
+          [
+            "Requirement",
+            "The two-device synthetic call operates inside measured latency, memory, throughput and queue limits established before testing."
+          ],
+          [
+            "Verification method",
+            "Benchmark codec and link, inspect linker map and DMA regions, measure loss/jitter and resource high-water marks. Define acceptance limits before trials."
+          ],
+          [
+            "Required evidence",
+            "Benchmark configuration, raw traces and versioned test report; current calculators are estimates."
+          ],
+          [
+            "Related design section",
+            "voice-validation"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "SW-03 · Resourcebudget voor transport en audio",
+        "fields": [
+          [
+            "Vereiste",
+            "Het synthetische gesprek tussen twee apparaten werkt binnen gemeten latentie-, geheugen-, doorvoer- en wachtrijgrenzen die vóór tests zijn vastgesteld."
+          ],
+          [
+            "Verificatiemethode",
+            "Meet codec- en verbindingsprestaties, inspecteer de linkermap en DMA-gebieden, meet verlies, jitter en piekresourcegebruik. Definieer acceptatiegrenzen vóór proeven."
+          ],
+          [
+            "Vereist bewijs",
+            "Benchmarkconfiguratie, ruwe meetgegevens en versiebeheerd testrapport; huidige calculators zijn schattingen."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "voice-validation"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 10,
+      "source": {
+        "title": "OP-01 · Understand the remaining exposure",
+        "fields": [
+          [
+            "Requirement",
+            "Users understand that OTP payload secrecy does not conceal metadata, guarantee availability or defeat compromised endpoints."
+          ],
+          [
+            "Verification method",
+            "Review threat model, interface wording and user documentation; test comprehension with representative readers without collecting sensitive information."
+          ],
+          [
+            "Required evidence",
+            "Threat-model review, documented limitations and usability findings."
+          ],
+          [
+            "Related design section",
+            "threat"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "OP-01 · Resterende blootstelling begrijpen",
+        "fields": [
+          [
+            "Vereiste",
+            "Gebruikers begrijpen dat OTP-payloadgeheimhouding geen metadata verbergt, beschikbaarheid garandeert of gecompromitteerde eindpunten onschadelijk maakt."
+          ],
+          [
+            "Verificatiemethode",
+            "Beoordeel dreigingsmodel, interfaceteksten en gebruikersdocumentatie; toets begrip bij representatieve lezers zonder gevoelige informatie te verzamelen."
+          ],
+          [
+            "Vereist bewijs",
+            "Dreigingsmodelbeoordeling, gedocumenteerde beperkingen en gebruiksbevindingen."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "threat"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 11,
+      "source": {
+        "title": "OP-02 · Independent review before reliance",
+        "fields": [
+          [
+            "Requirement",
+            "A prototype must not be represented as a certified secure communication device merely because its mathematical principle is sound."
+          ],
+          [
+            "Verification method",
+            "Collect hardware, firmware, entropy, authentication and operational reviews; track unresolved findings and define release criteria explicitly."
+          ],
+          [
+            "Required evidence",
+            "Independent review reports, reproducible test artifacts, risk register and explicit release decision."
+          ],
+          [
+            "Related design section",
+            "research-status"
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "OP-02 · Onafhankelijke beoordeling vóór vertrouwen",
+        "fields": [
+          [
+            "Vereiste",
+            "Een prototype mag niet als gecertificeerd veilig communicatieapparaat worden gepresenteerd louter omdat het wiskundige principe deugdelijk is."
+          ],
+          [
+            "Verificatiemethode",
+            "Verzamel beoordelingen van hardware, firmware, entropie, authenticatie en operaties; volg openstaande bevindingen en definieer expliciete releasecriteria."
+          ],
+          [
+            "Vereist bewijs",
+            "Onafhankelijke beoordelingsrapporten, reproduceerbare testartefacten, risicoregister en expliciet releasebesluit."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "research-status"
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 12,
+      "source": {
+        "title": "HW-05 · Emergency protection and media sanitization",
+        "fields": [
+          [
+            "Requirement",
+            "A guarded local control stops sensitive communication and prevents further use of retired reserves. Local key-media sanitization must be verified against a declared recovery threat."
+          ],
+          [
+            "Verification method",
+            "Review the media inventory, memory and residual copies, fail-closed behavior, accidental activation and physical safety. Commission independent recovery testing with non-secret samples."
+          ],
+          [
+            "Required evidence",
+            "Media-specific assessment, independent verification of residual-data risk, safety review and peer-reserve handling."
+          ],
+          [
+            "Related design section",
+            "whitepaper · keys and lifecycle"
+          ]
+        ],
+        "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+      },
+      "target": {
+        "title": "HW-05 · Noodbeveiliging en sanering van media",
+        "fields": [
+          [
+            "Vereiste",
+            "Een afgeschermde lokale bediening stopt gevoelige communicatie en voorkomt verder gebruik van buiten gebruik gestelde reserves. Sanering van lokale sleutelmedia moet worden geverifieerd tegen een opgegeven herstelbedreiging."
+          ],
+          [
+            "Verificatiemethode",
+            "Beoordeel media-inventaris, geheugen en restkopieën, veilig stopgedrag, onbedoelde activering en fysieke veiligheid. Laat onafhankelijke hersteltests met niet-geheime monsters uitvoeren."
+          ],
+          [
+            "Vereist bewijs",
+            "Mediaspecifieke beoordeling, onafhankelijke verificatie van restgegevensrisico, veiligheidsbeoordeling en beheer van reserves bij gesprekspartners."
+          ],
+          [
+            "Gerelateerd ontwerponderdeel",
+            "wetenschappelijk artikel · sleutels en levenscyclus"
+          ]
+        ],
+        "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+      }
+    },
+    {
+      "index": 13,
+      "source": {
+        "title": "NUCLEO-H743ZI2 · MCU",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "lab"
+          ],
+          [
+            "Role and caveats",
+            "STM32H743 development board for isolated firmware, audio and UI tests. The Nucleo board exposes Ethernet and debug hardware; it is not the final RED board."
+          ],
+          [
+            "Interface",
+            "SAI / SPI / SDMMC / UART"
+          ],
+          [
+            "Before integration",
+            "Consult UM2407 Rev 6, especially the board layout and Ethernet/I2S pin conflict. Verify MB1364 pin multiplexing and use no Ethernet, USB networking or shared debug host during isolation tests."
+          ]
+        ],
+        "link": "https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-board-stmicroelectronics.pdf"
+      },
+      "target": {
+        "title": "NUCLEO-H743ZI2 · MCU",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "laboratorium"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "STM32H743-ontwikkelbord voor geïsoleerde firmware-, audio- en interfacetests. Het Nucleo-bord heeft Ethernet- en debughardware; het is niet het uiteindelijke RED-bord."
+          ],
+          [
+            "Interface",
+            "SAI / SPI / SDMMC / UART"
+          ],
+          [
+            "Vóór integratie",
+            "Raadpleeg UM2407 Rev 6, vooral bordindeling en Ethernet/I2S-pinconflict. Verifieer MB1364-pinmultiplexing en gebruik geen Ethernet, USB-netwerk of gedeelde debughost tijdens isolatietests."
+          ]
+        ],
+        "link": "https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-board-stmicroelectronics.pdf"
+      }
+    },
+    {
+      "index": 14,
+      "source": {
+        "title": "STM32H743ZI · MCU",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "target"
+          ],
+          [
+            "Role and caveats",
+            "Candidate MCU for a dedicated RED PCB without an Ethernet PHY, antenna, network connector or exposed data port. An internal MAC peripheral is not a populated network interface."
+          ],
+          [
+            "Interface",
+            "Cortex-M7 / SAI / SDMMC"
+          ],
+          [
+            "Before integration",
+            "Review schematic, clock/power design, memory, boot and peripheral pin assignments before manufacture."
+          ]
+        ],
+        "link": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743zi.html"
+      },
+      "target": {
+        "title": "STM32H743ZI · MCU",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "doel"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Kandidaat-MCU voor een speciale RED-printplaat zonder Ethernet-PHY, antenne, netwerkconnector of blootgestelde datapoort. Een interne MAC-randfunctie is geen geïnstalleerde netwerkinterface."
+          ],
+          [
+            "Interface",
+            "Cortex-M7 / SAI / SDMMC"
+          ],
+          [
+            "Vóór integratie",
+            "Beoordeel schema, klok- en voedingsontwerp, geheugen, opstarten en pintoewijzing van randapparatuur vóór fabricage."
+          ]
+        ],
+        "link": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743zi.html"
+      }
+    },
+    {
+      "index": 15,
+      "source": {
+        "title": "Waveshare 3.5inch Capacitive Touch LCD · LCD",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "320 × 480 IPS display, ST7796S controller and FT6336U touch controller. The screen and touch bus belong exclusively to RED."
+          ],
+          [
+            "Interface",
+            "SPI + I²C"
+          ],
+          [
+            "Before integration",
+            "Confirm module revision, voltage levels, display bandwidth, UI memory and connector pinout."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/3.5inch_Capacitive_Touch_LCD"
+      },
+      "target": {
+        "title": "Waveshare 3.5inch Capacitive Touch LCD · LCD",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "320 × 480 IPS-scherm, ST7796S-controller en FT6336U-touchcontroller. Scherm en touchbus behoren uitsluitend tot RED."
+          ],
+          [
+            "Interface",
+            "SPI + I²C"
+          ],
+          [
+            "Vóór integratie",
+            "Bevestig modulerevisie, spanningsniveaus, schermbandbreedte, interfacegeheugen en connectorpinout."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/3.5inch_Capacitive_Touch_LCD"
+      }
+    },
+    {
+      "index": 16,
+      "source": {
+        "title": "Waveshare WM8960 Audio Board · AUDIO",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Audio codec module for microphone input and headphone output. Use wired headphones; microphone and audio buses never connect to BLACK."
+          ],
+          [
+            "Interface",
+            "I²S/SAI + I²C"
+          ],
+          [
+            "Before integration",
+            "Measure clock compatibility, full-duplex operation, noise and latency; qualify a wired headset."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/WM8960_Audio_Board"
+      },
+      "target": {
+        "title": "Waveshare WM8960 Audio Board · AUDIO",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Audiocodecmodule voor microfooninvoer en hoofdtelefoonuitvoer. Gebruik bedrade hoofdtelefoons; microfoon en audiobussen worden nooit met BLACK verbonden."
+          ],
+          [
+            "Interface",
+            "I²S/SAI + I²C"
+          ],
+          [
+            "Vóór integratie",
+            "Meet klokcompatibiliteit, full-duplexbedrijf, ruis en latentie; kwalificeer een bedrade headset."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/WM8960_Audio_Board"
+      }
+    },
+    {
+      "index": 17,
+      "source": {
+        "title": "128 GB microSD + socket · KEY",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Removable local pad storage for bench tests. The card is not a secure element and is not proven resistant to rollback or forensic recovery."
+          ],
+          [
+            "Interface",
+            "SDMMC"
+          ],
+          [
+            "Before integration",
+            "Select industrial-grade media after interruption, retention and key lifecycle tests. No real secrets in early prototypes."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "128 GB microSD + kaartsleuf · KEY",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Verwijderbare lokale padopslag voor laboratoriumtests. De kaart is geen secure element en weerstand tegen rollback of forensisch herstel is niet bewezen."
+          ],
+          [
+            "Interface",
+            "SDMMC"
+          ],
+          [
+            "Vóór integratie",
+            "Selecteer industriële media na tests van onderbreking, retentie en sleutellevenscyclus. Geen echte geheimen in vroege prototypes."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 18,
+      "source": {
+        "title": "Guarded controls + wired headset · IO",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 set / 2 sets"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Touchscreen handles calls and navigation. Physical controls are limited to power and guarded emergency protection; wired audio remains RED-only."
+          ],
+          [
+            "Interface",
+            "GPIO / analog audio"
+          ],
+          [
+            "Before integration",
+            "Review audio interface, accidental activation, safe shutdown and the separate HW-05 protection requirement."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Afgeschermde bediening + bedrade headset · IO",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 set / 2 sets"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Aanraakscherm verzorgt gesprekken en navigatie. Fysieke bediening blijft beperkt tot voeding en afgeschermde noodbeveiliging; bedrade audio blijft uitsluitend RED."
+          ],
+          [
+            "Interface",
+            "GPIO / analoge audio"
+          ],
+          [
+            "Vóór integratie",
+            "Beoordeel audio-interface, onbedoelde activering, veilig uitschakelen en het afzonderlijke beveiligingsvereiste HW-05."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 19,
+      "source": {
+        "title": "Broadcom AFBR-1624Z · TX",
+        "fields": [
+          [
+            "Domain",
+            "optical"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Separate optical transmitter in each domain, never a copper data connection across the partition."
+          ],
+          [
+            "Interface",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Before integration",
+            "Confirm availability, supply voltage, logic thresholds, coupling and link timing from the exact datasheet."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-1624z"
+      },
+      "target": {
+        "title": "Broadcom AFBR-1624Z · TX",
+        "fields": [
+          [
+            "Domein",
+            "optisch"
+          ],
+          [
+            "Per apparaat / paar",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Afzonderlijke optische zender in elk domein, nooit een koperen gegevensverbinding over de scheiding."
+          ],
+          [
+            "Interface",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Vóór integratie",
+            "Bevestig beschikbaarheid, voedingsspanning, logische drempels, koppeling en verbindingstiming aan de hand van het exacte gegevensblad."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-1624z"
+      }
+    },
+    {
+      "index": 20,
+      "source": {
+        "title": "Broadcom AFBR-2624Z · RX",
+        "fields": [
+          [
+            "Domain",
+            "optical"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "A matching optical receiver in each domain. Each path has a separate transmitter and receiver, pointing in opposite directions."
+          ],
+          [
+            "Interface",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Before integration",
+            "Measure error rate, receiver idle state, malformed frames and electrical isolation; check exact module revision."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-2624z"
+      },
+      "target": {
+        "title": "Broadcom AFBR-2624Z · RX",
+        "fields": [
+          [
+            "Domein",
+            "optisch"
+          ],
+          [
+            "Per apparaat / paar",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Een passende optische ontvanger in elk domein. Elk pad heeft afzonderlijke zender en ontvanger, in tegengestelde richtingen."
+          ],
+          [
+            "Interface",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Vóór integratie",
+            "Meet foutpercentage, rusttoestand van ontvanger, ongeldige frames en elektrische isolatie; controleer de exacte modulerevisie."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-2624z"
+      }
+    },
+    {
+      "index": 21,
+      "source": {
+        "title": "1 mm plastic optical fiber · FIBER",
+        "fields": [
+          [
+            "Domain",
+            "optical"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Two independent short fiber runs inside the enclosure. No shared electrical ground across the barrier."
+          ],
+          [
+            "Interface",
+            "POF / compatible connectors"
+          ],
+          [
+            "Before integration",
+            "Confirm bend radius, mechanical retention and optical budget."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Kunststof optische vezel van 1 mm · FIBER",
+        "fields": [
+          [
+            "Domein",
+            "optisch"
+          ],
+          [
+            "Per apparaat / paar",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Twee onafhankelijke korte vezeltrajecten in de behuizing. Geen gemeenschappelijke elektrische massa over de barrière."
+          ],
+          [
+            "Interface",
+            "POF / compatibele connectoren"
+          ],
+          [
+            "Vóór integratie",
+            "Bevestig buigradius, mechanische bevestiging en optisch budget."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 22,
+      "source": {
+        "title": "Raspberry Pi Zero 2 W · CPU",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "lab"
+          ],
+          [
+            "Role and caveats",
+            "Convenient Linux transport test board with integrated Wi-Fi and Bluetooth. Bluetooth and CSI hardware conflict with the stricter target; disabling services is not physical removal."
+          ],
+          [
+            "Interface",
+            "Linux / UART / Wi-Fi"
+          ],
+          [
+            "Before integration",
+            "For synthetic data only. Production candidate must have a reviewed peripheral inventory."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/"
+      },
+      "target": {
+        "title": "Raspberry Pi Zero 2 W · CPU",
+        "fields": [
+          [
+            "Domein",
+            "BLACK"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "laboratorium"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Handig Linux-transporttestbord met ingebouwde Wi-Fi en Bluetooth. Bluetooth- en CSI-hardware conflicteren met het strengere doel; diensten uitschakelen is geen fysieke verwijdering."
+          ],
+          [
+            "Interface",
+            "Linux / UART / Wi-Fi"
+          ],
+          [
+            "Vóór integratie",
+            "Alleen voor synthetische gegevens. Productiekandidaat moet een beoordeelde randapparatuurinventaris hebben."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/"
+      }
+    },
+    {
+      "index": 23,
+      "source": {
+        "title": "Raspberry Pi Zero (non-W) · CPU",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "target"
+          ],
+          [
+            "Role and caveats",
+            "Alternative bench platform without integrated wireless; needs a separately qualified Wi-Fi adapter or other transport. CSI and other unused interfaces remain present, so not final hardware."
+          ],
+          [
+            "Interface",
+            "Linux / USB / UART"
+          ],
+          [
+            "Before integration",
+            "Choose a custom BLACK board without unwanted sensors/radios; benchmark transport and review modem peripherals."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero/"
+      },
+      "target": {
+        "title": "Raspberry Pi Zero (zonder W) · CPU",
+        "fields": [
+          [
+            "Domein",
+            "BLACK"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "doel"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Alternatief testplatform zonder ingebouwde draadloze verbinding; vereist afzonderlijk gekwalificeerde Wi-Fi-adapter of ander transport. CSI en overige ongebruikte interfaces blijven aanwezig, dus geen definitieve hardware."
+          ],
+          [
+            "Interface",
+            "Linux / USB / UART"
+          ],
+          [
+            "Vóór integratie",
+            "Kies een speciaal BLACK-bord zonder ongewenste sensoren of radio's; meet transportprestaties en beoordeel modemrandapparatuur."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero/"
+      }
+    },
+    {
+      "index": 24,
+      "source": {
+        "title": "SIM7600E-H · LTE",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "0–1 / 0–2"
+          ],
+          [
+            "Status",
+            "deferred"
+          ],
+          [
+            "Role and caveats",
+            "Earlier cellular candidate includes GNSS. Defer cellular integration until a compliant modem is selected; Wi-Fi-only synthetic transport first."
+          ],
+          [
+            "Interface",
+            "LTE / USB / UART"
+          ],
+          [
+            "Before integration",
+            "Check regional bands, peak power, antenna and GNSS/audio capability. Do not claim disabling GNSS removes hardware."
+          ]
+        ],
+        "link": "https://www.simcom.com/product/SIM7600.html"
+      },
+      "target": {
+        "title": "SIM7600E-H · LTE",
+        "fields": [
+          [
+            "Domein",
+            "BLACK"
+          ],
+          [
+            "Per apparaat / paar",
+            "0–1 / 0–2"
+          ],
+          [
+            "Status",
+            "uitgesteld"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Eerdere mobiele kandidaat bevat GNSS. Stel mobiele integratie uit totdat een passende modem is gekozen; begin met synthetisch transport via alleen Wi-Fi."
+          ],
+          [
+            "Interface",
+            "LTE / USB / UART"
+          ],
+          [
+            "Vóór integratie",
+            "Controleer regionale banden, piekvermogen, antenne en GNSS-/audiomogelijkheden. Claim niet dat uitschakeling van GNSS hardware verwijdert."
+          ]
+        ],
+        "link": "https://www.simcom.com/product/SIM7600.html"
+      }
+    },
+    {
+      "index": 25,
+      "source": {
+        "title": "microSD for Linux boot · BOOT",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Independent BLACK operating-system storage, containing no RED pads or plaintext."
+          ],
+          [
+            "Interface",
+            "SD / Linux"
+          ],
+          [
+            "Before integration",
+            "Use reproducible images and minimize persistent traffic logs."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "microSD voor Linux-opstart · BOOT",
+        "fields": [
+          [
+            "Domein",
+            "BLACK"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Onafhankelijke BLACK-besturingssysteemopslag zonder RED-pads of platte tekst."
+          ],
+          [
+            "Interface",
+            "SD / Linux"
+          ],
+          [
+            "Vóór integratie",
+            "Gebruik reproduceerbare images en minimaliseer persistente verkeerslogboeken."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 26,
+      "source": {
+        "title": "Independent protected power assemblies · PWR",
+        "fields": [
+          [
+            "Domain",
+            "power"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Two independently protected power supplies, regulators and charging paths. No common ground or shared charger during validation."
+          ],
+          [
+            "Interface",
+            "RED power / BLACK power"
+          ],
+          [
+            "Before integration",
+            "Begin with independent certified bench supplies or power banks; professionally review battery integration, current and thermal protection."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Onafhankelijke beveiligde voedingseenheden · PWR",
+        "fields": [
+          [
+            "Domein",
+            "voeding"
+          ],
+          [
+            "Per apparaat / paar",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Twee onafhankelijk beveiligde voedingen, regelaars en laadpaden. Geen gemeenschappelijke massa of gedeelde lader tijdens validatie."
+          ],
+          [
+            "Interface",
+            "RED-voeding / BLACK-voeding"
+          ],
+          [
+            "Vóór integratie",
+            "Begin met onafhankelijke gecertificeerde laboratoriumvoedingen of powerbanks; laat batterij-integratie, stroom- en thermische beveiliging professioneel beoordelen."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 27,
+      "source": {
+        "title": "Nonconductive partition + enclosure · CASE",
+        "fields": [
+          [
+            "Domain",
+            "power"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Insulating mechanical partition, separate mounts and protected cable routing. Final dimensions require real component layout."
+          ],
+          [
+            "Interface",
+            "Mechanical / thermal"
+          ],
+          [
+            "Before integration",
+            "Verify no conductive bridges via fasteners, shields, connectors or accessories. Test thermal and electromagnetic coupling."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Niet-geleidende scheiding + behuizing · CASE",
+        "fields": [
+          [
+            "Domein",
+            "voeding"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "kandidaat"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Isolerende mechanische scheiding, afzonderlijke bevestigingen en beschermde kabelgeleiding. Definitieve afmetingen vereisen werkelijke componentindeling."
+          ],
+          [
+            "Interface",
+            "Mechanisch / thermisch"
+          ],
+          [
+            "Vóór integratie",
+            "Verifieer dat er geen geleidende bruggen zijn via bevestigingen, afscherming, connectoren of accessoires. Test thermische en elektromagnetische koppeling."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 28,
+      "source": {
+        "title": "Physical entropy module · ENT-01",
+        "fields": [
+          [
+            "Domain",
+            "RED"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "Research candidate; not a selected production part"
+          ],
+          [
+            "Role and caveats",
+            "Auditable physical entropy acquisition. Avalanche-noise research is a starting point, not evidence of the required net secret-bit rate."
+          ],
+          [
+            "Interface",
+            "Dedicated RED-local acquisition; no network path"
+          ],
+          [
+            "Before integration",
+            "Characterize raw samples, source model, environmental limits, adversarial side information, extraction and independent seed supply. Measure net output and energy under declared assumptions."
+          ]
+        ],
+        "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+      },
+      "target": {
+        "title": "Fysieke entropiemodule · ENT-01",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "Onderzoekskandidaat; geen geselecteerd productieonderdeel"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Controleerbare fysieke entropieverzameling. Onderzoek naar lawineruis is een startpunt, geen bewijs van de vereiste netto geheime-bitsnelheid."
+          ],
+          [
+            "Interface",
+            "Speciale lokale verwerving in RED; geen netwerkpad"
+          ],
+          [
+            "Vóór integratie",
+            "Karakteriseer ruwe monsters, bronmodel, omgevingsgrenzen, neveninformatie van de tegenstander, extractie en onafhankelijke seedvoorziening. Meet netto-uitvoer en energie onder opgegeven aannames."
+          ]
+        ],
+        "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+      }
+    },
+    {
+      "index": 29,
+      "source": {
+        "title": "Dedicated physical pairing interface · PAIR-01",
+        "fields": [
+          [
+            "Domain",
+            "RED"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "Interface research; connector not selected"
+          ],
+          [
+            "Role and caveats",
+            "Local transfer of matching directional reserves and separate authentication material between physically present trusted devices."
+          ],
+          [
+            "Interface",
+            "RED-only physical link; optical candidate"
+          ],
+          [
+            "Before integration",
+            "Specify peer identity verification, transfer integrity, interrupted-transfer recovery and duplicate-copy handling. Measure sustained throughput and verify isolation."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Speciale fysieke koppelinterface · PAIR-01",
+        "fields": [
+          [
+            "Domein",
+            "RED"
+          ],
+          [
+            "Per apparaat / paar",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "Interfaceonderzoek; connector niet geselecteerd"
+          ],
+          [
+            "Rol en kanttekeningen",
+            "Lokale overdracht van overeenkomende directionele reserves en afzonderlijk authenticatiemateriaal tussen fysiek aanwezige vertrouwde apparaten."
+          ],
+          [
+            "Interface",
+            "Fysieke verbinding alleen via RED; optische kandidaat"
+          ],
+          [
+            "Vóór integratie",
+            "Specificeer identiteitsverificatie van de gesprekspartner, overdrachtsintegriteit, herstel van onderbroken overdrachten en beheer van dubbele kopieën. Meet aanhoudende doorvoer en verifieer isolatie."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 30,
+      "source": {
+        "title": "RED · STM32 ↔ LCD",
+        "fields": [
+          [
+            "Interface",
+            "SPI"
+          ],
+          [
+            "Design rule",
+            "Display commands and pixels; touch control is separate."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ LCD",
+        "fields": [
+          [
+            "Interface",
+            "SPI"
+          ],
+          [
+            "Ontwerpregel",
+            "Schermcommando's en pixels; aanraakbediening is afzonderlijk."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 31,
+      "source": {
+        "title": "RED · STM32 ↔ touch / WM8960",
+        "fields": [
+          [
+            "Interface",
+            "I²C"
+          ],
+          [
+            "Design rule",
+            "Control bus, separate device addresses and compatible logic levels."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ touch / WM8960",
+        "fields": [
+          [
+            "Interface",
+            "I²C"
+          ],
+          [
+            "Ontwerpregel",
+            "Besturingsbus, afzonderlijke apparaatadressen en compatibele logische niveaus."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 32,
+      "source": {
+        "title": "RED · STM32 ↔ WM8960",
+        "fields": [
+          [
+            "Interface",
+            "SAI / I²S"
+          ],
+          [
+            "Design rule",
+            "Clocked full-duplex digital audio. Check MCLK, bit clock and frame timing."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ WM8960",
+        "fields": [
+          [
+            "Interface",
+            "SAI / I²S"
+          ],
+          [
+            "Ontwerpregel",
+            "Geklokte full-duplex digitale audio. Controleer MCLK, bitklok en frametiming."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 33,
+      "source": {
+        "title": "RED · STM32 ↔ microSD",
+        "fields": [
+          [
+            "Interface",
+            "SDMMC"
+          ],
+          [
+            "Design rule",
+            "Test-pad access and reservation state stay on RED. Keep media physically separate from BLACK boot storage."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ microSD",
+        "fields": [
+          [
+            "Interface",
+            "SDMMC"
+          ],
+          [
+            "Ontwerpregel",
+            "Toegang tot testpads en reserveringstoestand blijven op RED. Houd media fysiek gescheiden van BLACK-opstartopslag."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 34,
+      "source": {
+        "title": "RED · Buttons → STM32",
+        "fields": [
+          [
+            "Interface",
+            "GPIO"
+          ],
+          [
+            "Design rule",
+            "Local call, navigation and lock controls only."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · Knoppen → STM32",
+        "fields": [
+          [
+            "Interface",
+            "GPIO"
+          ],
+          [
+            "Ontwerpregel",
+            "Alleen lokale bediening voor gesprek, navigatie en vergrendeling."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 35,
+      "source": {
+        "title": "RED → BLACK · RED TX → POF → BLACK RX",
+        "fields": [
+          [
+            "Interface",
+            "Optical"
+          ],
+          [
+            "Design rule",
+            "Outbound path. No copper data wire or common ground crosses the boundary."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED → BLACK · RED TX → POF → BLACK RX",
+        "fields": [
+          [
+            "Interface",
+            "Optisch"
+          ],
+          [
+            "Ontwerpregel",
+            "Uitgaand pad. Geen koperen gegevensdraad of gemeenschappelijke massa kruist de grens."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 36,
+      "source": {
+        "title": "BLACK → RED · BLACK TX → POF → RED RX",
+        "fields": [
+          [
+            "Interface",
+            "Optical"
+          ],
+          [
+            "Design rule",
+            "Inbound path; assume hostile data and enforce bounded parsing on RED."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "BLACK → RED · BLACK TX → POF → RED RX",
+        "fields": [
+          [
+            "Interface",
+            "Optisch"
+          ],
+          [
+            "Ontwerpregel",
+            "Inkomend pad; veronderstel vijandige gegevens en dwing begrensde parsing op RED af."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 37,
+      "source": {
+        "title": "BLACK · Linux ↔ optical interface",
+        "fields": [
+          [
+            "Interface",
+            "UART / logic"
+          ],
+          [
+            "Design rule",
+            "Candidate byte transport within BLACK; verify line coding, voltage and timing before selecting drivers."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "BLACK · Linux ↔ optische interface",
+        "fields": [
+          [
+            "Interface",
+            "UART / logica"
+          ],
+          [
+            "Ontwerpregel",
+            "Kandidaat voor bytetransport binnen BLACK; verifieer lijncodering, spanning en timing vóór selectie van drivers."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 38,
+      "source": {
+        "title": "BLACK · Linux ↔ network",
+        "fields": [
+          [
+            "Interface",
+            "Wi-Fi"
+          ],
+          [
+            "Design rule",
+            "Synthetic frame forwarding only; cellular integration deferred."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "BLACK · Linux ↔ netwerk",
+        "fields": [
+          [
+            "Interface",
+            "Wi-Fi"
+          ],
+          [
+            "Ontwerpregel",
+            "Alleen doorsturen van synthetische frames; mobiele integratie uitgesteld."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 39,
+      "source": {
+        "title": "POWER · Power A / Power B",
+        "fields": [
+          [
+            "Interface",
+            "Independent"
+          ],
+          [
+            "Design rule",
+            "Two separate regulated supplies, returns and charging paths. No shared electrical connection."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "VOEDING · Voeding A / B",
+        "fields": [
+          [
+            "Interface",
+            "Onafhankelijk"
+          ],
+          [
+            "Ontwerpregel",
+            "Twee afzonderlijke gereguleerde voedingen, retour- en laadpaden. Geen gedeelde elektrische verbinding."
+          ]
+        ],
+        "link": ""
+      }
+    }
+  ]
+}
