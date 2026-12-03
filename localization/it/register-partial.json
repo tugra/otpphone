@@ -2,7 +2,7 @@
   "source": "R3.34",
   "kind": "technical-register",
   "totalRecords": 155,
-  "translatedRecords": 13,
+  "translatedRecords": 40,
   "labels": {
     "Requirement": "Requisito",
     "Verification method": "Metodo di verifica",
@@ -636,6 +636,1387 @@
           ]
         ],
         "link": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+      }
+    },
+    {
+      "index": 13,
+      "source": {
+        "title": "NUCLEO-H743ZI2 · MCU",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "lab"
+          ],
+          [
+            "Role and caveats",
+            "STM32H743 development board for isolated firmware, audio and UI tests. The Nucleo board exposes Ethernet and debug hardware; it is not the final RED board."
+          ],
+          [
+            "Interface",
+            "SAI / SPI / SDMMC / UART"
+          ],
+          [
+            "Before integration",
+            "Consult UM2407 Rev 6, especially the board layout and Ethernet/I2S pin conflict. Verify MB1364 pin multiplexing and use no Ethernet, USB networking or shared debug host during isolation tests."
+          ]
+        ],
+        "link": "https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-board-stmicroelectronics.pdf"
+      },
+      "target": {
+        "title": "NUCLEO-H743ZI2 · MCU",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "laboratorio"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Scheda di sviluppo STM32H743 per prove isolate di firmware, audio e interfaccia. La scheda Nucleo espone hardware Ethernet e di debug; non è la scheda RED finale."
+          ],
+          [
+            "Interfaccia",
+            "SAI / SPI / SDMMC / UART"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Consultare UM2407 Rev 6, in particolare la disposizione della scheda e il conflitto dei pin Ethernet/I2S. Verificare il multiplexing dei pin MB1364 e non utilizzare Ethernet, rete USB o host di debug condiviso durante le prove di isolamento."
+          ]
+        ],
+        "link": "https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-board-stmicroelectronics.pdf"
+      }
+    },
+    {
+      "index": 14,
+      "source": {
+        "title": "STM32H743ZI · MCU",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "target"
+          ],
+          [
+            "Role and caveats",
+            "Candidate MCU for a dedicated RED PCB without an Ethernet PHY, antenna, network connector or exposed data port. An internal MAC peripheral is not a populated network interface."
+          ],
+          [
+            "Interface",
+            "Cortex-M7 / SAI / SDMMC"
+          ],
+          [
+            "Before integration",
+            "Review schematic, clock/power design, memory, boot and peripheral pin assignments before manufacture."
+          ]
+        ],
+        "link": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743zi.html"
+      },
+      "target": {
+        "title": "STM32H743ZI · MCU",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "obiettivo"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "MCU candidato per una PCB RED dedicata senza PHY Ethernet, antenna, connettore di rete o porta dati esposta. Una periferica MAC interna non è un'interfaccia di rete installata."
+          ],
+          [
+            "Interfaccia",
+            "Cortex-M7 / SAI / SDMMC"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Revisionare schema, progetto di clock e alimentazione, memoria, avvio e assegnazioni dei pin delle periferiche prima della fabbricazione."
+          ]
+        ],
+        "link": "https://www.st.com/en/microcontrollers-microprocessors/stm32h743zi.html"
+      }
+    },
+    {
+      "index": 15,
+      "source": {
+        "title": "Waveshare 3.5inch Capacitive Touch LCD · LCD",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "320 × 480 IPS display, ST7796S controller and FT6336U touch controller. The screen and touch bus belong exclusively to RED."
+          ],
+          [
+            "Interface",
+            "SPI + I²C"
+          ],
+          [
+            "Before integration",
+            "Confirm module revision, voltage levels, display bandwidth, UI memory and connector pinout."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/3.5inch_Capacitive_Touch_LCD"
+      },
+      "target": {
+        "title": "Waveshare 3.5inch Capacitive Touch LCD · LCD",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Display IPS da 320 × 480, controller ST7796S e controller touch FT6336U. Schermo e bus touch appartengono esclusivamente a RED."
+          ],
+          [
+            "Interfaccia",
+            "SPI + I²C"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Confermare revisione del modulo, livelli di tensione, banda del display, memoria dell'interfaccia e pinout del connettore."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/3.5inch_Capacitive_Touch_LCD"
+      }
+    },
+    {
+      "index": 16,
+      "source": {
+        "title": "Waveshare WM8960 Audio Board · AUDIO",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Audio codec module for microphone input and headphone output. Use wired headphones; microphone and audio buses never connect to BLACK."
+          ],
+          [
+            "Interface",
+            "I²S/SAI + I²C"
+          ],
+          [
+            "Before integration",
+            "Measure clock compatibility, full-duplex operation, noise and latency; qualify a wired headset."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/WM8960_Audio_Board"
+      },
+      "target": {
+        "title": "Waveshare WM8960 Audio Board · AUDIO",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Modulo codec audio per ingresso microfono e uscita cuffie. Usare cuffie cablate; microfono e bus audio non si collegano mai a BLACK."
+          ],
+          [
+            "Interfaccia",
+            "I²S/SAI + I²C"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Misurare compatibilità dei clock, funzionamento full-duplex, rumore e latenza; qualificare una cuffia cablata."
+          ]
+        ],
+        "link": "https://www.waveshare.com/wiki/WM8960_Audio_Board"
+      }
+    },
+    {
+      "index": 17,
+      "source": {
+        "title": "128 GB microSD + socket · KEY",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Removable local pad storage for bench tests. The card is not a secure element and is not proven resistant to rollback or forensic recovery."
+          ],
+          [
+            "Interface",
+            "SDMMC"
+          ],
+          [
+            "Before integration",
+            "Select industrial-grade media after interruption, retention and key lifecycle tests. No real secrets in early prototypes."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "microSD da 128 GB + slot · KEY",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Memoria locale rimovibile per chiavi OTP di prova. La scheda non è un elemento sicuro e non è dimostrata la resistenza al rollback o al recupero forense."
+          ],
+          [
+            "Interfaccia",
+            "SDMMC"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Selezionare supporti di grado industriale dopo prove di interruzione, ritenzione e ciclo di vita delle chiavi. Nessun segreto reale nei primi prototipi."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 18,
+      "source": {
+        "title": "Guarded controls + wired headset · IO",
+        "fields": [
+          [
+            "Domain",
+            "red"
+          ],
+          [
+            "Per device / pair",
+            "1 set / 2 sets"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Touchscreen handles calls and navigation. Physical controls are limited to power and guarded emergency protection; wired audio remains RED-only."
+          ],
+          [
+            "Interface",
+            "GPIO / analog audio"
+          ],
+          [
+            "Before integration",
+            "Review audio interface, accidental activation, safe shutdown and the separate HW-05 protection requirement."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Comandi protetti + cuffia cablata · IO",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 gruppo / 2 gruppi"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Il touchscreen gestisce chiamate e navigazione. I comandi fisici sono limitati ad alimentazione e protezione di emergenza protetta; l'audio cablato rimane esclusivamente RED."
+          ],
+          [
+            "Interfaccia",
+            "GPIO / audio analogico"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Revisionare interfaccia audio, attivazione accidentale, arresto sicuro e requisito separato di protezione HW-05."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 19,
+      "source": {
+        "title": "Broadcom AFBR-1624Z · TX",
+        "fields": [
+          [
+            "Domain",
+            "optical"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Separate optical transmitter in each domain, never a copper data connection across the partition."
+          ],
+          [
+            "Interface",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Before integration",
+            "Confirm availability, supply voltage, logic thresholds, coupling and link timing from the exact datasheet."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-1624z"
+      },
+      "target": {
+        "title": "Broadcom AFBR-1624Z · TX",
+        "fields": [
+          [
+            "Dominio",
+            "ottica"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "2 / 4"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Trasmettitore ottico separato in ogni dominio, mai un collegamento dati in rame attraverso la separazione."
+          ],
+          [
+            "Interfaccia",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Confermare disponibilità, tensione di alimentazione, soglie logiche, accoppiamento e temporizzazione del collegamento dalla scheda tecnica esatta."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-1624z"
+      }
+    },
+    {
+      "index": 20,
+      "source": {
+        "title": "Broadcom AFBR-2624Z · RX",
+        "fields": [
+          [
+            "Domain",
+            "optical"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "A matching optical receiver in each domain. Each path has a separate transmitter and receiver, pointing in opposite directions."
+          ],
+          [
+            "Interface",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Before integration",
+            "Measure error rate, receiver idle state, malformed frames and electrical isolation; check exact module revision."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-2624z"
+      },
+      "target": {
+        "title": "Broadcom AFBR-2624Z · RX",
+        "fields": [
+          [
+            "Dominio",
+            "ottica"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "2 / 4"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Ricevitore ottico corrispondente in ogni dominio. Ogni percorso ha trasmettitore e ricevitore separati, orientati in direzioni opposte."
+          ],
+          [
+            "Interfaccia",
+            "650 nm / 1 mm POF"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Misurare tasso di errore, stato inattivo del ricevitore, frame malformati e isolamento elettrico; verificare la revisione esatta del modulo."
+          ]
+        ],
+        "link": "https://www.broadcom.com/products/fiber-optic-modules-components/industrial/industrial-control-general-purpose/650nm/afbr-2624z"
+      }
+    },
+    {
+      "index": 21,
+      "source": {
+        "title": "1 mm plastic optical fiber · FIBER",
+        "fields": [
+          [
+            "Domain",
+            "optical"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Two independent short fiber runs inside the enclosure. No shared electrical ground across the barrier."
+          ],
+          [
+            "Interface",
+            "POF / compatible connectors"
+          ],
+          [
+            "Before integration",
+            "Confirm bend radius, mechanical retention and optical budget."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Fibra ottica plastica da 1 mm · FIBER",
+        "fields": [
+          [
+            "Dominio",
+            "ottica"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "2 / 4"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Due brevi tratti di fibra indipendenti nell'involucro. Nessuna massa elettrica comune attraverso la barriera."
+          ],
+          [
+            "Interfaccia",
+            "POF / connettori compatibili"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Confermare raggio di curvatura, ritenzione meccanica e budget ottico."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 22,
+      "source": {
+        "title": "Raspberry Pi Zero 2 W · CPU",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "lab"
+          ],
+          [
+            "Role and caveats",
+            "Convenient Linux transport test board with integrated Wi-Fi and Bluetooth. Bluetooth and CSI hardware conflict with the stricter target; disabling services is not physical removal."
+          ],
+          [
+            "Interface",
+            "Linux / UART / Wi-Fi"
+          ],
+          [
+            "Before integration",
+            "For synthetic data only. Production candidate must have a reviewed peripheral inventory."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/"
+      },
+      "target": {
+        "title": "Raspberry Pi Zero 2 W · CPU",
+        "fields": [
+          [
+            "Dominio",
+            "BLACK"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "laboratorio"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Scheda di prova del trasporto Linux con Wi-Fi e Bluetooth integrati. Bluetooth e hardware CSI contrastano con l'obiettivo più restrittivo; disabilitare servizi non equivale a rimozione fisica."
+          ],
+          [
+            "Interfaccia",
+            "Linux / UART / Wi-Fi"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Solo per dati sintetici. Il candidato di produzione deve avere un inventario delle periferiche revisionato."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/"
+      }
+    },
+    {
+      "index": 23,
+      "source": {
+        "title": "Raspberry Pi Zero (non-W) · CPU",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "target"
+          ],
+          [
+            "Role and caveats",
+            "Alternative bench platform without integrated wireless; needs a separately qualified Wi-Fi adapter or other transport. CSI and other unused interfaces remain present, so not final hardware."
+          ],
+          [
+            "Interface",
+            "Linux / USB / UART"
+          ],
+          [
+            "Before integration",
+            "Choose a custom BLACK board without unwanted sensors/radios; benchmark transport and review modem peripherals."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero/"
+      },
+      "target": {
+        "title": "Raspberry Pi Zero (non-W) · CPU",
+        "fields": [
+          [
+            "Dominio",
+            "BLACK"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "obiettivo"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Piattaforma alternativa da laboratorio senza connettività wireless integrata; richiede adattatore Wi-Fi qualificato separatamente o altro trasporto. CSI e altre interfacce inutilizzate rimangono presenti, quindi non è hardware finale."
+          ],
+          [
+            "Interfaccia",
+            "Linux / USB / UART"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Scegliere scheda BLACK personalizzata senza sensori o radio indesiderati; misurare prestazioni del trasporto e revisionare periferiche del modem."
+          ]
+        ],
+        "link": "https://www.raspberrypi.com/products/raspberry-pi-zero/"
+      }
+    },
+    {
+      "index": 24,
+      "source": {
+        "title": "SIM7600E-H · LTE",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "0–1 / 0–2"
+          ],
+          [
+            "Status",
+            "deferred"
+          ],
+          [
+            "Role and caveats",
+            "Earlier cellular candidate includes GNSS. Defer cellular integration until a compliant modem is selected; Wi-Fi-only synthetic transport first."
+          ],
+          [
+            "Interface",
+            "LTE / USB / UART"
+          ],
+          [
+            "Before integration",
+            "Check regional bands, peak power, antenna and GNSS/audio capability. Do not claim disabling GNSS removes hardware."
+          ]
+        ],
+        "link": "https://www.simcom.com/product/SIM7600.html"
+      },
+      "target": {
+        "title": "SIM7600E-H · LTE",
+        "fields": [
+          [
+            "Dominio",
+            "BLACK"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "0–1 / 0–2"
+          ],
+          [
+            "Stato",
+            "rinviato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Il precedente candidato cellulare include GNSS. Rinviare l'integrazione cellulare finché non viene scelto un modem conforme; iniziare con trasporto sintetico solo Wi-Fi."
+          ],
+          [
+            "Interfaccia",
+            "LTE / USB / UART"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Verificare bande regionali, potenza di picco, antenna e capacità GNSS/audio. Non affermare che disabilitare GNSS rimuova l'hardware."
+          ]
+        ],
+        "link": "https://www.simcom.com/product/SIM7600.html"
+      }
+    },
+    {
+      "index": 25,
+      "source": {
+        "title": "microSD for Linux boot · BOOT",
+        "fields": [
+          [
+            "Domain",
+            "black"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Independent BLACK operating-system storage, containing no RED pads or plaintext."
+          ],
+          [
+            "Interface",
+            "SD / Linux"
+          ],
+          [
+            "Before integration",
+            "Use reproducible images and minimize persistent traffic logs."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "microSD per avvio Linux · BOOT",
+        "fields": [
+          [
+            "Dominio",
+            "BLACK"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Memoria indipendente del sistema operativo BLACK, senza chiavi OTP RED o testo in chiaro."
+          ],
+          [
+            "Interfaccia",
+            "SD / Linux"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Usare immagini riproducibili e minimizzare i registri persistenti del traffico."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 26,
+      "source": {
+        "title": "Independent protected power assemblies · PWR",
+        "fields": [
+          [
+            "Domain",
+            "power"
+          ],
+          [
+            "Per device / pair",
+            "2 / 4"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Two independently protected power supplies, regulators and charging paths. No common ground or shared charger during validation."
+          ],
+          [
+            "Interface",
+            "RED power / BLACK power"
+          ],
+          [
+            "Before integration",
+            "Begin with independent certified bench supplies or power banks; professionally review battery integration, current and thermal protection."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Gruppi di alimentazione indipendenti protetti · PWR",
+        "fields": [
+          [
+            "Dominio",
+            "alimentazione"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "2 / 4"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Due alimentazioni, regolatori e percorsi di ricarica protetti indipendentemente. Nessuna massa comune o caricatore condiviso durante la validazione."
+          ],
+          [
+            "Interfaccia",
+            "Alimentazione RED / alimentazione BLACK"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Iniziare con alimentatori da laboratorio certificati indipendenti o power bank; sottoporre a revisione professionale integrazione delle batterie e protezione di corrente e termica."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 27,
+      "source": {
+        "title": "Nonconductive partition + enclosure · CASE",
+        "fields": [
+          [
+            "Domain",
+            "power"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "candidate"
+          ],
+          [
+            "Role and caveats",
+            "Insulating mechanical partition, separate mounts and protected cable routing. Final dimensions require real component layout."
+          ],
+          [
+            "Interface",
+            "Mechanical / thermal"
+          ],
+          [
+            "Before integration",
+            "Verify no conductive bridges via fasteners, shields, connectors or accessories. Test thermal and electromagnetic coupling."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Separazione non conduttiva + involucro · CASE",
+        "fields": [
+          [
+            "Dominio",
+            "alimentazione"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "candidato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Separazione meccanica isolante, fissaggi separati e percorsi dei cavi protetti. Le dimensioni finali richiedono la disposizione reale dei componenti."
+          ],
+          [
+            "Interfaccia",
+            "Meccanica / termica"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Verificare assenza di ponti conduttivi tramite fissaggi, schermature, connettori o accessori. Testare accoppiamento termico ed elettromagnetico."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 28,
+      "source": {
+        "title": "Physical entropy module · ENT-01",
+        "fields": [
+          [
+            "Domain",
+            "RED"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "Research candidate; not a selected production part"
+          ],
+          [
+            "Role and caveats",
+            "Auditable physical entropy acquisition. Avalanche-noise research is a starting point, not evidence of the required net secret-bit rate."
+          ],
+          [
+            "Interface",
+            "Dedicated RED-local acquisition; no network path"
+          ],
+          [
+            "Before integration",
+            "Characterize raw samples, source model, environmental limits, adversarial side information, extraction and independent seed supply. Measure net output and energy under declared assumptions."
+          ]
+        ],
+        "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+      },
+      "target": {
+        "title": "Modulo di entropia fisica · ENT-01",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "Candidato di ricerca; non è un componente di produzione selezionato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Acquisizione verificabile di entropia fisica. La ricerca sul rumore a valanga è un punto di partenza, non evidenza della velocità netta di bit segreti richiesta."
+          ],
+          [
+            "Interfaccia",
+            "Acquisizione locale dedicata in RED; nessun percorso di rete"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Caratterizzare campioni grezzi, modello della sorgente, limiti ambientali, informazioni ausiliarie avversarie, estrazione e disponibilità indipendente dei semi. Misurare output netto ed energia sotto le ipotesi dichiarate."
+          ]
+        ],
+        "link": "https://sing.stanford.edu/site/assets/publications/rng-sensys16.pdf"
+      }
+    },
+    {
+      "index": 29,
+      "source": {
+        "title": "Dedicated physical pairing interface · PAIR-01",
+        "fields": [
+          [
+            "Domain",
+            "RED"
+          ],
+          [
+            "Per device / pair",
+            "1 / 2"
+          ],
+          [
+            "Status",
+            "Interface research; connector not selected"
+          ],
+          [
+            "Role and caveats",
+            "Local transfer of matching directional reserves and separate authentication material between physically present trusted devices."
+          ],
+          [
+            "Interface",
+            "RED-only physical link; optical candidate"
+          ],
+          [
+            "Before integration",
+            "Specify peer identity verification, transfer integrity, interrupted-transfer recovery and duplicate-copy handling. Measure sustained throughput and verify isolation."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "Interfaccia dedicata di associazione fisica · PAIR-01",
+        "fields": [
+          [
+            "Dominio",
+            "RED"
+          ],
+          [
+            "Per dispositivo / coppia",
+            "1 / 2"
+          ],
+          [
+            "Stato",
+            "Ricerca sull'interfaccia; connettore non selezionato"
+          ],
+          [
+            "Ruolo e avvertenze",
+            "Trasferimento locale di riserve direzionali corrispondenti e materiale di autenticazione separato tra dispositivi fidati fisicamente presenti."
+          ],
+          [
+            "Interfaccia",
+            "Collegamento fisico solo RED; candidato ottico"
+          ],
+          [
+            "Prima dell'integrazione",
+            "Specificare verifica dell'identità del partecipante, integrità del trasferimento, recupero di trasferimenti interrotti e gestione delle copie duplicate. Misurare throughput sostenuto e verificare isolamento."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 30,
+      "source": {
+        "title": "RED · STM32 ↔ LCD",
+        "fields": [
+          [
+            "Interface",
+            "SPI"
+          ],
+          [
+            "Design rule",
+            "Display commands and pixels; touch control is separate."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ LCD",
+        "fields": [
+          [
+            "Interfaccia",
+            "SPI"
+          ],
+          [
+            "Regola progettuale",
+            "Comandi del display e pixel; il controllo touch è separato."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 31,
+      "source": {
+        "title": "RED · STM32 ↔ touch / WM8960",
+        "fields": [
+          [
+            "Interface",
+            "I²C"
+          ],
+          [
+            "Design rule",
+            "Control bus, separate device addresses and compatible logic levels."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ touch / WM8960",
+        "fields": [
+          [
+            "Interfaccia",
+            "I²C"
+          ],
+          [
+            "Regola progettuale",
+            "Bus di controllo, indirizzi dei dispositivi separati e livelli logici compatibili."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 32,
+      "source": {
+        "title": "RED · STM32 ↔ WM8960",
+        "fields": [
+          [
+            "Interface",
+            "SAI / I²S"
+          ],
+          [
+            "Design rule",
+            "Clocked full-duplex digital audio. Check MCLK, bit clock and frame timing."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ WM8960",
+        "fields": [
+          [
+            "Interfaccia",
+            "SAI / I²S"
+          ],
+          [
+            "Regola progettuale",
+            "Audio digitale full-duplex sincronizzato. Verificare MCLK, clock dei bit e temporizzazione dei frame."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 33,
+      "source": {
+        "title": "RED · STM32 ↔ microSD",
+        "fields": [
+          [
+            "Interface",
+            "SDMMC"
+          ],
+          [
+            "Design rule",
+            "Test-pad access and reservation state stay on RED. Keep media physically separate from BLACK boot storage."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · STM32 ↔ microSD",
+        "fields": [
+          [
+            "Interfaccia",
+            "SDMMC"
+          ],
+          [
+            "Regola progettuale",
+            "Accesso alle chiavi OTP di prova e stato delle prenotazioni rimangono su RED. Mantenere i supporti fisicamente separati dalla memoria di avvio BLACK."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 34,
+      "source": {
+        "title": "RED · Buttons → STM32",
+        "fields": [
+          [
+            "Interface",
+            "GPIO"
+          ],
+          [
+            "Design rule",
+            "Local call, navigation and lock controls only."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED · Pulsanti → STM32",
+        "fields": [
+          [
+            "Interfaccia",
+            "GPIO"
+          ],
+          [
+            "Regola progettuale",
+            "Soltanto comandi locali di chiamata, navigazione e blocco."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 35,
+      "source": {
+        "title": "RED → BLACK · RED TX → POF → BLACK RX",
+        "fields": [
+          [
+            "Interface",
+            "Optical"
+          ],
+          [
+            "Design rule",
+            "Outbound path. No copper data wire or common ground crosses the boundary."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "RED → BLACK · RED TX → POF → BLACK RX",
+        "fields": [
+          [
+            "Interfaccia",
+            "Ottica"
+          ],
+          [
+            "Regola progettuale",
+            "Percorso in uscita. Nessun cavo dati in rame o massa comune attraversa il confine."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 36,
+      "source": {
+        "title": "BLACK → RED · BLACK TX → POF → RED RX",
+        "fields": [
+          [
+            "Interface",
+            "Optical"
+          ],
+          [
+            "Design rule",
+            "Inbound path; assume hostile data and enforce bounded parsing on RED."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "BLACK → RED · BLACK TX → POF → RED RX",
+        "fields": [
+          [
+            "Interfaccia",
+            "Ottica"
+          ],
+          [
+            "Regola progettuale",
+            "Percorso in ingresso; assumere dati ostili e imporre parsing limitato su RED."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 37,
+      "source": {
+        "title": "BLACK · Linux ↔ optical interface",
+        "fields": [
+          [
+            "Interface",
+            "UART / logic"
+          ],
+          [
+            "Design rule",
+            "Candidate byte transport within BLACK; verify line coding, voltage and timing before selecting drivers."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "BLACK · Linux ↔ interfaccia ottica",
+        "fields": [
+          [
+            "Interfaccia",
+            "UART / logica"
+          ],
+          [
+            "Regola progettuale",
+            "Trasporto di byte candidato dentro BLACK; verificare codifica di linea, tensione e temporizzazione prima di scegliere i driver."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 38,
+      "source": {
+        "title": "BLACK · Linux ↔ network",
+        "fields": [
+          [
+            "Interface",
+            "Wi-Fi"
+          ],
+          [
+            "Design rule",
+            "Synthetic frame forwarding only; cellular integration deferred."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "BLACK · Linux ↔ rete",
+        "fields": [
+          [
+            "Interfaccia",
+            "Wi-Fi"
+          ],
+          [
+            "Regola progettuale",
+            "Solo inoltro di frame sintetici; integrazione cellulare rinviata."
+          ]
+        ],
+        "link": ""
+      }
+    },
+    {
+      "index": 39,
+      "source": {
+        "title": "POWER · Power A / Power B",
+        "fields": [
+          [
+            "Interface",
+            "Independent"
+          ],
+          [
+            "Design rule",
+            "Two separate regulated supplies, returns and charging paths. No shared electrical connection."
+          ]
+        ],
+        "link": ""
+      },
+      "target": {
+        "title": "ALIMENTAZIONE · Alimentazione A / B",
+        "fields": [
+          [
+            "Interfaccia",
+            "Indipendente"
+          ],
+          [
+            "Regola progettuale",
+            "Due alimentazioni regolate distinte, ritorni e percorsi di ricarica separati. Nessuna connessione elettrica condivisa."
+          ]
+        ],
+        "link": ""
       }
     }
   ]
