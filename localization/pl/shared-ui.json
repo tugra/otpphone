@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Dlaczego?",
+      "Matematyka",
+      "Urządzenie",
+      "Klucze",
+      "Badania"
+    ],
+    "menu": "Menu",
+    "language": "Język witryny",
+    "theme": "Zmień motyw",
+    "system": "Użyj motywu systemowego",
+    "project": "Niezależne badania",
+    "description": "Badania nad doskonałą tajnością i fizycznie rozdzielonym sprzętem.",
+    "resources": "Badania",
+    "paper": "Artykuł naukowy",
+    "security": "Model bezpieczeństwa",
+    "provision": "Dystrybucja kluczy",
+    "records": "Rejestr techniczny",
+    "lab": "Laboratorium badawcze",
+    "source": "Kod źródłowy",
+    "home": "Główna część",
+    "top": "Wróć na górę",
+    "status": "Etap badań i projektowania",
+    "search": "Przeszukaj rejestr techniczny",
+    "filter": "Kategoria pozycji",
+    "all": "Wszystkie kategorie",
+    "count": "Pasujące pozycje",
+    "empty": "Brak pasujących pozycji.",
+    "fallback": "Ten dokument nie został jeszcze przetłumaczony na wybrany język. Wyświetlana jest wersja angielska."
+  },
+  "overview": {
+    "paper": [
+      "Doskonała tajność i badania sprzętowe",
+      "Twierdzenie o idealnym OTP i walidacja proponowanego urządzenia to odrębne kwestie.",
+      "Doskonała tajność · gdy prawdopodobieństwo warunkowe jest określone",
+      [
+        [
+          "Udowodniona zasada",
+          "Niezależny, tajny, jednostajnie losowy, jednorazowy klucz."
+        ],
+        [
+          "Badania protokołu",
+          "Uwierzytelnianie oparte na teorii informacji, odrębny tajny materiał."
+        ],
+        [
+          "Badania sprzętowe",
+          "Granice fizyczne, entropia i cykl życia kluczy."
+        ]
+      ]
+    ],
+    "security": [
+      "Zagrożenie, odpowiedź projektowa i weryfikacja",
+      "Ograniczenie powierzchni ataku nie dowodzi bezpieczeństwa całego urządzenia.",
+      "Proponowana odpowiedź",
+      "Wymagane dowody",
+      [
+        [
+          "Obserwacja sieci",
+          "Poufność treści dzięki OTP",
+          "Założenia dotyczące kluczy i dystrybucja",
+          "perfect-secrecy"
+        ],
+        [
+          "Przejęty komputer sieciowy",
+          "Rozdzielenie RED / BLACK",
+          "Przegląd interfejsów i izolacji",
+          "red-black"
+        ],
+        [
+          "Sfałszowane lub powtórnie przesłane ramki",
+          "Uwierzytelnianie i kontrola liczników",
+          "Testy protokołu i awarii",
+          "auth"
+        ],
+        [
+          "Słaba entropia fizyczna",
+          "Testy źródła i bezpieczne zatrzymanie generowania",
+          "Granica entropii i przegląd ekstraktora",
+          "integrated-entropy"
+        ],
+        [
+          "Przejęcie RED lub naruszenie fizyczne",
+          "Ograniczenie zaufanej domeny",
+          "Ocena fizyczna i kanałów bocznych",
+          "limitations"
+        ]
+      ],
+      "Metadane, dostępność i przejęta domena RED nie są automatycznie chronione przez tę architekturę."
+    ],
+    "provision": [
+      "Generowanie, parowanie i uzupełnianie kluczy",
+      "Tajny materiał przygotowuje się wewnątrz urządzenia; wspólny zasób powstaje dopiero po zaufanym fizycznym przekazaniu.",
+      [
+        [
+          "Generuj",
+          "Fizyczna entropia i lokalna karta microSD w RED"
+        ],
+        [
+          "Przydzielaj",
+          "Niezależne zasoby dla każdego kontaktu i kierunku"
+        ],
+        [
+          "Spotkaj się",
+          "Weryfikacja tożsamości i fizyczne przekazanie wyłącznie przez RED"
+        ],
+        [
+          "Używaj / uzupełniaj",
+          "Jednorazowe użycie; zatrzymanie po wyczerpaniu i udostępnienie nowego materiału"
+        ]
+      ],
+      "Wizja przyszłości: codzienne środowisko sieciowe i odrębna zaufana domena prywatnej komunikacji."
+    ],
+    "register": [
+      "Kategorie rejestru technicznego",
+      "Wymagania, kandydackie komponenty, interfejsy, udokumentowane incydenty i źródła. Liczba pozycji nie jest wynikiem walidacji.",
+      "Pozycje",
+      "Kategorie",
+      "Na stronę",
+      "Wyczyść filtry"
+    ],
+    "related": "Poznaj więcej",
+    "contents": "Spis treści"
+  },
+  "inline": {
+    "previous": "Poprzedni",
+    "next": "Następny",
+    "whitepaper": "ARTYKUŁ NAUKOWY",
+    "research": "MODEL BEZPIECZEŃSTWA",
+    "provisioning": "DYSTRYBUCJA KLUCZY",
+    "technical-register": "REJESTR TECHNICZNY",
+    "back": "← Wróć do badań",
+    "contents": "Spis treści",
+    "sections": "Sekcje badawcze",
+    "expand": "Rozwiń wszystko",
+    "collapse": "Zwiń wszystko",
+    "navigation": "Nawigacja"
+  }
+}
