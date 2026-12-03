@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "¿Por qué?",
+      "Matemáticas",
+      "Dispositivo",
+      "Claves",
+      "Investigación"
+    ],
+    "menu": "Menú",
+    "language": "Idioma del sitio",
+    "theme": "Cambiar tema",
+    "system": "Usar tema del sistema",
+    "project": "Investigación independiente",
+    "description": "Explorar el secreto perfecto y el hardware físicamente separado.",
+    "resources": "Investigación",
+    "paper": "Artículo científico",
+    "security": "Modelo de seguridad",
+    "provision": "Aprovisionamiento de claves",
+    "records": "Registro técnico",
+    "lab": "Laboratorio de investigación",
+    "source": "Código fuente",
+    "home": "Relato principal",
+    "top": "Volver arriba",
+    "status": "Fase de investigación y diseño",
+    "search": "Buscar registros técnicos",
+    "filter": "Categoría de registro",
+    "all": "Todas las categorías",
+    "count": "Registros coincidentes",
+    "empty": "No hay registros coincidentes.",
+    "fallback": "Este documento aún no se ha traducido al idioma seleccionado. Se muestra en inglés."
+  },
+  "overview": {
+    "paper": [
+      "Secreto perfecto e investigación de hardware",
+      "El teorema del OTP ideal y la validación del dispositivo propuesto son cuestiones distintas.",
+      "Secreto perfecto · cuando la probabilidad condicional está definida",
+      [
+        [
+          "Principio demostrado",
+          "Clave independiente, secreta, uniforme y de un solo uso."
+        ],
+        [
+          "Investigación del protocolo",
+          "Autenticación con seguridad de la teoría de la información, material secreto separado."
+        ],
+        [
+          "Investigación de hardware",
+          "Fronteras físicas, entropía y ciclo de vida de las claves."
+        ]
+      ]
+    ],
+    "security": [
+      "Amenaza, respuesta de diseño y verificación",
+      "Reducir una superficie de ataque no establece la seguridad de todo un dispositivo.",
+      "Respuesta propuesta",
+      "Pruebas necesarias",
+      [
+        [
+          "Observación de la red",
+          "Confidencialidad del contenido mediante OTP",
+          "Supuestos y distribución de claves",
+          "perfect-secrecy"
+        ],
+        [
+          "Ordenador de red comprometido",
+          "Separación RED / BLACK",
+          "Revisión de interfaces y aislamiento",
+          "red-black"
+        ],
+        [
+          "Tramas falsificadas o repetidas",
+          "Autenticación y comprobación de contadores",
+          "Pruebas de protocolo y fallos",
+          "auth"
+        ],
+        [
+          "Entropía física insuficiente",
+          "Pruebas de fuente y detención segura de la generación",
+          "Cota de entropía y revisión del extractor",
+          "integrated-entropy"
+        ],
+        [
+          "RED o entorno físico comprometido",
+          "Reducir el dominio de confianza",
+          "Evaluación física y de canales laterales",
+          "limitations"
+        ]
+      ],
+      "Esta arquitectura no protege automáticamente los metadatos, la disponibilidad ni un dominio RED comprometido."
+    ],
+    "provision": [
+      "Generación, emparejamiento y reposición de claves",
+      "El material secreto se prepara dentro del dispositivo; una reserva compartida solo existe tras una transferencia física de confianza.",
+      [
+        [
+          "Generar",
+          "Entropía física y microSD local dentro de RED"
+        ],
+        [
+          "Asignar",
+          "Reservas independientes por contacto y dirección"
+        ],
+        [
+          "Reunirse",
+          "Verificación de identidad y transferencia física exclusiva de RED"
+        ],
+        [
+          "Usar / reponer",
+          "Un solo uso; detenerse al agotarse y compartir material nuevo"
+        ]
+      ],
+      "Visión futura: un entorno de red cotidiano y un dominio separado de confianza para la comunicación privada."
+    ],
+    "register": [
+      "Categorías de registros técnicos",
+      "Requisitos, componentes candidatos, interfaces, incidentes documentados y fuentes. La cantidad de registros no constituye resultados de validación.",
+      "Registros",
+      "Categorías",
+      "Por página",
+      "Borrar filtros"
+    ],
+    "related": "Seguir explorando",
+    "contents": "Índice"
+  },
+  "inline": {
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "whitepaper": "ARTÍCULO CIENTÍFICO",
+    "research": "MODELO DE SEGURIDAD",
+    "provisioning": "APROVISIONAMIENTO DE CLAVES",
+    "technical-register": "REGISTRO TÉCNICO",
+    "back": "← Volver a la investigación",
+    "contents": "Índice",
+    "sections": "Secciones de investigación",
+    "expand": "Abrir todo",
+    "collapse": "Cerrar todo",
+    "navigation": "Navegación"
+  }
+}
