@@ -327,5 +327,432 @@
     "prev": "Paso anterior",
     "next": "Paso siguiente",
     "note": "Solo demostración didáctica: XOR de cuatro bits, etiqueta módulo 257 y comprobación del contador. Ni 257 ni la etiqueta de ejemplo son parámetros de seguridad de producción."
+  },
+  "chapterMenu": "Capítulos",
+  "learning": {
+    "endpointTitle": "Un mensaje, tres puntos de observación",
+    "endpointIntro": "Alice cifra el mensaje y Bob lo recupera mediante la clave compartida. Eve observa los datos cifrados que atraviesan la red. Compara los tres puntos de observación.",
+    "locations": [
+      "Terminal de Alice",
+      "Internet",
+      "Terminal de Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Transporte cifrado",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Datos accesibles al adversario",
+    "views": [
+      "GO ",
+      "Datos cifrados",
+      "GO "
+    ],
+    "outcomes": [
+      "Si el entorno de procesamiento del texto en claro del emisor está totalmente comprometido, el mensaje puede leerse antes del cifrado.",
+      "Eve ve el texto cifrado y la información observable del tráfico. La siguiente sección explica cómo OTP protege el contenido.",
+      "Si el entorno de procesamiento del texto en claro del receptor está totalmente comprometido, el mensaje puede leerse después del descifrado."
+    ],
+    "endpointTake": "La solución: diseñar conjuntamente el cifrado y la separación de los terminales.",
+    "proofTitle": "¿Por qué no basta con una capacidad de cómputo ilimitada?",
+    "proofIntro": "Consideremos un texto cifrado fijo de cuatro bits. Dejemos que Eve pruebe las 16 claves. Cada mensaje posible de cuatro bits aparece exactamente una vez.",
+    "cipher": "Texto cifrado",
+    "message": "Mensaje posible",
+    "key": "Clave correspondiente",
+    "proofResult": "16 claves, 16 mensajes distintos. El texto cifrado no hace que ningún candidato sea más probable que antes.",
+    "proofNote": "Las probabilidades previas de los mensajes no cambian; los mensajes no tienen por qué ser equiprobables. Este ejemplo supone una clave OTP de longitud fija, independiente y uniforme.",
+    "maskTitle": "La idea de Wegman–Carter: enmascarar el hash",
+    "maskIntro": "Solo un modelo didáctico: elegimos deliberadamente el pequeño número primo 17 para mostrar todas las posibilidades en pantalla. Los valores van del 0 al 16; módulo 17 es el resto de la división por 17. hₐ(x)=a×x mod 17, etiqueta t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Clave hash secreta",
+      "Mensaje / trama",
+      "Resultado del hash",
+      "Máscara secreta de un solo uso",
+      "Etiqueta transmitida"
+    ],
+    "maskFirst": "Primer mensaje",
+    "maskSecond": "Segundo mensaje",
+    "maskModes": [
+      "Usar máscaras nuevas",
+      "Reutilizar la misma máscara"
+    ],
+    "maskObserve": "El adversario conoce ambos mensajes y ambas etiquetas.",
+    "maskPossible": "Claves hash secretas compatibles con las observaciones",
+    "maskConclusion": [
+      "Los 17 candidatos siguen siendo posibles. En este pequeño modelo didáctico, un intento de falsificar la etiqueta de un mensaje modificado tiene una probabilidad de éxito de 1/17 (aproximadamente el 5,88 %). Esto no es una probabilidad de descifrado ni una estimación de la seguridad de otpphone.",
+      "Al reutilizar una máscara, esta se cancela en la diferencia de las etiquetas. Solo queda uno de los 17 candidatos; el atacante descubre la clave hash."
+    ],
+    "maskNote": "El experimento módulo 17 ilustra mensajes de longitud fija y un solo símbolo, no tamaños de etiquetas reales. La familia hash, las máscaras independientes y el número total de intentos de verificación determinan la cota de falsificación real.",
+    "advanced": "Detalle matemático: adivinar una etiqueta falsificada",
+    "authPlain": "Bob calcula la etiqueta esperada mediante material secreto de autenticación. Puede entenderse como un código secreto de comprobación del mensaje. Si Mallory modifica un mensaje, la etiqueta falsificada también debe superar esta comprobación. El número 17 de los experimentos siguientes es un ejemplo didáctico deliberadamente pequeño, no un parámetro de seguridad ni un resultado medido de otpphone.",
+    "authToy": "Solo modelo didáctico",
+    "authIdeal": "Ejemplo de etiqueta ideal de 128 bits",
+    "authScale": "Si la etiqueta correcta de 128 bits es uniforme e impredecible, existen 2¹²⁸ etiquetas posibles y un intento a ciegas tiene una probabilidad de éxito de 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Incluso con un hipotético billón de intentos independientes por segundo durante 13 800 millones de años, la probabilidad de lograr al menos un éxito sería de apenas una entre 780 millones.",
+    "authCaveat": "El ejemplo de 128 bits no es un parámetro adoptado por otpphone ni una garantía general de falsificación de Wegman–Carter. La cota real depende de la familia hash, la codificación de mensajes, las máscaras secretas independientes, los intentos permitidos y la implementación. Estas decisiones y su validación siguen siendo objeto de investigación."
+  },
+  "glossary": {
+    "metadata": [
+      "metadatos",
+      "Hora, tamaño, direcciones y otra información sobre una comunicación, en lugar de su contenido."
+    ],
+    "zero-day": [
+      "de día cero (zero-day)",
+      "Vulnerabilidad para la que los defensores todavía no han tenido una oportunidad efectiva de aplicar un parche."
+    ],
+    "zero-click": [
+      "sin interacción (zero-click)",
+      "Ataque que no requiere ninguna acción de la víctima, como pulsar un enlace."
+    ],
+    "endpoint": [
+      "seguridad de los terminales",
+      "Protección de los dispositivos y entornos que manejan mensajes o audio legibles."
+    ],
+    "e2ee": [
+      "cifrado de extremo a extremo",
+      "Cifrado en el que los terminales participantes cifran y descifran el contenido. La seguridad del texto en claro depende de la integridad de esos dispositivos."
+    ],
+    "pqc": [
+      "criptografía poscuántica",
+      "Algoritmos diseñados para resistir los ataques cuánticos y clásicos conocidos, que siguen basándose en supuestos computacionales."
+    ],
+    "pnp": [
+      "P frente a NP",
+      "Problema abierto que pregunta si todo problema de decisión verificable de manera eficiente tiene una solución eficiente. P = NP descartaría asintóticamente las funciones unidireccionales computacionales estándar; P ≠ NP por sí solo no establece su existencia. Las consecuencias prácticas dependen del coste de los algoritmos."
+    ],
+    "asi": [
+      "superinteligencia artificial",
+      "Forma hipotética de IA que supera la capacidad humana en una amplia gama de tareas cognitivas."
+    ],
+    "airgap": [
+      "aislamiento físico (air gap)",
+      "Desconexión física de un sistema sensible de las redes. otpphone aplica este principio mediante hardware RED sin radio, alimentación independiente y enlaces ópticos que transportan datos cifrados y autenticados. Las interfaces ópticas forman rutas de datos controladas."
+    ],
+    "otp": [
+      "libreta de un solo uso",
+      "Clave uniforme, independiente y secreta, al menos tan larga como el mensaje y que nunca se reutiliza."
+    ],
+    "its": [
+      "secreto basado en la teoría de la información",
+      "Confidencialidad fundamentada en límites matemáticos de la información disponible para un adversario, independientemente de su capacidad de cómputo."
+    ],
+    "plaintext": [
+      "texto en claro",
+      "Contenido legible antes del cifrado o después del descifrado."
+    ]
+  },
+  "library": {
+    "title": "Documentos de investigación y registros técnicos",
+    "intro": "Después del relato principal, elige el tema que quieras explorar.",
+    "cards": [
+      [
+        "Matemáticas y artículo científico",
+        "Teorema de Shannon, autenticación y supuestos de ingeniería.",
+        "whitepaper/"
+      ],
+      [
+        "Modelo de seguridad",
+        "Arquitectura, objetivos de investigación y límites de verificación.",
+        "research/en/"
+      ],
+      [
+        "Aprovisionamiento y dispositivo futuro",
+        "Reuniones presenciales, generación sin conexión y visión del teléfono inteligente.",
+        "provisioning/en/"
+      ],
+      [
+        "Registros técnicos y fuentes",
+        "Hardware, casos documentados, fuentes y requisitos de verificación.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Explorar"
+  },
+  "story": {
+    "boundary": "Dos objetivos de seguridad diferentes",
+    "goals": [
+      [
+        "Contenido",
+        "Secreto perfecto del mensaje ante una capacidad de cómputo ilimitada."
+      ],
+      [
+        "Terminal",
+        "Separar físicamente el texto en claro y las claves del ordenador de red."
+      ]
+    ]
+  },
+  "detail": {
+    "xor": "Explorar el cifrado de bits y la demostración matemática",
+    "reserve": "Gestión de claves durante las interrupciones",
+    "budget": "Calcular la capacidad de comunicación y de claves",
+    "mask": "Explorar las matemáticas de la autenticación",
+    "summary": "La confidencialidad, la autenticación y la separación física funcionan conjuntamente."
+  },
+  "reserveLesson": {
+    "title": "Reserva de claves y gestión de interrupciones",
+    "intro": "Cada emparejamiento tiene reservas separadas de envío y recepción. En este pequeño modelo hay 12 unidades ilustrativas en cada dirección. Antes de enviar, reservamos tres unidades de forma persistente; si surge incertidumbre, nunca volvemos a usarlas.",
+    "direction": "Dirección de comunicación",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Elige un evento",
+    "scenarios": [
+      "Transmisión normal",
+      "Interrupción de alimentación",
+      "Restauración de estado anterior"
+    ],
+    "steps": [
+      "Preparado",
+      "Reserva persistente",
+      "Transmisión / evento",
+      "Reinicio"
+    ],
+    "legend": [
+      "Disponible",
+      "Reservado",
+      "Consumido",
+      "Retirado"
+    ],
+    "remaining": "Unidades disponibles",
+    "cursor": "Marcador persistente de progreso",
+    "anchor": "Progreso verificado de forma independiente",
+    "other": "Reserva de la otra dirección",
+    "prev": "Paso anterior",
+    "next": "Paso siguiente",
+    "status": [
+      "Preparado para una nueva transmisión.",
+      "Tres unidades se reservan de forma persistente antes de la transmisión.",
+      "Transmisión completada; estas unidades nunca volverán a utilizarse.",
+      "Después del reinicio, continuar en el siguiente rango seguro.",
+      "El resultado de la transmisión es incierto tras la pérdida de alimentación. Retirar las unidades reservadas.",
+      "Después del reinicio, nunca volver al rango retirado.",
+      "Se restauró un registro anterior: está por detrás del marcador independiente de progreso.",
+      "Incoherencia detectada. Se detiene la comunicación con esta reserva."
+    ],
+    "stopped": "Uso suspendido",
+    "note": "Requiere registros persistentes y detección independiente de la restauración a un estado anterior. Retirar una reserva no implica borrarla físicamente."
+  },
+  "generation": {
+    "title": "Generación de claves en el dispositivo",
+    "intro": "Un toque inicia la generación. La recopilación de entropía, la extracción y el almacenamiento se realizan dentro de RED.",
+    "stages": [
+      [
+        "Fuente física",
+        "Ruido electrónico o eventos cuánticos"
+      ],
+      [
+        "Pruebas de funcionamiento",
+        "Supervisión continua de muestras brutas"
+      ],
+      [
+        "Extracción matemática",
+        "Salida acotada a partir de entropía suficiente"
+      ],
+      [
+        "microSD de RED",
+        "Reserva local aún no compartida"
+      ]
+    ],
+    "button": "Generar claves",
+    "fault": "Mostrar fallo de la fuente",
+    "reset": "Restablecer",
+    "states": [
+      "Preparado para comenzar",
+      "Reserva local preparada. Se requiere emparejamiento físico.",
+      "Error de fuente: generación detenida. No se aprueba material nuevo.",
+      "Error de almacenamiento: no se aprueba una reserva nueva. El material incierto no se reasigna."
+    ],
+    "note": "Tras un fallo, deben volver a validarse la fuente y la reserva.",
+    "calc": "Calcular el tiempo de generación de claves",
+    "capacity": "Material que se generará (GB)",
+    "rate": "Tasa neta tras la extracción (Mbit/s, supuesta)",
+    "write": "Tasa de escritura de microSD (MB/s, supuesta)",
+    "link": "Tasa de transferencia física (Mbit/s, supuesta)",
+    "results": [
+      "Generación física",
+      "Escritura local en microSD",
+      "Copia física (enlace ideal)",
+      "Tiempo secuencial total"
+    ],
+    "hours": "horas",
+    "minutes": "min",
+    "days": "días",
+    "calcNote": "GB decimales. La tasa de generación es la salida neta tras la extracción. Se excluyen el tiempo de escritura en el destino y la sobrecarga del protocolo.",
+    "deep": "Explorar las matemáticas de la aleatoriedad",
+    "principles": [
+      "Entropía física",
+      "Sin expansión determinista de claves",
+      "Sin dependencia de la red",
+      "Detención ante fallos"
+    ],
+    "screenTitle": "Reserva de claves",
+    "screenSub": "Generación en el dispositivo",
+    "screenStates": [
+      "Preparado",
+      "Reserva local preparada",
+      "Error de fuente",
+      "Error de almacenamiento"
+    ],
+    "screenNotes": [
+      "Comienza con un toque.",
+      "Se requiere emparejamiento físico para compartir.",
+      "Generación de claves nuevas suspendida.",
+      "El material escrito no se activó."
+    ],
+    "faultDetail": "Explorar escenarios de fallo",
+    "storageFault": "Mostrar fallo de almacenamiento",
+    "idle": "En espera",
+    "done": "Completado",
+    "blocked": "Detenido"
+  },
+  "daily": {
+    "title": "Reservas de claves por contacto",
+    "intro": "Alice puede seleccionar a Bob, Carol o Dave para enviar un mensaje o iniciar una llamada. El dispositivo comprueba las dos reservas direccionales de claves de ese emparejamiento. Cada emparejamiento tiene una reserva independiente.",
+    "features": [
+      [
+        "Llamada de voz",
+        "Primer objetivo del prototipo"
+      ],
+      [
+        "Videollamada",
+        "Objetivo futuro"
+      ],
+      [
+        "Mensajes y grabaciones",
+        "Objetivo futuro"
+      ],
+      [
+        "Fotos, vídeos y archivos",
+        "Objetivo futuro"
+      ]
+    ],
+    "open": "Explorar la interfaz de comunicación",
+    "contacts": "Emparejamientos",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Envío",
+    "in": "Recepción",
+    "actions": [
+      "Enviar un mensaje corto",
+      "Llamada de voz de 10 min",
+      "Enviar un archivo de 5 MB",
+      "Recibir un archivo de 5 MB"
+    ],
+    "actionNames": [
+      "Mensaje corto",
+      "Llamada de voz",
+      "Envío de archivo",
+      "Recepción de archivo"
+    ],
+    "status": [
+      "Elige un contacto y una operación.",
+      "Consumo de claves descontado de la reserva.",
+      "Reserva de claves insuficiente. Operación no iniciada."
+    ],
+    "reset": "Restablecer",
+    "note": "Cálculo: mensajes de 500 bytes, voz a 16 kbit/s por dirección, tramas de 20 ms, máscaras de 128 bits y bloques de 4096 bytes. Se excluye la sobrecarga del protocolo.",
+    "detail": "Seguir una trama a través de la red",
+    "low": "Reserva baja",
+    "ready": "Emparejado",
+    "used": "Coste de la última operación",
+    "none": "Todavía no hay operaciones"
+  },
+  "contextSources": {
+    "title": "Pruebas y fuentes",
+    "more": "Explorar acontecimientos documentados y fuentes",
+    "items": [
+      [
+        "PCLOB · Supervisión de la vigilancia en Estados Unidos",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Orientaciones sobre WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Debilidades criptográficas (julio de 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Evaluación de la investigación poscuántica (1 dic. 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P frente a NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Horizontes temporales de tareas",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Carta de pausa (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Objetivos de seguridad",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Limitaciones",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Uso seguro",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Secreto perfecto (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Confirmación forense de Graphite (junio de 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Auditoría y proceso de seguridad (21 de noviembre de 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 de septiembre de 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Naciones Unidas · Debate sobre IA del Consejo de Seguridad (19 de diciembre de 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Transición inmediata a la criptografía poscuántica",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA y CISA · Declaración conjunta sobre seguridad criptográfica",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Ocho empresas tecnológicas · Declaración conjunta sobre la transición poscuántica",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
   }
 }
