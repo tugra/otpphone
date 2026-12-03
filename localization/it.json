@@ -1,0 +1,332 @@
+{
+  "title": "otpphone | Il futuro delle comunicazioni private",
+  "nav": [
+    "Perché?",
+    "Matematica",
+    "Hardware",
+    "Chiavi",
+    "Ricerca"
+  ],
+  "language": "Lingua del sito",
+  "theme": "Cambia tema",
+  "skip": "Vai al contenuto",
+  "fallback": "Questa lingua non è ancora disponibile. Stai leggendo l'edizione inglese; puoi cambiare separatamente l'alfabeto dell'esperimento.",
+  "eyebrow": "PROGETTO DI INGEGNERIA INDIPENDENTE · FASE DI RICERCA",
+  "hero": "Un telefono progettato per chiamate private",
+  "lead": "otpphone è un concetto di telefono progettato per resistere alle intercettazioni. Con chiavi monouso utilizzate correttamente, nemmeno i supercomputer e i computer quantistici possono decifrare la conversazione cifrata. Per ridurre i rischi degli spyware, il progetto separa fisicamente la voce e le chiavi segrete dall'hardware connesso a Internet.",
+  "start": "Scopri come funziona",
+  "expert": "Esplora la ricerca",
+  "concept": "Concetto di dispositivo · non ancora costruito",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "PERCHÉ",
+      "title": "Sorveglianza digitale e intelligenza artificiale",
+      "paragraphs": [
+        "Nel romanzo 1984 George Orwell descrive una società in cui la possibilità di essere costantemente osservati cambia il modo di pensare e parlare. Le rivelazioni di Edward Snowden del 2013 hanno portato i programmi di sorveglianza governativa nel dibattito pubblico. Il Privacy and Civil Liberties Oversight Board degli Stati Uniti ha esaminato la raccolta massiva di registri telefonici e altri poteri di sorveglianza. Persino i [[metadata]] di una chiamata possono rivelare relazioni e abitudini.",
+        "Gli attacchi più sofisticati possono rimanere segreti per anni. EternalBlue è diventato ampiamente noto nel 2017 ed è stato utilizzato in WannaCry dopo la pubblicazione di una patch da parte di Microsoft. Nel 2021 Citizen Lab ha documentato FORCEDENTRY, un exploit [[zero-click]] di iMessage utilizzato per installare spyware. Una vulnerabilità [[zero-day]] può essere sfruttata molto prima che la sua scoperta diventi pubblica. Finché dipendiamo da dispositivi connessi, le vulnerabilità sconosciute rimangono parte del nostro modello di minaccia.",
+        "L'intelligenza artificiale apre nuove possibilità nella crittoanalisi. Nel luglio 2026 Anthropic ha riferito progressi contro lo schema di firma candidato HAWK e versioni di AES con un numero ridotto di round. La ricerca di fine novembre ha riguardato le ipotesi sui reticoli alla base della [[pqc]]. Il NCSC britannico ha valutato il risultato teorico il 1º dicembre e ha confermato la propria fiducia nelle implementazioni di ML-KEM e ML-DSA. Future scoperte matematiche potrebbero modificare le ipotesi di sicurezza da cui dipendono sistemi finanziari e comunicazioni private.",
+        "Il 2 dicembre 2026 la NSA ha riferito che aziende di IA di frontiera avevano comunicato scoperte riguardanti alcuni sistemi crittografici in uso. Ha invitato i gestori dei sistemi di sicurezza nazionale ad accelerare la transizione verso la crittografia post-quantistica. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI e Oracle hanno risposto sostenendo congiuntamente una migrazione più rapida verso gli standard NIST. Il ritmo delle scoperte matematiche è ormai una preoccupazione concreta per governi e industria tecnologica. Come possono le comunicazioni private rimanere sicure attraverso generazioni successive di capacità di calcolo?",
+        "METR studia la durata e la complessità dei compiti che gli agenti di IA riescono a completare. L'International AI Safety Report 2026 raccoglie evidenze sull'aumento delle capacità informatiche offensive e diverse valutazioni scientifiche di una possibile futura perdita di controllo. Anche i saggi di Dario Amodei e la lettera aperta del Future of Life Institute del 2023 richiamano l'attenzione sulle conseguenze di queste tecnologie. Chi controllerà le scoperte accelerate dalla competizione tra laboratori, aziende e Stati?",
+        "Immaginiamo che una futura [[asi]], uno Stato o un laboratorio di ricerca scopra un algoritmo matematico molto più efficiente. Una scoperta del genere potrebbe essere mantenuta segreta per ottenere un vantaggio strategico. Il problema irrisolto [[pnp]] illustra questioni più profonde sul calcolo; anche senza risolverlo, una scoperta può invalidare una specifica ipotesi crittografica. Le comunicazioni private meritano un fondamento valido anche se la capacità di calcolo di un avversario diventa illimitata."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SICUREZZA DEI TERMINALI",
+      "title": "Sicurezza dei terminali",
+      "paragraphs": [
+        "Quando Alice chiama Bob, il suo telefono acquisisce la voce, la cifra e la invia attraverso la rete. Il telefono di Bob decifra i dati e riproduce il suono. La [[e2ee]] protegge il contenuto durante il transito. Entrambi i dispositivi gestiscono [[plaintext]], quindi la loro [[endpoint]] è altrettanto importante. Eve osserva passivamente il traffico di rete; Mallory è un avversario attivo che può alterare, bloccare o ritrasmettere messaggi.",
+        "Android, iOS, Windows, macOS e Linux offrono validi meccanismi di sicurezza. Signal, SimpleX e Session proteggono i messaggi, Qubes OS separa i domini di sicurezza, mentre Tails e Tor Browser migliorano riservatezza e anonimato. Tutti questi approcci dipendono dall'integrità dei componenti che gestiscono dati leggibili. Un attaccante che controlla tale ambiente può acquisire una conversazione alla fonte.",
+        "Un microfono compromesso, un componente del firmware o un processo privilegiato può acquisire una conversazione prima della cifratura. Aggiornamenti e compartimentazione riducono l'esposizione agli attacchi noti. La separazione fisica, ispirata al principio di [[airgap]], permette di eliminare l'accesso diretto alla rete dall'hardware sensibile stesso.",
+        "Anche l'ambiente fisico conta. Telefoni, orologi, portatili e microfoni nelle vicinanze possono registrare la voce. Un dispositivo compromesso e alimentato potrebbe conservare registrazioni offline e trasmetterle quando si riconnette. Le custodie schermate dalle radiofrequenze agiscono sui segnali radio; la riservatezza acustica richiede precauzioni distinte, tra cui allontanare dispositivi di registrazione non necessari.",
+        "otpphone applica questo principio mediante un dominio RED elettricamente isolato con processore, alimentazione, interfacce audio e memoria segreta propri. BLACK gestisce la rete. Due collegamenti ottici direzionali dedicati trasportano frame cifrati e autenticati tra i domini. Il RED ricevente verifica struttura, freschezza e tag di autenticazione Wegman–Carter del frame prima di rilasciare il testo in chiaro. Questa combinazione mira a limitare fortemente l'accesso del computer di rete alle operazioni sensibili; parser, firmware e confine fisico sono obiettivi espliciti di verifica ingegneristica."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Segretezza perfetta con il one-time pad",
+      "paragraphs": [
+        "Nel 1949 Claude Shannon ha formalizzato una proprietà nota come segretezza perfetta. Un [[otp]] utilizzato correttamente raggiunge la [[its]]: sotto precise ipotesi sulle chiavi, il testo cifrato di un messaggio di lunghezza fissa non fornisce all'avversario informazioni aggiuntive sul contenuto, nemmeno con capacità di calcolo illimitata.",
+        "Prova senza computer. Scegli un alfabeto e numera ogni simbolo partendo da zero. Somma il numero di ogni simbolo del messaggio al corrispondente numero della chiave segreta, ricominciando dall'inizio quando raggiungi la fine dell'alfabeto. Il destinatario sottrae gli stessi numeri della chiave.",
+        "Per ogni messaggio di uguale lunghezza esiste esattamente una chiave corrispondente. Se la chiave è uniforme, indipendente dal messaggio, segreta e mai riutilizzata, il testo cifrato osservato ha la stessa verosimiglianza per ogni messaggio possibile. L'attaccante non apprende nulla di più su quale messaggio sia stato inviato.",
+        "L'obiettivo di otpphone è concretizzare questa proprietà matematica nell'hardware. Generazione offline delle chiavi, associazione sicura, autenticazione basata sulla teoria dell'informazione e separazione fisica costituiscono le fondamenta ingegneristiche del dispositivo proposto."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTICAZIONE DEI MESSAGGI",
+      "title": "Autenticazione dei messaggi",
+      "paragraphs": [
+        "Se Mallory modifica parte del testo cifrato di Alice, anche il messaggio decifrato da Bob può cambiare. Bob deve verificare che il messaggio provenga da Alice e non sia stato alterato. L'autenticazione dei messaggi fornisce questa protezione aggiuntiva.",
+        "L'approccio Wegman–Carter utilizza materiale segreto di autenticazione separato. Il mittente genera un tag dal messaggio e dal materiale segreto. Il destinatario esegue la verifica corrispondente e rifiuta i dati che non la superano.",
+        "L'autenticazione Wegman–Carter protegge un tag derivato dal messaggio con una nuova maschera segreta. Un attaccante che modifica un frame deve produrre anche un tag valido. La famiglia di funzioni hash scelta, la lunghezza del tag e i tentativi di verifica consentiti determinano il limite di falsificazione."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARCHITETTURA HARDWARE",
+      "title": "Domini hardware RED e BLACK",
+      "paragraphs": [
+        "Il dominio RED proposto non ha interfacce di rete né hardware di comunicazione wireless. La connettività Internet appartiene a BLACK. I dati che attraversano il confine sono limitati alle interfacce ottiche designate.",
+        "RED gestisce microfono, uscita audio cablata, display e memoria delle chiavi segrete. Una fotocamera apparterrebbe a RED qualora si studiasse in futuro la comunicazione video. RED e BLACK hanno processori, memoria e alimentazioni indipendenti.",
+        "Ogni direzione utilizza un trasmettitore e un ricevitore ottici dedicati, preservando la separazione elettrica tra i due computer. RED cifra il carico utile e aggiunge un tag di autenticazione. BLACK trasporta il frame opaco risultante. All'altro capo, RED impone dimensioni e formato del frame, verifica freschezza e autenticazione, quindi decodifica l'audio. Queste interfacce ottiche circoscritte sono gli unici percorsi di dati previsti durante la normale comunicazione."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "CICLO DI VITA DELLE CHIAVI",
+      "title": "Generazione offline e associazione",
+      "paragraphs": [
+        "Nel flusso di lavoro previsto, Alice preme un pulsante. Un modulo di casualità fisica interno a RED genera materiale segreto offline e lo scrive sulla propria scheda microSD. L'obiettivo è eseguire questa operazione senza un computer separato.",
+        "La sorgente fisica deve fornire sufficiente entropia segreta. Si applicano test di integrità della sorgente e un'estrazione matematica appropriata; un seme breve non viene mai espanso in una lunga chiave OTP. Se la sorgente si guasta, la generazione si arresta senza ricorrere alla crittografia computazionale.",
+        "Alice e Bob si incontrano di persona e condividono, tramite la connessione RED, riserve direzionali specifiche della coppia e materiale di autenticazione separato. I bit segreti assegnati a ciascuna direzione sono utilizzati una sola volta."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "IL PERCORSO DI UNA CHIAMATA",
+      "title": "Comunicazione privata e consumo delle chiavi",
+      "paragraphs": [
+        "Dopo l'associazione sicura, Alice e Bob si separano. Quando Alice parla, il suo dominio RED codifica l'audio, lo cifra con nuovi bit di chiave e aggiunge un tag di autenticazione.",
+        "Il computer BLACK di Alice trasporta il frame attraverso la rete fino al computer BLACK di Bob. Il dominio RED di Bob controlla il frame, lo decifra con la chiave corrispondente e riproduce l'audio tramite cuffie cablate. Il traffico da Bob ad Alice utilizza una riserva separata.",
+        "L'obiettivo è un'architettura di comunicazione che non richieda di fidarsi dell'operatore di rete. In pratica ciò significa gestire attentamente riserve segrete finite e proteggere l'hardware fidato.",
+        "La voce è il primo obiettivo hardware. Videochiamate, messaggi di testo, registrazioni vocali, fotografie, video e trasferimenti di file possono utilizzare lo stesso principio OTP; sono obiettivi successivi di interfaccia, memoria e prestazioni."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "RICERCA",
+      "title": "Ricerca scientifica e ingegneristica",
+      "paragraphs": [
+        "otpphone è nella fase di ricerca e progettazione. Generazione delle chiavi, separazione fisica e autenticazione vengono sviluppate insieme per trasferire i risultati matematici in un dispositivo di comunicazione.",
+        "Il programma di verifica si concentra su hardware fidato, ciclo di vita delle chiavi, firmware, parser, provenienza dei componenti, fughe fisiche ed elettromagnetiche e metadati del traffico. Sei fasi di verifica fisica definiscono le evidenze necessarie prima di qualificare l'architettura proposta.",
+        "La biblioteca di ricerca raccoglie dimostrazioni matematiche, componenti candidati, progettazione del protocollo, contromisure ingegneristiche ed esperimenti necessari per valutarli."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Telefono di Alice",
+    "Rete",
+    "Telefono di Bob",
+    "Testo in chiaro",
+    "Testo cifrato",
+    "Testo in chiaro",
+    "Un telefono compromesso può esporre il testo in chiaro."
+  ],
+  "otp": {
+    "title": "Prova con carta e penna",
+    "intro": "L'ordine dei simboli e la dimensione dell'alfabeto definiscono il calcolo. Si tratta di un insieme condiviso di simboli, non di una disposizione fisica della tastiera. Usa la tua tastiera o scegli un altro insieme.",
+    "alphabet": "Alfabeto di cifratura",
+    "custom": "Il mio insieme di simboli",
+    "follow": "Segui la lingua del sito",
+    "sample": "Insieme illustrativo di simboli di questo sistema di scrittura, non un repertorio completo. Aggiungi simboli personali se necessario.",
+    "customLabel": "Inserisci i simboli in ordine (lo spazio è ammesso)",
+    "apply": "Applica alfabeto",
+    "size": "Numero di simboli",
+    "msg": "Messaggio",
+    "key": "Chiave didattica",
+    "cipher": "Testo cifrato",
+    "decoded": "Messaggio recuperato",
+    "example": "Ricarica esempio",
+    "mode": "Operazione",
+    "encrypt": "Cifra",
+    "decrypt": "Decifra",
+    "alternative": "Dai un altro significato allo stesso testo cifrato",
+    "alternativeInput": "Altro messaggio di uguale lunghezza",
+    "alternateKey": "Chiave che produce questo messaggio",
+    "formula": "Somma o sottrai in ogni colonna, ricominciando dall'inizio al raggiungimento della dimensione dell'alfabeto.",
+    "invalid": "Usa simboli dell'alfabeto; input e chiave devono avere la stessa lunghezza (1–64 simboli).",
+    "invalidAlphabet": "Usa da 2 a 256 simboli distinti e validi.",
+    "privacy": "Il calcolo avviene nel browser. Non inserire vere chiavi segrete.",
+    "inputRow": "Input",
+    "keyRow": "Chiave",
+    "outputRow": "Risultato",
+    "prior": "Osserva come lo stesso testo cifrato sia compatibile con due messaggi diversi. La conoscenza a priori di quale messaggio fosse più probabile rimane invariata; il testo cifrato non aggiunge informazioni.",
+    "bitTitle": "La stessa idea in un computer: XOR",
+    "bitText": "In binario l'alfabeto contiene soltanto 0 e 1. La somma modulo 2 è XOR. Applicare una seconda volta XOR con la stessa chiave recupera il messaggio. La comunicazione reale richiede un nuovo bit segreto per ogni bit del messaggio. Per questo il dispositivo reale usa bit digitali anziché un alfabeto di lettere.",
+    "cipherInput": "Testo cifrato",
+    "lengthHelp": "Quando cambia la lunghezza del messaggio, si adeguano anche la chiave didattica e il messaggio alternativo. Entrambi rimangono modificabili."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Microfono, cuffie, display",
+    "Entropia fisica, chiavi segrete, processore",
+    "Batteria indipendente",
+    "Processore di rete",
+    "Wi-Fi / rete mobile",
+    "Batteria indipendente",
+    "Due direzioni ottiche",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematica e documento scientifico",
+      "whitepaper/"
+    ],
+    [
+      "Modello tecnico di sicurezza",
+      "research/en/"
+    ],
+    [
+      "Distribuzione delle chiavi e architettura futura",
+      "provisioning/en/"
+    ],
+    [
+      "Registro tecnico di ricerca: 155 voci",
+      "technical-register/"
+    ],
+    [
+      "Tutti gli esperimenti tecnici e strumenti ingegneristici",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Ricerca indipendente e non commerciale. Nessun tracciamento. Nessun account.",
+  "chapterMenu": "Capitoli",
+  "bits": {
+    "title": "Cambia un bit e osserva il risultato",
+    "msg": "Bit del messaggio",
+    "key": "Bit della chiave",
+    "cipher": "Bit del testo cifrato",
+    "decoded": "Bit recuperati",
+    "click": "Tocca i bit delle prime due righe. XOR produce 1 per bit diversi, 0 per bit identici."
+  },
+  "auth": {
+    "title": "L'attaccante può indovinare il tag corretto?",
+    "intro": "Un modello didattico volutamente piccolo, non un MAC di produzione: 17 valori, a e b segreti, tag t = (a × x + b) mod 17. Scegli a e b in modo indipendente e uniforme. L'attaccante osserva una coppia valida x = 5, t = 8 e cerca di sostituire x con 9.",
+    "guess": "Tag ipotizzato dall'attaccante",
+    "pairs": "Coppie di chiavi segrete compatibili con l'osservazione",
+    "match": "Coppie che accettano il tentativo",
+    "prob": "Un tentativo nel modello didattico",
+    "explain": "Tutte le 17 coppie segrete possibili sono equiprobabili. Qualunque sia il tag ipotizzato, esattamente una coppia lo accetta. Calcolare tutte le coppie non rivela all'attaccante quale sia stata utilizzata.",
+    "detail": "Il risultato 1/17 riguarda soltanto questo modello affine con una singola osservazione. Una costruzione Wegman–Carter reale richiede una famiglia hash appropriata, maschere indipendenti e un limite su tutti i tentativi di verifica.",
+    "table": [
+      "a segreto",
+      "b segreto",
+      "Nuovo tag",
+      "Tentativo"
+    ],
+    "yes": "Accetta",
+    "no": "Rifiuta",
+    "tableToggle": "Esamina tutte le 17 coppie di chiavi possibili"
+  },
+  "method": {
+    "title": "Progettare la sicurezza come una catena",
+    "items": [
+      [
+        "Le chiavi potrebbero essere rubate attraverso la rete",
+        "Solo generazione offline in RED e trasferimento fisico fidato."
+      ],
+      [
+        "La casualità potrebbe essere prevedibile",
+        "Modello della sorgente fisica, limite inferiore di entropia, indipendenza, estrazione appropriata e test di integrità. Arresto in caso di guasto; nessuna espansione deterministica."
+      ],
+      [
+        "Una chiave potrebbe essere riutilizzata",
+        "Riserve direzionali e di autenticazione separate; prenotazione persistente prima del consumo, scarto degli intervalli incerti e arresto al rilevamento di un ripristino di stato precedente."
+      ],
+      [
+        "Un pacchetto viene modificato o ritrasmesso",
+        "Materiale segreto di autenticazione separato, contatori autenticati e nessun rilascio di testo in chiaro prima della verifica."
+      ],
+      [
+        "Un dispositivo o una chiave è compromesso fisicamente",
+        "Custodia fisica, memoria fidata, ritiro delle riserve interessate dopo un incidente e distribuzione di nuove chiavi di persona. Questi controlli richiedono verifica."
+      ]
+    ],
+    "toggle": "Esamina rischi e contromisure ingegneristiche"
+  },
+  "entropy": {
+    "title": "Da dove viene la casualità?",
+    "intro": "Immagina due dadi indipendenti ed equilibrati a sei facce. Insieme hanno 36 esiti equiprobabili. Numerali da 0 a 35; accetta i valori da 0 a 31 e scrivili con cinque bit, scarta gli altri quattro e tira di nuovo.",
+    "dice1": "Primo dado",
+    "dice2": "Secondo dado",
+    "value": "Numero dell'esito",
+    "bits": "Cinque bit risultanti",
+    "discard": "Scarta questo esito e tira di nuovo.",
+    "accept": "Ognuno dei 32 esiti accettati rappresenta esattamente una distinta stringa di cinque bit.",
+    "explain": "Due dadi equilibrati e indipendenti hanno 36 esiti equiprobabili. I primi 32 producono cinque bit uniformi; gli altri quattro vengono scartati.",
+    "tech": "Come si applica alla generazione sul dispositivo?",
+    "steps": [
+      [
+        "Scegliere una sorgente fisica",
+        "Il rumore elettronico a valanga e gli eventi quantistici sono sorgenti candidate all'interno di RED. Non si chiede agli utenti di raccogliere audio ambientale."
+      ],
+      [
+        "Caratterizzare l'entropia",
+        "Valutare campioni grezzi, dipendenze e prevedibilità; stabilire un limite inferiore giustificato. Una chiamata a una libreria o un output apparentemente casuale non costituisce prova sufficiente."
+      ],
+      [
+        "Condizionare e monitorare",
+        "Utilizzare estrazione o condizionamento appropriati con ipotesi dichiarate e test di integrità continui. Espandere deterministicamente un seme breve non crea nuova entropia segreta."
+      ],
+      [
+        "Preparare riserve segrete",
+        "Giustificare la distribuzione obiettivo usando sufficiente entropia della sorgente; preparare riserve direzionali e di autenticazione separate, distribuendo copie corrispondenti attraverso un trasferimento fisico fidato."
+      ]
+    ],
+    "note": "Il risultato con dadi equilibrati è esatto; le sorgenti fisiche reali richiedono misurazioni, un modello della sorgente e analisi di sicurezza, non una presunzione di uniformità. I soli test statistici non dimostrano la segretezza perfetta.",
+    "source": "NIST SP 800-90B: sorgenti di entropia"
+  },
+  "budget": {
+    "title": "Quanto materiale di chiave consuma una chiamata?",
+    "intro": "OTP consuma materiale di chiave in funzione del volume di dati. Questo esempio utilizza la riserva complessiva per entrambe le direzioni per dispositivo e assume una maschera di autenticazione separata per frame.",
+    "capacity": "Riserva totale per dispositivo",
+    "rate": "Bitrate vocale per direzione",
+    "frame": "Durata del frame",
+    "tag": "Maschera segreta di autenticazione illustrativa per frame",
+    "payload": "Consumo vocale orario",
+    "auth": "Consumo orario di maschere di autenticazione",
+    "hours": "Durata stimata della chiamata bidirezionale",
+    "note": "GB/MB decimali; voce bidirezionale continua, carico utile arrotondato ai byte. Esclude preparazione delle chiavi hash, padding, riserve scartate e overhead del protocollo."
+  },
+  "journey": {
+    "title": "Segui un frame tra i due dispositivi",
+    "intro": "Quattro bit che rappresentano la voce di Alice sono cifrati in RED. Segui il frame fino a Bob, poi osserva cosa succede quando Mallory lo modifica o lo ritrasmette.",
+    "modes": [
+      "Trasporto normale",
+      "Frame modificato",
+      "Frame ritrasmesso"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Il campione audio e i nuovi bit segreti si trovano nel dominio RED di Alice. Qui si calcolano testo cifrato e tag.",
+      "Il frame ottico non contiene audio in chiaro né chiavi leggibili da BLACK.",
+      "Eve può osservare il frame cifrato. Mallory può modificarlo, ritardarlo o ritrasmetterlo.",
+      "Il computer BLACK di Bob inoltra il frame a RED. I dati in ingresso sono considerati non fidati.",
+      "RED verifica formato, tag e stato anti-replay del frame; solo se le verifiche hanno successo recupera il campione audio."
+    ],
+    "normal": "La rete trasporta il frame originale.",
+    "tamper": "Mallory inverte un bit del testo cifrato mantenendo il tag originale.",
+    "replay": "Mallory invia nuovamente un frame già accettato.",
+    "accepted": "Accettato: audio in chiaro recuperato all'interno di RED.",
+    "rejected": "Tag non corrispondente: nessun audio in chiaro rilasciato.",
+    "duplicate": "Contatore già accettato: ritrasmissione rifiutata.",
+    "plain": "Campione in chiaro",
+    "key": "Chiave OTP di esempio",
+    "cipher": "Campione cifrato",
+    "tag": "Tag",
+    "counter": "Contatore",
+    "output": "Output in chiaro del RED ricevente",
+    "none": "Nessuno",
+    "prev": "Passaggio precedente",
+    "next": "Passaggio successivo",
+    "note": "Solo dimostrazione didattica: XOR a quattro bit, tag modulo 257 e controllo del contatore. Né 257 né il tag di esempio sono parametri di sicurezza di produzione."
+  }
+}
