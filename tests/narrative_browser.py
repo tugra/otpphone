@@ -18,6 +18,9 @@ def screenshot(page,name):
     if args.screenshots:
         args.screenshots.mkdir(parents=True,exist_ok=True)
         page.screenshot(path=str(args.screenshots/(name+'.png')),animations='disabled')
+import json
+from pathlib import Path
+active_codes=['en','tr']+json.loads((Path(__file__).resolve().parent.parent/'localization/releases.json').read_text())['active']
 checks=0
 with sync_playwright() as p:
     for engine in args.engine or ['chromium']:
@@ -189,7 +192,7 @@ with sync_playwright() as p:
                     for path in ['whitepaper/'+('tr/' if lang=='tr' else ''),'technical-register/'+('tr/' if lang=='tr' else ''),'research/'+lang+'/','provisioning/'+lang+'/']:
                         page.goto(urljoin(base,path),wait_until='domcontentloaded')
                         assert page.locator('html').get_attribute('lang')==lang
-                        assert page.locator('#language option').count()==2,(path,'languages')
+                        assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==set(active_codes),(path,'languages')
                         assert page.locator('#footer .site-footer-grid').count()==1
                         check_geometry(page,(name,path))
                         if path.startswith('technical-register'):

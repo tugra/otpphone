@@ -2,8 +2,12 @@
 """Non-published review package smoke tests; German activation remains blocked."""
 import sys
 from urllib.parse import urljoin
+import json
+from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 base=sys.argv[1].rstrip('/')+'/'
+manifest=json.loads((Path(__file__).resolve().parent.parent/'localization/releases.json').read_text())
+expected_codes={'en','tr',*manifest['active'],*manifest['review']}
 def check_geometry(page, context):
     report=page.evaluate("""() => ({
         viewport: innerWidth, document: document.documentElement.scrollWidth,
@@ -28,7 +32,7 @@ with sync_playwright() as p:
                 page.goto(base+'?lang=de',wait_until='domcontentloaded')
                 assert page.locator('html').get_attribute('lang')=='de'
                 assert page.locator('.hero h1').inner_text()=='Ein Telefon für private Gespräche'
-                assert page.locator('#language option').count()==3
+                assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                 assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
                 assert page.locator('#alphabet-select option').count()==43
                 check_geometry(page,(engine,theme,width,'main'))
@@ -70,7 +74,7 @@ with sync_playwright() as p:
                 for kind in ['whitepaper','research','provisioning','technical-register']:
                     page.goto(urljoin(base,kind+'/de/'),wait_until='domcontentloaded')
                     assert page.locator('html').get_attribute('lang')=='de'
-                    assert page.locator('#language option').count()==3
+                    assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                     assert page.locator('#footer .site-footer-grid').count()==1
                     assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
                     check_geometry(page,(engine,theme,width,kind))

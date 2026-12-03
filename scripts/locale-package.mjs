@@ -11,10 +11,22 @@ const shape=x=>Array.isArray(x)?x.map(shape):x&&typeof x==='object'?Object.fromE
 const mainOf=h=>h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
 const tags=s=>[...s.matchAll(/<[^>]+>/g)].map(m=>m[0]);
 const leaves=s=>[...s.matchAll(/>([^<>]+)</g)].filter(m=>m[1].trim()).length;
-export function localeFiles(read,review=false){
+export function releaseCodes(read,review=false){
  const m=parse(read,'localization/releases.json');
  if(!Array.isArray(m.active)||!Array.isArray(m.review)||[...m.active,...m.review].some(c=>!/^[a-z]{2}$/.test(c)||['en','tr'].includes(c))||new Set([...m.active,...m.review]).size!==m.active.length+m.review.length)throw Error('Invalid locale manifest');
- const codes=[...m.active,...(review?m.review:[])],packs={},files={};
+ return ['en','tr',...m.active,...(review?m.review:[])];
+}
+export function publishedReferences(read){
+ return releaseCodes(read).flatMap(code=>kinds.map(kind=>route(kind,code)));
+}
+export function referenceAlternates(html,name,read){
+ const kind=kinds.find(k=>releaseCodes(read,true).some(c=>route(k,c)+'index.html'===name));
+ if(!kind)return html;
+ const links=[...releaseCodes(read).map(c=>[c,base+route(kind,c)]),['x-default',base+route(kind,'en')]].map(([c,u])=>'<link rel="alternate" hreflang="'+c+'" href="'+u+'">').join('');
+ return html.replace(/<link rel="alternate"[^>]*>/g,'').replace('</head>',links+'</head>');
+}
+export function localeFiles(read,review=false){
+ const codes=releaseCodes(read,review).slice(2),packs={},files={};
  if(!codes.length)return files;
  const w={};new Function('window',read('narrative.js'))(w);
  for(const code of codes){
