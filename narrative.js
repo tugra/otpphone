@@ -30,8 +30,8 @@ window.OTPNarrative={
           "En etkili saldırı yöntemleri yıllarca gizli kalabilir. EternalBlue 2017'de kamuoyunun gündemine geldi ve Microsoft'un yama yayımlamasından sonra WannaCry saldırısında kullanıldı. Citizen Lab 2021'de iMessage üzerinden casus yazılım bulaştırmak için kullanılan FORCEDENTRY adlı [[zero-click]] saldırısını belgeledi. Bir [[zero-day]], kamuoyu haberdar olmadan çok önce istismar edilebilir. Ağa bağlı cihazlara bağımlı olduğumuz sürece keşfedilmemiş güvenlik açıklarını da hesaba katmamız gerekir.",
           "Yapay zeka, kriptanalizde yeni olanaklar yaratıyor. Anthropic Temmuz 2026'da HAWK imza adayı ve AES'in azaltılmış turlu sürümü üzerinde ilerleme bildirdi. Kasım sonundaki araştırması, [[pqc]] yöntemlerinin dayandığı kafes varsayımlarını ele aldı. Birleşik Krallık NCSC, 1 Aralık'taki değerlendirmesinde mevcut ML-KEM ve ML-DSA standartlarına duyduğu güveni korudu. Gelecekteki matematiksel keşifler, finans sistemlerinin ve özel iletişimin dayandığı güvenlik varsayımlarını değiştirebilir.",
           "2 Aralık 2026'da NSA, ileri düzey yapay zeka şirketlerinin kullanımda olan bazı kriptografik sistemleri etkileyen keşiflerini ABD hükümetine bildirdiğini açıkladı. Ulusal güvenlik sistemlerinde kuantum sonrası kriptografiye geçişin hızlandırılmasını istedi. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ve Oracle ortak açıklamayla NIST standartlarına daha hızlı geçişi destekledi. Matematiksel keşiflerin hızı artık devletlerin ve teknoloji sektörünün somut gündeminde. Özel iletişim, birbirini izleyen hesaplama teknolojisi nesilleri boyunca güvenliğini nasıl koruyabilir?",
-          "METR, yapay zeka ajanlarının tamamlayabildiği görevlerin süresini ve karmaşıklığını takip ediyor. Dario Amodei, giderek güçlenen yapay zekanın sonuçlarını denemelerinde ele alıyor. Future of Life Institute'un 2023 tarihli açık mektubu, büyük yapay zeka deneylerine ara verilmesi çağrısında bulundu. Laboratuvarlar, şirketler ve devletler arasındaki rekabet ise bu yeteneklerin geliştirilmesini teşvik ediyor. Yeni buluşları kim kontrol edecek ve dünyanın geri kalanı onlardan ne zaman haberdar olacak?",
-          "Gelecekte bir [[asi]], devlet veya araştırma laboratuvarının çok daha verimli bir matematiksel algoritma keşfettiğini düşün. Böyle bir buluş stratejik üstünlük sağlamak için gizli tutulabilir. Henüz çözülmemiş [[pnp]] problemi, hesaplamalı güvenliğin dayandığı matematiksel sorulardan biridir. Özel iletişimimizin temeli, saldırganın hesaplama gücü sınırsız hale gelse bile geçerliliğini koruyabilmelidir."
+          "METR, yapay zeka ajanlarının tamamlayabildiği görevlerin süresini ve karmaşıklığını takip ediyor. International AI Safety Report 2026, gelişen siber yetenekleri ve gelecekte insan kontrolünün kaybına ilişkin farklı bilimsel değerlendirmeleri bir araya getiriyor. Dario Amodei'nin denemeleri ve Future of Life Institute'un 2023 tarihli açık mektubu da bu teknolojinin sonuçlarına dikkat çekiyor. Laboratuvarlar, şirketler ve devletler arasındaki rekabetin hızlandırdığı buluşları kim kontrol edecek?",
+          "Gelecekte bir [[asi]], devlet veya araştırma laboratuvarının çok daha verimli bir matematiksel algoritma keşfettiğini düşün. Böyle bir buluş stratejik üstünlük sağlamak için gizli tutulabilir. Henüz çözülmemiş [[pnp]] problemi hesaplamaya ilişkin temel sorulardan biri; bu problem çözülmeden de belirli bir kriptografik varsayım geçersiz hale gelebilir. Özel iletişimimizin temeli, saldırganın hesaplama gücü sınırsız hale gelse bile geçerliliğini koruyabilmelidir."
         ]
       },
       {
@@ -76,8 +76,8 @@ window.OTPNarrative={
         "label": "DONANIM MİMARİSİ",
         "title": "RED ve BLACK donanım alanları",
         "paragraphs": [
-          "İnternete bağlanmak için fiziksel ağ donanımı gerekir. Ağ arayüzü ve kablosuz radyo bulunmayan bir bilgisayar yalnızca yazılımla doğrudan internete bağlanamaz. RED bu donanımlara sahip değildir; BLACK ise mikrofon, kamera, ses çıkışı ve anahtar depolamasına doğrudan bağlı değildir.",
-          "BLACK bilgisayarının görevi veriyi taşımaktır. Konuşmayı kaydeden mikrofonu, görüntü alan kamerası, ses çıkışı ve gizli anahtar depolaması BLACK'e bağlı değildir. RED ve BLACK kendi işlemcilerine, belleklerine ve güç kaynaklarına sahiptir.",
+          "Önerilen cihazın RED alanında ağ arayüzü ve kablosuz iletişim donanımı bulunmaz. İnternet bağlantısı BLACK alanına aittir. İki alan arasındaki veri geçişi, belirlenmiş optik arayüzlerle sınırlandırılır.",
+          "RED mikrofonu, kablolu ses çıkışını, ekranı ve gizli anahtar depolamasını yönetir. Kamera, ileride görüntülü iletişim araştırılırsa RED'e ait olacaktır. RED ve BLACK kendi işlemcilerine, belleklerine ve güç kaynaklarına sahiptir.",
           "Her yön için ayrı bir optik verici ve alıcı kullanarak iki bilgisayar arasındaki elektriksel ayrımı koruyoruz. RED veriyi şifreler ve doğrulama etiketi ekler. BLACK ortaya çıkan okunamayan çerçeveyi taşır. Karşıdaki RED çerçevenin biçimini, boyutunu, sıra bilgisini ve doğrulama etiketini kontrol ettikten sonra sesi çözer. Normal iletişim sırasında tasarlanan tek veri yolları bu dar kapsamlı optik arayüzlerdir."
         ]
       },
@@ -87,9 +87,9 @@ window.OTPNarrative={
         "label": "ANAHTARLARIN YAŞAM DÖNGÜSÜ",
         "title": "Çevrimdışı anahtar üretimi ve eşleştirme",
         "paragraphs": [
-          "Kullanıcı bir düğmeye basar. RED içindeki fiziksel rastgelelik modülü anahtar materyalini çevrimdışı üretir ve doğrudan kendi microSD kartına yazar. Ayrı bir bilgisayar, ses kaydı veya zar gerekmez.",
+          "Hedeflenen kullanımda Alice bir düğmeye basar; RED içindeki fiziksel rastgelelik modülü anahtar materyalini çevrimdışı üretip kendi microSD kartına yazar. Bu işlemin ayrı bir bilgisayar gerektirmemesi amaçlanır.",
           "Fiziksel kaynak yeterli gizli entropi sağlamalıdır. Kaynak sağlık testleri ve uygun matematiksel çıkarım uygulanır; kısa bir tohumdan uzun anahtar türetilmez. Kaynak arızasında üretim durur, hesaplamalı şifrelemeye geçilmez.",
-          "Üretilen materyal henüz ortak anahtar değildir. İki kullanıcı fiziksel olarak buluşur, eşleşmeye özel iki yönlü rezervleri ve ayrı doğrulama malzemesini RED bağlantısıyla paylaşır. Tüketilen bitler yeniden kullanılmaz."
+          "Alice ve Bob yüz yüze buluşup eşleşmelerine özel iki yönlü rezervleri ve ayrı doğrulama materyalini RED bağlantısıyla paylaşır. Her yön için ayrılan gizli bitler yalnızca bir kez kullanılır."
         ]
       },
       {
@@ -98,8 +98,8 @@ window.OTPNarrative={
         "label": "BİR GÖRÜŞMENİN YOLCULUĞU",
         "title": "Özel iletişim ve anahtar tüketimi",
         "paragraphs": [
-          "A ve B yüz yüze buluşur, eşleşen gizli rezervlerini alır ve ayrılır. A konuştuğunda RED ses verisini kodlar, yeni anahtar bitleriyle şifreler ve doğrulama etiketi ekler.",
-          "BLACK bu çerçeveyi ağ üzerinden B'nin BLACK bilgisayarına taşır. B'nin RED bilgisayarı çerçeveyi kontrol eder, ilgili anahtarla çözer ve sesi kendi kulaklığına verir. Ters yönde ayrı anahtar rezervi kullanılır.",
+          "Alice ve Bob güvenli eşleştirmeden sonra farklı yerlere gider. Alice konuştuğunda kendi RED alanı ses verisini kodlar, yeni anahtar bitleriyle şifreler ve doğrulama etiketi ekler.",
+          "Alice'in BLACK bilgisayarı çerçeveyi ağ üzerinden Bob'un BLACK bilgisayarına taşır. Bob'un RED alanı çerçeveyi kontrol eder, ilgili anahtarla çözer ve sesi kablolu kulaklığa verir. Bob'dan Alice'e giden iletişim ayrı rezerv kullanır.",
           "Ağ taşıyıcısının güvenilir olmasını gerektirmeyen bir iletişim mimarisi kurmak istiyoruz. Bunun pratik karşılığı sonlu gizli rezervleri dikkatle yönetmek ve güvenilen donanımı korumaktır.",
           "Sesli görüşme ilk donanım hedefi. Görüntülü arama, yazılı mesaj, ses kaydı, fotoğraf, video ve dosya aktarımı aynı OTP ilkesini kullanabilir; bunlar sonraki arayüz, depolama ve performans hedefleridir."
         ]
@@ -855,7 +855,7 @@ window.OTPNarrative={
       ],
       "pnp": [
         "P ve NP",
-        "Çözümü hızlı doğrulanabilen problemlerin hızlı çözülüp çözülemeyeceğine ilişkin açık matematik problemi. Pratik ve verimli bir çözüm hesaplamalı kriptografiyi sarsabilir."
+        "Çözümü verimli doğrulanabilen her karar probleminin verimli çözülüp çözülemeyeceğine ilişkin açık problem. P = NP, standart hesaplamalı tek yönlü fonksiyonları asimptotik olarak olanaksız kılar; P ≠ NP tek başına bu fonksiyonların varlığını göstermez. Pratik sonuçlar algoritma maliyetlerine bağlıdır."
       ],
       "asi": [
         "yapay süper zeka",
@@ -1003,8 +1003,8 @@ window.OTPNarrative={
           "The most capable attacks may remain secret for years. EternalBlue became widely known in 2017 and was used in WannaCry after Microsoft released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage [[zero-click]] exploit used to deliver spyware. A [[zero-day]] may be exploited long before its discovery becomes public. As long as we depend on connected devices, undiscovered vulnerabilities remain part of our threat model.",
           "Artificial intelligence is opening new possibilities in cryptanalysis. In July 2026, Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November research addressed lattice assumptions underlying [[pqc]]. The UK NCSC assessed the theoretical result on 1 December and maintained its confidence in deployed ML-KEM and ML-DSA. Future mathematical discoveries could change the security assumptions on which financial systems and private communications depend.",
           "On 2 December 2026, the NSA reported that frontier AI companies had disclosed discoveries affecting some cryptographic systems in use. It urged national security system operators to accelerate their transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle responded with a joint endorsement of faster migration to NIST standards. The pace of mathematical discovery is now a concrete concern for governments and the technology industry. How can private communication remain secure across successive generations of computing power?",
-          "METR tracks how long and complex the tasks are that AI agents can complete. Dario Amodei's essays explore the consequences of increasingly capable AI. In 2023, the Future of Life Institute's open letter called for a pause in giant AI experiments. Competition between laboratories, companies and states creates powerful incentives to keep developing these capabilities. Who will control them, and when will the rest of the world learn about new breakthroughs?",
-          "Imagine a future [[asi]], a state or a research laboratory discovering a much more efficient mathematical algorithm. A practical breakthrough could be kept secret for strategic advantage. The unresolved [[pnp]] problem is one example of the mathematical questions underlying computational security. Private communication deserves a foundation that remains valid even if an adversary's computing power becomes unlimited."
+          "METR tracks the duration and complexity of tasks AI agents can complete. The International AI Safety Report 2026 brings together evidence on growing cyber capabilities and differing scientific assessments of possible future loss of control. Dario Amodei's essays and the Future of Life Institute's 2023 open letter also draw attention to the consequences of these technologies. Who will control breakthroughs accelerated by competition between laboratories, companies and states?",
+          "Imagine a future [[asi]], a state or a research laboratory discovering a much more efficient mathematical algorithm. Such a breakthrough could be kept secret for strategic advantage. The unresolved [[pnp]] problem illustrates the deeper questions about computation; even without resolving it, a discovery can invalidate a particular cryptographic assumption. Private communication deserves a foundation that remains valid even if an adversary's computing power becomes unlimited."
         ]
       },
       {
@@ -1049,8 +1049,8 @@ window.OTPNarrative={
         "label": "HARDWARE ARCHITECTURE",
         "title": "RED and BLACK hardware domains",
         "paragraphs": [
-          "Connecting to the internet requires physical network hardware. A computer without a network interface or wireless radio cannot directly connect through software alone. RED lacks this hardware; BLACK has no direct connection to microphones, cameras, audio output or key storage.",
-          "BLACK's role is to transport data. The microphone that records the conversation, the camera, audio output and secret key storage are not connected to BLACK. RED and BLACK have their own processors, memory and power systems.",
+          "The proposed RED domain has no network interface or wireless communication hardware. Internet connectivity belongs to BLACK. Data crossing the boundary is restricted to designated optical interfaces.",
+          "RED handles the microphone, wired audio output, display and secret key storage. A camera would belong to RED if future video communication is pursued. RED and BLACK have independent processors, memory and power supplies.",
           "Each direction uses a dedicated optical transmitter and receiver, preserving electrical separation between the two computers. RED encrypts the payload and adds an authentication tag. BLACK transports the resulting opaque frame. At the other end, RED enforces frame size and format, verifies freshness and authentication, and then decodes the audio. These narrow optical interfaces are the only intended data paths during normal communication."
         ]
       },
@@ -1060,9 +1060,9 @@ window.OTPNarrative={
         "label": "THE KEY LIFECYCLE",
         "title": "Offline key generation and pairing",
         "paragraphs": [
-          "The user presses one button. A physical randomness module inside RED generates key material offline and writes it directly to its own microSD card. No separate computer, audio recording or dice are needed.",
+          "In the intended workflow, Alice presses one button. A physical randomness module inside RED generates secret material offline and writes it to its own microSD card. The aim is to carry out this operation without a separate computer.",
           "The physical source must supply sufficient secret entropy. Source health tests and appropriate mathematical extraction are applied; a short seed is never expanded into a long pad. If the source fails, generation stops, with no computational fallback.",
-          "Generated material is not yet a shared key. Two users meet in person and share pair-specific directional reserves and separate authentication material over the RED connection. Consumed bits are never reused."
+          "Alice and Bob meet in person and share pair-specific directional reserves and separate authentication material over the RED connection. Secret bits allocated to each direction are used only once."
         ]
       },
       {
@@ -1071,8 +1071,8 @@ window.OTPNarrative={
         "label": "THE JOURNEY OF A CALL",
         "title": "Private communication and key consumption",
         "paragraphs": [
-          "A and B meet in person, receive matching secret reserves and part ways. When A speaks, RED encodes the audio, encrypts it with fresh key bits and adds an authentication tag.",
-          "BLACK carries the frame over the network to B's BLACK computer. B's RED checks the frame, decrypts it with the matching key and plays audio through its own headphones. The reverse direction uses a separate reserve.",
+          "After secure pairing, Alice and Bob go their separate ways. When Alice speaks, her RED domain encodes the audio, encrypts it with fresh key bits and adds an authentication tag.",
+          "Alice's BLACK computer transports the frame over the network to Bob's BLACK computer. Bob's RED domain checks the frame, decrypts it with the matching key and plays the audio through wired headphones. Traffic from Bob to Alice uses a separate reserve.",
           "The aim is a communication architecture that does not require a trusted network carrier. In practice, that means carefully managing finite secret reserves and protecting the trusted hardware.",
           "Voice is the first hardware target. Video calls, text messages, voice recordings, photos, videos and file transfers can use the same OTP principle; they are subsequent interface, storage and performance targets."
         ]
@@ -1828,7 +1828,7 @@ window.OTPNarrative={
       ],
       "pnp": [
         "P versus NP",
-        "An open mathematical problem about efficiently solving problems whose solutions can be efficiently checked. A practical efficient solution could undermine computational cryptography."
+        "An open problem asking whether every efficiently verifiable decision problem has an efficient solution. P = NP would rule out standard computational one-way functions asymptotically; P ≠ NP alone does not establish their existence. Practical consequences depend on algorithm costs."
       ],
       "asi": [
         "artificial superintelligence",

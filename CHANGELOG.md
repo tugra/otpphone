@@ -168,3 +168,8 @@ The current narrative uses a touch-first layered device illustration, optional d
 ## R3.33
 - Add International AI Safety Report 2026, Bletchley Declaration and CAIS statement to the bilingual governance research and indexed source library (155 records, 96 sources).
 - Distinguish documented cyber capability, hypothetical loss of control, governance priorities and communication-layer assumptions. Regenerate register and update pagination regression checks.
+
+## R3.34
+- Refine P versus NP and one-way-function implications across the narrative, glossary and research documents; distinguish asymptotic results from practical attack costs.
+- Align Alice/Bob pairing and call text, clarify candidate hardware and future camera scope, simplify RED/BLACK explanation and synthesize already indexed AI research in the main narrative.
+- Align README authentication research status and document revision dates. No new source count, visual or localization change.

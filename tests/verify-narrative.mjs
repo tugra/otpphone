@@ -287,4 +287,20 @@ check(read('../narrative.js').includes('155 kayıtlı teknik araştırma dizini'
  check(Math.ceil(155/8)===20,'register page count');
 }
 
+{
+ for(const l of ['en','tr']){
+  const n=C[l],call=n.chapters.find(c=>c.id==='call').paragraphs.join(' '),keys=n.chapters.find(c=>c.id==='keys').paragraphs.join(' '),device=n.chapters.find(c=>c.id==='device').paragraphs.join(' ');
+  check(call.includes('Alice')&&call.includes('Bob')&&!/\bA (and|ve) B\b/.test(call),'call roles '+l);
+  check(keys.includes('Alice')&&keys.includes('Bob'),'pairing roles '+l);
+  check(device.includes('RED')&&device.includes('BLACK'),'device ownership '+l);
+  check(n.glossary.pnp[1].includes('P = NP')&&n.glossary.pnp[1].includes('P ≠ NP'),'complexity distinction '+l);
+  check(n.chapters[0].paragraphs.join(' ').includes('International AI Safety Report 2026'),'main narrative synthesis '+l);
+  const page=read('../research/'+l+'/index.html');
+  check(page.includes('P = NP')&&page.includes('P ≠ NP'),'static complexity glossary '+l);
+  check(page.includes(l==='tr'?'Araştırma durumu: 3 Aralık 2026':'Research status: 3 December 2026'),'research revision date '+l);
+  check(read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html').includes(l==='tr'?'v0.1 · 3 Aralık 2026':'v0.1 · 3 December 2026'),'whitepaper revision date '+l);
+ }
+ check(read('../README.md').includes('independent per-frame authentication candidate'),'README research status alignment');
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

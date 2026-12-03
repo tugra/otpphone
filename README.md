@@ -59,7 +59,7 @@ Under Shannon's perfect-secrecy model, a uniform, independent, secret, sufficien
 
 **P(M = m | C = c) = P(M = m)** whenever the conditional probability is defined.
 
-OTP does not authenticate messages. The proposed design investigates Wegman–Carter authentication with separate material, explicit forgery bounds and replay protection. A concrete reviewed construction and implementation remain to be established.
+OTP does not authenticate messages. The proposed design investigates Wegman–Carter authentication with separate material, explicit forgery bounds and replay protection. The whitepaper develops an independent per-frame authentication candidate with an explicit idealized forgery budget. Selecting a production construction, specifying its wire format and independently reviewing the implementation remain open.
 
 ### Key lifecycle
 

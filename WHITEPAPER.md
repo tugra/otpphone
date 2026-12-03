@@ -1,6 +1,6 @@
 # otpphone: One-Time Pad Voice Communication with Physically Separated RED/BLACK Domains
 
-**Research whitepaper v0.1 · 2 December 2026 · Tuğra Tengilimoğlu**
+**Research whitepaper v0.1 · 3 December 2026 · Tuğra Tengilimoğlu**
 
 [Website](https://tugrateng.com/otpphone/) · [HTML whitepaper](https://tugrateng.com/otpphone/whitepaper/)
 
