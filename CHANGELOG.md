@@ -188,3 +188,7 @@ The current narrative uses a touch-first layered device illustration, optional d
 
 ## R3.39
 - Complete German security-model and research document, including expert perspectives and all six physical verification gates and qualification scenarios. Keep draft inactive pending full locale readiness.
+
+## R3.40
+- Rewrite the opening in plain language across EN/TR/DE, with the phone concept, goal and physical separation immediately explained. Replace stale no-JS and social metadata.
+- Add a rotatable orthographic 3D conceptual geometry for exterior and exploded device, isolate selected layers, remove redundant lower side-view control. Retain the annotated side diagram and responsive layout.

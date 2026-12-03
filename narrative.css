@@ -77,3 +77,15 @@
 .device-side-legend li{display:flex;align-items:flex-start;gap:6px;font-size:.75em;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .device-side-legend .interface-index{width:19px;height:19px;font-size:10px}
 @media(max-width:420px){.device-side-legend{grid-template-columns:1fr}.device-view-actions button{flex-basis:105px}}
+
+/* Accessible concept rotation; the SVG planes are projected from 3D coordinates. */
+.touch-art .touch-layer{transform:none!important;opacity:1;transition:none}
+.hero-art .touch-stage[data-expanded=false] .touch-art{transform:none}
+.device-rotation{display:grid;grid-template-columns:auto minmax(40px,1fr) 42px;align-items:center;gap:8px;margin:4px 0 10px;font-size:.72em;color:var(--muted);text-align:left}
+.device-rotation input{width:100%;min-width:0;padding:0;accent-color:var(--accent);min-height:30px}
+.device-rotation output{text-align:right;font-variant-numeric:tabular-nums}
+.hero h1{font-size:clamp(2.15rem,4.2vw,4.15rem);line-height:1.04}
+.hero p{font-size:clamp(15px,1.3vw,18px);line-height:1.5}
+.hero-art .device-view-actions{margin-bottom:2px}
+@media(max-width:800px){.hero{gap:12px;padding-block:16px}.hero h1{font-size:clamp(1.8rem,7vw,3.15rem);margin:.4rem 0 .55rem}.hero p{font-size:15px;line-height:1.43;margin:.5rem 0}.hero .actions{margin-top:.65rem}.hero-art .touch-art{max-height:clamp(155px,28svh,280px)}.hero-art .device-rotation{margin-bottom:4px}}
+@media(max-height:600px) and (max-width:600px){.hero-art .touch-art{max-height:160px}.hero{min-height:0}}

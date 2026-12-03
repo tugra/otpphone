@@ -303,4 +303,15 @@ check(read('../narrative.js').includes('155 kayıtlı teknik araştırma dizini'
  check(read('../README.md').includes('independent per-frame authentication candidate'),'README research status alignment');
 }
 
+{
+ const de=JSON.parse(read('../localization/de.json'));
+ for(const [l,x] of Object.entries({en:C.en,tr:C.tr,de})){
+  check(x.hero&&x.lead&&x.visual.rotation&&x.concept,'intro and rotation '+l);
+  check(x.visual.layers.length===4,'layer parity '+l);
+ }
+ for(const a of [-180,-90,0,32,90,180])for(const p of [0,1]){const q=T.projection(a,p);check(q.planes.length===4&&q.planes.every(v=>v.transform.every(Number.isFinite)),'3D projection finite');}
+ check(T.projection(0,0).planes[0].kind==='black'&&T.projection(180,0).planes[0].kind==='face','projection depth ordering');
+ check(!read('../app.js').includes('id="assembly-side"'),'no duplicate assembly side control');
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

@@ -11,3 +11,6 @@ German narrative 657/657; complete translated main content of whitepaper (78 tex
 
 ## R3.39
 German security model and research reference: all 306 text leaves translated and structurally checked. The partial draft is superseded. Remaining reference: technical register; runtime integration and linguistic/browser review still required.
+
+## R3.40 — owner-approved source amendment
+R3.34 remains the frozen technical-reference baseline. R3.40 replaces the first-screen introduction and layer explanations in EN, TR and the staged DE dictionary together, and adds a translated rotation label. All future translations must use the current narrative catalog (658 string leaves). No superseded hero copy is to be reused. Technical references remain unchanged.

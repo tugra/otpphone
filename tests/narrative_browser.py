@@ -64,16 +64,25 @@ with sync_playwright() as p:
                         page.locator('#hero-side').click()
                         assert page.locator('#hero-device').get_attribute('data-view')=='exterior'
                         assert page.locator('#hero-device > .touch-art').is_visible()
+                        page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
+                        assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
+                        page.locator('#hero-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
+                        assert page.locator('.hero h1').is_visible()
                         assert page.locator('#symbols').evaluate("""e=>{const a=e.getBoundingClientRect();return e.scrollHeight<=e.clientHeight+1 && [...e.children].every(b=>b.getBoundingClientRect().bottom<=a.bottom+1)}"""),(name,w,'alphabet clipped')
                         if (w,h) in [(390,844),(1280,720),(768,1024)]:
                             page.evaluate('scrollTo(0,0)')
                             screenshot(page,name+'-hero-'+str(w))
                         checks+=1
                     page.set_viewport_size({'width':390,'height':844})
-                    page.locator('#assembly-side').click()
-                    assert page.locator('#assembly-device .device-side-legend li:visible').count()==6
-                    page.locator('#assembly-side').click()
-                    assert page.locator('#assembly-device').get_attribute('data-view')=='exterior'
+                    assert page.locator('#assembly-side').count()==0
+                    page.locator('[data-layer-select="0"]').click()
+                    assert page.locator('#assembly-device').get_attribute('data-focus')=='face'
+                    assert page.locator('#assembly-device [data-layer="red"]').evaluate("(e)=>getComputedStyle(e).display")=='none'
+                    assert page.locator('#assembly-device [data-layer="face"]').evaluate("(e)=>getComputedStyle(e).display")!='none'
+                    page.locator('[data-layer-select="0"]').click()
+                    page.locator('#assembly-rotation').evaluate("(e)=>{e.value=145;e.dispatchEvent(new Event('input'))}")
+                    assert page.locator('#assembly-device').get_attribute('data-angle')=='145'
+                    page.locator('#assembly-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
                     page.locator('#generate-start').click()
                     assert page.locator('#generation-phone').get_attribute('data-state')=='1'
                     assert page.locator('#generate-start').is_disabled()

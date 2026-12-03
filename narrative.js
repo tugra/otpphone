@@ -13,12 +13,12 @@ window.OTPNarrative={
     "theme": "Temayı değiştir",
     "skip": "İçeriğe geç",
     "fallback": "Bu dil henüz hazırlanmadı. İngilizce anlatıyı okuyorsun; deneyin alfabesini bağımsız olarak değiştirebilirsin.",
-    "eyebrow": "BAĞIMSIZ KRİPTOGRAFİ VE DONANIM ARAŞTIRMASI",
-    "hero": "Fiziksel olarak ayrılmış donanımla özel iletişim",
-    "lead": "otpphone, one-time pad şifrelemesini, çevrimdışı anahtar üretimini ve iki bağımsız bilgisayarı bir araya getiren bir araştırma projesidir. Amaç, mesaj gizliliğinin saldırganın hesaplama gücüne bağlı olmamasıdır.",
-    "start": "Nasıl çalıştığını öğren",
-    "expert": "Teknik araştırmayı incele",
-    "concept": "Cihaz tasarımı",
+    "eyebrow": "BAĞIMSIZ MÜHENDİSLİK PROJESİ · ARAŞTIRMA AŞAMASI",
+    "hero": "Dinlenmeye karşı tasarlanan telefon",
+    "lead": "otpphone, özel görüşmeler için geliştirilen bir telefon konsepti. Doğru kullanılan tek kullanımlık anahtarlarla şifreli konuşmayı süper bilgisayarlar ve kuantum bilgisayarlar bile çözemez. Casus yazılım riskini azaltmak için ses ve gizli anahtarlar, internete bağlanan donanımdan fiziksel olarak ayrılır.",
+    "start": "Nasıl çalıştığını gör",
+    "expert": "Araştırmayı incele",
+    "concept": "Cihaz konsepti · henüz üretilmedi",
     "chapters": [
       {
         "n": "01",
@@ -486,20 +486,20 @@ window.OTPNarrative={
       "slider": "Montajın ayrılma düzeyi",
       "layers": [
         [
-          "Ön yüz",
-          "Dokunmatik ekran, kamera, mikrofon ve güvenilen kullanıcı arayüzü RED'e aittir."
+          "Ön panel",
+          "Dokunmatik ekran, mikrofon ve güvenilen kontroller RED'e aittir; kamera gelecekte değerlendirilecek bir seçenek."
         ],
         [
           "RED",
-          "Açık veri, fiziksel entropi modülü, gizli anahtarlar, işlemci ve bağımsız güç."
+          "Çevrimdışı bilgisayar sesi, gizli anahtarları ve fiziksel rastgeleliği işler; kendi güç kaynağı vardır."
         ],
         [
           "Optik sınır",
-          "İki ayrı yönde ışıkla veri aktarımı; ortak elektriksel veri yolu yok."
+          "İki ayrı ışıklı veri yolu alanları bağlar; ortak elektriksel veri yolu yoktur."
         ],
         [
           "BLACK",
-          "Ağ işlemcisi ve bağımsız güç. Açık konuşmayı işlemez."
+          "Ağ bilgisayarı şifreli çerçeveleri taşır ve kendi güç kaynağına sahiptir. Açık konuşmayı işlemesi öngörülmez."
         ]
       ],
       "note": "",
@@ -548,7 +548,8 @@ window.OTPNarrative={
           "RED / BLACK bağımsız şarj"
         ],
         "detail": ""
-      }
+      },
+      "rotation": "Cihazı döndür"
     },
     "library": {
       "title": "Araştırma belgeleri ve teknik kayıtlar",
@@ -986,12 +987,12 @@ window.OTPNarrative={
     "theme": "Change theme",
     "skip": "Skip to content",
     "fallback": "This language is not ready yet. You are reading the English edition; the experiment's alphabet can be changed separately.",
-    "eyebrow": "INDEPENDENT CRYPTOGRAPHY AND HARDWARE RESEARCH",
-    "hero": "Private communication with physically separated hardware",
-    "lead": "otpphone is a research project combining one-time pad encryption, offline key generation and two independent computers. Its goal is message confidentiality that does not depend on limits to an adversary's computing power.",
-    "start": "Learn how it works",
-    "expert": "Explore the technical research",
-    "concept": "Device design",
+    "eyebrow": "INDEPENDENT ENGINEERING PROJECT · RESEARCH STAGE",
+    "hero": "A phone designed for private calls",
+    "lead": "otpphone is a phone concept designed to resist eavesdropping. With correctly used one-time keys, even supercomputers and quantum computers cannot decipher the encrypted conversation. To reduce spyware risks, the design physically separates voice and secret keys from the hardware connected to the internet.",
+    "start": "See how it works",
+    "expert": "Explore the research",
+    "concept": "Device concept · not yet built",
     "chapters": [
       {
         "n": "01",
@@ -1459,20 +1460,20 @@ window.OTPNarrative={
       "slider": "Assembly separation",
       "layers": [
         [
-          "Front",
-          "The touchscreen, camera, microphone and trusted user interface belong to RED."
+          "Front panel",
+          "The touchscreen, microphone and trusted controls belong to RED; a camera is a future option."
         ],
         [
           "RED",
-          "Plaintext, physical entropy module, secret keys, processor and independent power."
+          "The offline computer processes voice, secret keys and physical randomness; it has its own power supply."
         ],
         [
           "Optical boundary",
-          "Light carries data in two separate directions; no shared electrical data path."
+          "Two separate light-based data paths connect the domains without a shared electrical data path."
         ],
         [
           "BLACK",
-          "Network processor and independent power. Does not process plaintext conversation."
+          "The network computer transports encrypted frames and has its own power supply. No plaintext voice is intended here."
         ]
       ],
       "note": "",
@@ -1521,7 +1522,8 @@ window.OTPNarrative={
           "Independent RED / BLACK charging"
         ],
         "detail": ""
-      }
+      },
+      "rotation": "Rotate device"
     },
     "library": {
       "title": "Research documents and technical records",

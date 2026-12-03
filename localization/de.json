@@ -11,12 +11,12 @@
   "theme": "Farbschema wechseln",
   "skip": "Zum Inhalt springen",
   "fallback": "Diese Sprachfassung ist noch nicht fertig. Sie lesen die englische Ausgabe; das Alphabet des Experiments lässt sich separat ändern.",
-  "eyebrow": "UNABHÄNGIGE KRYPTOGRAFIE- UND HARDWAREFORSCHUNG",
-  "hero": "Private Kommunikation mit physisch getrennter Hardware",
-  "lead": "otpphone ist ein Forschungsprojekt, das One-Time-Pad-Verschlüsselung, Offline-Schlüsselerzeugung und zwei unabhängige Computer verbindet. Ziel ist die Vertraulichkeit von Nachrichten unabhängig von Grenzen der Rechenleistung eines Angreifers.",
+  "eyebrow": "UNABHÄNGIGES ENTWICKLUNGSPROJEKT · FORSCHUNGSPHASE",
+  "hero": "Ein Telefon für private Gespräche",
+  "lead": "otpphone ist ein Telefonkonzept zum Schutz vor Abhören. Bei korrekt verwendeten Einmalschlüsseln können selbst Supercomputer und Quantencomputer das verschlüsselte Gespräch nicht entschlüsseln. Um Risiken durch Spähsoftware zu verringern, trennt der Entwurf Sprache und geheime Schlüssel physisch von der mit dem Internet verbundenen Hardware.",
   "start": "So funktioniert es",
-  "expert": "Technische Forschung erkunden",
-  "concept": "Gerätekonzept",
+  "expert": "Forschung erkunden",
+  "concept": "Gerätekonzept · noch nicht gebaut",
   "footer": "Unabhängige, nichtkommerzielle Forschung. Kein Tracking. Keine Konten.",
   "chapterMenu": "Kapitel",
   "chapters": [
@@ -561,20 +561,20 @@
     "slider": "Abstand der Baugruppen",
     "layers": [
       [
-        "Vorderseite",
-        "Touchscreen, Kamera, Mikrofon und vertrauenswürdige Benutzerschnittstelle gehören zu RED."
+        "Frontplatte",
+        "Touchscreen, Mikrofon und vertrauenswürdige Bedienelemente gehören zu RED; eine Kamera ist eine künftige Option."
       ],
       [
         "RED",
-        "Klartext, physikalisches Entropiemodul, geheime Schlüssel, Prozessor und unabhängige Stromversorgung."
+        "Der Offline-Computer verarbeitet Sprache, geheime Schlüssel und physikalischen Zufall; er hat eine eigene Stromversorgung."
       ],
       [
         "Optische Grenze",
-        "Licht überträgt Daten in zwei getrennten Richtungen; kein gemeinsamer elektrischer Datenweg."
+        "Zwei getrennte lichtbasierte Datenpfade verbinden die Domänen ohne gemeinsamen elektrischen Datenweg."
       ],
       [
         "BLACK",
-        "Netzwerkprozessor und unabhängige Stromversorgung. Verarbeitet keine unverschlüsselten Gesprächsinhalte."
+        "Der Netzwerkcomputer transportiert verschlüsselte Rahmen und hat eine eigene Stromversorgung. Er soll keine unverschlüsselten Sprachdaten verarbeiten."
       ]
     ],
     "note": "",
@@ -623,7 +623,8 @@
         "Unabhängiges Laden von RED / BLACK"
       ],
       "detail": ""
-    }
+    },
+    "rotation": "Gerät drehen"
   },
   "learning": {
     "endpointTitle": "Eine Nachricht, drei Beobachtungspunkte",
