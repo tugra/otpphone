@@ -754,5 +754,225 @@
         "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
       ]
     ]
+  },
+  "media": {
+    "title": "Wat kunnen we met een sleutelreserve doen?",
+    "intro": "Spraak, video, tekst of bestanden: voor OTP zijn het allemaal bits. Sleutelverbruik volgt het versleutelde gegevensvolume. Een gesprek gebruikt de reserve van elke richting; een bestandsoverdracht gebruikt die van de verzendrichting.",
+    "modes": [
+      "Spraakgesprek",
+      "Videogesprek",
+      "Tekstbericht",
+      "Spraakopname",
+      "Foto",
+      "Videobestand",
+      "PDF / ander bestand"
+    ],
+    "mode": "Communicatietype",
+    "gb": "microSD-capaciteit per apparaat (GB)",
+    "peers": "Aantal gekoppelde contacten",
+    "reserve": "Ruimte zonder sleutels / reserveruimte (%)",
+    "audio": "Audiobitrate (kbit/s per richting)",
+    "video": "Extra videobitrate (kbit/s per richting)",
+    "minutes": "Duur van één gesprek / opname (min)",
+    "mb": "Grootte van één bestand (MB)",
+    "textBytes": "UTF-8-grootte van één bericht (bytes)",
+    "count": "Aantal gesprekken / overdrachten",
+    "frame": "Illustratief realtimeframe-interval (ms)",
+    "tag": "Geheim masker per frame / blok (bits)",
+    "chunk": "Bestands- / berichtblok (bytes)",
+    "advanced": "Pas de rekenaannames aan",
+    "pair": "Tweerichtingsreserve toegewezen aan één contact",
+    "dir": "Reserve per richting",
+    "used": "Totaal verbruik voor geselecteerde bewerkingen",
+    "remaining": "Resterende reserve in verzendrichting",
+    "limit": "Maximaal aantal volledige bewerkingen per koppeling",
+    "hours": "Maximale duur van een continu tweerichtingsgesprek",
+    "fit": "De geselecteerde bewerkingen passen in deze reserve.",
+    "over": "De geselecteerde bewerkingen overschrijden de directionele reserve; stop vóór de overdracht.",
+    "payload": "Payload per bewerking in één richting",
+    "auth": "Authenticatiemasker per bewerking in één richting",
+    "copyRate": "Effectieve fysieke overdrachtssnelheid (Mbit/s)",
+    "entropyRate": "Gekwalificeerde generatie van geheime bits (Mbit/s)",
+    "replenish": "Sleutels voorbereiden en aanvullen",
+    "copyTime": "Tijd om de tweerichtingsreserve van één contact te kopiëren",
+    "generateTime": "Tijd om die reserve vanaf nul te genereren",
+    "mesh": "Verschillende paren als iedereen met iedereen koppelt",
+    "note": "Capaciteit wordt gelijk verdeeld per contact en richting; GB/MB zijn decimaal. Authenticatiemaskers zijn inbegrepen; voorbereiding van hashsleutels, bevestigingen, padding en andere protocoloverhead zijn uitgesloten. Een masker van nul bits toont alleen de versleutelingskosten.",
+    "invalid": "Voer een getal binnen het geldige bereik in.",
+    "powerTitle": "Sleutelcapaciteit en batterijduur zijn verschillend",
+    "powerIntro": "Geschatte gebruiksduur van twee onafhankelijke batterijen. Pas gemiddelde belastingen aan voor het gekozen communicatietype; het werkelijke energieverbruik bij videoverwerking moet worden gemeten.",
+    "redWh": "RED-batterijenergie (Wh)",
+    "blackWh": "BLACK-batterijenergie (Wh)",
+    "redW": "Gemiddelde RED-belasting (W)",
+    "blackW": "Gemiddelde BLACK-belasting (W)",
+    "eff": "Omzettingsrendement (%)",
+    "powerReserve": "Energiereserve batterij (%)",
+    "powerResult": "Geschatte gebruiksduur per lading",
+    "powerNote": "Alleen een model met gemiddelde belasting; geen schatting van laadtijd of batterijadvies. Sleutelaanvulling en batterijoplading zijn onafhankelijk.",
+    "mixedTitle": "Gemengd gebruik met één contact",
+    "mixedIntro": "Stel u één koppeling voor: gesprekken, verzonden en ontvangen berichten en bestanden putten allemaal uit de twee onafhankelijke directionele reserves. Pas hieronder de illustratieve groottes en duren aan.",
+    "item": "Communicatietype",
+    "amount": "Duur (min) / grootte (MB of bytes)",
+    "quantity": "Aantal",
+    "direction": "Richting",
+    "directions": [
+      "Verzonden",
+      "Ontvangen",
+      "Beide richtingen"
+    ],
+    "outgoing": "Verbruik Alice → Bob",
+    "incoming": "Verbruik Bob → Alice",
+    "outRemaining": "Resterend Alice → Bob",
+    "inRemaining": "Resterend Bob → Alice",
+    "mixedNote": "Realtimegesprekken gebruiken dezelfde duur en bitrate in beide richtingen. Voor andere typen geldt het aantal afzonderlijk voor elke gekozen richting. Elke grootte geldt per bewerking. Dezelfde aannames voor bitrate, frames en maskers gelden. Dit plant de reserve van één contact; sleutels van andere contacten worden niet gebruikt.",
+    "redCharge": "RED-laadingangsvermogen (W)",
+    "blackCharge": "BLACK-laadingangsvermogen (W)",
+    "chargeEff": "Illustratief laadrendement (%)",
+    "chargeResult": "Ideale tijd als beide batterijen parallel laden",
+    "chargeNote": "Constant gemiddeld ingangsvermogen, afzonderlijke laadbronnen, ideale berekening van leeg naar vol; exclusief laadcurven, warmte, actief apparaatverbruik en batterijveiligheid. Geen gedeelde voedingsverbinding verondersteld.",
+    "help": {
+      "mode": "Het communicatietype bepaalt welke gegevens en richtingen sleutels verbruiken.",
+      "gb": "Totale kaartcapaciteit. 1 GB = één miljard bytes.",
+      "peers": "Elk contact heeft afzonderlijke sleutels. Bruikbare capaciteit wordt gelijk verdeeld.",
+      "reserve": "Percentage gereserveerd voor het bestandssysteem en andere behoeften.",
+      "audio": "Bits in één seconde gecomprimeerde audio. 16 kbit/s = 16.000 bits of 2.000 bytes per seconde. Hogere snelheden verbruiken doorgaans meer gegevens en sleutels. Realtimegesprekken tellen elke richting afzonderlijk.",
+      "video": "Videogegevens toegevoegd aan audio. 1.000 kbit/s = 125.000 bytes per seconde; kwaliteit hangt af van codec en scène.",
+      "minutes": "Duur van één gesprek of opname in minuten.",
+      "mb": "Grootte van één foto, video of bestand. 1 MB = één miljoen bytes.",
+      "textBytes": "Berichtgrootte in UTF-8-bytes. Een teken kan meerdere bytes innemen.",
+      "count": "Aantal bewerkingen van de opgegeven grootte of duur.",
+      "frame": "Interval tussen realtimeframes. 20 ms = 50 frames per seconde.",
+      "tag": "Geheim masker dat per authenticatietag wordt verbruikt. 128 bits = 16 bytes. Nul toont uitsluitend versleutelingskosten.",
+      "chunk": "Grootte in bytes van elk geauthenticeerd bestands- of berichtblok. Kleinere blokken vereisen meer tags.",
+      "linkMbps": "Miljoenen bits overgedragen per seconde. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Netto snelheid van geheime bits na extractie, niet de ruwe bemonsteringsfrequentie.",
+      "redWh": "RED-batterijenergie. Idealiter voedt 15 Wh een belasting van 1 W gedurende 15 uur.",
+      "blackWh": "BLACK-batterijenergie. Idealiter voedt 15 Wh een belasting van 1 W gedurende 15 uur.",
+      "redW": "Gemiddeld RED-stroomverbruik in watt.",
+      "blackW": "Gemiddeld BLACK-stroomverbruik in watt.",
+      "eff": "Percentage omgezet in bruikbare energie.",
+      "powerReserve": "Percentage batterijenergie dat ongebruikt blijft.",
+      "redCharge": "Gemiddeld RED-laadingangsvermogen.",
+      "blackCharge": "Gemiddeld BLACK-laadingangsvermogen.",
+      "chargeEff": "Percentage ingangsenergie opgeslagen in de batterij.",
+      "genGb": "Hoeveelheid lokaal te genereren geheim materiaal in decimale GB.",
+      "genRate": "Miljoenen geheime bits per seconde na extractie, niet de ruwe bronsnelheid.",
+      "genWrite": "Miljoenen bytes per seconde geschreven naar microSD.",
+      "genLink": "Miljoenen bits per seconde overgedragen via de fysieke verbinding."
+    },
+    "info": "Uitleg",
+    "close": "Sluiten"
+  },
+  "pairing": {
+    "title": "Fysieke koppeling per contact",
+    "intro": "Als u vijftien vrienden hebt, kunt u ieder afzonderlijk ontmoeten en koppelen. Een reserve die aan één vriend is toegewezen, wordt nooit gebruikt voor communicatie met een ander. Elke koppeling heeft twee eigen directionele geheime reserves en afzonderlijk authenticatiemateriaal.",
+    "you": "U",
+    "contact": "Contact",
+    "local": "Lokale koppelingen",
+    "independent": "Elke lijn is een onafhankelijke sleutelrelatie. Vrienden die met elkaar willen communiceren, hebben hun eigen koppeling nodig.",
+    "cableTitle": "RED → RED tijdens de persoonlijke ontmoeting",
+    "cableIntro": "Een optie is een aparte fysieke verbinding die uitsluitend met de RED-domeinen van beide apparaten is verbonden voor sleuteloverdracht. Netwerkcomputers hebben geen toegang tot deze verbinding. Een andere optie is fysieke overhandiging van overeenkomende, voorbereide verwijderbare media.",
+    "steps": [
+      [
+        "Persoonlijk verifiëren",
+        "Beide personen verifiëren elkaars identiteit en apparaat. Op RED wordt een aparte, door de gebruiker gestarte koppelmodus geopend."
+      ],
+      [
+        "Geheim materiaal voorbereiden",
+        "Paarspecifieke directionele reserves en afzonderlijk authenticatiemateriaal worden toegewezen uit voldoende eerder in RED gegenereerd geheim materiaal."
+      ],
+      [
+        "Overdragen van RED naar RED",
+        "Een kandidaat voor een aparte connector is uitsluitend met RED verbonden. Geen BLACK-verbinding; een aparte optische verbinding die de elektrische isolatie behoudt, heeft de voorkeur. Een alternatief met koperen kabel vereist beoordeling van isolatie, voeding en storingscondities."
+      ],
+      [
+        "Koppeling voltooien",
+        "Beide eindpunten bevestigen lokaal dat de voltooide overdracht aan de beoogde koppeling is gebonden; onderbroken of onzekere overdrachten worden niet geactiveerd. Ontkoppel de verbinding en deactiveer de koppelpoort tijdens normaal gebruik."
+      ]
+    ],
+    "note": "Overdrachtsintegriteit, consistente toestand op beide apparaten en beheer van achtergebleven kopieën zijn vereisten voor het koppelprotocol.",
+    "visual": {
+      "title": "Sleuteloverdracht tussen RED-domeinen",
+      "labels": [
+        "Generatie op apparaat",
+        "Overeenkomende geheime reserves",
+        "Persoonlijke ontmoeting",
+        "Overdracht uitsluitend via RED",
+        "Afzonderlijke netwerkdomeinen"
+      ],
+      "caption": "Overeenkomende geheime reserves worden voor beide richtingen voorbereid. De voorgestelde fysieke verbinding behoort uitsluitend tot RED; BLACK neemt niet deel aan sleuteloverdracht."
+    }
+  },
+  "visual": {
+    "caption": "RED- en BLACK-hardwaredomeinen",
+    "assembled": "Gemonteerd",
+    "exploded": "Explosietekening",
+    "slider": "Scheiding van onderdelen",
+    "layers": [
+      [
+        "Voorpaneel",
+        "Het aanraakscherm, de microfoon en vertrouwde bedieningselementen behoren tot RED; een camera is een toekomstige optie."
+      ],
+      [
+        "RED",
+        "De offlinecomputer verwerkt spraak, geheime sleutels en fysieke willekeur; hij heeft een eigen voeding."
+      ],
+      [
+        "Optische grens",
+        "Twee afzonderlijke lichtgebaseerde gegevenspaden verbinden de domeinen zonder gedeeld elektrisch gegevenspad."
+      ],
+      [
+        "BLACK",
+        "De netwerkcomputer vervoert versleutelde frames en heeft een eigen voeding. Hier is geen onversleutelde spraak beoogd."
+      ]
+    ],
+    "note": "",
+    "scroll": "Verken het onderzoek",
+    "touch": {
+      "inside": "Bekijk de binnenkant",
+      "outside": "Buitenkant",
+      "screen": "Privécommunicatie",
+      "ready": "Gereed om te verbinden",
+      "contacts": "Contacten",
+      "messages": "Berichten",
+      "keys": "Sleutelreserve",
+      "power": "Voeding",
+      "emergency": "Noodbeveiliging",
+      "ports": "Fysieke interfaces",
+      "items": [
+        [
+          "Aanraakoppervlak",
+          "Camera en gevoelige invoer/uitvoer behoren uitsluitend tot RED."
+        ],
+        [
+          "Noodbeveiligingsknop",
+          "Een afgeschermde noodbediening beoogt communicatie te stoppen, reserves buiten gebruik te stellen en verifieerbare vernietiging van sleutelmedia mogelijk te maken. Fysieke vernietiging behoort tot de te onderzoeken opties; onherstelbaarheid van alle lokale sleutelkopieën en gebruikersveiligheid moeten worden gevalideerd."
+        ],
+        [
+          "microSD / SIM",
+          "RED-sleutelmedia en BLACK-SIM-sleuven zijn fysiek gescheiden, toegankelijk en ontworpen om verwarring te voorkomen."
+        ],
+        [
+          "Koppelverbinding",
+          "Aparte fysieke overdrachtsinterface uitsluitend voor RED; optische kandidaat. Onafhankelijke laadpaden."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fysieke verbindingen en kaartsleuven",
+      "intro": "Kaart-, koppel- en laadverbindingen van het geheime-sleuteldomein en het netwerkdomein moeten fysiek gescheiden zijn.",
+      "side": "Zijaanzicht · conceptuele indeling",
+      "labels": [
+        "Aanraakscherm en camera",
+        "Afgeschermde noodbediening",
+        "RED-microSD",
+        "RED-koppeling",
+        "BLACK-SIM",
+        "Onafhankelijke RED- / BLACK-oplading"
+      ],
+      "detail": ""
+    },
+    "rotation": "Draai het apparaat"
   }
 }
