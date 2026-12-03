@@ -36,6 +36,7 @@ export function localeFiles(read,review=false){
   for(const kind of kinds){
    const source=read(sources[kind]),d=parse(read,'localization/'+code+'/'+kind+'.json'),original=mainOf(source);
    if(d.source!=='R3.34'||d.kind!==kind||!d.title||!d.description||JSON.stringify(tags(original))!==JSON.stringify(tags(d.main))||leaves(original)!==leaves(d.main)||d.leaves!==leaves(original))throw Error('Incomplete reference '+code+'/'+kind);
+   if(kind==='technical-register'&&d.main.includes('>Original documentation ↗</a>'))throw Error('Untranslated source link label '+code);
    let h=source.replace(/<main\b([^>]*)>[\s\S]*?<\/main>/,(_,attrs)=>'<main'+attrs+'>'+d.main+'</main>');
    const root='../../',target=base+route(kind,code);
    h=h.replace(/<html lang="en">/,'<html lang="'+code+'" dir="'+(['ar','he','fa'].includes(code)?'rtl':'ltr')+'">').replace(/<title>[\s\S]*?<\/title>/,'<title>'+esc(d.title)+'</title>').replace(/(<meta name="description" content=")[^"]*"/,(_,a)=>a+esc(d.description)+'"');
