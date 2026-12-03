@@ -322,5 +322,653 @@
       ]
     ],
     "open": "Explorer"
+  },
+  "entropy": {
+    "title": "D'où vient l'aléa ?",
+    "intro": "Imaginons deux dés équilibrés à six faces, indépendants. Ils offrent ensemble 36 résultats équiprobables. Numérotez-les de 0 à 35 ; acceptez les valeurs de 0 à 31 et écrivez-les sur cinq bits. Rejetez les quatre autres et relancez les dés.",
+    "dice1": "Premier dé",
+    "dice2": "Second dé",
+    "value": "Numéro du résultat",
+    "bits": "Cinq bits obtenus",
+    "discard": "Rejetez ce résultat et relancez les dés.",
+    "accept": "Chacun des 32 résultats acceptés représente exactement une chaîne distincte de cinq bits.",
+    "explain": "Deux dés équilibrés indépendants donnent 36 résultats équiprobables. Les 32 premiers fournissent cinq bits uniformes ; les quatre autres sont rejetés.",
+    "tech": "Comment appliquer ce principe à la génération dans l'appareil ?",
+    "steps": [
+      [
+        "Choisir une source physique",
+        "Le bruit électronique d'avalanche ou les événements quantiques sont des sources candidates dans RED. Il n'est pas demandé aux utilisateurs de recueillir des sons ambiants."
+      ],
+      [
+        "Caractériser l'entropie",
+        "Évaluer les échantillons bruts, les dépendances et la prévisibilité ; établir une borne inférieure justifiée. Un appel à une bibliothèque ou une sortie qui paraît aléatoire ne constitue pas une preuve suffisante."
+      ],
+      [
+        "Conditionner et surveiller",
+        "Employer une extraction ou un conditionnement appropriés sous des hypothèses explicites, avec des tests de bon fonctionnement continus. Développer une courte graine de manière déterministe ne crée pas d'entropie secrète supplémentaire."
+      ],
+      [
+        "Préparer les réserves secrètes",
+        "Justifier la distribution visée à partir d'une entropie source suffisante ; préparer des réserves directionnelles et d'authentification distinctes, puis distribuer les copies correspondantes par un transfert physique de confiance."
+      ]
+    ],
+    "note": "Le résultat pour les dés équilibrés est exact. Les sources physiques réelles nécessitent des mesures, un modèle de source et une analyse de sécurité plutôt qu'une hypothèse d'uniformité. Les tests statistiques seuls ne prouvent pas le secret parfait.",
+    "source": "NIST SP 800-90B : sources d'entropie"
+  },
+  "budget": {
+    "title": "Quelle quantité de clés un appel consomme-t-il ?",
+    "intro": "Le masque jetable consomme du matériel de clé en fonction du volume de données. Cet exemple utilise la réserve combinée des deux sens par appareil et suppose un masque d'authentification distinct par trame.",
+    "capacity": "Réserve totale par appareil",
+    "rate": "Débit vocal par sens",
+    "frame": "Durée d'une trame",
+    "tag": "Masque secret d'authentification illustratif par trame",
+    "payload": "Consommation vocale par heure",
+    "auth": "Consommation horaire des masques d'authentification",
+    "hours": "Durée estimée d'appel bidirectionnel",
+    "note": "Go/Mo décimaux ; voix continue dans les deux sens, données utiles arrondies à l'octet supérieur. La préparation des clés de hachage, le remplissage, les réserves mises au rebut et les surcoûts protocolaires sont exclus."
+  },
+  "journey": {
+    "title": "Suivre une trame entre les deux appareils",
+    "intro": "Quatre bits représentant la voix d'Alice sont chiffrés dans RED. Suivez la trame jusqu'à Bob, puis observez ce qui se passe lorsque Mallory la modifie ou la rejoue.",
+    "modes": [
+      "Transport normal",
+      "Trame modifiée",
+      "Trame rejouée"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "L'échantillon sonore et les nouveaux bits secrets se trouvent dans le domaine RED d'Alice. Le texte chiffré et l'étiquette y sont calculés.",
+      "La trame optique ne contient ni son en clair ni clés lisibles par BLACK.",
+      "Eve peut observer la trame chiffrée. Mallory peut la modifier, la retarder ou la rejouer.",
+      "L'ordinateur BLACK de Bob transmet la trame à RED. Les données entrantes sont considérées comme non fiables.",
+      "RED contrôle le format, l'étiquette et l'état anti-rejeu de la trame ; il ne récupère l'échantillon sonore qu'en cas de succès."
+    ],
+    "normal": "Le réseau transporte la trame originale.",
+    "tamper": "Mallory inverse un bit du texte chiffré en conservant l'étiquette originale.",
+    "replay": "Mallory renvoie une trame déjà acceptée.",
+    "accepted": "Acceptée : son en clair récupéré dans RED.",
+    "rejected": "Étiquette incorrecte : aucun son en clair n'est restitué.",
+    "duplicate": "Compteur déjà accepté : rejeu rejeté.",
+    "plain": "Échantillon en clair",
+    "key": "Clé OTP d'exemple",
+    "cipher": "Échantillon chiffré",
+    "tag": "Étiquette",
+    "counter": "Compteur",
+    "output": "Sortie en clair du RED récepteur",
+    "none": "Aucune",
+    "prev": "Étape précédente",
+    "next": "Étape suivante",
+    "note": "XOR sur quatre bits, étiquette modulo 257 et contrôle du compteur."
+  },
+  "media": {
+    "title": "Que peut-on faire avec une réserve de clés ?",
+    "intro": "Voix, vidéo, texte ou fichiers : pour le masque jetable, tout est constitué de bits. La consommation de clés dépend du volume de données chiffrées. Un appel utilise la réserve de chaque sens ; un transfert de fichier utilise celle du sens d'envoi.",
+    "modes": [
+      "Appel vocal",
+      "Appel vidéo",
+      "Message textuel",
+      "Enregistrement vocal",
+      "Photo",
+      "Fichier vidéo",
+      "PDF / autre fichier"
+    ],
+    "mode": "Type de communication",
+    "gb": "Capacité microSD par appareil (Go)",
+    "peers": "Nombre de contacts appairés",
+    "reserve": "Espace hors clés / de réserve (%)",
+    "audio": "Débit audio (kbit/s par sens)",
+    "video": "Débit vidéo supplémentaire (kbit/s par sens)",
+    "minutes": "Durée d'un appel / enregistrement (min)",
+    "mb": "Taille d'un fichier (Mo)",
+    "textBytes": "Taille UTF-8 d'un message (octets)",
+    "count": "Nombre d'appels / transferts",
+    "frame": "Intervalle illustratif des trames en direct (ms)",
+    "tag": "Masque secret par trame / bloc (bits)",
+    "chunk": "Bloc de fichier / message (octets)",
+    "advanced": "Ajuster les hypothèses de calcul",
+    "pair": "Réserve bidirectionnelle attribuée à un contact",
+    "dir": "Réserve dans chaque sens",
+    "used": "Consommation totale des opérations sélectionnées",
+    "remaining": "Réserve restante dans le sens d'envoi",
+    "limit": "Nombre maximal d'opérations complètes par appairage",
+    "hours": "Durée maximale d'appel bidirectionnel continu",
+    "fit": "Les opérations sélectionnées tiennent dans cette réserve.",
+    "over": "Les opérations sélectionnées dépassent la réserve directionnelle ; arrêter avant le transfert.",
+    "payload": "Données utiles par opération dans un sens",
+    "auth": "Masque d'authentification par opération dans un sens",
+    "copyRate": "Débit effectif du transfert physique (Mbit/s)",
+    "entropyRate": "Débit qualifié de génération de bits secrets (Mbit/s)",
+    "replenish": "Préparer et renouveler les clés",
+    "copyTime": "Temps de copie de la réserve bidirectionnelle d'un contact",
+    "generateTime": "Temps de génération de cette réserve à partir de zéro",
+    "mesh": "Paires distinctes si chacun s'appaire avec tous les autres",
+    "note": "La capacité est répartie à parts égales par contact et par sens ; Go/Mo décimaux. Les masques d'authentification sont inclus ; la préparation des clés de hachage, les accusés de réception, le remplissage et les autres surcoûts protocolaires sont exclus. Un masque de zéro bit indique le seul coût du chiffrement.",
+    "invalid": "Saisissez un nombre dans la plage valide.",
+    "powerTitle": "La capacité en clés et l'autonomie sont deux choses différentes",
+    "powerIntro": "Autonomie estimée de deux batteries indépendantes. Ajustez les charges moyennes selon le type de communication choisi ; la consommation réelle du traitement vidéo doit être mesurée.",
+    "redWh": "Énergie de la batterie RED (Wh)",
+    "blackWh": "Énergie de la batterie BLACK (Wh)",
+    "redW": "Puissance moyenne RED (W)",
+    "blackW": "Puissance moyenne BLACK (W)",
+    "eff": "Rendement de conversion (%)",
+    "powerReserve": "Réserve d'énergie de la batterie (%)",
+    "powerResult": "Autonomie estimée par charge",
+    "powerNote": "Modèle de charge moyenne uniquement ; ni estimation du temps de recharge ni recommandation de batterie. Le renouvellement des clés et la recharge des batteries sont indépendants.",
+    "mixedTitle": "Usages mixtes avec un contact",
+    "mixedIntro": "Imaginons un appairage : les appels, les messages et fichiers envoyés ou reçus puisent tous dans ses deux réserves directionnelles indépendantes. Ajustez les tailles et durées illustratives ci-dessous.",
+    "item": "Type de communication",
+    "amount": "Durée (min) / taille (Mo ou octets)",
+    "quantity": "Nombre",
+    "direction": "Sens",
+    "directions": [
+      "Envoyé",
+      "Reçu",
+      "Dans les deux sens"
+    ],
+    "outgoing": "Consommation Alice → Bob",
+    "incoming": "Consommation Bob → Alice",
+    "outRemaining": "Reste Alice → Bob",
+    "inRemaining": "Reste Bob → Alice",
+    "mixedNote": "Les appels en direct utilisent la même durée et le même débit dans les deux sens. Pour les autres types, le nombre s'applique séparément à chaque sens sélectionné. Chaque taille correspond à une opération. Les mêmes hypothèses de débit, de trame et de masque s'appliquent. Le calcul concerne la réserve d'un seul contact ; les clés des autres contacts ne sont pas utilisées.",
+    "redCharge": "Puissance de recharge RED en entrée (W)",
+    "blackCharge": "Puissance de recharge BLACK en entrée (W)",
+    "chargeEff": "Rendement illustratif de recharge (%)",
+    "chargeResult": "Temps idéal si les deux batteries se rechargent en parallèle",
+    "chargeNote": "Puissance d'entrée moyenne constante, sources de recharge distinctes, calcul idéal de vide à plein ; les courbes de charge, la chaleur, la consommation de l'appareil actif et la sécurité des batteries sont exclues. Aucune alimentation commune n'est supposée.",
+    "help": {
+      "mode": "Le type de communication détermine quelles données et quels sens consomment des clés.",
+      "gb": "Capacité totale de la carte. 1 Go = un milliard d'octets.",
+      "peers": "Chaque contact dispose de clés distinctes. La capacité utilisable est répartie à parts égales.",
+      "reserve": "Pourcentage conservé pour le système de fichiers et les autres besoins.",
+      "audio": "Nombre de bits par seconde de son compressé. 16 kbit/s = 16 000 bits, soit 2 000 octets par seconde. Les débits plus élevés consomment généralement davantage de données et de clés. Les appels en direct comptent chaque sens séparément.",
+      "video": "Données vidéo ajoutées au son. 1 000 kbit/s = 125 000 octets par seconde ; la qualité dépend du codec et de la scène.",
+      "minutes": "Durée d'un appel ou d'un enregistrement en minutes.",
+      "mb": "Taille d'une photo, vidéo ou d'un fichier. 1 Mo = un million d'octets.",
+      "textBytes": "Taille du message en octets UTF-8. Un caractère peut occuper plusieurs octets.",
+      "count": "Nombre d'opérations de la taille ou de la durée indiquée.",
+      "frame": "Intervalle entre les trames en direct. 20 ms = 50 trames par seconde.",
+      "tag": "Masque secret consommé par étiquette d'authentification. 128 bits = 16 octets. Zéro montre le coût du chiffrement seul.",
+      "chunk": "Taille en octets de chaque bloc de fichier ou de message authentifié. Les blocs plus petits nécessitent davantage d'étiquettes.",
+      "linkMbps": "Millions de bits transférés par seconde. 10 Mbit/s = 1,25 Mo/s.",
+      "entropyMbps": "Débit net de bits secrets après extraction, et non débit d'échantillonnage brut.",
+      "redWh": "Énergie de la batterie RED. Idéalement, 15 Wh alimentent 1 W pendant 15 heures.",
+      "blackWh": "Énergie de la batterie BLACK. Idéalement, 15 Wh alimentent 1 W pendant 15 heures.",
+      "redW": "Consommation moyenne de RED.",
+      "blackW": "Consommation moyenne de BLACK.",
+      "eff": "Pourcentage converti en énergie utilisable.",
+      "powerReserve": "Pourcentage de l'énergie de batterie laissé inutilisé.",
+      "redCharge": "Puissance moyenne de recharge RED en entrée.",
+      "blackCharge": "Puissance moyenne de recharge BLACK en entrée.",
+      "chargeEff": "Pourcentage de l'énergie d'entrée stocké dans la batterie.",
+      "genGb": "Quantité de matériel secret local à générer, en Go décimaux.",
+      "genRate": "Millions de bits secrets par seconde après extraction, et non vitesse brute de la source.",
+      "genWrite": "Millions d'octets écrits sur microSD par seconde.",
+      "genLink": "Millions de bits transférés par seconde sur la liaison physique."
+    },
+    "info": "Explication",
+    "close": "Fermer"
+  },
+  "pairing": {
+    "title": "Appairage physique par contact",
+    "intro": "Si vous avez quinze amis, vous pouvez rencontrer chacun et vous appairer séparément. Une réserve attribuée à un ami ne sert jamais à communiquer avec un autre. Chaque appairage possède ses deux réserves secrètes directionnelles et son matériel d'authentification distinct.",
+    "you": "Vous",
+    "contact": "Contact",
+    "local": "Appairages locaux",
+    "independent": "Chaque ligne représente une relation de clés indépendante. Les amis qui souhaitent communiquer entre eux ont besoin de leur propre appairage.",
+    "cableTitle": "RED → RED lors de la rencontre physique",
+    "cableIntro": "Une option consiste à utiliser pour le transfert de clés une connexion physique dédiée, reliée uniquement aux domaines RED des deux appareils. Les ordinateurs réseau n'ont pas accès à cette connexion. Une autre option est la remise physique de supports amovibles préparés et correspondants.",
+    "steps": [
+      [
+        "Vérifier en personne",
+        "Les deux personnes vérifient l'identité et l'appareil de l'autre. Un mode d'appairage distinct, déclenché par l'utilisateur, s'ouvre sur RED."
+      ],
+      [
+        "Préparer le matériel secret",
+        "Les réserves directionnelles propres à la paire et le matériel d'authentification distinct sont attribués à partir d'un matériel secret suffisant généré auparavant dans RED."
+      ],
+      [
+        "Transférer de RED à RED",
+        "Un connecteur dédié candidat est relié uniquement à RED. Aucune connexion à BLACK ; une liaison optique dédiée préservant l'isolation électrique est privilégiée. Une solution par câble de cuivre exige un examen de l'isolation, de l'alimentation et des conditions de panne."
+      ],
+      [
+        "Terminer l'appairage",
+        "Les deux terminaux confirment localement que le transfert achevé est lié à l'association prévue ; les transferts interrompus ou incertains ne sont pas activés. Débrancher la liaison et désactiver le port d'appairage en fonctionnement normal."
+      ]
+    ],
+    "note": "L'intégrité du transfert, la cohérence de l'état sur les deux appareils et la gestion des copies résiduelles sont des exigences du protocole d'appairage.",
+    "visual": {
+      "title": "Transfert de clés entre domaines RED",
+      "labels": [
+        "Génération dans l'appareil",
+        "Réserves secrètes correspondantes",
+        "Rencontre en personne",
+        "Transfert réservé à RED",
+        "Domaines réseau séparés"
+      ],
+      "caption": "Des réserves secrètes correspondantes sont préparées pour les deux sens. La liaison physique proposée appartient uniquement à RED ; BLACK ne participe pas au transfert de clés."
+    }
+  },
+  "visual": {
+    "caption": "Domaines matériels RED et BLACK",
+    "assembled": "Assemblé",
+    "exploded": "Vue éclatée",
+    "slider": "Séparation des éléments",
+    "layers": [
+      [
+        "Face avant",
+        "L'écran tactile, le microphone et les commandes de confiance appartiennent à RED ; une caméra est une option future."
+      ],
+      [
+        "RED",
+        "L'ordinateur hors ligne traite la voix, les clés secrètes et l'aléa physique ; il dispose de sa propre alimentation."
+      ],
+      [
+        "Frontière optique",
+        "Deux chemins de données lumineux distincts relient les domaines sans chemin de données électrique commun."
+      ],
+      [
+        "BLACK",
+        "L'ordinateur réseau transporte les trames chiffrées et dispose de sa propre alimentation. Aucun son en clair n'est prévu ici."
+      ]
+    ],
+    "note": "",
+    "scroll": "Explorer la recherche",
+    "touch": {
+      "inside": "Voir l'intérieur",
+      "outside": "Extérieur",
+      "screen": "Communication privée",
+      "ready": "Prêt à se connecter",
+      "contacts": "Contacts",
+      "messages": "Messages",
+      "keys": "Réserve de clés",
+      "power": "Alimentation",
+      "emergency": "Protection d'urgence",
+      "ports": "Interfaces physiques",
+      "items": [
+        [
+          "Surface tactile",
+          "La caméra et les entrées/sorties sensibles appartiennent exclusivement à RED."
+        ],
+        [
+          "Bouton de protection d'urgence",
+          "Une commande d'urgence protégée vise à arrêter les communications, retirer les réserves et permettre la destruction vérifiable des supports de clés. La destruction physique fait partie des options à étudier ; l'impossibilité de récupérer toutes les copies locales de clés et la sécurité des utilisateurs doivent être validées."
+        ],
+        [
+          "microSD / SIM",
+          "Les supports de clés RED et les logements SIM BLACK sont physiquement distincts, accessibles et conçus pour éviter toute confusion."
+        ],
+        [
+          "Connexion d'appairage",
+          "Interface dédiée au transfert physique réservé à RED ; solution optique candidate. Chemins de recharge indépendants."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Connexions physiques et logements de cartes",
+      "intro": "Les connexions de cartes, d'appairage et de recharge du domaine des clés secrètes et du domaine réseau doivent être physiquement séparées.",
+      "side": "Vue latérale · agencement conceptuel",
+      "labels": [
+        "Écran tactile et caméra",
+        "Commande d'urgence protégée",
+        "microSD RED",
+        "Appairage RED",
+        "SIM BLACK",
+        "Recharge RED / BLACK indépendante"
+      ],
+      "detail": ""
+    },
+    "rotation": "Faire pivoter l'appareil"
+  },
+  "learning": {
+    "endpointTitle": "Un message, trois points d'observation",
+    "endpointIntro": "Alice chiffre le message et Bob le retrouve grâce à leur clé commune. Eve observe les données chiffrées qui traversent le réseau. Comparez les trois points d'observation.",
+    "locations": [
+      "Terminal d'Alice",
+      "Internet",
+      "Terminal de Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Transport chiffré",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Données accessibles à l'adversaire",
+    "views": [
+      "GO ",
+      "Données chiffrées",
+      "GO "
+    ],
+    "outcomes": [
+      "Si l'environnement de traitement du texte en clair de l'expéditeur est entièrement compromis, le message peut être lu avant chiffrement.",
+      "Eve voit le texte chiffré et les informations observables du trafic. La section suivante explique comment le masque jetable protège le contenu.",
+      "Si l'environnement de traitement du texte en clair du destinataire est entièrement compromis, le message peut être lu après déchiffrement."
+    ],
+    "endpointTake": "La solution : concevoir conjointement le chiffrement et la séparation des terminaux.",
+    "proofTitle": "Pourquoi une puissance de calcul illimitée ne suffit-elle pas ?",
+    "proofIntro": "Considérons un texte chiffré fixe de quatre bits. Laissons Eve essayer les 16 clés. Chaque message possible de quatre bits apparaît exactement une fois.",
+    "cipher": "Texte chiffré",
+    "message": "Message possible",
+    "key": "Clé correspondante",
+    "proofResult": "16 clés, 16 messages différents. Le texte chiffré ne rend aucun candidat plus probable qu'auparavant.",
+    "proofNote": "Les probabilités a priori des messages restent inchangées ; les messages eux-mêmes ne sont pas nécessairement équiprobables. Cet exemple suppose une clé OTP de longueur fixée, indépendante et uniforme.",
+    "maskTitle": "Le principe Wegman–Carter : masquer le hachage",
+    "maskIntro": "Nous utilisons 17 valeurs possibles, de 0 à 16. 17 est simplement un petit nombre premier ; le modulo 17 est le reste de la division par 17. hₐ(x)=a×x mod 17, étiquette t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Clé secrète de hachage",
+      "Message / trame",
+      "Résultat du hachage",
+      "Masque secret à usage unique",
+      "Étiquette transmise"
+    ],
+    "maskFirst": "Premier message",
+    "maskSecond": "Second message",
+    "maskModes": [
+      "Utiliser de nouveaux masques",
+      "Réutiliser le même masque"
+    ],
+    "maskObserve": "L'adversaire connaît les deux messages et les deux étiquettes.",
+    "maskPossible": "Clés secrètes de hachage compatibles avec les observations",
+    "maskConclusion": [
+      "Les 17 candidats restent possibles. Il ne s'agit pas d'une probabilité de déchiffrement. Dans ce modèle, une tentative de falsification d'étiquette pour un message modifié réussit avec une probabilité de 1/17.",
+      "La réutilisation d'un masque l'annule dans la différence des étiquettes. Un seul candidat sur 17 subsiste ; l'attaquant apprend la clé de hachage."
+    ],
+    "maskNote": "Modèle modulo 17 pour des messages d'un seul symbole de longueur fixée. La famille de hachage, les masques indépendants et le nombre total de tentatives de vérification déterminent la borne de falsification du protocole réel.",
+    "advanced": "Détail mathématique : deviner une étiquette falsifiée",
+    "authPlain": "Bob calcule l'étiquette attendue à partir du matériel secret d'authentification. Si Mallory modifie le message, il doit également deviner la bonne étiquette. Dans un petit modèle comportant 17 étiquettes équiprobables, une tentative réussit avec une probabilité de 1/17. Un système réel utilise un espace d'étiquettes bien plus grand."
+  },
+  "story": {
+    "boundary": "Deux objectifs de sécurité distincts",
+    "goals": [
+      [
+        "Contenu",
+        "Secret parfait du message face à une puissance de calcul illimitée."
+      ],
+      [
+        "Terminal",
+        "Séparer physiquement le texte en clair et les clés de l'ordinateur réseau."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Réservation des clés et gestion des interruptions",
+    "intro": "Chaque appairage dispose de réserves distinctes pour l'envoi et la réception. Dans ce petit modèle, il y a 12 unités illustratives dans chaque sens. Avant l'envoi, nous réservons durablement trois unités ; si une incertitude survient, nous ne les utilisons plus jamais.",
+    "direction": "Sens de communication",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Choisir un événement",
+    "scenarios": [
+      "Transmission normale",
+      "Coupure d'alimentation",
+      "Ancien état restauré"
+    ],
+    "steps": [
+      "Prêt",
+      "Réservation persistante",
+      "Transmission / événement",
+      "Redémarrage"
+    ],
+    "legend": [
+      "Disponible",
+      "Réservée",
+      "Consommée",
+      "Retirée"
+    ],
+    "remaining": "Unités disponibles",
+    "cursor": "Marqueur de progression persistant",
+    "anchor": "Progression indépendante vérifiée",
+    "other": "Réserve de l'autre sens",
+    "prev": "Étape précédente",
+    "next": "Étape suivante",
+    "status": [
+      "Prêt pour une nouvelle transmission.",
+      "Trois unités sont réservées durablement avant la transmission.",
+      "Transmission terminée ; ces unités ne seront plus jamais utilisées.",
+      "Après redémarrage, reprendre à la prochaine plage sûre.",
+      "Le résultat de la transmission est incertain après la coupure. Retirer les unités réservées.",
+      "Après redémarrage, ne jamais revenir à la plage retirée.",
+      "Un ancien enregistrement a été restauré : il est en retard sur le marqueur de progression indépendant.",
+      "Incohérence détectée. La communication utilisant cette réserve est arrêtée."
+    ],
+    "stopped": "Utilisation suspendue",
+    "note": "Nécessite des enregistrements persistants et une détection indépendante des retours en arrière. Le retrait d'une réserve n'implique pas son effacement physique."
+  },
+  "detail": {
+    "xor": "Explorer le chiffrement binaire et la démonstration mathématique",
+    "reserve": "Gestion des clés lors des interruptions",
+    "budget": "Calculer la capacité de communication et de clés",
+    "mask": "Explorer les mathématiques de l'authentification",
+    "summary": "La confidentialité, l'authentification et la séparation physique fonctionnent ensemble."
+  },
+  "generation": {
+    "title": "Génération de clés dans l'appareil",
+    "intro": "Une pression lance la génération. La collecte d'entropie, l'extraction et le stockage se déroulent dans RED.",
+    "stages": [
+      [
+        "Source physique",
+        "Bruit électronique ou événements quantiques"
+      ],
+      [
+        "Tests de bon fonctionnement",
+        "Surveillance continue des échantillons bruts"
+      ],
+      [
+        "Extraction mathématique",
+        "Sortie bornée à partir d'une entropie suffisante"
+      ],
+      [
+        "microSD RED",
+        "Réserve locale non encore partagée"
+      ]
+    ],
+    "button": "Générer les clés",
+    "fault": "Simuler une panne de source",
+    "reset": "Réinitialiser",
+    "states": [
+      "Prêt à démarrer",
+      "Réserve locale prête. Appairage physique requis.",
+      "Erreur de source : génération arrêtée. Aucun nouveau matériel approuvé.",
+      "Erreur de stockage : aucune nouvelle réserve approuvée. Le matériel incertain n'est pas réattribué."
+    ],
+    "note": "Après une panne, la source et la réserve doivent être revalidées.",
+    "calc": "Calculer le temps de génération des clés",
+    "capacity": "Matériel à générer (Go)",
+    "rate": "Débit net après extraction (Mbit/s, supposé)",
+    "write": "Débit d'écriture microSD (Mo/s, supposé)",
+    "link": "Débit de transfert physique (Mbit/s, supposé)",
+    "results": [
+      "Génération physique",
+      "Écriture microSD locale",
+      "Copie physique (liaison idéale)",
+      "Durée séquentielle totale"
+    ],
+    "hours": "heures",
+    "minutes": "min",
+    "days": "jours",
+    "calcNote": "Go décimaux. Le débit de génération désigne la sortie nette après extraction. Le temps d'écriture à destination et les surcoûts protocolaires sont exclus.",
+    "deep": "Explorer les mathématiques de l'aléa",
+    "principles": [
+      "Entropie physique",
+      "Aucune expansion déterministe des clés",
+      "Aucune dépendance réseau",
+      "Arrêt en cas de panne"
+    ],
+    "screenTitle": "Réserve de clés",
+    "screenSub": "Génération dans l'appareil",
+    "screenStates": [
+      "Prêt",
+      "Réserve locale prête",
+      "Erreur de source",
+      "Erreur de stockage"
+    ],
+    "screenNotes": [
+      "Démarrez d'une pression.",
+      "Un appairage physique est nécessaire au partage.",
+      "Génération de nouvelles clés suspendue.",
+      "Le matériel écrit n'a pas été activé."
+    ],
+    "faultDetail": "Explorer les scénarios de panne",
+    "storageFault": "Simuler une panne de stockage",
+    "idle": "En attente",
+    "done": "Terminé",
+    "blocked": "Arrêté"
+  },
+  "daily": {
+    "title": "Réserves de clés par contact",
+    "intro": "Alice peut choisir Bob, Carol ou Dave pour envoyer un message ou lancer un appel. L'appareil contrôle les deux réserves directionnelles de clés de cet appairage. Chaque appairage dispose d'une réserve indépendante.",
+    "features": [
+      [
+        "Appel vocal",
+        "Premier objectif du prototype"
+      ],
+      [
+        "Appel vidéo",
+        "Objectif futur"
+      ],
+      [
+        "Messages et enregistrements",
+        "Objectif futur"
+      ],
+      [
+        "Photos, vidéos et fichiers",
+        "Objectif futur"
+      ]
+    ],
+    "open": "Explorer l'interface de communication",
+    "contacts": "Appairages",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Envoi",
+    "in": "Réception",
+    "actions": [
+      "Envoyer un message court",
+      "Appel vocal de 10 min",
+      "Envoyer un fichier de 5 Mo",
+      "Recevoir un fichier de 5 Mo"
+    ],
+    "actionNames": [
+      "Message court",
+      "Appel vocal",
+      "Envoi de fichier",
+      "Réception de fichier"
+    ],
+    "status": [
+      "Choisissez un contact et une opération.",
+      "Consommation de clés déduite de la réserve.",
+      "Réserve de clés insuffisante. Opération non démarrée."
+    ],
+    "reset": "Réinitialiser",
+    "note": "Calcul : messages de 500 octets, voix à 16 kbit/s par sens, trames de 20 ms, masques de 128 bits et blocs de 4096 octets. Surcoûts protocolaires exclus.",
+    "detail": "Suivre une trame sur le réseau",
+    "low": "Réserve faible",
+    "ready": "Appairé",
+    "used": "Coût de la dernière opération",
+    "none": "Aucune opération pour l'instant"
+  },
+  "contextSources": {
+    "title": "Éléments probants et sources",
+    "more": "Explorer les événements documentés et les sources",
+    "items": [
+      [
+        "PCLOB · Contrôle de la surveillance aux États-Unis",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Recommandations WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Faiblesses cryptographiques (juillet 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Évaluation de la recherche post-quantique (1er déc. 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Horizons temporels des tâches",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Lettre appelant à une pause (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Objectifs de sécurité",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Limites",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Utilisation sûre",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Secret parfait (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Confirmation forensique de Graphite (juin 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Audit et processus de sécurité (21 novembre 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 septembre 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Nations unies · Débat du Conseil de sécurité sur l'IA (19 décembre 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Transition immédiate vers la cryptographie post-quantique",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA et CISA · Déclaration commune sur la sécurité cryptographique",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Huit entreprises technologiques · Déclaration commune sur la transition post-quantique",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
   }
 }
