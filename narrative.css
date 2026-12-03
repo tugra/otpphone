@@ -89,3 +89,14 @@
 .hero-art .device-view-actions{margin-bottom:2px}
 @media(max-width:800px){.hero{gap:12px;padding-block:16px}.hero h1{font-size:clamp(1.8rem,7vw,3.15rem);margin:.4rem 0 .55rem}.hero p{font-size:15px;line-height:1.43;margin:.5rem 0}.hero .actions{margin-top:.65rem}.hero-art .touch-art{max-height:clamp(155px,28svh,280px)}.hero-art .device-rotation{margin-bottom:4px}}
 @media(max-height:600px) and (max-width:600px){.hero-art .touch-art{max-height:160px}.hero{min-height:0}}
+
+/* Localized prose can contain long compound words. Reflow rather than clip. */
+.hero>*,.chapter-body,.instrument,.instrument>*,.library-card,.device-explorer{min-inline-size:0}
+.hero,.chapter,.site-footer{overflow-wrap:anywhere;hyphens:auto}
+.hero .actions>a,.instrument button,.instrument label,.device-controls button,.device-view-actions button{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+.hero .actions,.pair-cable,.mask-sheet>div,.lesson-result,.daily-contact-heading,.daily-meter>div:first-child{flex-wrap:wrap}
+.device-rotation{grid-template-columns:minmax(0,auto) minmax(40px,1fr) 42px}
+.device-rotation label{min-width:0;overflow-wrap:anywhere}
+.instrument .cols>*,.flow>*,.daily-layout>*,.generation-layout>*,.library-grid>*,.mixed-row>*,.mask-columns>*,.bit-row>*{min-inline-size:0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.daily-features,.media-metrics,.mixed-row{grid-template-columns:repeat(2,minmax(0,1fr))}.pair-cable strong{min-inline-size:0}.device-rotation{grid-template-columns:minmax(0,1fr) 42px}.device-rotation label{grid-column:1/-1}}

@@ -46,4 +46,11 @@ for(const code of codes.filter(c=>c!=='en'&&c!=='tr')){
  }
  if(Object.keys(info).length)referenceDrafts[code]=info;
 }
+// No incomplete dictionary may enter the review or active release manifest.
+const manifest=JSON.parse(read('localization/releases.json'));
+if(!Array.isArray(manifest.active)||!Array.isArray(manifest.review)||new Set([...manifest.active,...manifest.review]).size!==manifest.active.length+manifest.review.length)throw Error('Invalid release manifest');
+for(const code of [...manifest.active,...manifest.review]){
+ const entry=result.find(l=>l.code===code),refs=referenceDrafts[code];
+ if(!entry||['en','tr'].includes(code)||entry.missing.length||entry.stagedUnits!==total||!refs||!['whitepaper','provisioning','research','technical-register','sharedUI'].every(k=>Number.isInteger(refs[k])&&refs[k]>0))throw Error('Incomplete release locale '+code);
+}
 if(process.argv.includes('--catalog'))console.log(JSON.stringify(catalog,null,2));else if(process.argv.includes('--json'))console.log(JSON.stringify({total,groups:Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,count(v)])),locales:result,referenceDrafts},null,2));else{console.log('Active narrative units per locale (including identifiers; reference pages and shared UI tracked separately): '+total);for(const l of result)console.log(l.code,l.stagedUnits+'/'+total,l.status,referenceDrafts[l.code]||'');}

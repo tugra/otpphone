@@ -12,3 +12,9 @@
 
 /* Respect the operating system preference for reduced motion, including anchor navigation. */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Keep localized header controls inside the viewport without clipping labels. */
+.site-chrome #chapter-menu{white-space:normal;overflow-wrap:anywhere;min-inline-size:0}
+.site-chrome nav.open a{white-space:normal;overflow-wrap:anywhere;max-inline-size:100%}
+.site-footer-grid>*{min-inline-size:0;overflow-wrap:anywhere}
+@media(max-width:350px){#site-header.site-chrome{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.site-chrome .controls{max-inline-size:100%}.site-chrome #chapter-menu{max-inline-size:76px}.site-chrome select{min-inline-size:0}}

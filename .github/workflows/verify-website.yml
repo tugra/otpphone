@@ -22,7 +22,7 @@ jobs:
       - name: Parse JavaScript and Python checks
         run: |
           for file in *.js scripts/*.mjs tests/*.mjs; do node --check "$file"; done
-          python3 -m py_compile tests/narrative_browser.py
+          python3 -m py_compile tests/narrative_browser.py tests/locale_review.py
       - name: Mathematical and source checks
         run: |
           node tests/verify.mjs
