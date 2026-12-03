@@ -1,0 +1,331 @@
+{
+  "title": "otpphone | Przyszłość prywatnej komunikacji",
+  "nav": [
+    "Dlaczego?",
+    "Matematyka",
+    "Sprzęt",
+    "Klucze",
+    "Badania"
+  ],
+  "language": "Język witryny",
+  "theme": "Zmień motyw",
+  "skip": "Przejdź do treści",
+  "fallback": "Ta wersja językowa nie jest jeszcze gotowa. Czytasz wydanie angielskie; alfabet eksperymentu można zmienić osobno.",
+  "eyebrow": "NIEZALEŻNY PROJEKT INŻYNIERSKI · ETAP BADAŃ",
+  "hero": "Telefon zaprojektowany do prywatnych rozmów",
+  "lead": "otpphone to koncepcja telefonu zaprojektowanego z myślą o odporności na podsłuch. Przy poprawnym użyciu kluczy jednorazowych nawet superkomputery i komputery kwantowe nie mogą rozszyfrować zaszyfrowanej rozmowy. Aby ograniczyć ryzyko związane z oprogramowaniem szpiegowskim, projekt fizycznie oddziela głos i tajne klucze od sprzętu połączonego z Internetem.",
+  "start": "Zobacz, jak to działa",
+  "expert": "Poznaj badania",
+  "concept": "Koncepcja urządzenia · jeszcze niezbudowane",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "DLACZEGO",
+      "title": "Nadzór cyfrowy i sztuczna inteligencja",
+      "paragraphs": [
+        "Powieść Rok 1984 George'a Orwella opisuje społeczeństwo, w którym możliwość ciągłej obserwacji zmienia sposób myślenia i wypowiadania się ludzi. Ujawnienia Edwarda Snowdena w 2013 roku wprowadziły rządowe programy nadzoru do debaty publicznej. Amerykańska Rada Nadzoru nad Prywatnością i Swobodami Obywatelskimi badała masowe gromadzenie rejestrów połączeń telefonicznych i inne uprawnienia nadzorcze. Nawet [[metadata]] rozmowy mogą ujawnić relacje i zwyczaje.",
+        "Najbardziej zaawansowane ataki mogą pozostawać tajemnicą przez lata. EternalBlue stał się powszechnie znany w 2017 roku i został wykorzystany przez WannaCry po wydaniu poprawki przez Microsoft. W 2021 roku Citizen Lab udokumentował FORCEDENTRY, exploit [[zero-click]] w iMessage służący do dostarczania oprogramowania szpiegowskiego. Luka [[zero-day]] może być wykorzystywana na długo przed publicznym ujawnieniem jej odkrycia. Dopóki polegamy na urządzeniach podłączonych do sieci, nieodkryte podatności pozostają częścią naszego modelu zagrożeń.",
+        "Sztuczna inteligencja otwiera nowe możliwości w kryptoanalizie. W lipcu 2026 roku Anthropic poinformował o postępach w badaniach nad kandydackim schematem podpisu HAWK i AES o zmniejszonej liczbie rund. Badania z końca listopada dotyczyły założeń związanych z kratami, stanowiących podstawę [[pqc]]. Brytyjskie NCSC oceniło wynik teoretyczny 1 grudnia i podtrzymało zaufanie do wdrożonych ML-KEM i ML-DSA. Przyszłe odkrycia matematyczne mogą zmienić założenia bezpieczeństwa, od których zależą systemy finansowe i prywatna komunikacja.",
+        "2 grudnia 2026 roku NSA poinformowała, że firmy rozwijające najbardziej zaawansowane systemy AI ujawniły odkrycia dotyczące niektórych używanych systemów kryptograficznych. Wezwała operatorów systemów bezpieczeństwa narodowego do przyspieszenia przejścia na kryptografię postkwantową. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI i Oracle wspólnie poparły szybszą migrację do standardów NIST. Tempo odkryć matematycznych stało się konkretnym powodem do niepokoju dla rządów i branży technologicznej. Jak utrzymać bezpieczeństwo prywatnej komunikacji wobec kolejnych generacji mocy obliczeniowej?",
+        "METR śledzi czas trwania i złożoność zadań, które potrafią wykonywać agenci AI. International AI Safety Report 2026 zestawia dowody rosnących zdolności cybernetycznych oraz różne naukowe oceny możliwej przyszłej utraty kontroli. Eseje Dario Amodeiego oraz list otwarty Future of Life Institute z 2023 roku również zwracają uwagę na konsekwencje tych technologii. Kto będzie kontrolował przełomy przyspieszane przez rywalizację laboratoriów, firm i państw?",
+        "Wyobraźmy sobie, że przyszła [[asi]], państwo lub laboratorium badawcze odkrywa znacznie wydajniejszy algorytm matematyczny. Taki przełom może pozostać tajemnicą dla uzyskania przewagi strategicznej. Nierozstrzygnięty problem [[pnp]] ilustruje głębsze pytania o obliczenia; nawet bez jego rozwiązania odkrycie może podważyć konkretne założenie kryptograficzne. Prywatna komunikacja zasługuje na podstawę, która pozostanie ważna nawet przy nieograniczonej mocy obliczeniowej przeciwnika."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "BEZPIECZEŃSTWO URZĄDZEŃ KOŃCOWYCH",
+      "title": "Bezpieczeństwo urządzeń końcowych",
+      "paragraphs": [
+        "Gdy Alice dzwoni do Boba, jej telefon rejestruje głos, szyfruje go i wysyła dane przez sieć. Telefon Boba odszyfrowuje dane i odtwarza dźwięk. [[e2ee]] chroni treść podczas przesyłania. Oba urządzenia przetwarzają [[plaintext]], dlatego ich [[endpoint]] ma równie duże znaczenie. Eve jest biernym obserwatorem ruchu sieciowego; Mallory jest aktywnym przeciwnikiem, który może zmieniać, blokować lub ponownie przesyłać wiadomości.",
+        "Android, iOS, Windows, macOS i Linux oferują wartościowe mechanizmy bezpieczeństwa. Signal, SimpleX i Session chronią wiadomości, Qubes OS rozdziela domeny bezpieczeństwa, a Tails i Tor Browser zwiększają prywatność i anonimowość. Wszystkie te podejścia zależą od integralności komponentów przetwarzających czytelne dane. Atakujący kontrolujący to środowisko może przechwycić rozmowę u źródła.",
+        "Przejęty mikrofon, komponent oprogramowania układowego lub proces z podwyższonymi uprawnieniami może przechwycić rozmowę przed szyfrowaniem. Aktualizacje i izolacja domen ograniczają narażenie na znane ataki. Fizyczne rozdzielenie, inspirowane zasadą [[airgap]], pozwala usunąć bezpośredni dostęp do sieci z samego wrażliwego sprzętu.",
+        "Znaczenie ma również środowisko fizyczne. Znajdujące się w pobliżu telefony, zegarki, laptopy i mikrofony mogą nagrywać mowę. Przejęte urządzenie pozostające pod zasilaniem może przechować nagrania offline i przesłać je po ponownym połączeniu z siecią. Torby ekranujące fale radiowe ograniczają sygnały radiowe; prywatność akustyczna wymaga odrębnych środków ostrożności, w tym odsunięcia zbędnych urządzeń nagrywających.",
+        "otpphone stosuje tę zasadę poprzez elektrycznie odizolowaną domenę RED z własnym procesorem, zasilaniem, interfejsami audio i pamięcią tajnych danych. BLACK obsługuje sieć. Dwa dedykowane kierunkowe łącza optyczne przenoszą uwierzytelnione zaszyfrowane ramki między domenami. Odbiorcza domena RED sprawdza strukturę ramki, jej świeżość i znacznik uwierzytelniający Wegmana–Cartera przed udostępnieniem tekstu jawnego. Połączenie tych mechanizmów ma zdecydowanie ograniczyć dostęp komputera sieciowego do wrażliwych operacji; parser, oprogramowanie układowe i granica fizyczna są wyraźnie określonymi przedmiotami weryfikacji inżynierskiej."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Doskonała tajność z szyfrem z kluczem jednorazowym",
+      "paragraphs": [
+        "W 1949 roku Claude Shannon sformalizował własność znaną jako doskonała tajność. Poprawnie użyty [[otp]] zapewnia [[its]]: przy ściśle określonych założeniach dotyczących klucza szyfrogram wiadomości o ustalonej długości nie daje przeciwnikowi żadnej dodatkowej informacji o jej treści, nawet przy nieograniczonej mocy obliczeniowej.",
+        "Spróbuj bez komputera. Wybierz alfabet i ponumeruj symbole od zera. Dodaj do numeru każdego symbolu wiadomości odpowiadający mu numer tajnego klucza, wracając do początku po osiągnięciu końca alfabetu. Odbiorca odejmuje te same numery klucza.",
+        "Dla każdej wiadomości o tej samej długości istnieje dokładnie jeden pasujący klucz. Jeśli klucz jest jednostajnie losowy, niezależny od wiadomości, tajny i nigdy nieużywany ponownie, zaobserwowany szyfrogram ma takie samo prawdopodobieństwo warunkowe dla każdej możliwej wiadomości. Atakujący nie dowiaduje się niczego dodatkowego o tym, którą wiadomość wysłano.",
+        "Zadaniem otpphone jest urzeczywistnienie tej własności matematycznej w sprzęcie. Generowanie kluczy offline, bezpieczne parowanie, uwierzytelnianie oparte na teorii informacji i fizyczne rozdzielenie stanowią inżynierską podstawę proponowanego urządzenia."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "UWIERZYTELNIANIE WIADOMOŚCI",
+      "title": "Uwierzytelnianie wiadomości",
+      "paragraphs": [
+        "Jeśli Mallory zmieni część szyfrogramu Alice, wiadomość odszyfrowana przez Boba również może się zmienić. Bob musi sprawdzić, czy wiadomość pochodzi od Alice i nie została zmieniona. Uwierzytelnianie wiadomości zapewnia tę dodatkową ochronę.",
+        "Podejście Wegmana–Cartera wykorzystuje oddzielny tajny materiał uwierzytelniający. Nadawca wyznacza znacznik na podstawie wiadomości i tajnego materiału. Odbiorca przeprowadza odpowiednią kontrolę i odrzuca dane, które jej nie przejdą.",
+        "Uwierzytelnianie Wegmana–Cartera chroni znacznik wyprowadzony z wiadomości za pomocą nowej tajnej maski. Atakujący zmieniający ramkę musi również utworzyć prawidłowy znacznik. Wybrana rodzina funkcji skrótu, długość znacznika i dopuszczalna liczba prób weryfikacji wyznaczają granicę prawdopodobieństwa fałszerstwa."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARCHITEKTURA SPRZĘTOWA",
+      "title": "Domeny sprzętowe RED i BLACK",
+      "paragraphs": [
+        "Proponowana domena RED nie ma interfejsu sieciowego ani sprzętu do komunikacji bezprzewodowej. Łączność z Internetem należy do BLACK. Dane przekraczające granicę są ograniczone do wyznaczonych interfejsów optycznych.",
+        "RED obsługuje mikrofon, przewodowe wyjście audio, wyświetlacz i pamięć tajnych kluczy. Kamera należałaby do RED, gdyby podjęto prace nad przyszłą komunikacją wideo. RED i BLACK mają niezależne procesory, pamięci i zasilanie.",
+        "Każdy kierunek wykorzystuje dedykowany nadajnik i odbiornik optyczny, zachowując elektryczne rozdzielenie obu komputerów. RED szyfruje dane użytkowe i dodaje znacznik uwierzytelniający. BLACK przesyła wynikową nieczytelną ramkę. Po drugiej stronie RED egzekwuje ograniczenia rozmiaru i formatu ramki, sprawdza świeżość i uwierzytelnienie, a następnie dekoduje audio. Te wąsko zdefiniowane interfejsy optyczne są jedynymi przewidzianymi ścieżkami danych podczas normalnej komunikacji."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "CYKL ŻYCIA KLUCZA",
+      "title": "Generowanie kluczy offline i parowanie",
+      "paragraphs": [
+        "W przewidywanym procesie Alice naciska jeden przycisk. Moduł fizycznej losowości wewnątrz RED generuje tajny materiał offline i zapisuje go na własnej karcie microSD. Celem jest wykonanie tej operacji bez dodatkowego komputera.",
+        "Fizyczne źródło musi dostarczać wystarczającą ilość tajnej entropii. Stosuje się testy sprawności źródła i odpowiednią ekstrakcję matematyczną; krótkie ziarno nigdy nie jest rozszerzane do długiego klucza OTP. W razie awarii źródła generowanie zostaje przerwane bez przejścia na kryptografię obliczeniową.",
+        "Alice i Bob spotykają się osobiście i udostępniają przez połączenie RED kierunkowe zasoby kluczy właściwe dla tej pary oraz osobny materiał uwierzytelniający. Tajne bity przypisane do każdego kierunku są używane tylko raz."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "DROGA POŁĄCZENIA",
+      "title": "Prywatna komunikacja i zużycie kluczy",
+      "paragraphs": [
+        "Po bezpiecznym sparowaniu Alice i Bob rozchodzą się. Kiedy Alice mówi, jej domena RED koduje audio, szyfruje je za pomocą nowych bitów klucza i dodaje znacznik uwierzytelniający.",
+        "Komputer BLACK Alice przesyła ramkę przez sieć do komputera BLACK Boba. Domena RED Boba sprawdza ramkę, odszyfrowuje ją odpowiednim kluczem i odtwarza dźwięk w przewodowych słuchawkach. Ruch od Boba do Alice korzysta z osobnego zasobu.",
+        "Celem jest architektura komunikacyjna niewymagająca zaufanego operatora sieci. W praktyce oznacza to staranne zarządzanie skończonymi tajnymi zasobami i ochronę zaufanego sprzętu.",
+        "Głos jest pierwszym celem sprzętowym. Rozmowy wideo, wiadomości tekstowe, nagrania głosowe, zdjęcia, filmy i przesyłanie plików mogą wykorzystywać tę samą zasadę OTP; są to kolejne cele dotyczące interfejsów, pamięci i wydajności."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "BADANIA",
+      "title": "Badania naukowe i inżynierskie",
+      "paragraphs": [
+        "otpphone znajduje się na etapie badań i projektowania. Generowanie kluczy, fizyczne rozdzielenie i uwierzytelnianie są rozwijane wspólnie, aby przenieść wyniki matematyczne do urządzenia komunikacyjnego.",
+        "Nasz program weryfikacji koncentruje się na zaufanym sprzęcie, cyklu życia kluczy, oprogramowaniu układowym, parserze, pochodzeniu komponentów, wyciekach fizycznych i elektromagnetycznych oraz metadanych ruchu. Sześć etapów weryfikacji fizycznej określa dowody wymagane przed zakwalifikowaniem proponowanej architektury.",
+        "Biblioteka badawcza gromadzi dowody matematyczne, kandydackie komponenty, projekt protokołu, inżynierskie środki zaradcze i eksperymenty potrzebne do ich oceny."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Telefon Alice",
+    "Sieć",
+    "Telefon Boba",
+    "Tekst jawny",
+    "Szyfrogram",
+    "Tekst jawny",
+    "Przejęty telefon może ujawnić tekst jawny."
+  ],
+  "otp": {
+    "title": "Wypróbuj z kartką i ołówkiem",
+    "intro": "Kolejność symboli i rozmiar alfabetu określają obliczenia. Jest to wspólny zbiór symboli, a nie fizyczny układ klawiatury. Użyj własnej klawiatury lub wybierz inny zbiór.",
+    "alphabet": "Alfabet szyfrowania",
+    "custom": "Mój własny zbiór symboli",
+    "follow": "Zgodnie z językiem witryny",
+    "sample": "Przykładowy zbiór symboli dla tego pisma, a nie komplet znaków. W razie potrzeby dodaj własne symbole.",
+    "customLabel": "Wpisz symbole w kolejności (można uwzględnić spację)",
+    "apply": "Zastosuj alfabet",
+    "size": "Liczba symboli",
+    "msg": "Wiadomość",
+    "key": "Klucz demonstracyjny",
+    "cipher": "Szyfrogram",
+    "decoded": "Odzyskana wiadomość",
+    "example": "Wczytaj przykład ponownie",
+    "mode": "Operacja",
+    "encrypt": "Szyfruj",
+    "decrypt": "Odszyfruj",
+    "alternative": "Nadaj temu samemu szyfrogramowi inne znaczenie",
+    "alternativeInput": "Inna wiadomość o tej samej długości",
+    "alternateKey": "Klucz dający tę wiadomość",
+    "formula": "Dodaj lub odejmij wartości w każdej kolumnie, zawijając wynik według rozmiaru alfabetu.",
+    "invalid": "Używaj symboli z alfabetu; dane wejściowe i klucz muszą mieć tę samą długość (1–64 symbole).",
+    "invalidAlphabet": "Użyj od 2 do 256 różnych, prawidłowych symboli.",
+    "privacy": "Obliczenia odbywają się w Twojej przeglądarce. Nie wpisuj prawdziwych tajnych kluczy.",
+    "inputRow": "Wejście",
+    "keyRow": "Klucz",
+    "outputRow": "Wynik",
+    "prior": "Zobacz, jak jeden szyfrogram pasuje do dwóch różnych wiadomości. Wiedza uprzednia o tym, która wiadomość była bardziej prawdopodobna, pozostaje niezmieniona; szyfrogram nie dostarcza nowych informacji.",
+    "bitTitle": "Ta sama zasada w komputerze: XOR",
+    "bitText": "W systemie binarnym alfabet zawiera tylko 0 i 1. Dodawanie modulo 2 to XOR. Ponowne zastosowanie XOR z tym samym kluczem odzyskuje wiadomość. Rzeczywista komunikacja wymaga nowego tajnego bitu na każdy bit wiadomości. Dlatego rzeczywiste urządzenie używa bitów cyfrowych, a nie alfabetu literowego.",
+    "cipherInput": "Szyfrogram",
+    "lengthHelp": "Gdy zmieniasz długość wiadomości, zmieniają się również długości klucza demonstracyjnego i alternatywnej wiadomości. Oba pola nadal można edytować."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, słuchawki, wyświetlacz",
+    "Fizyczna entropia, tajne klucze, procesor",
+    "Niezależny akumulator",
+    "Procesor sieciowy",
+    "Wi-Fi / sieć komórkowa",
+    "Niezależny akumulator",
+    "Dwa kierunki optyczne",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematyka i artykuł naukowy",
+      "whitepaper/"
+    ],
+    [
+      "Techniczny model bezpieczeństwa",
+      "research/en/"
+    ],
+    [
+      "Dystrybucja kluczy i przyszła architektura",
+      "provisioning/en/"
+    ],
+    [
+      "Techniczny rejestr badań: 155 pozycji",
+      "technical-register/"
+    ],
+    [
+      "Wszystkie eksperymenty techniczne i narzędzia inżynierskie",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Niezależne, niekomercyjne badania. Bez śledzenia. Bez kont.",
+  "bits": {
+    "title": "Zmień bit i zobacz wynik",
+    "msg": "Bity wiadomości",
+    "key": "Bity klucza",
+    "cipher": "Bity szyfrogramu",
+    "decoded": "Odzyskane bity",
+    "click": "Dotknij bitów w pierwszych dwóch wierszach. XOR daje 1 dla różnych bitów i 0 dla identycznych."
+  },
+  "auth": {
+    "title": "Czy atakujący może odgadnąć prawidłowy znacznik?",
+    "intro": "Celowo mały model dydaktyczny, nie produkcyjny MAC: 17 wartości, tajne a i b, znacznik t = (a × x + b) mod 17. Wybierz a i b niezależnie i jednostajnie losowo. Atakujący widzi prawidłową parę x = 5, t = 8 i próbuje zastąpić x przez 9.",
+    "guess": "Znacznik odgadnięty przez atakującego",
+    "pairs": "Pary tajnych kluczy zgodne z obserwacją",
+    "match": "Pary akceptujące próbę",
+    "prob": "Jedna próba w modelu dydaktycznym",
+    "explain": "Wszystkie 17 możliwych tajnych par ma jednakowe prawdopodobieństwo. Niezależnie od odgadniętego znacznika dokładnie jedna para go akceptuje. Obliczenie wszystkich par nie mówi atakującemu, której użyto.",
+    "detail": "Wynik 1/17 dotyczy wyłącznie tego modelu afinicznego z jedną obserwacją. Rzeczywista konstrukcja Wegmana–Cartera wymaga odpowiedniej rodziny funkcji skrótu, niezależnych masek i granicy uwzględniającej próby weryfikacji.",
+    "table": [
+      "Tajne a",
+      "Tajne b",
+      "Nowy znacznik",
+      "Próba"
+    ],
+    "yes": "Akceptuj",
+    "no": "Odrzuć",
+    "tableToggle": "Sprawdź wszystkie 17 możliwych par kluczy"
+  },
+  "method": {
+    "title": "Projektowanie bezpieczeństwa jako łańcucha",
+    "items": [
+      [
+        "Klucze mogą zostać skradzione przez sieć",
+        "Wyłącznie generowanie offline w RED i zaufane fizyczne przekazywanie."
+      ],
+      [
+        "Losowość może być przewidywalna",
+        "Model fizycznego źródła, dolna granica entropii, niezależność, właściwa ekstrakcja i testy sprawności. Przerwanie w razie awarii; bez deterministycznego rozszerzania."
+      ],
+      [
+        "Klucz może zostać użyty ponownie",
+        "Oddzielne zasoby kierunkowe i uwierzytelniające; trwała rezerwacja przed zużyciem, wycofanie niepewnych zakresów i zatrzymanie po wykryciu cofnięcia stanu."
+      ],
+      [
+        "Pakiet zostaje zmieniony lub ponownie przesłany",
+        "Oddzielny tajny materiał uwierzytelniający, uwierzytelnione liczniki i brak udostępnienia tekstu jawnego przed weryfikacją."
+      ],
+      [
+        "Urządzenie lub klucz zostają fizycznie przejęte",
+        "Fizyczna kontrola, zaufana pamięć, wycofanie dotkniętych zasobów po incydencie i osobista dystrybucja nowych kluczy. Te środki wymagają weryfikacji."
+      ]
+    ],
+    "toggle": "Sprawdź zagrożenia i inżynierskie środki zaradcze"
+  },
+  "entropy": {
+    "title": "Skąd pochodzi losowość?",
+    "intro": "Wyobraź sobie dwie niezależne, uczciwe sześcienne kostki. Razem mają 36 jednakowo prawdopodobnych wyników. Ponumeruj je od 0 do 35; zaakceptuj wartości 0–31 i zapisz je w pięciu bitach, a pozostałe cztery odrzuć i rzuć ponownie.",
+    "dice1": "Pierwsza kostka",
+    "dice2": "Druga kostka",
+    "value": "Numer wyniku",
+    "bits": "Pięć wynikowych bitów",
+    "discard": "Odrzuć ten wynik i rzuć ponownie.",
+    "accept": "Każdy z 32 akceptowanych wyników odpowiada dokładnie jednemu odrębnemu ciągowi pięciu bitów.",
+    "explain": "Niezależne uczciwe kostki mają 36 jednakowo prawdopodobnych wyników. Pierwsze 32 dają pięć jednostajnie losowych bitów; pozostałe cztery są odrzucane.",
+    "tech": "Jak przekłada się to na generowanie w urządzeniu?",
+    "steps": [
+      [
+        "Wybierz fizyczne źródło",
+        "Elektroniczny szum lawinowy lub zdarzenia kwantowe to kandydackie źródła wewnątrz RED. Użytkownicy nie są proszeni o zbieranie dźwięku otoczenia."
+      ],
+      [
+        "Scharakteryzuj entropię",
+        "Oceń surowe próbki, zależności i przewidywalność; ustal uzasadnioną dolną granicę. Wywołanie biblioteki lub pozornie losowy wynik nie stanowią wystarczającego dowodu."
+      ],
+      [
+        "Przetwarzaj i monitoruj",
+        "Stosuj odpowiednią ekstrakcję lub kondycjonowanie z określonymi założeniami i ciągłymi testami sprawności. Deterministyczne rozszerzanie krótkiego ziarna nie tworzy nowej tajnej entropii."
+      ],
+      [
+        "Przygotuj tajne zasoby",
+        "Uzasadnij docelowy rozkład wystarczającą entropią źródła; przygotuj oddzielne zasoby kierunkowe i uwierzytelniające, rozprowadzając zgodne kopie przez zaufane fizyczne przekazanie."
+      ]
+    ],
+    "note": "Wynik dla uczciwych kostek jest ścisły; rzeczywiste źródła fizyczne wymagają pomiarów, modelu źródła i analizy bezpieczeństwa zamiast założenia jednostajności. Same testy statystyczne nie dowodzą doskonałej tajności.",
+    "source": "NIST SP 800-90B: źródła entropii"
+  },
+  "budget": {
+    "title": "Ile materiału kluczowego zużywa rozmowa?",
+    "intro": "OTP zużywa materiał kluczowy proporcjonalnie do ilości danych. Ten przykład wykorzystuje łączny zasób obu kierunków na urządzenie i zakłada oddzielną maskę uwierzytelniającą dla każdej ramki.",
+    "capacity": "Łączny zasób na urządzenie",
+    "rate": "Przepływność głosu na kierunek",
+    "frame": "Czas trwania ramki",
+    "tag": "Przykładowa tajna maska uwierzytelniająca na ramkę",
+    "payload": "Godzinowe zużycie na głos",
+    "auth": "Godzinowe zużycie masek uwierzytelniających",
+    "hours": "Szacowany czas rozmowy dwukierunkowej",
+    "note": "Dziesiętne GB/MB; ciągły głos dwukierunkowy, dane użytkowe zaokrąglone do bajtów. Bez przygotowania kluczy funkcji skrótu, dopełnienia, wycofanych zasobów i narzutu protokołu."
+  },
+  "journey": {
+    "title": "Prześledź jedną ramkę między dwoma urządzeniami",
+    "intro": "Cztery bity reprezentujące głos Alice są szyfrowane w RED. Prześledź ramkę do Boba, a potem zobacz, co się stanie, gdy Mallory ją zmieni lub prześle ponownie.",
+    "modes": [
+      "Normalne przesyłanie",
+      "Zmieniona ramka",
+      "Ponownie przesłana ramka"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Próbka dźwięku i nowe tajne bity znajdują się w domenie RED Alice. Tu obliczane są szyfrogram i znacznik.",
+      "Ramka optyczna nie zawiera ani jawnego audio, ani kluczy dostępnych do odczytu przez BLACK.",
+      "Eve może obserwować zaszyfrowaną ramkę. Mallory może ją zmienić, opóźnić lub przesłać ponownie.",
+      "Komputer BLACK Boba przekazuje ramkę do RED. Dane wejściowe są traktowane jako niezaufane.",
+      "RED sprawdza format ramki, znacznik i stan ochrony przed powtórzeniem; odzyskuje próbkę audio wyłącznie po pomyślnym sprawdzeniu."
+    ],
+    "normal": "Sieć przenosi oryginalną ramkę.",
+    "tamper": "Mallory odwraca jeden bit szyfrogramu, zachowując pierwotny znacznik.",
+    "replay": "Mallory ponownie wysyła już zaakceptowaną ramkę.",
+    "accepted": "Zaakceptowano: jawne audio odzyskane wewnątrz RED.",
+    "rejected": "Niezgodny znacznik: nie udostępniono jawnego audio.",
+    "duplicate": "Licznik już zaakceptowany: odrzucono powtórzenie.",
+    "plain": "Próbka jawna",
+    "key": "Przykładowy klucz OTP",
+    "cipher": "Próbka zaszyfrowana",
+    "tag": "Znacznik",
+    "counter": "Licznik",
+    "output": "Jawne wyjście odbiorczego RED",
+    "none": "Brak",
+    "prev": "Poprzedni krok",
+    "next": "Następny krok",
+    "note": "Wyłącznie demonstracja dydaktyczna: czterobitowy XOR, znacznik modulo 257 i sprawdzanie licznika. Ani 257, ani przykładowy znacznik nie są parametrami bezpieczeństwa produkcyjnego."
+  }
+}
