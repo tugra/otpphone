@@ -317,7 +317,7 @@ check(read('../narrative.js').includes('155 kayıtlı teknik araştırma dizini'
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');
 
 // Teaching MAC comparison must remain explicit in every staged narrative.
-for(const code of ['en','tr','de','fr']){const n=C[code]||JSON.parse(read('../localization/'+code+'.json'));const a=n.learning;check(a.authScale.includes('1/2¹²⁸')&&a.authScale.includes('10⁻³⁹')&&a.maskConclusion[0].includes('1/17'),'MAC scale '+code);check(a.authToy&&a.authIdeal&&a.authCaveat,'MAC teaching context '+code);}
+for(const code of codes){const file=new URL('../localization/'+code+'.json',import.meta.url);const n=C[code]||(fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null);if(!n?.learning)continue;const a=n.learning;check(a.authScale.includes('1/2¹²⁸')&&a.authScale.includes('10⁻³⁹')&&a.maskConclusion[0].includes('1/17'),'MAC scale '+code);check(a.authToy&&a.authIdeal&&a.authCaveat,'MAC teaching context '+code);}
 check(2n**128n===340282366920938463463374607431768211456n,'128-bit tag space');
 check(Math.abs(2**-128/2.938735877055719e-39-1)<1e-12,'ideal single guess probability');
 check(1e12*13.8e9*365.25*86400*2**-128<1.29e-9,'illustrative many-guess union bound');

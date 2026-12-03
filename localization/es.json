@@ -389,7 +389,7 @@
     "authToy": "Solo modelo didáctico",
     "authIdeal": "Ejemplo de etiqueta ideal de 128 bits",
     "authScale": "Si la etiqueta correcta de 128 bits es uniforme e impredecible, existen 2¹²⁸ etiquetas posibles y un intento a ciegas tiene una probabilidad de éxito de 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Incluso con un hipotético billón de intentos independientes por segundo durante 13 800 millones de años, la probabilidad de lograr al menos un éxito sería de apenas una entre 780 millones.",
-    "authCaveat": "El ejemplo de 128 bits no es un parámetro adoptado por otpphone ni una garantía general de falsificación de Wegman–Carter. La cota real depende de la familia hash, la codificación de mensajes, las máscaras secretas independientes, los intentos permitidos y la implementación. Estas decisiones y su validación siguen siendo objeto de investigación."
+    "authCaveat": "El ejemplo de 128 bits no es un parámetro adoptado por otpphone ni una garantía general frente a la falsificación de Wegman–Carter. La cota real depende de la familia hash, la codificación de mensajes, las máscaras secretas independientes, los intentos permitidos y la implementación. Estas decisiones y su validación siguen siendo objeto de investigación."
   },
   "glossary": {
     "metadata": [
