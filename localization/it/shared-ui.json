@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Perché?",
+      "Matematica",
+      "Dispositivo",
+      "Chiavi",
+      "Ricerca"
+    ],
+    "menu": "Menu",
+    "language": "Lingua del sito",
+    "theme": "Cambia tema",
+    "system": "Usa il tema di sistema",
+    "project": "Ricerca indipendente",
+    "description": "Esplorare la segretezza perfetta e l'hardware fisicamente separato.",
+    "resources": "Ricerca",
+    "paper": "Documento scientifico",
+    "security": "Modello di sicurezza",
+    "provision": "Distribuzione delle chiavi",
+    "records": "Registro tecnico",
+    "lab": "Laboratorio di ricerca",
+    "source": "Codice sorgente",
+    "home": "Percorso principale",
+    "top": "Torna in alto",
+    "status": "Fase di ricerca e progettazione",
+    "search": "Cerca nei registri tecnici",
+    "filter": "Categoria delle voci",
+    "all": "Tutte le categorie",
+    "count": "Voci corrispondenti",
+    "empty": "Nessuna voce corrispondente.",
+    "fallback": "Questo documento non è ancora tradotto nella lingua selezionata. Viene mostrata la versione inglese."
+  },
+  "overview": {
+    "paper": [
+      "Segretezza perfetta e ricerca hardware",
+      "Il teorema dell'OTP ideale e la validazione del dispositivo proposto sono questioni distinte.",
+      "Segretezza perfetta · quando la probabilità condizionata è definita",
+      [
+        [
+          "Principio dimostrato",
+          "Chiave indipendente, segreta, uniforme e monouso."
+        ],
+        [
+          "Ricerca sul protocollo",
+          "Autenticazione basata sulla teoria dell'informazione, materiale segreto separato."
+        ],
+        [
+          "Ricerca hardware",
+          "Confini fisici, entropia e ciclo di vita delle chiavi."
+        ]
+      ]
+    ],
+    "security": [
+      "Minaccia, risposta progettuale e verifica",
+      "Ridurre una superficie di attacco non dimostra la sicurezza dell'intero dispositivo.",
+      "Risposta proposta",
+      "Evidenze richieste",
+      [
+        [
+          "Osservazione della rete",
+          "Riservatezza del contenuto tramite OTP",
+          "Ipotesi e distribuzione delle chiavi",
+          "perfect-secrecy"
+        ],
+        [
+          "Computer di rete compromesso",
+          "Separazione RED / BLACK",
+          "Revisione delle interfacce e dell'isolamento",
+          "red-black"
+        ],
+        [
+          "Frame falsificati o ritrasmessi",
+          "Autenticazione e controllo dei contatori",
+          "Test del protocollo e dei guasti",
+          "auth"
+        ],
+        [
+          "Entropia fisica debole",
+          "Test della sorgente e arresto sicuro della generazione",
+          "Limite di entropia e revisione dell'estrattore",
+          "integrated-entropy"
+        ],
+        [
+          "RED o ambiente fisico compromesso",
+          "Ridurre il dominio fidato",
+          "Valutazione fisica e dei canali laterali",
+          "limitations"
+        ]
+      ],
+      "Metadati, disponibilità e un dominio RED compromesso non sono automaticamente protetti da questa architettura."
+    ],
+    "provision": [
+      "Generazione, associazione e reintegro delle chiavi",
+      "Il materiale segreto viene preparato nel dispositivo; una riserva condivisa esiste solo dopo un trasferimento fisico fidato.",
+      [
+        [
+          "Generare",
+          "Entropia fisica e microSD locale dentro RED"
+        ],
+        [
+          "Assegnare",
+          "Riserve indipendenti per contatto e direzione"
+        ],
+        [
+          "Incontrarsi",
+          "Verifica dell'identità e trasferimento fisico solo RED"
+        ],
+        [
+          "Usare / reintegrare",
+          "Uso singolo; fermarsi all'esaurimento e condividere nuovo materiale"
+        ]
+      ],
+      "Visione futura: un ambiente di rete quotidiano e un dominio fidato separato per le comunicazioni private."
+    ],
+    "register": [
+      "Categorie del registro tecnico",
+      "Requisiti, componenti candidati, interfacce, incidenti documentati e fonti. Il numero delle voci non è un risultato di validazione.",
+      "Voci",
+      "Categorie",
+      "Per pagina",
+      "Azzera filtri"
+    ],
+    "related": "Continua a esplorare",
+    "contents": "Indice"
+  },
+  "inline": {
+    "previous": "Precedente",
+    "next": "Successivo",
+    "whitepaper": "DOCUMENTO SCIENTIFICO",
+    "research": "MODELLO DI SICUREZZA",
+    "provisioning": "DISTRIBUZIONE DELLE CHIAVI",
+    "technical-register": "REGISTRO TECNICO",
+    "back": "← Torna alla ricerca",
+    "contents": "Indice",
+    "sections": "Sezioni di ricerca",
+    "expand": "Apri tutto",
+    "collapse": "Chiudi tutto",
+    "navigation": "Navigazione"
+  }
+}
