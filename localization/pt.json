@@ -754,5 +754,225 @@
         "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
       ]
     ]
+  },
+  "media": {
+    "title": "O que podemos fazer com uma reserva de chaves?",
+    "intro": "Voz, vídeo, texto ou arquivos: para OTP, tudo são bits. O consumo de chaves acompanha o volume de dados cifrados. Uma chamada usa a reserva de cada direção; uma transferência de arquivo usa a reserva da direção de envio.",
+    "modes": [
+      "Chamada de voz",
+      "Videochamada",
+      "Mensagem de texto",
+      "Gravação de voz",
+      "Foto",
+      "Arquivo de vídeo",
+      "PDF / outro arquivo"
+    ],
+    "mode": "Tipo de comunicação",
+    "gb": "Capacidade do microSD por dispositivo (GB)",
+    "peers": "Número de contatos pareados",
+    "reserve": "Espaço sem chaves / de reserva (%)",
+    "audio": "Taxa de bits de áudio (kbit/s por direção)",
+    "video": "Taxa de bits adicional de vídeo (kbit/s por direção)",
+    "minutes": "Duração de uma chamada / gravação (min)",
+    "mb": "Tamanho de um arquivo (MB)",
+    "textBytes": "Tamanho UTF-8 de uma mensagem (bytes)",
+    "count": "Número de chamadas / transferências",
+    "frame": "Intervalo ilustrativo entre quadros em tempo real (ms)",
+    "tag": "Máscara secreta por quadro / bloco (bits)",
+    "chunk": "Bloco de arquivo / mensagem (bytes)",
+    "advanced": "Ajustar as hipóteses do cálculo",
+    "pair": "Reserva bidirecional atribuída a um contato",
+    "dir": "Reserva em cada direção",
+    "used": "Consumo total das operações selecionadas",
+    "remaining": "Reserva restante na direção de envio",
+    "limit": "Máximo de operações completas por pareamento",
+    "hours": "Duração máxima de chamada bidirecional contínua",
+    "fit": "As operações selecionadas cabem nesta reserva.",
+    "over": "As operações selecionadas excedem a reserva direcional; interromper antes de iniciar a transferência.",
+    "payload": "Carga útil por operação em uma direção",
+    "auth": "Máscara de autenticação por operação em uma direção",
+    "copyRate": "Taxa efetiva de transferência física (Mbit/s)",
+    "entropyRate": "Taxa qualificada de geração de bits secretos (Mbit/s)",
+    "replenish": "Preparação e reposição de chaves",
+    "copyTime": "Tempo para copiar a reserva bidirecional de um contato",
+    "generateTime": "Tempo para gerar essa reserva do zero",
+    "mesh": "Pares distintos se todos se parearem entre si",
+    "note": "A capacidade é dividida igualmente por contato e direção; GB/MB são decimais. As máscaras de autenticação estão incluídas; preparação de chaves hash, confirmações, preenchimento e outras sobrecargas do protocolo estão excluídos. Uma máscara de zero bits mostra apenas o custo da cifragem.",
+    "invalid": "Insira um número dentro do intervalo válido.",
+    "powerTitle": "Capacidade de chaves e autonomia da bateria são diferentes",
+    "powerIntro": "Autonomia estimada de duas baterias independentes. Ajuste as cargas médias para o tipo de comunicação selecionado; o consumo energético real do processamento de vídeo precisa ser medido.",
+    "redWh": "Energia da bateria RED (Wh)",
+    "blackWh": "Energia da bateria BLACK (Wh)",
+    "redW": "Carga média de RED (W)",
+    "blackW": "Carga média de BLACK (W)",
+    "eff": "Eficiência de conversão (%)",
+    "powerReserve": "Reserva de energia da bateria (%)",
+    "powerResult": "Autonomia estimada por carga",
+    "powerNote": "Somente modelo de carga média; não é uma estimativa de tempo de recarga nem uma recomendação de bateria. Reposição de chaves e recarga da bateria são independentes.",
+    "mixedTitle": "Uso combinado com um contato",
+    "mixedIntro": "Imagine um pareamento: chamadas e mensagens e arquivos enviados e recebidos consomem suas duas reservas direcionais independentes. Ajuste os tamanhos e durações ilustrativos abaixo.",
+    "item": "Tipo de comunicação",
+    "amount": "Duração (min) / tamanho (MB ou bytes)",
+    "quantity": "Quantidade",
+    "direction": "Direção",
+    "directions": [
+      "Enviado",
+      "Recebido",
+      "Ambas as direções"
+    ],
+    "outgoing": "Consumo Alice → Bob",
+    "incoming": "Consumo Bob → Alice",
+    "outRemaining": "Restante Alice → Bob",
+    "inRemaining": "Restante Bob → Alice",
+    "mixedNote": "Chamadas em tempo real usam a mesma duração e taxa de bits nas duas direções. Para os demais tipos, a quantidade se aplica separadamente a cada direção selecionada. Cada tamanho corresponde a uma operação. Aplicam-se as mesmas hipóteses de taxa de bits, quadro e máscara. Planeja-se a reserva de um contato; chaves de outros contatos não são usadas.",
+    "redCharge": "Potência de entrada de recarga RED (W)",
+    "blackCharge": "Potência de entrada de recarga BLACK (W)",
+    "chargeEff": "Eficiência ilustrativa de recarga (%)",
+    "chargeResult": "Tempo ideal se ambas as baterias forem recarregadas em paralelo",
+    "chargeNote": "Potência média de entrada constante, fontes de recarga separadas, cálculo ideal de vazia a cheia; exclui curvas de recarga, calor, consumo do dispositivo ativo e segurança da bateria. Não se pressupõe conexão de alimentação compartilhada.",
+    "help": {
+      "mode": "O tipo de comunicação determina quais dados e direções consomem chaves.",
+      "gb": "Capacidade total do cartão. 1 GB = um bilhão de bytes.",
+      "peers": "Cada contato tem chaves separadas. A capacidade utilizável é dividida igualmente.",
+      "reserve": "Percentual reservado para o sistema de arquivos e outras necessidades.",
+      "audio": "Bits em um segundo de áudio comprimido. 16 kbit/s = 16.000 bits ou 2.000 bytes por segundo. Taxas maiores geralmente consomem mais dados e chaves. Chamadas em tempo real contabilizam cada direção separadamente.",
+      "video": "Dados de vídeo acrescentados ao áudio. 1.000 kbit/s = 125.000 bytes por segundo; a qualidade depende do codec e da cena.",
+      "minutes": "Duração de uma chamada ou gravação em minutos.",
+      "mb": "Tamanho de uma foto, vídeo ou arquivo. 1 MB = um milhão de bytes.",
+      "textBytes": "Tamanho da mensagem em bytes UTF-8. Um caractere pode ocupar vários bytes.",
+      "count": "Número de operações do tamanho ou duração especificados.",
+      "frame": "Intervalo entre quadros em tempo real. 20 ms = 50 quadros por segundo.",
+      "tag": "Máscara secreta consumida por etiqueta de autenticação. 128 bits = 16 bytes. Zero mostra somente o custo da cifragem.",
+      "chunk": "Tamanho em bytes de cada bloco autenticado de arquivo ou mensagem. Blocos menores exigem mais etiquetas.",
+      "linkMbps": "Milhões de bits transferidos por segundo. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Taxa líquida de bits secretos após extração, não a taxa bruta de amostragem.",
+      "redWh": "Energia da bateria RED. Idealmente, 15 Wh alimentam 1 W durante 15 horas.",
+      "blackWh": "Energia da bateria BLACK. Idealmente, 15 Wh alimentam 1 W durante 15 horas.",
+      "redW": "Consumo médio de potência de RED.",
+      "blackW": "Consumo médio de potência de BLACK.",
+      "eff": "Percentual convertido em energia utilizável.",
+      "powerReserve": "Percentual de energia da bateria mantido sem uso.",
+      "redCharge": "Potência média de entrada de recarga de RED.",
+      "blackCharge": "Potência média de entrada de recarga de BLACK.",
+      "chargeEff": "Percentual de energia de entrada armazenado na bateria.",
+      "genGb": "Quantidade de material secreto local a gerar, em GB decimais.",
+      "genRate": "Milhões de bits secretos por segundo após extração, não a velocidade bruta da fonte.",
+      "genWrite": "Milhões de bytes gravados no microSD por segundo.",
+      "genLink": "Milhões de bits transferidos por segundo pelo enlace físico."
+    },
+    "info": "Explicação",
+    "close": "Fechar"
+  },
+  "pairing": {
+    "title": "Pareamento físico por contato",
+    "intro": "Se você tem quinze amigos, pode se encontrar e parear com cada um separadamente. Uma reserva atribuída a um amigo nunca é usada para se comunicar com outro. Cada pareamento tem suas próprias duas reservas secretas direcionais e material de autenticação separado.",
+    "you": "Você",
+    "contact": "Contato",
+    "local": "Pareamentos locais",
+    "independent": "Cada linha representa uma relação independente de chaves. Amigos que desejam se comunicar entre si precisam de seu próprio pareamento.",
+    "cableTitle": "RED → RED durante o encontro presencial",
+    "cableIntro": "Uma opção é uma conexão física dedicada, ligada somente aos domínios RED dos dois dispositivos para transferir chaves. Os computadores de rede não têm acesso a essa conexão. Outra opção é a entrega física de mídias removíveis correspondentes já preparadas.",
+    "steps": [
+      [
+        "Verificar pessoalmente",
+        "Ambas as pessoas verificam a identidade e o dispositivo da outra. Um modo de pareamento distinto, iniciado pelo usuário, é aberto em RED."
+      ],
+      [
+        "Preparar material secreto",
+        "Reservas direcionais específicas do par e material de autenticação separado são alocados a partir de material secreto suficiente, gerado anteriormente dentro de RED."
+      ],
+      [
+        "Transferir de RED para RED",
+        "Um conector dedicado candidato é ligado somente a RED. Sem conexão a BLACK; prefere-se um enlace óptico dedicado que preserve o isolamento elétrico. Uma alternativa com cabo de cobre exige revisão do isolamento, alimentação e condições de falha."
+      ],
+      [
+        "Concluir o pareamento",
+        "Ambos os terminais confirmam localmente que a transferência concluída está vinculada à associação pretendida; transferências interrompidas ou incertas não são ativadas. Desconectar o enlace e desabilitar a porta de pareamento durante a operação normal."
+      ]
+    ],
+    "note": "Integridade da transferência, consistência de estado nos dois dispositivos e gerenciamento de cópias residuais são requisitos do protocolo de pareamento.",
+    "visual": {
+      "title": "Transferência de chaves entre domínios RED",
+      "labels": [
+        "Geração no dispositivo",
+        "Reservas secretas correspondentes",
+        "Encontro presencial",
+        "Transferência somente RED",
+        "Domínios de rede separados"
+      ],
+      "caption": "Reservas secretas correspondentes são preparadas para ambas as direções. O enlace físico proposto pertence somente a RED; BLACK não participa da transferência de chaves."
+    }
+  },
+  "visual": {
+    "caption": "Domínios de hardware RED e BLACK",
+    "assembled": "Montado",
+    "exploded": "Vista explodida",
+    "slider": "Separação dos componentes",
+    "layers": [
+      [
+        "Painel frontal",
+        "Tela sensível ao toque, microfone e controles confiáveis pertencem a RED; uma câmera é opção futura."
+      ],
+      [
+        "RED",
+        "O computador offline processa voz, chaves secretas e aleatoriedade física; possui alimentação própria."
+      ],
+      [
+        "Fronteira óptica",
+        "Dois caminhos de dados separados baseados em luz conectam os domínios sem caminho elétrico de dados compartilhado."
+      ],
+      [
+        "BLACK",
+        "O computador de rede transporta quadros cifrados e possui alimentação própria. Não se prevê voz em claro aqui."
+      ]
+    ],
+    "note": "",
+    "scroll": "Explore a pesquisa",
+    "touch": {
+      "inside": "Ver o interior",
+      "outside": "Exterior",
+      "screen": "Comunicação privada",
+      "ready": "Pronto para conectar",
+      "contacts": "Contatos",
+      "messages": "Mensagens",
+      "keys": "Reserva de chaves",
+      "power": "Alimentação",
+      "emergency": "Proteção de emergência",
+      "ports": "Interfaces físicas",
+      "items": [
+        [
+          "Superfície sensível ao toque",
+          "Câmera e entradas/saídas sensíveis pertencem somente a RED."
+        ],
+        [
+          "Botão de proteção de emergência",
+          "Um controle de emergência protegido busca interromper a comunicação, retirar reservas e permitir a destruição verificável das mídias de chaves. A destruição física está entre as opções a pesquisar; a irrecuperabilidade de todas as cópias locais de chaves e a segurança do usuário precisam ser validadas."
+        ],
+        [
+          "microSD / SIM",
+          "As mídias de chaves RED e os slots SIM de BLACK são fisicamente separados, acessíveis e projetados para evitar confusão."
+        ],
+        [
+          "Conexão de pareamento",
+          "Interface dedicada de transferência física somente RED; opção óptica candidata. Caminhos de recarga independentes."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Conexões físicas e slots de cartões",
+      "intro": "As conexões de cartões, pareamento e recarga do domínio de chaves secretas e do domínio de rede precisam ser fisicamente separadas.",
+      "side": "Vista lateral · disposição conceitual",
+      "labels": [
+        "Tela sensível ao toque e câmera",
+        "Controle de emergência protegido",
+        "microSD RED",
+        "Pareamento RED",
+        "SIM BLACK",
+        "Recarga independente RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Girar dispositivo"
   }
 }
