@@ -327,5 +327,432 @@
     "prev": "Vorige stap",
     "next": "Volgende stap",
     "note": "Uitsluitend een didactische demonstratie: XOR met vier bits, tag modulo 257 en tellercontrole. Noch 257 noch de voorbeeldtag zijn beveiligingsparameters voor productie."
+  },
+  "chapterMenu": "Hoofdstukken",
+  "learning": {
+    "endpointTitle": "Eén bericht, drie waarnemingspunten",
+    "endpointIntro": "Alice versleutelt het bericht en Bob herstelt het met hun gedeelde sleutel. Eve observeert de versleutelde gegevens die het netwerk passeren. Vergelijk de drie waarnemingspunten.",
+    "locations": [
+      "Alices eindpunt",
+      "Internet",
+      "Bobs eindpunt"
+    ],
+    "nodes": [
+      "Alice",
+      "Versleuteld transport",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Gegevens toegankelijk voor de tegenstander",
+    "views": [
+      "GO ",
+      "Versleutelde gegevens",
+      "GO "
+    ],
+    "outcomes": [
+      "Als de omgeving waarin de afzender platte tekst verwerkt volledig is gecompromitteerd, kan het bericht vóór versleuteling worden gelezen.",
+      "Eve ziet de cijfertekst en waarneembare verkeersinformatie. Het volgende onderdeel legt uit hoe OTP de inhoud beschermt.",
+      "Als de omgeving waarin de ontvanger platte tekst verwerkt volledig is gecompromitteerd, kan het bericht na ontsleuteling worden gelezen."
+    ],
+    "endpointTake": "De oplossing: ontwerp versleuteling en eindpuntscheiding samen.",
+    "proofTitle": "Waarom is onbeperkte rekenkracht niet voldoende?",
+    "proofIntro": "Neem een vaste cijfertekst van vier bits. Laat Eve alle 16 sleutels proberen. Elk mogelijk bericht van vier bits verschijnt precies één keer.",
+    "cipher": "Cijfertekst",
+    "message": "Mogelijk bericht",
+    "key": "Passende sleutel",
+    "proofResult": "16 sleutels, 16 verschillende berichten. De cijfertekst maakt geen enkele kandidaat waarschijnlijker dan voorheen.",
+    "proofNote": "De voorafgaande berichtkansen blijven onveranderd; de berichten zelf hoeven niet even waarschijnlijk te zijn. Dit voorbeeld veronderstelt een onafhankelijke, uniforme OTP-sleutel met vaste lengte.",
+    "maskTitle": "Het Wegman–Carter-idee: maskeer de hash",
+    "maskIntro": "Uitsluitend een leermodel: we kiezen bewust het kleine priemgetal 17 om alle mogelijkheden op het scherm te tonen. Waarden lopen van 0 tot 16; modulo 17 is de rest na deling door 17. hₐ(x)=a×x mod 17, tag t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Geheime hashsleutel",
+      "Bericht / frame",
+      "Hashresultaat",
+      "Eenmalig geheim masker",
+      "Verzonden tag"
+    ],
+    "maskFirst": "Eerste bericht",
+    "maskSecond": "Tweede bericht",
+    "maskModes": [
+      "Gebruik nieuwe maskers",
+      "Hergebruik hetzelfde masker"
+    ],
+    "maskObserve": "De tegenstander kent beide berichten en beide tags.",
+    "maskPossible": "Geheime hashsleutels die bij de waarnemingen passen",
+    "maskConclusion": [
+      "Alle 17 kandidaten blijven mogelijk. In dit kleine leermodel slaagt één gok naar een vervalste tag voor een gewijzigd bericht met kans 1/17 (ongeveer 5,88%). Dat is geen ontsleutelkans en geen schatting van de beveiliging van otpphone.",
+      "Bij hergebruik van een masker valt het weg in het verschil tussen de tags. Slechts één van de 17 kandidaten blijft over; de aanvaller ontdekt de hashsleutel."
+    ],
+    "maskNote": "Het experiment modulo 17 illustreert berichten met vaste lengte van één symbool, geen werkelijke taggroottes. De hashfamilie, onafhankelijke maskers en het totale aantal verificatiepogingen bepalen de werkelijke bovengrens voor vervalsing.",
+    "advanced": "Wiskundig detail: een vervalste tag raden",
+    "authPlain": "Bob gebruikt geheim authenticatiemateriaal om een verwachte tag te berekenen, als een geheime controlecode voor het bericht. Als Mallory een bericht wijzigt, moet ook de vervalste tag deze controle doorstaan. Het getal 17 in de onderstaande experimenten is een bewust klein didactisch voorbeeld, geen beveiligingsparameter of gemeten resultaat van otpphone.",
+    "authToy": "Uitsluitend leermodel",
+    "authIdeal": "Voorbeeld van een ideale 128-bits tag",
+    "authScale": "Als de juiste 128-bits tag uniform verdeeld en onvoorspelbaar is, zijn er 2¹²⁸ mogelijke tags en slaagt één blinde gok met kans 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Zelfs bij hypothetisch een biljoen onafhankelijke pogingen per seconde gedurende 13,8 miljard jaar zou de kans op ten minste één succes slechts ongeveer 1 op 780 miljoen zijn.",
+    "authCaveat": "Het 128-bits voorbeeld is geen gekozen parameter van otpphone en geen algemene garantie tegen Wegman–Carter-vervalsing. De werkelijke bovengrens hangt af van de hashfamilie, berichtcodering, onafhankelijke geheime maskers, toegestane pogingen en implementatie. Deze keuzes en hun validatie blijven onderzoeksonderwerpen."
+  },
+  "glossary": {
+    "metadata": [
+      "metadata",
+      "Tijdstip, omvang, adressen en andere informatie over communicatie in plaats van de inhoud ervan."
+    ],
+    "zero-day": [
+      "zero-day",
+      "Een kwetsbaarheid waarvoor verdedigers nog geen effectieve gelegenheid hebben gehad om een patch toe te passen."
+    ],
+    "zero-click": [
+      "zero-click",
+      "Een aanval waarvoor geen handeling van het slachtoffer nodig is, zoals klikken op een link."
+    ],
+    "endpoint": [
+      "eindpuntbeveiliging",
+      "Bescherming van apparaten en omgevingen die leesbare berichten of audio verwerken."
+    ],
+    "e2ee": [
+      "end-to-endversleuteling",
+      "Versleuteling waarbij de communicerende eindpunten de inhoud versleutelen en ontsleutelen. De veiligheid van platte tekst hangt af van de integriteit van die apparaten."
+    ],
+    "pqc": [
+      "postkwantumcryptografie",
+      "Algoritmen ontworpen tegen bekende quantum- en klassieke aanvallen, nog steeds gebaseerd op computationele aannames."
+    ],
+    "pnp": [
+      "P versus NP",
+      "Open probleem dat vraagt of elk efficiënt verifieerbaar beslissingsprobleem een efficiënte oplossing heeft. P = NP zou standaard computationele eenrichtingsfuncties asymptotisch uitsluiten; P ≠ NP alleen toont hun bestaan niet aan. Praktische gevolgen hangen af van algoritmekosten."
+    ],
+    "asi": [
+      "kunstmatige superintelligentie",
+      "Een hypothetische vorm van AI die menselijke vermogens over een breed scala aan cognitieve taken overtreft."
+    ],
+    "airgap": [
+      "fysieke netwerkscheiding (air gap)",
+      "Fysieke ontkoppeling van een gevoelig systeem van netwerken. otpphone past dit principe toe via RED-hardware zonder radio, onafhankelijke voeding en optische verbindingen die geauthenticeerde versleutelde gegevens vervoeren. De optische interfaces vormen gecontroleerde gegevenspaden."
+    ],
+    "otp": [
+      "one-time pad",
+      "Een uniforme, onafhankelijke, geheime pad die minstens zo lang is als het bericht en nooit wordt hergebruikt."
+    ],
+    "its": [
+      "informatietheoretische geheimhouding",
+      "Vertrouwelijkheid gebaseerd op wiskundige grenzen aan de informatie die een tegenstander ter beschikking staat, onafhankelijk van rekenkracht."
+    ],
+    "plaintext": [
+      "platte tekst",
+      "Leesbare inhoud vóór versleuteling of na ontsleuteling."
+    ]
+  },
+  "library": {
+    "title": "Onderzoeksdocumenten en technische registers",
+    "intro": "Kies na het hoofdverhaal welk onderwerp u wilt verkennen.",
+    "cards": [
+      [
+        "Wiskunde en wetenschappelijk artikel",
+        "Shannons stelling, authenticatie en technische aannames.",
+        "whitepaper/"
+      ],
+      [
+        "Beveiligingsmodel",
+        "Architectuur, onderzoeksdoelen en verificatiegrenzen.",
+        "research/en/"
+      ],
+      [
+        "Sleuteldistributie en het toekomstige apparaat",
+        "Persoonlijke ontmoetingen, offline generatie en smartphonevisie.",
+        "provisioning/en/"
+      ],
+      [
+        "Technische registers en bronnen",
+        "Hardware, gedocumenteerde gevallen, bronnen en verificatievereisten.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Verkennen"
+  },
+  "story": {
+    "boundary": "Twee verschillende beveiligingsdoelen",
+    "goals": [
+      [
+        "Inhoud",
+        "Perfecte geheimhouding van berichten tegen onbeperkte rekenkracht."
+      ],
+      [
+        "Eindpunt",
+        "Platte tekst en sleutels fysiek scheiden van de netwerkcomputer."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Sleutelreservering en afhandeling van onderbrekingen",
+    "intro": "Elke koppeling heeft afzonderlijke verzend- en ontvangstreserves. In dit kleine model zijn er 12 illustratieve eenheden per richting. Voor verzending reserveren we drie eenheden persistent; bij onzekerheid gebruiken we deze nooit opnieuw.",
+    "direction": "Communicatierichting",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Kies een gebeurtenis",
+    "scenarios": [
+      "Normale verzending",
+      "Stroomonderbreking",
+      "Herstelde oude toestand"
+    ],
+    "steps": [
+      "Gereed",
+      "Persistente reservering",
+      "Verzending / gebeurtenis",
+      "Herstart"
+    ],
+    "legend": [
+      "Beschikbaar",
+      "Gereserveerd",
+      "Verbruikt",
+      "Buiten gebruik"
+    ],
+    "remaining": "Beschikbare eenheden",
+    "cursor": "Persistente voortgangsmarkering",
+    "anchor": "Onafhankelijk geverifieerde voortgang",
+    "other": "Reserve van de andere richting",
+    "prev": "Vorige stap",
+    "next": "Volgende stap",
+    "status": [
+      "Gereed voor een nieuwe verzending.",
+      "Drie eenheden worden vóór verzending persistent gereserveerd.",
+      "Verzending voltooid; deze eenheden worden nooit opnieuw gebruikt.",
+      "Ga na herstart verder bij het volgende veilige bereik.",
+      "De uitkomst van de verzending is onzeker na stroomverlies. Stel de gereserveerde eenheden buiten gebruik.",
+      "Keer na herstart nooit terug naar het buiten gebruik gestelde bereik.",
+      "Een oud register is hersteld: het loopt achter op de onafhankelijke voortgangsmarkering.",
+      "Afwijking gedetecteerd. Communicatie met deze reserve wordt gestopt."
+    ],
+    "stopped": "Gebruik opgeschort",
+    "note": "Vereist persistente registers en onafhankelijke detectie van rollback. Een reserve buiten gebruik stellen impliceert geen fysieke verwijdering."
+  },
+  "detail": {
+    "xor": "Verken bitversleuteling en het wiskundige bewijs",
+    "reserve": "Sleutelbeheer tijdens onderbrekingen",
+    "budget": "Bereken communicatie- en sleutelcapaciteit",
+    "mask": "Verken de wiskunde van authenticatie",
+    "summary": "Vertrouwelijkheid, authenticatie en fysieke scheiding werken samen."
+  },
+  "generation": {
+    "title": "Sleutelgeneratie op het apparaat",
+    "intro": "Eén aanraking start de generatie. Entropieverzameling, extractie en opslag vinden plaats binnen RED.",
+    "stages": [
+      [
+        "Fysieke bron",
+        "Elektronische ruis of quantumgebeurtenissen"
+      ],
+      [
+        "Gezondheidstests",
+        "Continue bewaking van ruwe monsters"
+      ],
+      [
+        "Wiskundige extractie",
+        "Begrensde uitvoer uit voldoende entropie"
+      ],
+      [
+        "RED-microSD",
+        "Lokale, nog niet gedeelde reserve"
+      ]
+    ],
+    "button": "Genereer sleutels",
+    "fault": "Toon bronstoring",
+    "reset": "Herstellen",
+    "states": [
+      "Gereed om te starten",
+      "Lokale reserve gereed. Fysieke koppeling vereist.",
+      "Bronfout: generatie gestopt. Geen nieuw materiaal goedgekeurd.",
+      "Opslagfout: geen nieuwe reserve goedgekeurd. Onzeker materiaal wordt niet opnieuw toegewezen."
+    ],
+    "note": "Na een storing moeten bron en reserve opnieuw worden gevalideerd.",
+    "calc": "Bereken de tijd voor sleutelgeneratie",
+    "capacity": "Te genereren materiaal (GB)",
+    "rate": "Netto snelheid na extractie (Mbit/s, aanname)",
+    "write": "Schrijfsnelheid microSD (MB/s, aanname)",
+    "link": "Fysieke overdrachtssnelheid (Mbit/s, aanname)",
+    "results": [
+      "Fysieke generatie",
+      "Lokaal schrijven naar microSD",
+      "Fysieke kopie (ideale verbinding)",
+      "Totale opeenvolgende tijd"
+    ],
+    "hours": "uur",
+    "minutes": "min",
+    "days": "dagen",
+    "calcNote": "Decimale GB. Generatiesnelheid betekent netto-uitvoer na extractie. Schrijftijd op de bestemming en protocoloverhead zijn uitgesloten.",
+    "deep": "Verken de wiskunde van willekeur",
+    "principles": [
+      "Fysieke entropie",
+      "Geen deterministische sleuteluitbreiding",
+      "Geen netwerkafhankelijkheid",
+      "Stoppen bij storing"
+    ],
+    "screenTitle": "Sleutelreserve",
+    "screenSub": "Generatie op het apparaat",
+    "screenStates": [
+      "Gereed",
+      "Lokale reserve gereed",
+      "Bronfout",
+      "Opslagfout"
+    ],
+    "screenNotes": [
+      "Start met één aanraking.",
+      "Fysieke koppeling is nodig om te delen.",
+      "Generatie van nieuwe sleutels opgeschort.",
+      "Geschreven materiaal is niet geactiveerd."
+    ],
+    "faultDetail": "Verken storingsscenario's",
+    "storageFault": "Toon opslagstoring",
+    "idle": "Wachten",
+    "done": "Voltooid",
+    "blocked": "Gestopt"
+  },
+  "daily": {
+    "title": "Sleutelreserves per contact",
+    "intro": "Alice kan Bob, Carol of Dave selecteren om een bericht te sturen of een gesprek te starten. Het apparaat controleert de twee directionele sleutelreserves van die koppeling. Elke koppeling heeft een onafhankelijke reserve.",
+    "features": [
+      [
+        "Spraakgesprek",
+        "Eerste prototypedoel"
+      ],
+      [
+        "Videogesprek",
+        "Toekomstig doel"
+      ],
+      [
+        "Berichten en opnamen",
+        "Toekomstig doel"
+      ],
+      [
+        "Foto's, video en bestanden",
+        "Toekomstig doel"
+      ]
+    ],
+    "open": "Verken de communicatie-interface",
+    "contacts": "Koppelingen",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Verzenden",
+    "in": "Ontvangen",
+    "actions": [
+      "Verzend een kort bericht",
+      "Spraakgesprek van 10 min",
+      "Verzend een bestand van 5 MB",
+      "Ontvang een bestand van 5 MB"
+    ],
+    "actionNames": [
+      "Kort bericht",
+      "Spraakgesprek",
+      "Bestand verzenden",
+      "Bestand ontvangen"
+    ],
+    "status": [
+      "Kies een contact en een bewerking.",
+      "Sleutelverbruik afgetrokken van de reserve.",
+      "Onvoldoende sleutelreserve. Bewerking niet gestart."
+    ],
+    "reset": "Herstellen",
+    "note": "Berekening: berichten van 500 bytes, spraak van 16 kbit/s per richting, frames van 20 ms, maskers van 128 bits en blokken van 4096 bytes. Exclusief protocoloverhead.",
+    "detail": "Volg een frame over het netwerk",
+    "low": "Lage reserve",
+    "ready": "Gekoppeld",
+    "used": "Kosten van laatste bewerking",
+    "none": "Nog geen bewerking"
+  },
+  "contextSources": {
+    "title": "Bewijs en bronnen",
+    "more": "Verken gedocumenteerde gebeurtenissen en bronnen",
+    "items": [
+      [
+        "PCLOB · Toezicht op Amerikaanse surveillance",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypt-richtlijnen (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Cryptografische zwakheden (juli 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Beoordeling van postkwantumonderzoek (1 dec. 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Tijdshorizonten van taken",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Open brief voor een pauze (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Beveiligingsdoelen",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Beperkingen",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Veilig gebruik",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Perfecte geheimhouding (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Forensische bevestiging Graphite (juni 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Beveiligingsaudit en -proces (21 november 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 september 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Verenigde Naties · Veiligheidsraaddebat over AI (19 december 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Onmiddellijke overstap naar postkwantumcryptografie",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA en CISA · Gezamenlijke verklaring over cryptografische beveiliging",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Acht technologiebedrijven · Gezamenlijke verklaring over PQC-transitie",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
   }
 }
