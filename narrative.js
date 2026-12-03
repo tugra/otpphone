@@ -184,7 +184,7 @@ window.OTPNarrative={
         "provisioning/tr/"
       ],
       [
-        "139 kayıtlı teknik araştırma dizini",
+        "143 kayıtlı teknik araştırma dizini",
         "technical-register/"
       ],
       [
@@ -1144,7 +1144,7 @@ window.OTPNarrative={
         "provisioning/en/"
       ],
       [
-        "Technical research register: 139 records",
+        "Technical research register: 143 records",
         "technical-register/"
       ],
       [

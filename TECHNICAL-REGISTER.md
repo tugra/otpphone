@@ -1095,3 +1095,31 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2024-12-19
 - **Description:** The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation.
 - [Original documentation](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered)
+
+### Session · Communication security scope
+
+- **Category:** Protocol documentation
+- **Date:** Reviewed 2026-12-03
+- **Description:** End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. A planned upgrade is not an already deployed guarantee. Endpoint trust remains necessary.
+- [Original documentation](https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use)
+
+### WhatsApp · Communication security scope
+
+- **Category:** Vendor documentation
+- **Date:** Reviewed 2026-12-03
+- **Description:** Default end-to-end encryption for personal messages and calls; encrypted cloud backups are a separate setting. Published protocol information does not make the entire client independently inspectable. Backups, recipients and compromised endpoints require separate assessment.
+- [Original documentation](https://www.whatsapp.com/privacy?lang=en)
+
+### Telegram · Communication security scope
+
+- **Category:** Protocol documentation
+- **Date:** Reviewed 2026-12-03
+- **Description:** Ordinary cloud chats use client-server encryption; one-to-one Secret Chats use end-to-end encryption. Open client code and published protocol do not turn cloud chats into end-to-end encrypted conversations.
+- [Original documentation](https://core.telegram.org/techfaq)
+
+### Instagram · Communication security scope
+
+- **Category:** Contemporaneous reporting
+- **Date:** 2026-05-08
+- **Description:** Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. This entry is secondary reporting, not an independent protocol inspection.
+- [Original documentation](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705)

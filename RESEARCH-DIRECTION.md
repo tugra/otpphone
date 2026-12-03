@@ -67,6 +67,19 @@ Sources reviewed 3 December 2026. Scope and limitations:
 - [Kokotajlo et al. · AI 2027 (2025)](https://ai-2027.com/): Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline.
 - [United Nations · Security Council debate on AI (19 December 2024)](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered): The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation.
 
+## Communication tools: scope and trust boundaries
+
+Reviewed 3 December 2026. This is not a ranking or an independent audit of deployed clients.
+
+- [Signal](https://signal.org/blog/spqr/): Personal messaging: end-to-end encryption; PQXDH and SPQR describe hybrid quantum-resistant key establishment and ongoing key evolution. These are computational protocol guarantees, not protection against an attacker controlling the plaintext environment.
+- [SimpleX](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Quantum-resistant ratcheting and privacy-oriented routing; November 2026 vendor report describes an external audit covering multiple protocol areas. An audit has a defined scope and version. It does not establish that a compromised phone cannot expose content.
+- [Session](https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use): End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. A planned upgrade is not an already deployed guarantee. Endpoint trust remains necessary.
+- [WhatsApp](https://www.whatsapp.com/privacy?lang=en): Default end-to-end encryption for personal messages and calls; encrypted cloud backups are a separate setting. Published protocol information does not make the entire client independently inspectable. Backups, recipients and compromised endpoints require separate assessment.
+- [Telegram](https://core.telegram.org/techfaq): Ordinary cloud chats use client-server encryption; one-to-one Secret Chats use end-to-end encryption. Open client code and published protocol do not turn cloud chats into end-to-end encrypted conversations.
+- [Instagram](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705): Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. This entry is secondary reporting, not an independent protocol inspection.
+- [Qubes OS](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization reduces exposure between security domains. Isolation has assumptions and implementation boundaries; it is not a messaging encryption algorithm.
+- [Tails / Tor Browser](https://support.torproject.org/tor-browser/security/using-tb-safely/): Privacy and network anonymity tools with specific usage assumptions. Anonymity does not prevent a compromised endpoint or nearby microphone from capturing plaintext.
+
 ## Three distinct adversary models
 
 Qualitative scenarios, not a device test, forecast or security score. Each changes the assumptions.

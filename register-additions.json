@@ -793,5 +793,161 @@
       ],
       "link": "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Session · Communication security scope",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "Reviewed 2026-12-03"
+        ],
+        [
+          "Description",
+          "End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. A planned upgrade is not an already deployed guarantee. Endpoint trust remains necessary."
+        ]
+      ],
+      "link": "https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use"
+    },
+    "tr": {
+      "title": "Session · İletişim güvenliği kapsamı",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "İnceleme 2026-12-03"
+        ],
+        [
+          "Açıklama",
+          "Uçtan uca şifreleme; proje belgeleri kuantum sonrası desteği V2 geliştirme hedefi olarak açıklar. Planlanan güncelleme mevcut bir güvence değildir. Uç noktanın güvenilirliği gerekir."
+        ]
+      ],
+      "link": "https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "WhatsApp · Communication security scope",
+      "fields": [
+        [
+          "Category",
+          "Vendor documentation"
+        ],
+        [
+          "Date",
+          "Reviewed 2026-12-03"
+        ],
+        [
+          "Description",
+          "Default end-to-end encryption for personal messages and calls; encrypted cloud backups are a separate setting. Published protocol information does not make the entire client independently inspectable. Backups, recipients and compromised endpoints require separate assessment."
+        ]
+      ],
+      "link": "https://www.whatsapp.com/privacy?lang=en"
+    },
+    "tr": {
+      "title": "WhatsApp · İletişim güvenliği kapsamı",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici belgesi"
+        ],
+        [
+          "Tarih",
+          "İnceleme 2026-12-03"
+        ],
+        [
+          "Açıklama",
+          "Kişisel mesaj ve aramalarda varsayılan uçtan uca şifreleme; şifreli bulut yedekleri ayrı bir ayardır. Yayımlanmış protokol bilgisi istemcinin tamamını bağımsız incelemeye açmaz. Yedekler, alıcılar ve ele geçirilmiş uç noktalar ayrı değerlendirilmelidir."
+        ]
+      ],
+      "link": "https://www.whatsapp.com/privacy?lang=en"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Telegram · Communication security scope",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "Reviewed 2026-12-03"
+        ],
+        [
+          "Description",
+          "Ordinary cloud chats use client-server encryption; one-to-one Secret Chats use end-to-end encryption. Open client code and published protocol do not turn cloud chats into end-to-end encrypted conversations."
+        ]
+      ],
+      "link": "https://core.telegram.org/techfaq"
+    },
+    "tr": {
+      "title": "Telegram · İletişim güvenliği kapsamı",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "İnceleme 2026-12-03"
+        ],
+        [
+          "Açıklama",
+          "Normal bulut sohbetleri istemci-sunucu şifrelemesi; bire bir Gizli Sohbetler uçtan uca şifreleme kullanır. Açık istemci kodu ve yayımlanmış protokol, bulut sohbetlerini uçtan uca şifreli hale getirmez."
+        ]
+      ],
+      "link": "https://core.telegram.org/techfaq"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Instagram · Communication security scope",
+      "fields": [
+        [
+          "Category",
+          "Contemporaneous reporting"
+        ],
+        [
+          "Date",
+          "2026-05-08"
+        ],
+        [
+          "Description",
+          "Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. This entry is secondary reporting, not an independent protocol inspection."
+        ]
+      ],
+      "link": "https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705"
+    },
+    "tr": {
+      "title": "Instagram · İletişim güvenliği kapsamı",
+      "fields": [
+        [
+          "Kategori",
+          "Dönemin haber kaydı"
+        ],
+        [
+          "Tarih",
+          "2026-05-08"
+        ],
+        [
+          "Açıklama",
+          "Meta'nın isteğe bağlı uçtan uca şifreli doğrudan mesajlaşmayı 8 Mayıs 2026'da kaldırdığına ilişkin dönemin haberi. Aktarım şifrelemesi uçtan uca şifrelemeden farklıdır. Bu kayıt ikincil habercilik kaynağıdır; bağımsız protokol incelemesi değildir."
+        ]
+      ],
+      "link": "https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705"
+    }
   }
 ]
