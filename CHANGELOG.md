@@ -192,3 +192,6 @@ The current narrative uses a touch-first layered device illustration, optional d
 ## R3.40
 - Rewrite the opening in plain language across EN/TR/DE, with the phone concept, goal and physical separation immediately explained. Replace stale no-JS and social metadata.
 - Add a rotatable orthographic 3D conceptual geometry for exterior and exploded device, isolate selected layers, remove redundant lower side-view control. Retain the annotated side diagram and responsive layout.
+
+## R3.41
+- Translate the first 59 German technical-register records (requirements, hardware, interface allocation and documented incidents), plus register labels. Validate source record identity, field order and links before counting progress. No locale activated.

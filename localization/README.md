@@ -14,3 +14,6 @@ German security model and research reference: all 306 text leaves translated and
 
 ## R3.40 — owner-approved source amendment
 R3.34 remains the frozen technical-reference baseline. R3.40 replaces the first-screen introduction and layer explanations in EN, TR and the staged DE dictionary together, and adds a translated rotation label. All future translations must use the current narrative catalog (658 string leaves). No superseded hero copy is to be reused. Technical references remain unchanged.
+
+## R3.41
+German register: 59/155 records staged in `localization/de/register-partial.json` (13 requirements, 17 hardware, 10 interfaces, 19 incident records). Remaining: 96 source records, then assemble the full reference, integrate and review. All original source titles, field order, URLs and source record snapshots retained. R3.40 first-screen and device regression CI succeeded.

@@ -36,6 +36,14 @@ for(const code of codes.filter(c=>c!=='en'&&c!=='tr')){
   if(Object.keys(d.inline).sort().join(',')!==inline.sort().join(',')||Object.values(d.inline).some(x=>typeof x!=='string'||!x.trim()))throw Error('Invalid staged inline UI '+code);
   info.sharedUI=count(d.labels)+count(d.overview)+count(d.inline);
  }
+ const partial=new URL('localization/'+code+'/register-partial.json',root);
+ if(fs.existsSync(partial)){
+  const d=JSON.parse(fs.readFileSync(partial,'utf8'));
+  const source=[...mainOf(read(refSources['technical-register'])).matchAll(/<article>([\s\S]*?)<\/article>/g)].map(m=>({title:m[1].match(/<h3>(.*?)<\/h3>/)[1],fields:[...m[1].matchAll(/<dt><strong>(.*?)<\/strong><\/dt><dd>(.*?)<\/dd>/g)].map(x=>[x[1],x[2]]),link:m[1].match(/<a href="([^"]+)"/)?.[1]||''}));
+  if(d.source!=='R3.34'||d.kind!=='technical-register'||d.totalRecords!==source.length||d.translatedRecords!==d.entries.length||d.entries.length>source.length||new Set(d.entries.map(e=>e.index)).size!==d.entries.length)throw Error('Invalid register draft '+code);
+  for(const e of d.entries){const s=source[e.index],t=e.target;if(!Number.isInteger(e.index)||!s||JSON.stringify(e.source)!==JSON.stringify(s)||!t.title?.trim()||t.link!==s.link||t.fields.length!==s.fields.length||t.fields.some(([k,v],i)=>k!==d.labels[s.fields[i][0]]||typeof v!=='string'||!v.trim()))throw Error('Register record mismatch '+code+'/'+e.index);}
+  info.registerRecords=d.entries.length;info.registerTotal=source.length;
+ }
  if(Object.keys(info).length)referenceDrafts[code]=info;
 }
 if(process.argv.includes('--catalog'))console.log(JSON.stringify(catalog,null,2));else if(process.argv.includes('--json'))console.log(JSON.stringify({total,groups:Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,count(v)])),locales:result,referenceDrafts},null,2));else{console.log('Active narrative units per locale (including identifiers; reference pages and shared UI tracked separately): '+total);for(const l of result)console.log(l.code,l.stagedUnits+'/'+total,l.status,referenceDrafts[l.code]||'');}
