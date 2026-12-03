@@ -33,7 +33,7 @@
 
 End-to-end encryption protects data in transit, but a compromised endpoint may expose the message before encryption or after decryption. otpphone investigates a narrow, dedicated communication device with two different security boundaries: an information-theoretic cryptographic model and physically separated plaintext and network processing.
 
-Advanced AI is a motivating adversary scenario, not a prediction. This research does not imply that established encrypted communication tools are broken.
+Advanced AI motivates the study of confidentiality under unrestricted adversary computation.
 
 ## How the proposed system works
 

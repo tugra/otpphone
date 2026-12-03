@@ -26,11 +26,11 @@ window.OTPNarrative={
         "label": "NEDEN",
         "title": "Dijital gözetim ve yapay zeka",
         "paragraphs": [
-          "George Orwell'in 1984'ü, insanların her an izlenebileceklerini bilmelerinin özgürlük üzerindeki etkisini anlatır. Edward Snowden'ın 2013'teki ifşaatları gerçek gözetim programlarını kamuoyunun gündemine taşıdı. ABD'deki PCLOB, toplu telefon kayıtlarını ve diğer gözetim yetkilerini inceledi. Telefon görüşmelerine ait [[metadata]], konuşmanın içeriği bilinmeden ilişkileri ve alışkanlıkları ortaya çıkarabilir.",
-          "Saldırganların kapasitesi gizli kalabilir. 2017'de Microsoft'un yama yayımlamasından sonra EternalBlue, WannaCry saldırısında kullanıldı. Citizen Lab 2021'de iMessage üzerinden sahada kullanılan FORCEDENTRY adlı [[zero-click]] saldırısını belgeledi. Bir [[zero-day]] üretici veya kamuoyu haberdar olmadan önce var olabilir. Bunlar gerçek riskin kanıtıdır; herkesin ele geçirildiğinin değil.",
-          "Yapay zeka kriptanalizi değiştiriyor. Anthropic Temmuz 2026'da HAWK imza adayı ve AES'in azaltılmış turlu sürümü üzerinde ilerleme bildirdi. Kasım sonundaki çalışması [[pqc]] yöntemlerinin dayandığı kafes varsayımlarını ele aldı. Birleşik Krallık NCSC 1 Aralık'ta bu teorik ilerlemenin kullanılan ML-KEM ve ML-DSA standartlarını tehdit etmediğini açıkladı. Bu, uzun vadeli belirsizliği araştırma gerekçesidir; mevcut bankacılık şifrelemesinin kırıldığının kanıtı değil.",
-          "METR yapay zeka ajanlarını belirli görevlerde ölçüyor; genel zekayı değil. Dario Amodei'nin denemeleri güçlü yapay zekanın hem fırsatlarını hem risklerini tartışıyor. Future of Life Institute'un 2023 tarihli açık mektubu büyük yapay zeka deneylerine ara verilmesini istedi. Bunlar farklı türlerde ölçümler, görüşler ve politika önerileridir. Şirketler ve devletler arasındaki rekabet, sonuçların açıklanması ve denetim konusunda sorular doğuruyor.",
-          "Gelecekte bir [[asi]], devlet veya laboratuvar çok daha etkili algoritmalar bulursa ne olur? Çözülmemiş [[pnp]] problemi hesaplamalı varsayımların önemini gösteriyor. Pratik bir buluş hemen açıklanmayabilir; bu bir senaryo, gizli çözümün kanıtı değil. Hangi gizlilik güvencesi sınırsız hesaplamaya dayanabilir?"
+          "George Orwell'in 1984'ü, her an gözetlenebileceğini bilen insanların düşüncelerini ve konuşmalarını nasıl sınırladığını anlatır. Edward Snowden'ın 2013'teki ifşaatları, devletlerin gözetim programlarını dünya gündemine taşıdı. ABD Mahremiyet ve Sivil Özgürlükler Denetim Kurulu (PCLOB), toplu telefon kayıtlarını ve diğer gözetim yetkilerini inceledi. Bir telefon görüşmesinin [[metadata]] bilgileri bile insanların ilişkilerini ve alışkanlıklarını ortaya çıkarabilir.",
+          "En etkili saldırı yöntemleri yıllarca gizli kalabilir. EternalBlue 2017'de kamuoyunun gündemine geldi ve Microsoft'un yama yayımlamasından sonra WannaCry saldırısında kullanıldı. Citizen Lab 2021'de iMessage üzerinden casus yazılım bulaştırmak için kullanılan FORCEDENTRY adlı [[zero-click]] saldırısını belgeledi. Bir [[zero-day]], kamuoyu haberdar olmadan çok önce istismar edilebilir. Ağa bağlı cihazlara bağımlı olduğumuz sürece keşfedilmemiş güvenlik açıklarını da hesaba katmamız gerekir.",
+          "Yapay zeka, kriptanalizde yeni olanaklar yaratıyor. Anthropic Temmuz 2026'da HAWK imza adayı ve AES'in azaltılmış turlu sürümü üzerinde ilerleme bildirdi. Kasım sonundaki araştırması, [[pqc]] yöntemlerinin dayandığı kafes varsayımlarını ele aldı. Birleşik Krallık NCSC, 1 Aralık'taki değerlendirmesinde mevcut ML-KEM ve ML-DSA standartlarına duyduğu güveni korudu. Gelecekteki matematiksel keşifler, finans sistemlerinin ve özel iletişimin dayandığı güvenlik varsayımlarını değiştirebilir.",
+          "METR, yapay zeka ajanlarının tamamlayabildiği görevlerin süresini ve karmaşıklığını takip ediyor. Dario Amodei, giderek güçlenen yapay zekanın sonuçlarını denemelerinde ele alıyor. Future of Life Institute'un 2023 tarihli açık mektubu, büyük yapay zeka deneylerine ara verilmesi çağrısında bulundu. Laboratuvarlar, şirketler ve devletler arasındaki rekabet ise bu yeteneklerin geliştirilmesini teşvik ediyor. Yeni buluşları kim kontrol edecek ve dünyanın geri kalanı onlardan ne zaman haberdar olacak?",
+          "Gelecekte bir [[asi]], devlet veya araştırma laboratuvarının çok daha verimli bir matematiksel algoritma keşfettiğini düşün. Böyle bir buluş stratejik üstünlük sağlamak için gizli tutulabilir. Henüz çözülmemiş [[pnp]] problemi, hesaplamalı güvenliğin dayandığı matematiksel sorulardan biridir. Özel iletişimimizin temeli, saldırganın hesaplama gücü sınırsız hale gelse bile geçerliliğini koruyabilmelidir."
         ]
       },
       {
@@ -39,11 +39,11 @@ window.OTPNarrative={
         "label": "UÇ NOKTA GÜVENLİĞİ",
         "title": "Uç nokta güvenliği",
         "paragraphs": [
-          "Bir arkadaşını aradığını düşün. Telefonun sesini şifrelemeden önce işler; karşı cihaz da çalmadan önce şifreyi çözer. [[e2ee]] içeriği aktarım sırasında korur, fakat iki cihazda da [[plaintext]] bulunur. İşte [[endpoint]] meselesinin özü budur.",
-          "Android, iOS, Windows, macOS ve Linux değerli güvenlik mekanizmaları sunar. Signal, SimpleX ve Session iletişimi farklı yollarla korur; Qubes OS bölümlendirmeyi, Tails ve Tor Browser gizlilik ve anonimliği hedefler. Bunlar birbirinin yerine geçen araçlar değildir. Hiçbiri okunabilir veriyi işleyen ortam tamamen ele geçirildiğinde tek başına gizliliği garanti edemez.",
-          "Ele geçirilmiş mikrofon, firmware veya ayrıcalıklı süreç şifrelemeyi kırmadan konuşmayı açığa çıkarabilir. Güncellemeler ve izolasyon riski azaltır; bilinen bir açık olmaması hiç açık olmadığına kanıt değildir. Tam [[airgap]] uzaktan erişim riskini azaltır ancak fiziksel müdahale ve tedarik zinciri risklerini ortadan kaldırmaz.",
-          "Güvenli bir iletişim kanalı, konuşmanın yapıldığı odayı güvenli hale getirmez. Yakındaki telefonlar, saatler, bilgisayarlar ve mikrofonlar cihazın güven sınırı dışında sesi kaydedebilir. Ele geçirilmiş ve enerjisi bulunan bir cihaz bağlantısızken kayıt yapıp daha sonra aktarabilir. Radyo sinyallerini engellemek sesi engellemez veya kayıtları silmez.",
-          "otpphone, okunabilir veri ve anahtarlar için güvenilen ayrı RED alanını ve korunan çerçeveleri taşıyan BLACK ağ alanını araştırıyor. Elektriksel olarak ayrılmış sınırı iki tek yönlü optik bağlantı geçer; bu tam air gap değildir. RED güvenilir kalmalı, izolasyon ve veri ayrıştırma doğrulanmalıdır."
+          "Bir arkadaşını aradığında telefonun sesini kaydeder, şifreler ve ağ üzerinden gönderir. Karşıdaki telefon şifreyi çözer ve sesi çalar. [[e2ee]] aktarım sırasında içeriği korur. İki cihaz da [[plaintext]] işlediği için [[endpoint]] aynı derecede önemlidir.",
+          "Android, iOS, Windows, macOS ve Linux değerli güvenlik mekanizmaları sunar. Signal, SimpleX ve Session mesajları korur; Qubes OS güvenlik alanlarını birbirinden ayırır; Tails ve Tor Browser mahremiyeti ve anonimliği güçlendirir. Bu yaklaşımların tümü, okunabilir veriyi işleyen bileşenlerin güvenilirliğine dayanır. O ortamı kontrol eden bir saldırgan konuşmayı kaynağında ele geçirebilir.",
+          "Ele geçirilmiş bir mikrofon, firmware bileşeni veya ayrıcalıklı süreç, konuşmayı henüz şifrelenmeden kaydedebilir. Güncellemeler ve bölümlendirme bilinen saldırılara karşı maruziyeti azaltır. [[airgap]] ilkesinden esinlenen fiziksel ayrım, hassas donanımın doğrudan ağ erişimini ortadan kaldırmanın bir yoludur.",
+          "Konuşmanın yapıldığı fiziksel ortam da önemlidir. Yakındaki telefonlar, saatler, bilgisayarlar ve mikrofonlar sesi kaydedebilir. Ele geçirilmiş, enerjisi bulunan bir cihaz çevrimdışıyken kayıt yapıp yeniden bağlantı kurduğunda aktarabilir. Faraday çantaları radyo sinyallerini hedefler; akustik gizlilik için kayıt yapabilen gereksiz cihazları ortamdan uzak tutmak gibi ayrı önlemler gerekir.",
+          "otpphone bu ilkeyi kendi işlemcisi, güç kaynağı, ses arayüzleri ve gizli depolaması olan, elektriksel olarak yalıtılmış RED alanıyla uyguluyor. BLACK ağ iletişimini üstleniyor. İki ayrı tek yönlü optik bağlantı, alanlar arasında doğrulamalı şifreli çerçeveleri taşıyor. Alıcı RED, açık veriyi üretmeden önce çerçevenin biçimini, sıra bilgisini ve Wegman–Carter doğrulama etiketini kontrol ediyor. Bu mimari ağ bilgisayarının hassas işlemlere erişimini ciddi ölçüde sınırlandırmak için tasarlandı. Veri ayrıştırıcı, firmware ve fiziksel sınır mühendislik doğrulamasının temel hedefleri."
         ]
       },
       {
@@ -52,10 +52,10 @@ window.OTPNarrative={
         "label": "ONE-TIME PAD",
         "title": "One-time pad ile mükemmel gizlilik",
         "paragraphs": [
-          "Matematiksel cevap daha zor bir bulmaca icat etmek değil. [[otp]], kesin varsayımlar altında [[its]] sağlar. Claude Shannon 1949'da mükemmel gizliliği biçimsel olarak ortaya koydu. Bu varsayımlar karşılandığında sınırsız hesaplama bile yalnızca şifreli metinden sabit uzunluktaki mesaj hakkında ek bilgi çıkaramaz.",
+          "Claude Shannon 1949'da mükemmel gizlilik olarak bilinen matematiksel özelliği biçimsel olarak ortaya koydu. Doğru kullanılan [[otp]], [[its]] sağlar: anahtar koşulları sağlandığında sabit uzunluktaki şifreli mesaj, sınırsız hesaplama gücüne sahip saldırgana bile içeriği hakkında sıfır ek bilgi verir.",
           "Bilgisayarsız deneyelim. Bir alfabe seçip her karaktere sıfırdan başlayan bir sayı ver. Her mesaj sayısına karşılık gelen gizli anahtar sayısını ekle; alfabenin sonunda başa dön. Alıcı aynı anahtar sayılarını çıkarır.",
           "Her eşit uzunluktaki mesaj için onu üreten tam bir anahtar vardır. Anahtar eşit olasılıklı rastgele, mesajdan bağımsız, gizli ve tek kullanımlıysa gözlenen şifreli metnin olasılığı her olası mesaj için aynıdır. Saldırgan gerçek mesaj hakkında ek bilgi edinmez.",
-          "Bu matematiksel bir güvence, cihazın ele geçirilemeyeceğinin garantisi değil. Anahtar üretimi, güvenli paylaşım, mesaj doğrulama, fiziksel izolasyon ve uygulama ayrı mühendislik problemleridir. Hedef, matematiksel özelliği doğrulanabilir bir cihaza taşımaktır."
+          "otpphone'un amacı bu matematiksel özelliği donanıma taşımak. Çevrimdışı anahtar üretimi, güvenli eşleştirme, bilgi teorik mesaj doğrulama ve fiziksel ayrım, önerilen cihazın mühendislik temelini oluşturuyor."
         ]
       },
       {
@@ -66,7 +66,7 @@ window.OTPNarrative={
         "paragraphs": [
           "OTP gizliliği sağlar, ancak saldırgan şifreli verinin bir kısmını değiştirdiğinde alıcının çözdüğü mesaj da değişebilir. Alıcının verinin gerçekten göndericiden geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir.",
           "Wegman–Carter yaklaşımı bunun için ayrı gizli doğrulama malzemesi kullanır. Gönderici mesajdan ve gizli malzemeden bir etiket üretir. Alıcı aynı kontrolü yapar; uyuşmayan veriyi kabul etmez.",
-          "Wegman–Carter mesajdan hesaplanan etiketi her mesajda yeni bir gizli maskeyle korur. Saldırganın mesajı değiştirmesi yetmez; doğru etiketi de üretmesi gerekir. Bu şifreyi çözme değil, sahte veriyi kabul ettirme problemidir."
+          "Wegman–Carter doğrulaması, mesajdan hesaplanan etiketi yeni bir gizli maskeyle korur. Çerçeveyi değiştiren saldırganın geçerli bir etiket de üretmesi gerekir. Kullanılan hash ailesi, etiket uzunluğu ve izin verilen doğrulama denemeleri sahtecilik olasılığının üst sınırını belirler."
         ]
       },
       {
@@ -77,7 +77,7 @@ window.OTPNarrative={
         "paragraphs": [
           "İnternete bağlanmak için fiziksel ağ donanımı gerekir. Ağ arayüzü ve kablosuz radyo bulunmayan bir bilgisayar yalnızca yazılımla doğrudan internete bağlanamaz. RED bu donanımlara sahip değildir; BLACK ise mikrofon, kamera, ses çıkışı ve anahtar depolamasına doğrudan bağlı değildir.",
           "BLACK bilgisayarının görevi veriyi taşımaktır. Konuşmayı kaydeden mikrofonu, görüntü alan kamerası, ses çıkışı ve gizli anahtar depolaması BLACK'e bağlı değildir. RED ve BLACK kendi işlemcilerine, belleklerine ve güç kaynaklarına sahiptir.",
-          "İki bilgisayarı bakır veri kablosuyla birleştirmiyoruz. Bunun yerine, her yön için ayrı bir ışık vericisi ve alıcısı kullanıyoruz. RED şifreleyip doğrulama etiketi ekler; BLACK yalnızca okunamayan çerçeveleri taşır. Alıcı RED, gelen çerçeveyi biçim ve boyut açısından sınırlar, doğrular, sonra sesi çözer. Işık elektriksel ayrımı korur; kontrollü veri yolu olduğu için RED'i bütünüyle bağlantısız bir air-gap cihazı olarak adlandırmıyoruz."
+          "Her yön için ayrı bir optik verici ve alıcı kullanarak iki bilgisayar arasındaki elektriksel ayrımı koruyoruz. RED veriyi şifreler ve doğrulama etiketi ekler. BLACK ortaya çıkan okunamayan çerçeveyi taşır. Karşıdaki RED çerçevenin biçimini, boyutunu, sıra bilgisini ve doğrulama etiketini kontrol ettikten sonra sesi çözer. Normal iletişim sırasında tasarlanan tek veri yolları bu dar kapsamlı optik arayüzlerdir."
         ]
       },
       {
@@ -110,7 +110,7 @@ window.OTPNarrative={
         "title": "Bilimsel ve teknik araştırma",
         "paragraphs": [
           "otpphone araştırma ve tasarım aşamasındadır. Matematiksel sonuçları bir iletişim cihazına taşımak için anahtar üretimi, fiziksel ayrım ve mesaj doğrulama birlikte geliştirilir.",
-          "Bu aşamada bütün cihazın güvenliğini kanıtlamış değiliz. Güvenilen donanımın veya anahtarların ele geçirilmesi, fiziksel ve elektromanyetik sızıntılar, zararlı üretim bileşenleri ve hatalı uygulamalar ayrı doğrulama konularıdır. Ağdaki iletişimin zamanı ve boyutu da OTP ile gizlenmez.",
+          "Doğrulama programımız güvenilen donanımı, anahtar yaşam döngüsünü, firmware'i, veri ayrıştırıcıyı, bileşenlerin kaynağını, fiziksel ve elektromanyetik sızıntıları ve trafik meta verisini kapsıyor. Altı fiziksel doğrulama alanı, önerilen mimarinin değerlendirilmesi için gerekli deneysel kanıtları tanımlıyor.",
           "Araştırma merkezi, matematiksel ispatları, bileşen seçeneklerini, protokol tasarımını, risklere karşı mühendislik önlemlerini ve hangi deneylerin yapılması gerektiğini bir araya getirir."
         ]
       }
@@ -846,7 +846,7 @@ window.OTPNarrative={
       ],
       "e2ee": [
         "uçtan uca şifreleme",
-        "İçeriği yalnızca iletişim kuran uç noktaların okuyabilmesini amaçlayan şifreleme; cihazın tamamen ele geçirilmesine karşı tek başına koruma değildir."
+        "İçeriğin iletişim kuran uç noktalarda şifrelenip çözülmesini sağlayan yöntem. Açık verinin güvenliği cihazın güvenilirliğine dayanır."
       ],
       "pqc": [
         "kuantum sonrası kriptografi",
@@ -858,11 +858,11 @@ window.OTPNarrative={
       ],
       "asi": [
         "yapay süper zeka",
-        "Geniş alanlarda insan yeteneklerini aşan varsayımsal yapay zeka; ortaya çıkışı ve kapasitesi kesinleşmiş değildir."
+        "Geniş bir yelpazedeki bilişsel görevlerde insan yeteneklerini aşması öngörülen yapay zeka."
       ],
       "airgap": [
         "air gap",
-        "Aktif veri yolu bulunmayan fiziksel ayrım. Optik veri bağlantıları tam air gap değildir; çevrimdışı ortamda da fiziksel riskler kalır."
+        "Hassas bir sistemin ağlardan fiziksel olarak ayrılması. otpphone bu ilkeyi ağ donanımı bulunmayan RED, bağımsız güç kaynakları ve doğrulamalı şifreli veriyi taşıyan optik bağlantılarla uygular. Optik bağlantı kontrollü bir veri yolu oluşturur."
       ],
       "otp": [
         "one-time pad",
@@ -870,7 +870,7 @@ window.OTPNarrative={
       ],
       "its": [
         "bilgi teorik gizlilik",
-        "Hesaplama maliyetine değil, saldırganın elindeki bilginin sınırlarına dayanan gizlilik."
+        "Saldırganın hesaplama kapasitesinden bağımsız olarak elindeki bilginin matematiksel sınırlarına dayanan gizlilik."
       ],
       "plaintext": [
         "açık veri",
@@ -986,11 +986,11 @@ window.OTPNarrative={
         "label": "WHY",
         "title": "Digital surveillance and artificial intelligence",
         "paragraphs": [
-          "George Orwell's Nineteen Eighty-Four describes the chilling effect of possible constant observation. In 2013, Edward Snowden's disclosures brought real surveillance programs into public debate. The US PCLOB investigated bulk telephone records and separate surveillance authorities. Call [[metadata]] can reveal relationships and habits without revealing what was said.",
-          "Attackers' capabilities can remain hidden. In 2017, EternalBlue was used in WannaCry after Microsoft had released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage [[zero-click]] exploit used in the wild. A [[zero-day]] can exist before a vendor or the public learns of it. These cases establish real risk, not universal compromise.",
-          "AI is changing cryptanalysis. In July 2026 Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November work addressed lattice assumptions underlying [[pqc]]. On 1 December the UK NCSC assessed the theoretical advance as not threatening deployed ML-KEM and ML-DSA. This is a reason to study long-term uncertainty, not evidence that current banking encryption is broken.",
-          "METR measures AI agents on selected tasks, not universal intelligence. Dario Amodei's essays discuss both the promise and risks of powerful AI; the 2023 Future of Life Institute letter called for a pause in giant AI experiments. These are measurements, perspectives and policy proposals of different kinds. Competition among companies and states raises questions about disclosure and control.",
-          "What if a future [[asi]], a state or a laboratory discovers much stronger algorithms? The unresolved [[pnp]] problem illustrates why computational assumptions matter. A practical breakthrough might not be made public immediately; this is a scenario, not evidence of a secret solution. Which confidentiality guarantee would survive unlimited computation?"
+          "George Orwell's Nineteen Eighty-Four describes a society in which the possibility of constant observation changes how people think and speak. Edward Snowden's disclosures in 2013 brought government surveillance programs into public debate. The US Privacy and Civil Liberties Oversight Board investigated bulk telephone records and other surveillance authorities. Even the [[metadata]] of a call can expose relationships and habits.",
+          "The most capable attacks may remain secret for years. EternalBlue became widely known in 2017 and was used in WannaCry after Microsoft released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage [[zero-click]] exploit used to deliver spyware. A [[zero-day]] may be exploited long before its discovery becomes public. As long as we depend on connected devices, undiscovered vulnerabilities remain part of our threat model.",
+          "Artificial intelligence is opening new possibilities in cryptanalysis. In July 2026, Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November research addressed lattice assumptions underlying [[pqc]]. The UK NCSC assessed the theoretical result on 1 December and maintained its confidence in deployed ML-KEM and ML-DSA. Future mathematical discoveries could change the security assumptions on which financial systems and private communications depend.",
+          "METR tracks how long and complex the tasks are that AI agents can complete. Dario Amodei's essays explore the consequences of increasingly capable AI. In 2023, the Future of Life Institute's open letter called for a pause in giant AI experiments. Competition between laboratories, companies and states creates powerful incentives to keep developing these capabilities. Who will control them, and when will the rest of the world learn about new breakthroughs?",
+          "Imagine a future [[asi]], a state or a research laboratory discovering a much more efficient mathematical algorithm. A practical breakthrough could be kept secret for strategic advantage. The unresolved [[pnp]] problem is one example of the mathematical questions underlying computational security. Private communication deserves a foundation that remains valid even if an adversary's computing power becomes unlimited."
         ]
       },
       {
@@ -999,11 +999,11 @@ window.OTPNarrative={
         "label": "ENDPOINT SECURITY",
         "title": "Endpoint security",
         "paragraphs": [
-          "Imagine calling a friend. Your phone processes your voice before encrypting it; the other device decrypts it before playing it. [[e2ee]] protects content in transit, but [[plaintext]] exists on both devices. This is the central problem of [[endpoint]].",
-          "Android, iOS, Windows, macOS and Linux offer valuable security controls. Signal, SimpleX and Session protect communication in different ways; Qubes OS uses compartmentalization, while Tails and Tor Browser pursue privacy and anonymity. These are not interchangeable tools. None can guarantee secrecy when the environment processing readable data is fully compromised.",
-          "A compromised microphone, firmware or privileged process can expose a conversation without breaking encryption. Updates and isolation reduce risk; absence of a known flaw is not proof of absence. A strict [[airgap]] reduces remote exposure but does not eliminate physical or supply-chain compromise.",
-          "A secure channel does not secure the room. Nearby phones, watches, laptops and microphones can capture speech outside the device's trust boundary. A compromised powered device could record while disconnected and upload later. Radio shielding is not acoustic isolation and does not erase recordings.",
-          "otpphone investigates a separate trusted RED domain for readable data and keys, and a network-facing BLACK domain for protected frames. Two directional optical links cross an electrically isolated boundary; this is not a strict air gap. RED must remain trustworthy, and isolation and parsing require verification."
+          "When you call a friend, your phone captures your voice, encrypts it and sends it across the network. The other phone decrypts the data and plays the sound. [[e2ee]] protects content in transit. Both devices handle [[plaintext]], so their [[endpoint]] is equally important.",
+          "Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX and Session protect messages, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source.",
+          "A compromised microphone, firmware component or privileged process can capture a conversation before encryption. Updates and compartmentalization reduce exposure to known attacks. Physical separation, inspired by the [[airgap]] principle, offers a way to remove direct network access from the sensitive hardware itself.",
+          "The physical environment matters too. Nearby phones, watches, laptops and microphones can record speech. A compromised powered device could store recordings offline and transmit them when it reconnects. Radio-shielding bags address radio signals; acoustic privacy requires separate precautions, including keeping unnecessary recording devices away.",
+          "otpphone applies this principle through an electrically isolated RED domain with its own processor, power supply, audio interfaces and secret storage. BLACK handles networking. Two dedicated directional optical links carry authenticated encrypted frames between the domains. The receiving RED validates frame structure, freshness and the Wegman–Carter authentication tag before releasing plaintext. This combination is designed to sharply restrict the network computer's access to sensitive operations; the parser, firmware and physical boundary are explicit engineering verification targets."
         ]
       },
       {
@@ -1012,10 +1012,10 @@ window.OTPNarrative={
         "label": "ONE-TIME PAD",
         "title": "Perfect secrecy with the one-time pad",
         "paragraphs": [
-          "The mathematical answer is not to invent a harder puzzle. The [[otp]] provides [[its]] under precise assumptions. Claude Shannon formalized perfect secrecy in 1949. Even unlimited computation cannot extract additional information about fixed-length plaintext from ciphertext alone when those assumptions hold.",
+          "In 1949, Claude Shannon formalized a property known as perfect secrecy. A correctly used [[otp]] achieves [[its]]: under the precise key assumptions, the ciphertext of a fixed-length message gives an adversary zero additional information about its content, even with unlimited computation.",
           "Try it without a computer. Choose an alphabet and number each symbol from zero. Add each message number to its corresponding secret key number, wrapping at the end of the alphabet. The receiver subtracts those same key numbers.",
           "For every equal-length message there is exactly one matching key. If the pad is uniform, independent of the message, secret and never reused, the observed ciphertext has the same likelihood for every possible message. The attacker learns nothing additional about which message was sent.",
-          "This is a mathematical guarantee, not a guarantee against device compromise. Key generation, secure sharing, authentication, physical isolation and implementation are distinct engineering problems. The goal is to embody the mathematical property in a verifiable device."
+          "The task of otpphone is to embody this mathematical property in hardware. Offline key generation, secure pairing, information-theoretic authentication and physical separation form the engineering foundation of the proposed device."
         ]
       },
       {
@@ -1026,7 +1026,7 @@ window.OTPNarrative={
         "paragraphs": [
           "OTP provides confidentiality, but changing part of the ciphertext can change the message the receiver decrypts. The receiver must be able to check whether the data came from the sender and whether it has been altered.",
           "The Wegman–Carter approach uses separate secret authentication material. The sender generates a tag from the message and secret material. The receiver performs the corresponding check and rejects data that fails it.",
-          "Wegman–Carter protects a message-derived tag with a fresh secret mask per message. Changing the message is not enough; the attacker also needs a valid tag. This is a forgery problem, not a decryption problem."
+          "Wegman–Carter authentication protects a message-derived tag with a fresh secret mask. An attacker changing a frame must produce a valid tag as well. The selected hash family, tag length and permitted verification attempts determine the forgery bound."
         ]
       },
       {
@@ -1037,7 +1037,7 @@ window.OTPNarrative={
         "paragraphs": [
           "Connecting to the internet requires physical network hardware. A computer without a network interface or wireless radio cannot directly connect through software alone. RED lacks this hardware; BLACK has no direct connection to microphones, cameras, audio output or key storage.",
           "BLACK's role is to transport data. The microphone that records the conversation, the camera, audio output and secret key storage are not connected to BLACK. RED and BLACK have their own processors, memory and power systems.",
-          "We do not join the computers with a copper data cable. Instead, each direction has its own light transmitter and receiver. RED encrypts and adds an authentication tag; BLACK transports opaque frames. The receiving RED bounds the incoming frame's format and size, verifies it and only then decodes audio. Light preserves electrical separation; the controlled data path means RED is not a completely disconnected air-gapped device."
+          "Each direction uses a dedicated optical transmitter and receiver, preserving electrical separation between the two computers. RED encrypts the payload and adds an authentication tag. BLACK transports the resulting opaque frame. At the other end, RED enforces frame size and format, verifies freshness and authentication, and then decodes the audio. These narrow optical interfaces are the only intended data paths during normal communication."
         ]
       },
       {
@@ -1070,7 +1070,7 @@ window.OTPNarrative={
         "title": "Scientific and engineering research",
         "paragraphs": [
           "otpphone is at the research and design stage. Key generation, physical separation and authentication are developed together to bring the mathematical results into a communication device.",
-          "We have not established whole-device security. Compromise of trusted hardware or keys, physical and electromagnetic leakage, malicious components and faulty implementations require distinct verification. OTP also does not conceal the timing or size of network traffic.",
+          "Our verification program focuses on the trusted hardware, key lifecycle, firmware, parser, component provenance, physical and electromagnetic leakage and traffic metadata. Six physical verification gates define the evidence required before the proposed architecture can be qualified.",
           "The research library brings together mathematical proofs, candidate components, protocol design, engineering countermeasures and the experiments needed to evaluate them."
         ]
       }
@@ -1806,7 +1806,7 @@ window.OTPNarrative={
       ],
       "e2ee": [
         "end-to-end encryption",
-        "Encryption intended to make content readable only to communicating endpoints; not protection against complete endpoint compromise."
+        "Encryption in which communicating endpoints encrypt and decrypt content. Plaintext security depends on the integrity of those devices."
       ],
       "pqc": [
         "post-quantum cryptography",
@@ -1818,11 +1818,11 @@ window.OTPNarrative={
       ],
       "asi": [
         "artificial superintelligence",
-        "Hypothetical AI surpassing human abilities across broad domains; its arrival and capacity are not established."
+        "A hypothetical form of AI exceeding human ability across a broad range of cognitive tasks."
       ],
       "airgap": [
         "air gap",
-        "Physical disconnection without an active data path. Optical data links are not a strict air gap; physical risks remain even offline."
+        "Physical disconnection of a sensitive system from networks. otpphone applies this principle through radio-free RED hardware, independent power and optical links carrying authenticated encrypted data. The optical interfaces form controlled data paths."
       ],
       "otp": [
         "one-time pad",
@@ -1830,7 +1830,7 @@ window.OTPNarrative={
       ],
       "its": [
         "information-theoretic secrecy",
-        "Confidentiality determined by the information available, not by computational cost."
+        "Confidentiality grounded in mathematical limits on the information available to an adversary, independent of computing power."
       ],
       "plaintext": [
         "plaintext",

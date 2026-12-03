@@ -302,7 +302,7 @@
         ],
         [
           "Description",
-          "A documented outbreak after a patch was available; not proof that all zero-days are discovered."
+          "Documentation of the outbreak and the availability of a security patch."
         ]
       ],
       "link": "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
@@ -320,7 +320,7 @@
         ],
         [
           "Açıklama",
-          "Yama yayımlandıktan sonraki belgelenmiş salgın; tüm açıkların keşfedileceği anlamına gelmez."
+          "Salgının ve güvenlik yamasının yayımlanma sürecinin belgelenmesi."
         ]
       ],
       "link": "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
@@ -341,7 +341,7 @@
         ],
         [
           "Description",
-          "Candidate HAWK and a reduced-round AES variant; neither result breaks production cryptography."
+          "Research on the HAWK signature candidate and a reduced-round AES variant."
         ]
       ],
       "link": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
@@ -359,7 +359,7 @@
         ],
         [
           "Açıklama",
-          "HAWK adayı ve azaltılmış turlu AES; iki sonuç da üretimdeki kriptografiyi kırmıyor."
+          "HAWK imza adayı ve AES'in azaltılmış turlu sürümü üzerine kriptanaliz araştırması."
         ]
       ],
       "link": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
@@ -380,7 +380,7 @@
         ],
         [
           "Description",
-          "Independent government assessment: theoretical lattice advance, not a practical attack against deployed ML-KEM or ML-DSA."
+          "Government technical assessment of the lattice result and its implications for deployed ML-KEM and ML-DSA."
         ]
       ],
       "link": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
@@ -398,7 +398,7 @@
         ],
         [
           "Açıklama",
-          "Resmi değerlendirme: teorik kafes ilerlemesi, kullanılan ML-KEM veya ML-DSA'ya pratik saldırı değil."
+          "Kafes araştırmasının mevcut ML-KEM ve ML-DSA standartlarına etkisine ilişkin resmi teknik değerlendirme."
         ]
       ],
       "link": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
@@ -419,7 +419,7 @@
         ],
         [
           "Description",
-          "Unresolved mathematical question; no claim that P=NP has been proved."
+          "Open mathematical problem concerning the complexity of solving and verifying problems."
         ]
       ],
       "link": "https://www.claymath.org/millennium/p-vs-np/"
@@ -437,7 +437,7 @@
         ],
         [
           "Açıklama",
-          "Çözülmemiş matematik problemi; P=NP ispatlandı iddiası yok."
+          "Problemleri çözmenin ve çözümleri doğrulamanın karmaşıklığına ilişkin açık matematik problemi."
         ]
       ],
       "link": "https://www.claymath.org/millennium/p-vs-np/"
@@ -458,7 +458,7 @@
         ],
         [
           "Description",
-          "Benchmark-specific task success; not a general measure of intelligence or a timeline for ASI."
+          "Measurement of AI agent task completion horizons under specified benchmark conditions."
         ]
       ],
       "link": "https://metr.org/time-horizons/"
@@ -476,7 +476,7 @@
         ],
         [
           "Açıklama",
-          "Belirli görevlerde başarı ölçümü; genel zeka ölçüsü veya süper zeka takvimi değil."
+          "Yapay zeka ajanlarının belirli test koşullarında tamamlayabildiği görevlerin sürelerine ilişkin ölçümler."
         ]
       ],
       "link": "https://metr.org/time-horizons/"
@@ -497,7 +497,7 @@
         ],
         [
           "Description",
-          "A company leader's perspective on risks and opportunities, not an experimental finding."
+          "An essay on the risks and opportunities of powerful AI by Anthropic's chief executive."
         ]
       ],
       "link": "https://darioamodei.com/essay/the-adolescence-of-technology"
@@ -515,7 +515,7 @@
         ],
         [
           "Açıklama",
-          "Bir şirket yöneticisinin fırsatlar ve riskler hakkındaki görüşleri; deneysel bulgu değil."
+          "Anthropic'in yöneticisinin güçlü yapay zekanın riskleri ve fırsatları üzerine denemesi."
         ]
       ],
       "link": "https://darioamodei.com/essay/the-adolescence-of-technology"
@@ -536,7 +536,7 @@
         ],
         [
           "Description",
-          "A policy appeal for a pause, not evidence that laboratories actually paused."
+          "An open letter calling for a temporary pause in giant AI experiments."
         ]
       ],
       "link": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
@@ -554,7 +554,7 @@
         ],
         [
           "Açıklama",
-          "Duraklatma çağrısı; laboratuvarların gerçekten durduğunun kanıtı değil."
+          "Büyük yapay zeka deneylerine geçici olarak ara verilmesini isteyen açık mektup."
         ]
       ],
       "link": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
@@ -614,7 +614,7 @@
         ],
         [
           "Description",
-          "Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown."
+          "Research on low-power wireless chip behavior in selected iPhones after user shutdown."
         ]
       ],
       "link": "https://arxiv.org/abs/2205.06114"
@@ -632,7 +632,7 @@
         ],
         [
           "Açıklama",
-          "Belirli düşük güç kablosuz davranışları üzerine araştırma; kapalı cihazda her türlü kayıt veya ağ erişiminin kanıtı değil."
+          "Belirli iPhone modellerinde kullanıcı cihazı kapattıktan sonra kablosuz bileşenlerin düşük güç davranışını inceleyen araştırma."
         ]
       ],
       "link": "https://arxiv.org/abs/2205.06114"
@@ -671,7 +671,7 @@
         ],
         [
           "Açıklama",
-          "Harici denetim hakkında üreticinin raporu; gelecekte açık olmayacağının kanıtı değil."
+          "Harici güvenlik denetiminin kapsamı ve bulgularına ilişkin üretici raporu."
         ]
       ],
       "link": "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
@@ -731,7 +731,7 @@
         ],
         [
           "Description",
-          "Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline."
+          "Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. The scenario's assumptions and timeline are available for critical evaluation."
         ]
       ],
       "link": "https://ai-2027.com/"
@@ -749,7 +749,7 @@
         ],
         [
           "Açıklama",
-          "Daniel Kokotajlo ve ortak yazarları varsayımsal hızlı yapay zeka ilerlemesini ve farklı sonuçları anlatır. Bu, değerlendirilmesi gereken bir öngörüdür; gözlemlenmiş süper zeka veya kesin takvim değildir."
+          "Daniel Kokotajlo ve ortak yazarları varsayımsal hızlı yapay zeka ilerlemesini ve farklı sonuçları anlatır. Senaryonun varsayımları ve zaman çizelgesi eleştirel değerlendirmeye açıktır."
         ]
       ],
       "link": "https://ai-2027.com/"
@@ -770,7 +770,7 @@
         ],
         [
           "Description",
-          "The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation."
+          "The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. The speech documents a governance and human-rights position."
         ]
       ],
       "link": "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
@@ -788,7 +788,7 @@
         ],
         [
           "Açıklama",
-          "Genel Sekreter gözetim, insan hakları ve güç kullanımı üzerinde insan kontrolünü ele aldı; ölümcül otonom silahlara ilişkin kısıtlamalar istedi. Bu bir politika tutumudur; kriptografik test veya belirli gizli operasyon kanıtı değildir."
+          "Genel Sekreter gözetim, insan hakları ve güç kullanımı üzerinde insan kontrolünü ele aldı; ölümcül otonom silahlara ilişkin kısıtlamalar istedi. Konuşma yönetişim ve insan hakları konusundaki kurumsal tutumu ortaya koyar."
         ]
       ],
       "link": "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
@@ -809,7 +809,7 @@
         ],
         [
           "Description",
-          "End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. A planned upgrade is not an already deployed guarantee. Endpoint trust remains necessary."
+          "End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. The V2 upgrade is a development objective. Endpoint trust remains necessary."
         ]
       ],
       "link": "https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use"
@@ -827,7 +827,7 @@
         ],
         [
           "Açıklama",
-          "Uçtan uca şifreleme; proje belgeleri kuantum sonrası desteği V2 geliştirme hedefi olarak açıklar. Planlanan güncelleme mevcut bir güvence değildir. Uç noktanın güvenilirliği gerekir."
+          "Uçtan uca şifreleme; proje belgeleri kuantum sonrası desteği V2 geliştirme hedefi olarak açıklar. V2 güncellemesi geliştirme hedefidir. Uç noktanın güvenilirliği gerekir."
         ]
       ],
       "link": "https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use"
@@ -926,7 +926,7 @@
         ],
         [
           "Description",
-          "Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. This entry is secondary reporting, not an independent protocol inspection."
+          "Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. Source: contemporaneous news reporting."
         ]
       ],
       "link": "https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705"
@@ -944,7 +944,7 @@
         ],
         [
           "Açıklama",
-          "Meta'nın isteğe bağlı uçtan uca şifreli doğrudan mesajlaşmayı 8 Mayıs 2026'da kaldırdığına ilişkin dönemin haberi. Aktarım şifrelemesi uçtan uca şifrelemeden farklıdır. Bu kayıt ikincil habercilik kaynağıdır; bağımsız protokol incelemesi değildir."
+          "Meta'nın isteğe bağlı uçtan uca şifreli doğrudan mesajlaşmayı 8 Mayıs 2026'da kaldırdığına ilişkin dönemin haberi. Aktarım şifrelemesi uçtan uca şifrelemeden farklıdır. Kaynak: dönemin haber kaydı."
         ]
       ],
       "link": "https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705"

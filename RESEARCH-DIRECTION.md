@@ -8,35 +8,35 @@ Can private human communication survive an adversary with superhuman computation
 
 ## The digital panopticon
 
-Orwell’s Big Brother and the panopticon are cultural metaphors for how the possibility of observation can constrain freedom. They are not evidence of an inevitable future. Automated surveillance and more capable cyberattacks motivate research into independent communication.
+Orwell’s Big Brother and the panopticon are cultural metaphors for how the possibility of observation can constrain freedom.  Automated surveillance and more capable cyberattacks motivate research into independent communication.
 
 Controlled evaluations by the UK AI Security Institute document advances in AI cyber capabilities. These evaluations neither establish an ASI timeline nor predict the outcome of real attacks. Article 17 of the International Covenant on Civil and Political Rights protects privacy and correspondence against arbitrary or unlawful interference.
 
 ## Documented surveillance and uncertain computational capabilities
 
-George Orwell's Nineteen Eighty-Four describes the chilling effect of possible constant observation. In 2013, Edward Snowden's disclosures brought real surveillance programs into public debate. The US PCLOB investigated bulk telephone records and separate surveillance authorities. Call metadata can reveal relationships and habits without revealing what was said.
+George Orwell's Nineteen Eighty-Four describes a society in which the possibility of constant observation changes how people think and speak. Edward Snowden's disclosures in 2013 brought government surveillance programs into public debate. The US Privacy and Civil Liberties Oversight Board investigated bulk telephone records and other surveillance authorities. Even the metadata of a call can expose relationships and habits.
 
-Attackers' capabilities can remain hidden. In 2017, EternalBlue was used in WannaCry after Microsoft had released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage zero-click exploit used in the wild. A zero-day can exist before a vendor or the public learns of it. These cases establish real risk, not universal compromise.
+The most capable attacks may remain secret for years. EternalBlue became widely known in 2017 and was used in WannaCry after Microsoft released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage zero-click exploit used to deliver spyware. A zero-day may be exploited long before its discovery becomes public. As long as we depend on connected devices, undiscovered vulnerabilities remain part of our threat model.
 
-AI is changing cryptanalysis. In July 2026 Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November work addressed lattice assumptions underlying post-quantum cryptography. On 1 December the UK NCSC assessed the theoretical advance as not threatening deployed ML-KEM and ML-DSA. This is a reason to study long-term uncertainty, not evidence that current banking encryption is broken.
+Artificial intelligence is opening new possibilities in cryptanalysis. In July 2026, Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November research addressed lattice assumptions underlying post-quantum cryptography. The UK NCSC assessed the theoretical result on 1 December and maintained its confidence in deployed ML-KEM and ML-DSA. Future mathematical discoveries could change the security assumptions on which financial systems and private communications depend.
 
-METR measures AI agents on selected tasks, not universal intelligence. Dario Amodei's essays discuss both the promise and risks of powerful AI; the 2023 Future of Life Institute letter called for a pause in giant AI experiments. These are measurements, perspectives and policy proposals of different kinds. Competition among companies and states raises questions about disclosure and control.
+METR tracks how long and complex the tasks are that AI agents can complete. Dario Amodei's essays explore the consequences of increasingly capable AI. In 2023, the Future of Life Institute's open letter called for a pause in giant AI experiments. Competition between laboratories, companies and states creates powerful incentives to keep developing these capabilities. Who will control them, and when will the rest of the world learn about new breakthroughs?
 
-What if a future artificial superintelligence, a state or a laboratory discovers much stronger algorithms? The unresolved P versus NP problem illustrates why computational assumptions matter. A practical breakthrough might not be made public immediately; this is a scenario, not evidence of a secret solution. Which confidentiality guarantee would survive unlimited computation?
+Imagine a future artificial superintelligence, a state or a research laboratory discovering a much more efficient mathematical algorithm. A practical breakthrough could be kept secret for strategic advantage. The unresolved P versus NP problem is one example of the mathematical questions underlying computational security. Private communication deserves a foundation that remains valid even if an adversary's computing power becomes unlimited.
 
-Imagine calling a friend. Your phone processes your voice before encrypting it; the other device decrypts it before playing it. end-to-end encryption protects content in transit, but plaintext exists on both devices. This is the central problem of endpoint security.
+When you call a friend, your phone captures your voice, encrypts it and sends it across the network. The other phone decrypts the data and plays the sound. end-to-end encryption protects content in transit. Both devices handle plaintext, so their endpoint security is equally important.
 
-Android, iOS, Windows, macOS and Linux offer valuable security controls. Signal, SimpleX and Session protect communication in different ways; Qubes OS uses compartmentalization, while Tails and Tor Browser pursue privacy and anonymity. These are not interchangeable tools. None can guarantee secrecy when the environment processing readable data is fully compromised.
+Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX and Session protect messages, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source.
 
-A compromised microphone, firmware or privileged process can expose a conversation without breaking encryption. Updates and isolation reduce risk; absence of a known flaw is not proof of absence. A strict air gap reduces remote exposure but does not eliminate physical or supply-chain compromise.
+A compromised microphone, firmware component or privileged process can capture a conversation before encryption. Updates and compartmentalization reduce exposure to known attacks. Physical separation, inspired by the air gap principle, offers a way to remove direct network access from the sensitive hardware itself.
 
-otpphone investigates a separate trusted RED domain for readable data and keys, and a network-facing BLACK domain for protected frames. Two directional optical links cross an electrically isolated boundary; this is not a strict air gap. RED must remain trustworthy, and isolation and parsing require verification.
+otpphone applies this principle through an electrically isolated RED domain with its own processor, power supply, audio interfaces and secret storage. BLACK handles networking. Two dedicated directional optical links carry authenticated encrypted frames between the domains. The receiving RED validates frame structure, freshness and the Wegman–Carter authentication tag before releasing plaintext. This combination is designed to sharply restrict the network computer's access to sensitive operations; the parser, firmware and physical boundary are explicit engineering verification targets.
 
 ### A secure channel does not secure the room
 
-A secure channel does not secure the room. Nearby phones, watches, laptops and microphones can capture speech outside the device's trust boundary. A compromised powered device could record while disconnected and upload later. Radio shielding is not acoustic isolation and does not erase recordings.
+The physical environment matters too. Nearby phones, watches, laptops and microphones can record speech. A compromised powered device could store recordings offline and transmit them when it reconnects. Radio-shielding bags address radio signals; acoustic privacy requires separate precautions, including keeping unnecessary recording devices away.
 
-In 2022, researchers studied wireless chips that remain powered in the low-power mode of certain iPhones after user shutdown. This is evidence that a shutdown indicator is not always proof of electrical disconnection, not evidence of arbitrary internet access or microphone recording while off. A physically unpowered transmitter cannot transmit.
+In 2022, researchers studied wireless chips that remain powered in the low-power mode of certain iPhones after user shutdown. The study highlights why a shutdown indicator and electrical disconnection are different physical conditions. A physically unpowered transmitter cannot transmit.
 
 For a private conversation, the environment and both participants' devices matter. Keeping unnecessary recording-capable devices away from the conversation reduces this exposure. A radio-shielding container must be tested for its intended frequencies; it cannot guarantee acoustic privacy. otpphone does not certify a room or the behavior of a peer.
 
@@ -45,38 +45,38 @@ For a private conversation, the environment and both participants' devices matte
 Sources reviewed 3 December 2026. Scope and limitations:
 
 - [PCLOB · US surveillance oversight](https://www.pclob.gov/Oversight): Official oversight reports distinguish telephone records from other surveillance programs.
-- [Citizen Lab · FORCEDENTRY (2021)](https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/): Forensic evidence of a real zero-click compromise, not evidence that every iPhone is compromised.
-- [Microsoft · WannaCrypt guidance (2017)](https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks): A documented outbreak after a patch was available; not proof that all zero-days are discovered.
-- [Anthropic · Cryptographic weaknesses (July 2026)](https://www.anthropic.com/research/discovering-cryptographic-weaknesses): Candidate HAWK and a reduced-round AES variant; neither result breaks production cryptography.
-- [NCSC · Post-quantum research assessment (1 Dec 2026)](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research): Independent government assessment: theoretical lattice advance, not a practical attack against deployed ML-KEM or ML-DSA.
-- [Clay Mathematics Institute · P versus NP](https://www.claymath.org/millennium/p-vs-np/): Unresolved mathematical question; no claim that P=NP has been proved.
-- [METR · Task time horizons](https://metr.org/time-horizons/): Benchmark-specific task success; not a general measure of intelligence or a timeline for ASI.
-- [Dario Amodei · The Adolescence of Technology](https://darioamodei.com/essay/the-adolescence-of-technology): A company leader's perspective on risks and opportunities, not an experimental finding.
-- [Future of Life Institute · Pause letter (2023)](https://futureoflife.org/open-letter/pause-giant-ai-experiments/): A policy appeal for a pause, not evidence that laboratories actually paused.
+- [Citizen Lab · FORCEDENTRY (2021)](https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/): Forensic documentation of a zero-click compromise involving iMessage.
+- [Microsoft · WannaCrypt guidance (2017)](https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks): Documentation of the outbreak and the availability of a security patch.
+- [Anthropic · Cryptographic weaknesses (July 2026)](https://www.anthropic.com/research/discovering-cryptographic-weaknesses): Research on the HAWK signature candidate and a reduced-round AES variant.
+- [NCSC · Post-quantum research assessment (1 Dec 2026)](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research): Government technical assessment of the lattice result and its implications for deployed ML-KEM and ML-DSA.
+- [Clay Mathematics Institute · P versus NP](https://www.claymath.org/millennium/p-vs-np/): Open mathematical problem concerning the complexity of solving and verifying problems.
+- [METR · Task time horizons](https://metr.org/time-horizons/): Measurement of AI agent task completion horizons under specified benchmark conditions.
+- [Dario Amodei · The Adolescence of Technology](https://darioamodei.com/essay/the-adolescence-of-technology): An essay on the risks and opportunities of powerful AI by Anthropic's chief executive.
+- [Future of Life Institute · Pause letter (2023)](https://futureoflife.org/open-letter/pause-giant-ai-experiments/): An open letter calling for a temporary pause in giant AI experiments.
 - [Qubes OS · Security goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization is a security design with an explicit domain boundary.
 - [Tails · Limitations](https://tails.net/doc/about/warnings/index.en.html): The project describes limits including untrusted hardware and network anonymity.
-- [Tor Project · Safe use](https://support.torproject.org/tor-browser/security/using-tb-safely/): Best practices and anonymity limitations; not a guarantee against endpoint compromise.
-- [Shannon · Perfect secrecy (1949)](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x): Mathematical foundation for conditional perfect secrecy, not whole-device security.
-- [Citizen Lab · Graphite forensic confirmation (June 2025)](https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/): Independent forensic finding of Graphite infection on a journalist's device, not universal compromise.
-- [Classen et al. · Evil Never Sleeps (2022)](https://arxiv.org/abs/2205.06114): Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown.
+- [Tor Project · Safe use](https://support.torproject.org/tor-browser/security/using-tb-safely/): Tor Browser usage guidance and the boundaries of network anonymity.
+- [Shannon · Perfect secrecy (1949)](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x): Mathematical foundation for perfect secrecy under specified key assumptions.
+- [Citizen Lab · Graphite forensic confirmation (June 2025)](https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/): Independent forensic documentation of Graphite infection on a journalist's device.
+- [Classen et al. · Evil Never Sleeps (2022)](https://arxiv.org/abs/2205.06114): Research on low-power wireless chip behavior in selected iPhones after user shutdown.
 - [SimpleX · Security audit and process (21 November 2026)](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Vendor report on an external audit; review does not prove absence of future flaws.
 
 ### Firmware, future scenarios and human control
 
 - [ESET · LoJax (27 September 2018)](https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/): ESET documented a UEFI rootkit used in real attacks. Persistence below the operating system can survive ordinary OS reinstallation; this does not establish that every device is compromised.
-- [Kokotajlo et al. · AI 2027 (2025)](https://ai-2027.com/): Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline.
-- [United Nations · Security Council debate on AI (19 December 2024)](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered): The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation.
+- [Kokotajlo et al. · AI 2027 (2025)](https://ai-2027.com/): Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. The scenario's assumptions and timeline are available for critical evaluation.
+- [United Nations · Security Council debate on AI (19 December 2024)](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered): The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. The speech documents a governance and human-rights position.
 
 ## Communication tools: scope and trust boundaries
 
 Reviewed 3 December 2026. This is not a ranking or an independent audit of deployed clients.
 
-- [Signal](https://signal.org/blog/spqr/): Personal messaging: end-to-end encryption; PQXDH and SPQR describe hybrid quantum-resistant key establishment and ongoing key evolution. These are computational protocol guarantees, not protection against an attacker controlling the plaintext environment.
-- [SimpleX](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Quantum-resistant ratcheting and privacy-oriented routing; November 2026 vendor report describes an external audit covering multiple protocol areas. An audit has a defined scope and version. It does not establish that a compromised phone cannot expose content.
-- [Session](https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use): End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. A planned upgrade is not an already deployed guarantee. Endpoint trust remains necessary.
+- [Signal](https://signal.org/blog/spqr/): Personal messaging: end-to-end encryption; PQXDH and SPQR describe hybrid quantum-resistant key establishment and ongoing key evolution. The protocol's computational guarantees depend on trustworthy plaintext processing.
+- [SimpleX](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Quantum-resistant ratcheting and privacy-oriented routing; November 2026 vendor report describes an external audit covering multiple protocol areas. The audit addresses specific versions and components. A compromised phone can expose content at the endpoint.
+- [Session](https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use): End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. The V2 upgrade is a development objective. Endpoint trust remains necessary.
 - [WhatsApp](https://www.whatsapp.com/privacy?lang=en): Default end-to-end encryption for personal messages and calls; encrypted cloud backups are a separate setting. Published protocol information does not make the entire client independently inspectable. Backups, recipients and compromised endpoints require separate assessment.
 - [Telegram](https://core.telegram.org/techfaq): Ordinary cloud chats use client-server encryption; one-to-one Secret Chats use end-to-end encryption. Open client code and published protocol do not turn cloud chats into end-to-end encrypted conversations.
-- [Instagram](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705): Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. This entry is secondary reporting, not an independent protocol inspection.
+- [Instagram](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705): Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. Source: contemporaneous news reporting.
 - [Qubes OS](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization reduces exposure between security domains. Isolation has assumptions and implementation boundaries; it is not a messaging encryption algorithm.
 - [Tails / Tor Browser](https://support.torproject.org/tor-browser/security/using-tb-safely/): Privacy and network anonymity tools with specific usage assumptions. Anonymity does not prevent a compromised endpoint or nearby microphone from capturing plaintext.
 
@@ -124,7 +124,7 @@ Explore documented open protocols, secure modules, auditable key management and 
 
 Gate: reviewed specifications, compatible implementations and independent assessment.
 
-Humanity’s ability to communicate privately should not depend solely on the computational limitations of its adversaries. This is a research motivation, not an assertion of universal physical security.
+Humanity deserves private communication whose confidentiality survives advances in adversary computation. The research investigates how to realize that principle in dedicated hardware.
 
 ## References
 

@@ -155,4 +155,14 @@ check(read('../narrative.js').includes('143 kayıtlı teknik araştırma dizini'
  check(lists[0].every(([u])=>urls.has(u)),'comparison sources indexed');
 }
 
+
+{
+ for(const l of ['en','tr']){
+  const copy=C[l].chapters.flatMap(c=>c.paragraphs).join(' ');
+  check(!/not universal compromise|not evidence that current banking|not universal intelligence|herkesin ele geçirildiğinin değil|bankacılık şifrelemesinin kırıldığının kanıtı değil|genel zekayı değil|gizli çözümün kanıtı değil/.test(copy),'editorial contrast regression '+l);
+  check(C[l].glossary.airgap[1].includes('RED')&&C[l].glossary.airgap[1].includes(l==='tr'?'optik':'optical'),'physical boundary explanation '+l);
+  check(C[l].chapters[1].paragraphs.join(' ').includes('Wegman–Carter'),'authentication at optical boundary '+l);
+ }
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

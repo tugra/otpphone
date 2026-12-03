@@ -137,7 +137,9 @@ with sync_playwright() as p:
                     page.locator('dialog.field-help button').click()
                     assert not page.locator('dialog.field-help').is_visible()
                     assert audio_help.evaluate('(e)=>e===document.activeElement')
-                    page.locator('#media-audio').fill('')
+                    page.locator('#media-audio').focus()
+                    page.locator('#media-audio').press('ControlOrMeta+a')
+                    page.locator('#media-audio').press('Backspace')
                     assert page.locator('#media-audio').input_value()==''
                     assert page.locator('#budget-result .budget-metrics').count()==0,(name,'empty active audio')
                     page.locator('#media-mode').select_option('text')

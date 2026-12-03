@@ -1009,49 +1009,49 @@ Bibliographic and short source descriptions from the interactive edition. Source
 
 - **Category:** Vendor incident response
 - **Date:** 2017-05-13
-- **Description:** A documented outbreak after a patch was available; not proof that all zero-days are discovered.
+- **Description:** Documentation of the outbreak and the availability of a security patch.
 - [Original documentation](https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks)
 
 ### Anthropic · Cryptographic weaknesses (July 2026)
 
 - **Category:** Cryptanalysis research
 - **Date:** 2026-07-28
-- **Description:** Candidate HAWK and a reduced-round AES variant; neither result breaks production cryptography.
+- **Description:** Research on the HAWK signature candidate and a reduced-round AES variant.
 - [Original documentation](https://www.anthropic.com/research/discovering-cryptographic-weaknesses)
 
 ### NCSC · Post-quantum research assessment (1 Dec 2026)
 
 - **Category:** Government technical assessment
 - **Date:** 2026-12-01
-- **Description:** Independent government assessment: theoretical lattice advance, not a practical attack against deployed ML-KEM or ML-DSA.
+- **Description:** Government technical assessment of the lattice result and its implications for deployed ML-KEM and ML-DSA.
 - [Original documentation](https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research)
 
 ### Clay Mathematics Institute · P versus NP
 
 - **Category:** Open mathematical problem
 - **Date:** Undated
-- **Description:** Unresolved mathematical question; no claim that P=NP has been proved.
+- **Description:** Open mathematical problem concerning the complexity of solving and verifying problems.
 - [Original documentation](https://www.claymath.org/millennium/p-vs-np/)
 
 ### METR · Task time horizons
 
 - **Category:** Capability benchmark
 - **Date:** Live dataset
-- **Description:** Benchmark-specific task success; not a general measure of intelligence or a timeline for ASI.
+- **Description:** Measurement of AI agent task completion horizons under specified benchmark conditions.
 - [Original documentation](https://metr.org/time-horizons/)
 
 ### Dario Amodei · The Adolescence of Technology
 
 - **Category:** Expert perspective
 - **Date:** 2026-01
-- **Description:** A company leader's perspective on risks and opportunities, not an experimental finding.
+- **Description:** An essay on the risks and opportunities of powerful AI by Anthropic's chief executive.
 - [Original documentation](https://darioamodei.com/essay/the-adolescence-of-technology)
 
 ### Future of Life Institute · Pause letter (2023)
 
 - **Category:** Policy appeal
 - **Date:** 2023-03-22
-- **Description:** A policy appeal for a pause, not evidence that laboratories actually paused.
+- **Description:** An open letter calling for a temporary pause in giant AI experiments.
 - [Original documentation](https://futureoflife.org/open-letter/pause-giant-ai-experiments/)
 
 ### Tails · Limitations
@@ -1065,7 +1065,7 @@ Bibliographic and short source descriptions from the interactive edition. Source
 
 - **Category:** Peer-reviewed research
 - **Date:** 2022-05-12
-- **Description:** Research on particular low-power wireless behavior, not proof of arbitrary recording or networking after shutdown.
+- **Description:** Research on low-power wireless chip behavior in selected iPhones after user shutdown.
 - [Original documentation](https://arxiv.org/abs/2205.06114)
 
 ### SimpleX · Security audit and process (21 November 2026)
@@ -1086,21 +1086,21 @@ Bibliographic and short source descriptions from the interactive edition. Source
 
 - **Category:** Conditional scenario
 - **Date:** 2025
-- **Description:** Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. This is a forecast to evaluate, not an observation of superintelligence or a guaranteed timeline.
+- **Description:** Daniel Kokotajlo and coauthors describe hypothetical rapid AI progress and competing outcomes. The scenario's assumptions and timeline are available for critical evaluation.
 - [Original documentation](https://ai-2027.com/)
 
 ### United Nations · Security Council debate on AI (19 December 2024)
 
 - **Category:** Governance and human rights
 - **Date:** 2024-12-19
-- **Description:** The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. A policy position, not a cryptographic test or evidence of a particular covert operation.
+- **Description:** The Secretary-General discussed surveillance, human rights and human control of force, and called for restrictions on lethal autonomous weapons. The speech documents a governance and human-rights position.
 - [Original documentation](https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered)
 
 ### Session · Communication security scope
 
 - **Category:** Protocol documentation
 - **Date:** Reviewed 2026-12-03
-- **Description:** End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. A planned upgrade is not an already deployed guarantee. Endpoint trust remains necessary.
+- **Description:** End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. The V2 upgrade is a development objective. Endpoint trust remains necessary.
 - [Original documentation](https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use)
 
 ### WhatsApp · Communication security scope
@@ -1121,5 +1121,5 @@ Bibliographic and short source descriptions from the interactive edition. Source
 
 - **Category:** Contemporaneous reporting
 - **Date:** 2026-05-08
-- **Description:** Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. This entry is secondary reporting, not an independent protocol inspection.
+- **Description:** Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. Source: contemporaneous news reporting.
 - [Original documentation](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705)
