@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Waarom?",
+      "Wiskunde",
+      "Apparaat",
+      "Sleutels",
+      "Onderzoek"
+    ],
+    "menu": "Menu",
+    "language": "Taal van de website",
+    "theme": "Thema wijzigen",
+    "system": "Systeemthema gebruiken",
+    "project": "Onafhankelijk onderzoek",
+    "description": "Verken perfecte geheimhouding en fysiek gescheiden hardware.",
+    "resources": "Onderzoek",
+    "paper": "Wetenschappelijk artikel",
+    "security": "Beveiligingsmodel",
+    "provision": "Sleuteldistributie",
+    "records": "Technisch register",
+    "lab": "Onderzoekslaboratorium",
+    "source": "Broncode",
+    "home": "Hoofdverhaal",
+    "top": "Naar boven",
+    "status": "Onderzoeks- en ontwerpfase",
+    "search": "Doorzoek technische vermeldingen",
+    "filter": "Categorie van vermeldingen",
+    "all": "Alle categorieën",
+    "count": "Overeenkomende vermeldingen",
+    "empty": "Geen overeenkomende vermeldingen.",
+    "fallback": "Dit document is nog niet vertaald naar de gekozen taal. De Engelse versie wordt weergegeven."
+  },
+  "overview": {
+    "paper": [
+      "Perfecte geheimhouding en hardwareonderzoek",
+      "De ideale OTP-stelling en validatie van het voorgestelde apparaat zijn afzonderlijke vragen.",
+      "Perfecte geheimhouding · wanneer de voorwaardelijke kans gedefinieerd is",
+      [
+        [
+          "Bewezen principe",
+          "Onafhankelijke, geheime, uniforme, eenmalige sleutel."
+        ],
+        [
+          "Protocolonderzoek",
+          "Informatietheoretische authenticatie, afzonderlijk geheim materiaal."
+        ],
+        [
+          "Hardwareonderzoek",
+          "Fysieke grenzen, entropie en levenscyclus van sleutels."
+        ]
+      ]
+    ],
+    "security": [
+      "Dreiging, ontwerpmaatregel en verificatie",
+      "Een aanvalsoppervlak verkleinen bewijst niet de beveiliging van een volledig apparaat.",
+      "Voorgestelde maatregel",
+      "Vereist bewijs",
+      [
+        [
+          "Netwerkobservatie",
+          "Vertrouwelijkheid van inhoud met OTP",
+          "Sleutelaannames en distributie",
+          "perfect-secrecy"
+        ],
+        [
+          "Gecompromitteerde netwerkcomputer",
+          "RED- / BLACK-scheiding",
+          "Beoordeling van interfaces en isolatie",
+          "red-black"
+        ],
+        [
+          "Vervalste of opnieuw verzonden frames",
+          "Authenticatie en tellercontrole",
+          "Protocol- en storingstests",
+          "auth"
+        ],
+        [
+          "Zwakke fysieke entropie",
+          "Brontests en veilig stoppen van generatie",
+          "Entropiegrens en beoordeling van extractor",
+          "integrated-entropy"
+        ],
+        [
+          "RED of fysieke omgeving gecompromitteerd",
+          "Verklein het vertrouwde domein",
+          "Fysieke beoordeling en beoordeling van zijkanalen",
+          "limitations"
+        ]
+      ],
+      "Metadata, beschikbaarheid en een gecompromitteerd RED-domein worden niet automatisch door deze architectuur beschermd."
+    ],
+    "provision": [
+      "Sleutelgeneratie, koppeling en aanvulling",
+      "Geheim materiaal wordt binnen het apparaat voorbereid; een gedeelde reserve bestaat pas na vertrouwde fysieke overdracht.",
+      [
+        [
+          "Genereren",
+          "Fysieke entropie en lokale microSD binnen RED"
+        ],
+        [
+          "Toewijzen",
+          "Onafhankelijke reserves per contact en richting"
+        ],
+        [
+          "Ontmoeten",
+          "Identiteitsverificatie en fysieke overdracht uitsluitend via RED"
+        ],
+        [
+          "Gebruiken / aanvullen",
+          "Eenmalig gebruik; stoppen bij uitputting en nieuw materiaal delen"
+        ]
+      ],
+      "Toekomstvisie: een alledaagse netwerkomgeving en een afzonderlijk vertrouwd domein voor privécommunicatie."
+    ],
+    "register": [
+      "Categorieën van technische vermeldingen",
+      "Vereisten, kandidaatonderdelen, interfaces, gedocumenteerde incidenten en bronnen. Aantallen vermeldingen zijn geen validatieresultaten.",
+      "Vermeldingen",
+      "Categorieën",
+      "Per pagina",
+      "Filters wissen"
+    ],
+    "related": "Verder verkennen",
+    "contents": "Inhoud"
+  },
+  "inline": {
+    "previous": "Vorige",
+    "next": "Volgende",
+    "whitepaper": "WETENSCHAPPELIJK ARTIKEL",
+    "research": "BEVEILIGINGSMODEL",
+    "provisioning": "SLEUTELDISTRIBUTIE",
+    "technical-register": "TECHNISCH REGISTER",
+    "back": "← Terug naar onderzoek",
+    "contents": "Inhoud",
+    "sections": "Onderzoekssecties",
+    "expand": "Alles openen",
+    "collapse": "Alles sluiten",
+    "navigation": "Navigatie"
+  }
+}
