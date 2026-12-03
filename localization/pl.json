@@ -754,5 +754,225 @@
         "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
       ]
     ]
+  },
+  "media": {
+    "title": "Co możemy zrobić z zasobem kluczy?",
+    "intro": "Głos, wideo, tekst czy pliki: dla OTP wszystko to bity. Zużycie kluczy odpowiada ilości zaszyfrowanych danych. Rozmowa wykorzystuje zasób każdego kierunku; przesłanie pliku wykorzystuje zasób kierunku wysyłania.",
+    "modes": [
+      "Rozmowa głosowa",
+      "Rozmowa wideo",
+      "Wiadomość tekstowa",
+      "Nagranie głosowe",
+      "Zdjęcie",
+      "Plik wideo",
+      "PDF / inny plik"
+    ],
+    "mode": "Rodzaj komunikacji",
+    "gb": "Pojemność microSD na urządzenie (GB)",
+    "peers": "Liczba sparowanych kontaktów",
+    "reserve": "Przestrzeń bez kluczy / zapasowa (%)",
+    "audio": "Przepływność audio (kbit/s na kierunek)",
+    "video": "Dodatkowa przepływność wideo (kbit/s na kierunek)",
+    "minutes": "Czas jednej rozmowy / nagrania (min)",
+    "mb": "Rozmiar jednego pliku (MB)",
+    "textBytes": "Rozmiar jednej wiadomości w UTF-8 (bajty)",
+    "count": "Liczba rozmów / transferów",
+    "frame": "Przykładowy odstęp między ramkami na żywo (ms)",
+    "tag": "Tajna maska na ramkę / blok (bity)",
+    "chunk": "Blok pliku / wiadomości (bajty)",
+    "advanced": "Dostosuj założenia obliczeń",
+    "pair": "Dwukierunkowy zasób przypisany jednemu kontaktowi",
+    "dir": "Zasób w każdym kierunku",
+    "used": "Łączne zużycie dla wybranych operacji",
+    "remaining": "Pozostały zasób w kierunku wysyłania",
+    "limit": "Maksymalna liczba pełnych operacji na parę",
+    "hours": "Maksymalny czas ciągłej rozmowy dwukierunkowej",
+    "fit": "Wybrane operacje mieszczą się w tym zasobie.",
+    "over": "Wybrane operacje przekraczają zasób kierunkowy; zatrzymaj się przed rozpoczęciem transferu.",
+    "payload": "Dane użytkowe na operację w jednym kierunku",
+    "auth": "Maska uwierzytelniająca na operację w jednym kierunku",
+    "copyRate": "Efektywna szybkość fizycznego przekazywania (Mbit/s)",
+    "entropyRate": "Zweryfikowana szybkość generowania tajnych bitów (Mbit/s)",
+    "replenish": "Przygotowywanie i uzupełnianie kluczy",
+    "copyTime": "Czas kopiowania dwukierunkowego zasobu jednego kontaktu",
+    "generateTime": "Czas generowania tego zasobu od zera",
+    "mesh": "Liczba odrębnych par, jeśli każdy sparuje się z każdym",
+    "note": "Pojemność jest dzielona równo według kontaktu i kierunku; GB/MB są dziesiętne. Uwzględniono maski uwierzytelniające; nie uwzględniono przygotowania kluczy funkcji skrótu, potwierdzeń, dopełnienia i innych narzutów protokołu. Maska zerobitowa pokazuje wyłącznie koszt szyfrowania.",
+    "invalid": "Wpisz liczbę z dopuszczalnego zakresu.",
+    "powerTitle": "Pojemność kluczy i czas pracy akumulatora to różne rzeczy",
+    "powerIntro": "Szacowany czas pracy dwóch niezależnych akumulatorów. Dostosuj średnie obciążenia do wybranego rodzaju komunikacji; rzeczywiste zużycie energii podczas przetwarzania wideo trzeba zmierzyć.",
+    "redWh": "Energia akumulatora RED (Wh)",
+    "blackWh": "Energia akumulatora BLACK (Wh)",
+    "redW": "Średnie obciążenie RED (W)",
+    "blackW": "Średnie obciążenie BLACK (W)",
+    "eff": "Sprawność przetwarzania (%)",
+    "powerReserve": "Rezerwa energii akumulatora (%)",
+    "powerResult": "Szacowany czas pracy na jednym ładowaniu",
+    "powerNote": "Wyłącznie model średniego obciążenia; nie jest to szacunek czasu ładowania ani zalecenie dotyczące akumulatora. Uzupełnianie kluczy i ładowanie akumulatora są niezależne.",
+    "mixedTitle": "Mieszane użycie z jednym kontaktem",
+    "mixedIntro": "Wyobraź sobie jedną parę: rozmowy, wysłane i odebrane wiadomości oraz pliki zużywają dwa niezależne zasoby kierunkowe. Dostosuj poniższe przykładowe rozmiary i czasy.",
+    "item": "Rodzaj komunikacji",
+    "amount": "Czas (min) / rozmiar (MB lub bajty)",
+    "quantity": "Liczba",
+    "direction": "Kierunek",
+    "directions": [
+      "Wysłane",
+      "Odebrane",
+      "Oba kierunki"
+    ],
+    "outgoing": "Zużycie Alice → Bob",
+    "incoming": "Zużycie Bob → Alice",
+    "outRemaining": "Pozostało Alice → Bob",
+    "inRemaining": "Pozostało Bob → Alice",
+    "mixedNote": "Rozmowy na żywo wykorzystują ten sam czas i przepływność w obu kierunkach. Dla pozostałych rodzajów liczba dotyczy osobno każdego wybranego kierunku. Każdy rozmiar dotyczy pojedynczej operacji. Obowiązują te same założenia przepływności, ramek i masek. Plan dotyczy zasobu jednego kontaktu; klucze innych kontaktów nie są używane.",
+    "redCharge": "Moc wejściowa ładowania RED (W)",
+    "blackCharge": "Moc wejściowa ładowania BLACK (W)",
+    "chargeEff": "Przykładowa sprawność ładowania (%)",
+    "chargeResult": "Idealny czas przy równoległym ładowaniu obu akumulatorów",
+    "chargeNote": "Stała średnia moc wejściowa, oddzielne źródła ładowania, idealne obliczenie od rozładowania do pełnego naładowania; bez krzywych ładowania, ciepła, zużycia energii przez pracujące urządzenie i bezpieczeństwa akumulatora. Nie zakłada się wspólnego połączenia zasilania.",
+    "help": {
+      "mode": "Rodzaj komunikacji określa, które dane i kierunki zużywają klucze.",
+      "gb": "Całkowita pojemność karty. 1 GB = miliard bajtów.",
+      "peers": "Każdy kontakt ma oddzielne klucze. Użyteczna pojemność jest dzielona równo.",
+      "reserve": "Procent zachowany dla systemu plików i innych potrzeb.",
+      "audio": "Bity w jednej sekundzie skompresowanego audio. 16 kbit/s = 16 000 bitów lub 2000 bajtów na sekundę. Wyższa przepływność zazwyczaj zużywa więcej danych i kluczy. W rozmowach na żywo każdy kierunek liczy się oddzielnie.",
+      "video": "Dane wideo dodane do audio. 1000 kbit/s = 125 000 bajtów na sekundę; jakość zależy od kodeka i sceny.",
+      "minutes": "Czas jednej rozmowy lub nagrania w minutach.",
+      "mb": "Rozmiar jednego zdjęcia, filmu lub pliku. 1 MB = milion bajtów.",
+      "textBytes": "Rozmiar wiadomości w bajtach UTF-8. Jeden znak może zajmować kilka bajtów.",
+      "count": "Liczba operacji o podanym rozmiarze lub czasie trwania.",
+      "frame": "Odstęp między ramkami transmisji na żywo. 20 ms = 50 ramek na sekundę.",
+      "tag": "Tajna maska zużywana na każdy znacznik uwierzytelniający. 128 bitów = 16 bajtów. Zero pokazuje wyłącznie koszt szyfrowania.",
+      "chunk": "Rozmiar w bajtach każdego uwierzytelnionego bloku pliku lub wiadomości. Mniejsze bloki wymagają więcej znaczników.",
+      "linkMbps": "Miliony bitów przekazywanych na sekundę. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Przepływność netto tajnych bitów po ekstrakcji, a nie surowa częstotliwość próbkowania.",
+      "redWh": "Energia akumulatora RED. W idealnych warunkach 15 Wh zasila obciążenie 1 W przez 15 godzin.",
+      "blackWh": "Energia akumulatora BLACK. W idealnych warunkach 15 Wh zasila obciążenie 1 W przez 15 godzin.",
+      "redW": "Średni pobór mocy RED.",
+      "blackW": "Średni pobór mocy BLACK.",
+      "eff": "Procent energii przekształcanej w użyteczną energię.",
+      "powerReserve": "Procent energii akumulatora pozostawiany bez wykorzystania.",
+      "redCharge": "Średnia moc wejściowa ładowania RED.",
+      "blackCharge": "Średnia moc wejściowa ładowania BLACK.",
+      "chargeEff": "Procent energii wejściowej magazynowanej w akumulatorze.",
+      "genGb": "Ilość lokalnego tajnego materiału do wygenerowania, w dziesiętnych GB.",
+      "genRate": "Miliony tajnych bitów na sekundę po ekstrakcji, a nie surowa szybkość źródła.",
+      "genWrite": "Miliony bajtów zapisywanych na microSD na sekundę.",
+      "genLink": "Miliony bitów przekazywanych na sekundę przez fizyczne łącze."
+    },
+    "info": "Wyjaśnienie",
+    "close": "Zamknij"
+  },
+  "pairing": {
+    "title": "Fizyczne parowanie każdego kontaktu",
+    "intro": "Jeśli masz piętnaścioro znajomych, możesz spotkać się i sparować z każdym osobno. Zasób przypisany jednemu znajomemu nigdy nie służy do komunikacji z innym. Każda para ma własne dwa kierunkowe tajne zasoby i osobny materiał uwierzytelniający.",
+    "you": "Ty",
+    "contact": "Kontakt",
+    "local": "Lokalne pary",
+    "independent": "Każda linia oznacza niezależną relację kluczy. Znajomi, którzy chcą komunikować się ze sobą, potrzebują własnego parowania.",
+    "cableTitle": "RED → RED podczas osobistego spotkania",
+    "cableIntro": "Jedną z opcji jest dedykowane fizyczne połączenie podłączone wyłącznie do domen RED obu urządzeń w celu przekazania kluczy. Komputery sieciowe nie mają dostępu do tego połączenia. Inną opcją jest fizyczne dostarczenie zgodnych, przygotowanych nośników wymiennych.",
+    "steps": [
+      [
+        "Zweryfikuj osobiście",
+        "Obie osoby weryfikują tożsamość i urządzenie drugiej osoby. W RED uruchamiany jest odrębny tryb parowania inicjowany przez użytkownika."
+      ],
+      [
+        "Przygotuj tajny materiał",
+        "Kierunkowe zasoby właściwe dla pary i oddzielny materiał uwierzytelniający przydziela się z wystarczającego tajnego materiału wcześniej wygenerowanego w RED."
+      ],
+      [
+        "Przekaż z RED do RED",
+        "Kandydackie dedykowane złącze jest podłączone wyłącznie do RED. Bez połączenia z BLACK; preferowane jest dedykowane łącze optyczne zachowujące izolację elektryczną. Alternatywa z przewodem miedzianym wymaga przeglądu izolacji, zasilania i stanów awaryjnych."
+      ],
+      [
+        "Zakończ parowanie",
+        "Oba urządzenia końcowe lokalnie potwierdzają powiązanie ukończonego transferu z zamierzoną parą; przerwane lub niepewne transfery nie są aktywowane. Odłącz łącze i wyłącz port parowania podczas normalnej pracy."
+      ]
+    ],
+    "note": "Integralność przekazania, zgodność stanu obu urządzeń i zarządzanie pozostałymi kopiami to wymagania protokołu parowania.",
+    "visual": {
+      "title": "Przekazywanie kluczy między domenami RED",
+      "labels": [
+        "Generowanie w urządzeniu",
+        "Zgodne tajne zasoby",
+        "Osobiste spotkanie",
+        "Przekazanie wyłącznie przez RED",
+        "Oddzielne domeny sieciowe"
+      ],
+      "caption": "Zgodne tajne zasoby przygotowuje się dla obu kierunków. Proponowane fizyczne łącze należy wyłącznie do RED; BLACK nie uczestniczy w przekazywaniu kluczy."
+    }
+  },
+  "visual": {
+    "caption": "Domeny sprzętowe RED i BLACK",
+    "assembled": "Złożone",
+    "exploded": "Widok rozstrzelony",
+    "slider": "Rozdzielenie elementów",
+    "layers": [
+      [
+        "Panel przedni",
+        "Ekran dotykowy, mikrofon i zaufane elementy sterujące należą do RED; kamera jest przyszłą opcją."
+      ],
+      [
+        "RED",
+        "Komputer offline przetwarza głos, tajne klucze i fizyczną losowość; ma własne zasilanie."
+      ],
+      [
+        "Granica optyczna",
+        "Dwie oddzielne ścieżki danych wykorzystujące światło łączą domeny bez wspólnej elektrycznej ścieżki danych."
+      ],
+      [
+        "BLACK",
+        "Komputer sieciowy przesyła zaszyfrowane ramki i ma własne zasilanie. Nie przewiduje się tutaj jawnego głosu."
+      ]
+    ],
+    "note": "",
+    "scroll": "Poznaj badania",
+    "touch": {
+      "inside": "Zobacz wnętrze",
+      "outside": "Obudowa",
+      "screen": "Prywatna komunikacja",
+      "ready": "Gotowe do połączenia",
+      "contacts": "Kontakty",
+      "messages": "Wiadomości",
+      "keys": "Zasób kluczy",
+      "power": "Zasilanie",
+      "emergency": "Ochrona awaryjna",
+      "ports": "Interfejsy fizyczne",
+      "items": [
+        [
+          "Powierzchnia dotykowa",
+          "Kamera i wrażliwe wejścia/wyjścia należą wyłącznie do RED."
+        ],
+        [
+          "Przycisk ochrony awaryjnej",
+          "Zabezpieczony element sterowania awaryjnego ma zatrzymać komunikację, wycofać zasoby i umożliwić weryfikowalne zniszczenie nośników kluczy. Fizyczne zniszczenie jest jedną z opcji badawczych; nieodzyskiwalność wszystkich lokalnych kopii kluczy i bezpieczeństwo użytkownika wymagają walidacji."
+        ],
+        [
+          "microSD / SIM",
+          "Nośniki kluczy RED i gniazda SIM BLACK są fizycznie oddzielone, dostępne i zaprojektowane tak, aby zapobiegać pomyłkom."
+        ],
+        [
+          "Połączenie parowania",
+          "Dedykowany fizyczny interfejs przekazywania wyłącznie dla RED; kandydat optyczny. Niezależne ścieżki ładowania."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fizyczne połączenia i gniazda kart",
+      "intro": "Połączenia kart, parowania i ładowania domeny tajnych kluczy i domeny sieciowej muszą być fizycznie oddzielone.",
+      "side": "Widok z boku · układ koncepcyjny",
+      "labels": [
+        "Ekran dotykowy i kamera",
+        "Zabezpieczone sterowanie awaryjne",
+        "microSD RED",
+        "Parowanie RED",
+        "SIM BLACK",
+        "Niezależne ładowanie RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Obróć urządzenie"
   }
 }
