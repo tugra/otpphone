@@ -123,4 +123,4 @@ with sync_playwright() as p:
                 assert not errors,errors
                 ctx.close()
         browser.close()
-print(', '.join(tested_codes)+' ('review' if review else 'production')+' package checks passed across three engines, two themes and three viewports.')
+print(', '.join(tested_codes)+' '+('review' if review else 'production')+' package checks passed across three engines, two themes and three viewports.')
