@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Warum?",
+      "Mathematik",
+      "Gerät",
+      "Schlüssel",
+      "Forschung"
+    ],
+    "menu": "Menü",
+    "language": "Sprache der Website",
+    "theme": "Farbschema wechseln",
+    "system": "Systemdesign verwenden",
+    "project": "Unabhängige Forschung",
+    "description": "Forschung zu perfekter Geheimhaltung und physisch getrennter Hardware.",
+    "resources": "Forschung",
+    "paper": "Wissenschaftliches Whitepaper",
+    "security": "Sicherheitsmodell",
+    "provision": "Schlüsselbereitstellung",
+    "records": "Technisches Register",
+    "lab": "Forschungslabor",
+    "source": "Quellcode",
+    "home": "Hauptdarstellung",
+    "top": "Nach oben",
+    "status": "Forschungs- und Entwurfsphase",
+    "search": "Technische Einträge durchsuchen",
+    "filter": "Eintragskategorie",
+    "all": "Alle Kategorien",
+    "count": "Passende Einträge",
+    "empty": "Keine passenden Einträge.",
+    "fallback": "Dieses Dokument ist noch nicht in der gewählten Sprache verfügbar. Die englische Ausgabe wird angezeigt."
+  },
+  "overview": {
+    "paper": [
+      "Perfekte Geheimhaltung und Hardwareforschung",
+      "Das ideale OTP-Theorem und die Validierung des vorgeschlagenen Geräts sind unterschiedliche Fragen.",
+      "Perfekte Geheimhaltung · sofern die bedingte Wahrscheinlichkeit definiert ist",
+      [
+        [
+          "Bewiesenes Prinzip",
+          "Unabhängiger, geheimer, gleichverteilter, einmalig verwendeter Schlüssel."
+        ],
+        [
+          "Protokollforschung",
+          "Informationstheoretische Authentifizierung, separates geheimes Material."
+        ],
+        [
+          "Hardwareforschung",
+          "Physische Grenzen, Entropie und Schlüssellebenszyklus."
+        ]
+      ]
+    ],
+    "security": [
+      "Bedrohung, Entwurfsantwort und Verifikation",
+      "Die Verkleinerung einer Angriffsfläche belegt nicht die Sicherheit eines ganzen Geräts.",
+      "Vorgeschlagene Maßnahme",
+      "Erforderliche Nachweise",
+      [
+        [
+          "Netzwerkbeobachtung",
+          "OTP-Inhaltsvertraulichkeit",
+          "Schlüsselannahmen und Verteilung",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromittierter Netzwerkcomputer",
+          "RED / BLACK-Trennung",
+          "Schnittstellen- und Isolationsprüfung",
+          "red-black"
+        ],
+        [
+          "Gefälschte oder wiederholte Rahmen",
+          "Authentifizierung und Zählerprüfung",
+          "Protokoll- und Fehlertests",
+          "auth"
+        ],
+        [
+          "Schwache physikalische Entropie",
+          "Quellentests und sicheres Stoppen bei Fehlern",
+          "Entropieschranke und Extraktorprüfung",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromittierung von RED oder physischer Umgebung",
+          "Vertrauenswürdige Domäne verkleinern",
+          "Physische und Seitenkanalbewertung",
+          "limitations"
+        ]
+      ],
+      "Metadaten, Verfügbarkeit und eine kompromittierte RED-Domäne werden durch diese Architektur nicht automatisch geschützt."
+    ],
+    "provision": [
+      "Schlüsselerzeugung, Kopplung und Auffüllung",
+      "Geheimes Material wird im Gerät vorbereitet; eine gemeinsame Reserve entsteht erst nach vertrauenswürdiger physischer Übertragung.",
+      [
+        [
+          "Erzeugen",
+          "Physikalische Entropie und lokale microSD in RED"
+        ],
+        [
+          "Zuteilen",
+          "Unabhängige Reserven pro Kontakt und Richtung"
+        ],
+        [
+          "Treffen",
+          "Identitätsprüfung und physische Übertragung ausschließlich über RED"
+        ],
+        [
+          "Verwenden / auffüllen",
+          "Einmalige Verwendung; bei Erschöpfung stoppen und frisches Material teilen"
+        ]
+      ],
+      "Zukunftsvision: eine alltägliche Netzwerkumgebung und eine separate vertrauenswürdige Domäne für private Kommunikation."
+    ],
+    "register": [
+      "Technische Eintragskategorien",
+      "Anforderungen, mögliche Komponenten, Schnittstellen, dokumentierte Vorfälle und Quellen. Eintragszahlen sind keine Validierungsergebnisse.",
+      "Einträge",
+      "Kategorien",
+      "Pro Seite",
+      "Filter löschen"
+    ],
+    "related": "Weiter erkunden",
+    "contents": "Inhalt"
+  },
+  "inline": {
+    "previous": "Zurück",
+    "next": "Weiter",
+    "whitepaper": "WISSENSCHAFTLICHES WHITEPAPER",
+    "research": "SICHERHEITSMODELL",
+    "provisioning": "SCHLÜSSELBEREITSTELLUNG",
+    "technical-register": "TECHNISCHES REGISTER",
+    "back": "← Zur Forschung zurück",
+    "contents": "Inhalt",
+    "sections": "Forschungsabschnitte",
+    "expand": "Alle öffnen",
+    "collapse": "Alle schließen",
+    "navigation": "Navigation"
+  }
+}

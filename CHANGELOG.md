@@ -178,3 +178,6 @@ The current narrative uses a touch-first layered device illustration, optional d
 - Freeze R3.34 EN/TR with owner approval and restart 39 target locales against the active narrative.
 - Remove superseded translation packs and beta reference editions; site selector shows available editions, teaching alphabets remain. Replace obsolete audit with active narrative coverage and token/identity validation.
 - Start fresh German draft, inactive pending integration and review.
+
+## R3.37
+- Translate German whitepaper and provisioning main content and shared reference UI into staged drafts from R3.34; preserve source structure and mathematical notation. No new runtime edition enabled.

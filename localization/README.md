@@ -5,3 +5,6 @@ Frozen sources: R3.34 (8491b851636dca5375ad3f411a269423f3d96712), English and Tu
 Use `node scripts/localization-audit.mjs --catalog` for current narrative, `--json` for progress. Coverage counts string leaves including identifiers, not words. A full language requires all narrative groups, shared UI and inline labels, all four reference documents (including 155 register records), metadata, accessibility and browser/language QA. Drafts stay inactive. Preserve proper names, glossary tokens, formulas, identifiers, numeric values and source URLs. Route strings in drafts remain source routes until localized destinations are implemented. Do not modify frozen EN/TR content without documenting a necessary correction.
 
 German is the first new draft: opening copy, eight chapters, glossary, endpoint labels and library navigation translated anew. No prior pack reused.
+
+## R3.37
+German narrative 657/657; complete translated main content of whitepaper (78 text leaves) and provisioning (31), plus shared UI labels and overview. Stored as inactive drafts under localization/de/; source markup preserved. Research and technical register remain, plus runtime integration and review.
