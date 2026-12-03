@@ -80,6 +80,14 @@ Reviewed 3 December 2026. This is not a ranking or an independent audit of deplo
 - [Qubes OS](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization reduces exposure between security domains. Isolation has assumptions and implementation boundaries; it is not a messaging encryption algorithm.
 - [Tails / Tor Browser](https://support.torproject.org/tor-browser/security/using-tb-safely/): Privacy and network anonymity tools with specific usage assumptions. Anonymity does not prevent a compromised endpoint or nearby microphone from capturing plaintext.
 
+## 2 December 2026: cryptographic infrastructure transition
+
+On 2 December 2026, the NSA reported that frontier AI companies had disclosed discoveries affecting some cryptographic systems in use. It urged national security system operators to accelerate their transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle responded with a joint endorsement of faster migration to NIST standards. The pace of mathematical discovery is now a concrete concern for governments and the technology industry. How can private communication remain secure across successive generations of computing power?
+
+- [NSA · Immediate transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/): NSA reports disclosures by frontier AI companies affecting some cryptographic systems in use and urges national security system operators to accelerate CNSA 2.0 migration. Firmware signatures and hardware roots of trust are also priorities.
+- [ONCD, NSA and CISA · Joint cryptographic security statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/): The agencies describe recent AI-assisted mathematical discoveries and coordinated infrastructure modernization. Their current assessment places the disclosed advances below an immediate, widespread threat to the cryptography concerned; specific discoveries are not detailed in the statement.
+- [Eight technology companies · Joint PQC transition statement](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography): Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly support accelerating adoption of NIST post-quantum standards across the internet.
+
 ## Three distinct adversary models
 
 Qualitative scenarios, not a device test, forecast or security score. Each changes the assumptions.

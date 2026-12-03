@@ -29,6 +29,7 @@ window.OTPNarrative={
           "George Orwell'in 1984'ü, her an gözetlenebileceğini bilen insanların düşüncelerini ve konuşmalarını nasıl sınırladığını anlatır. Edward Snowden'ın 2013'teki ifşaatları, devletlerin gözetim programlarını dünya gündemine taşıdı. ABD Mahremiyet ve Sivil Özgürlükler Denetim Kurulu (PCLOB), toplu telefon kayıtlarını ve diğer gözetim yetkilerini inceledi. Bir telefon görüşmesinin [[metadata]] bilgileri bile insanların ilişkilerini ve alışkanlıklarını ortaya çıkarabilir.",
           "En etkili saldırı yöntemleri yıllarca gizli kalabilir. EternalBlue 2017'de kamuoyunun gündemine geldi ve Microsoft'un yama yayımlamasından sonra WannaCry saldırısında kullanıldı. Citizen Lab 2021'de iMessage üzerinden casus yazılım bulaştırmak için kullanılan FORCEDENTRY adlı [[zero-click]] saldırısını belgeledi. Bir [[zero-day]], kamuoyu haberdar olmadan çok önce istismar edilebilir. Ağa bağlı cihazlara bağımlı olduğumuz sürece keşfedilmemiş güvenlik açıklarını da hesaba katmamız gerekir.",
           "Yapay zeka, kriptanalizde yeni olanaklar yaratıyor. Anthropic Temmuz 2026'da HAWK imza adayı ve AES'in azaltılmış turlu sürümü üzerinde ilerleme bildirdi. Kasım sonundaki araştırması, [[pqc]] yöntemlerinin dayandığı kafes varsayımlarını ele aldı. Birleşik Krallık NCSC, 1 Aralık'taki değerlendirmesinde mevcut ML-KEM ve ML-DSA standartlarına duyduğu güveni korudu. Gelecekteki matematiksel keşifler, finans sistemlerinin ve özel iletişimin dayandığı güvenlik varsayımlarını değiştirebilir.",
+          "2 Aralık 2026'da NSA, ileri düzey yapay zeka şirketlerinin kullanımda olan bazı kriptografik sistemleri etkileyen keşiflerini ABD hükümetine bildirdiğini açıkladı. Ulusal güvenlik sistemlerinde kuantum sonrası kriptografiye geçişin hızlandırılmasını istedi. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ve Oracle ortak açıklamayla NIST standartlarına daha hızlı geçişi destekledi. Matematiksel keşiflerin hızı artık devletlerin ve teknoloji sektörünün somut gündeminde. Özel iletişim, birbirini izleyen hesaplama teknolojisi nesilleri boyunca güvenliğini nasıl koruyabilir?",
           "METR, yapay zeka ajanlarının tamamlayabildiği görevlerin süresini ve karmaşıklığını takip ediyor. Dario Amodei, giderek güçlenen yapay zekanın sonuçlarını denemelerinde ele alıyor. Future of Life Institute'un 2023 tarihli açık mektubu, büyük yapay zeka deneylerine ara verilmesi çağrısında bulundu. Laboratuvarlar, şirketler ve devletler arasındaki rekabet ise bu yeteneklerin geliştirilmesini teşvik ediyor. Yeni buluşları kim kontrol edecek ve dünyanın geri kalanı onlardan ne zaman haberdar olacak?",
           "Gelecekte bir [[asi]], devlet veya araştırma laboratuvarının çok daha verimli bir matematiksel algoritma keşfettiğini düşün. Böyle bir buluş stratejik üstünlük sağlamak için gizli tutulabilir. Henüz çözülmemiş [[pnp]] problemi, hesaplamalı güvenliğin dayandığı matematiksel sorulardan biridir. Özel iletişimimizin temeli, saldırganın hesaplama gücü sınırsız hale gelse bile geçerliliğini koruyabilmelidir."
         ]
@@ -184,7 +185,7 @@ window.OTPNarrative={
         "provisioning/tr/"
       ],
       [
-        "143 kayıtlı teknik araştırma dizini",
+        "146 kayıtlı teknik araştırma dizini",
         "technical-register/"
       ],
       [
@@ -956,6 +957,18 @@ window.OTPNarrative={
         [
           "Birleşmiş Milletler · Güvenlik Konseyi yapay zeka konuşması (19 Aralık 2024)",
           "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+        ],
+        [
+          "NSA · Kuantum sonrası kriptografiye acil geçiş",
+          "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        ],
+        [
+          "ONCD, NSA ve CISA · Ortak kriptografi güvenliği açıklaması",
+          "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+        ],
+        [
+          "Sekiz teknoloji şirketi · Ortak kuantum sonrası geçiş açıklaması",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
         ]
       ]
     }
@@ -989,6 +1002,7 @@ window.OTPNarrative={
           "George Orwell's Nineteen Eighty-Four describes a society in which the possibility of constant observation changes how people think and speak. Edward Snowden's disclosures in 2013 brought government surveillance programs into public debate. The US Privacy and Civil Liberties Oversight Board investigated bulk telephone records and other surveillance authorities. Even the [[metadata]] of a call can expose relationships and habits.",
           "The most capable attacks may remain secret for years. EternalBlue became widely known in 2017 and was used in WannaCry after Microsoft released a patch. In 2021, Citizen Lab documented FORCEDENTRY, an iMessage [[zero-click]] exploit used to deliver spyware. A [[zero-day]] may be exploited long before its discovery becomes public. As long as we depend on connected devices, undiscovered vulnerabilities remain part of our threat model.",
           "Artificial intelligence is opening new possibilities in cryptanalysis. In July 2026, Anthropic reported advances against the HAWK candidate signature scheme and reduced-round AES. Its late-November research addressed lattice assumptions underlying [[pqc]]. The UK NCSC assessed the theoretical result on 1 December and maintained its confidence in deployed ML-KEM and ML-DSA. Future mathematical discoveries could change the security assumptions on which financial systems and private communications depend.",
+          "On 2 December 2026, the NSA reported that frontier AI companies had disclosed discoveries affecting some cryptographic systems in use. It urged national security system operators to accelerate their transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle responded with a joint endorsement of faster migration to NIST standards. The pace of mathematical discovery is now a concrete concern for governments and the technology industry. How can private communication remain secure across successive generations of computing power?",
           "METR tracks how long and complex the tasks are that AI agents can complete. Dario Amodei's essays explore the consequences of increasingly capable AI. In 2023, the Future of Life Institute's open letter called for a pause in giant AI experiments. Competition between laboratories, companies and states creates powerful incentives to keep developing these capabilities. Who will control them, and when will the rest of the world learn about new breakthroughs?",
           "Imagine a future [[asi]], a state or a research laboratory discovering a much more efficient mathematical algorithm. A practical breakthrough could be kept secret for strategic advantage. The unresolved [[pnp]] problem is one example of the mathematical questions underlying computational security. Private communication deserves a foundation that remains valid even if an adversary's computing power becomes unlimited."
         ]
@@ -1144,7 +1158,7 @@ window.OTPNarrative={
         "provisioning/en/"
       ],
       [
-        "Technical research register: 143 records",
+        "Technical research register: 146 records",
         "technical-register/"
       ],
       [
@@ -1916,6 +1930,18 @@ window.OTPNarrative={
         [
           "United Nations · Security Council debate on AI (19 December 2024)",
           "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+        ],
+        [
+          "NSA · Immediate transition to post-quantum cryptography",
+          "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        ],
+        [
+          "ONCD, NSA and CISA · Joint cryptographic security statement",
+          "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+        ],
+        [
+          "Eight technology companies · Joint PQC transition statement",
+          "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
         ]
       ]
     }

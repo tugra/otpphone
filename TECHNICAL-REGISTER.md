@@ -1123,3 +1123,24 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2026-05-08
 - **Description:** Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. Source: contemporaneous news reporting.
 - [Original documentation](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705)
+
+### NSA · Immediate transition to post-quantum cryptography
+
+- **Category:** Official statement
+- **Date:** 2026-12-02
+- **Description:** NSA reports disclosures by frontier AI companies affecting some cryptographic systems in use and urges national security system operators to accelerate CNSA 2.0 migration. Firmware signatures and hardware roots of trust are also priorities.
+- [Original documentation](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+
+### ONCD, NSA and CISA · Joint cryptographic security statement
+
+- **Category:** Official statement
+- **Date:** 2026-12-02
+- **Description:** The agencies describe recent AI-assisted mathematical discoveries and coordinated infrastructure modernization. Their current assessment places the disclosed advances below an immediate, widespread threat to the cryptography concerned; specific discoveries are not detailed in the statement.
+- [Original documentation](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
+
+### Eight technology companies · Joint PQC transition statement
+
+- **Category:** Official statement
+- **Date:** 2026-12-02
+- **Description:** Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly support accelerating adoption of NIST post-quantum standards across the internet.
+- [Original documentation](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)

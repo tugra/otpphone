@@ -949,5 +949,122 @@
       ],
       "link": "https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "NSA · Immediate transition to post-quantum cryptography",
+      "fields": [
+        [
+          "Category",
+          "Official statement"
+        ],
+        [
+          "Date",
+          "2026-12-02"
+        ],
+        [
+          "Description",
+          "NSA reports disclosures by frontier AI companies affecting some cryptographic systems in use and urges national security system operators to accelerate CNSA 2.0 migration. Firmware signatures and hardware roots of trust are also priorities."
+        ]
+      ],
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    "tr": {
+      "title": "NSA · Kuantum sonrası kriptografiye acil geçiş",
+      "fields": [
+        [
+          "Kategori",
+          "Resmi açıklama"
+        ],
+        [
+          "Tarih",
+          "2026-12-02"
+        ],
+        [
+          "Açıklama",
+          "NSA, ileri düzey yapay zeka şirketlerinin kullanımda olan bazı kriptografik sistemleri etkileyen keşiflerini açıkladığını bildiriyor. Ulusal güvenlik sistemlerinde CNSA 2.0 geçişinin hızlandırılmasını, firmware imzalarının ve donanımsal güven köklerinin önceliklendirilmesini istiyor."
+        ]
+      ],
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "ONCD, NSA and CISA · Joint cryptographic security statement",
+      "fields": [
+        [
+          "Category",
+          "Official statement"
+        ],
+        [
+          "Date",
+          "2026-12-02"
+        ],
+        [
+          "Description",
+          "The agencies describe recent AI-assisted mathematical discoveries and coordinated infrastructure modernization. Their current assessment places the disclosed advances below an immediate, widespread threat to the cryptography concerned; specific discoveries are not detailed in the statement."
+        ]
+      ],
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+    },
+    "tr": {
+      "title": "ONCD, NSA ve CISA · Ortak kriptografi güvenliği açıklaması",
+      "fields": [
+        [
+          "Kategori",
+          "Resmi açıklama"
+        ],
+        [
+          "Tarih",
+          "2026-12-02"
+        ],
+        [
+          "Açıklama",
+          "Kurumlar yapay zeka destekli matematiksel keşifleri ve altyapının koordineli biçimde yenilenmesini ele alıyor. Güncel değerlendirmeleri, bildirilen gelişmelerin ilgili kriptografi açısından henüz acil ve yaygın bir tehdit oluşturmadığı yönünde. Keşiflerin ayrıntıları açıklamada yer almıyor."
+        ]
+      ],
+      "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Eight technology companies · Joint PQC transition statement",
+      "fields": [
+        [
+          "Category",
+          "Official statement"
+        ],
+        [
+          "Date",
+          "2026-12-02"
+        ],
+        [
+          "Description",
+          "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly support accelerating adoption of NIST post-quantum standards across the internet."
+        ]
+      ],
+      "link": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
+    "tr": {
+      "title": "Sekiz teknoloji şirketi · Ortak kuantum sonrası geçiş açıklaması",
+      "fields": [
+        [
+          "Kategori",
+          "Resmi açıklama"
+        ],
+        [
+          "Tarih",
+          "2026-12-02"
+        ],
+        [
+          "Açıklama",
+          "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ve Oracle, NIST'in kuantum sonrası standartlarına internet genelinde geçişin hızlandırılmasını ortaklaşa destekliyor."
+        ]
+      ],
+      "link": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    }
   }
 ]

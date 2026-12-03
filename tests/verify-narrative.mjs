@@ -42,7 +42,7 @@ check(Math.abs(P.charge(15,15,5,5,85).parallelHours-15/4.25)<1e-9,'parallel char
 assert.throws(()=>P.plan({...defaults,mode:'video',video:100000,minutes:1440,count:1000000}));checks++;
 check(C.tr.library.cards.length===C.en.library.cards.length,'research paths');
 check(C.tr.library.cards[0][2]==='whitepaper/tr/'&&C.tr.library.cards[3][2]==='technical-register/tr/','Turkish deep links');
-check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===143,'Turkish register count');
+check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===146,'Turkish register count');
 check((read('../whitepaper/tr/index.html').match(/<section id="section-/g)||[]).length===12,'Turkish whitepaper sections');
 new vm.Script(read('../shared-ui.js'));
 vm.runInContext(read('../shared-ui.js'),context);
@@ -105,9 +105,9 @@ check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&
 const registerDataWindow={};new Function('window',read('../register-data.js'))(registerDataWindow);
 const rr=registerDataWindow.OTPRegisterData,counts=[rr.requirements.length,rr.parts.length,rr.connections.length,rr.cases.length,rr.sources.length];
 for(const x of JSON.parse(read('../register-additions.json')))counts[x.group]++;
-check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,84]),'current technical record counts');
+check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,87]),'current technical record counts');
 const totalRecords=counts.reduce((a,b)=>a+b,0);
-check(totalRecords===143,'technical record total');
+check(totalRecords===146,'technical record total');
 for(const l of ['en','tr']){
  const page=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html'),sec5=page.match(/<section id="section-5">([\s\S]*?)<\/section>/)?.[1]||'',sec6=page.match(/<section id="section-6">([\s\S]*?)<\/section>/)?.[1]||'';
  check(sec5.includes(l==='en'?'RED-local physical entropy generation':'RED içinde üretilen materyal'),'primary offline generation model '+l);
@@ -116,8 +116,8 @@ for(const l of ['en','tr']){
  check(page.includes('HW-01–05')&&page.includes('ENT-01')&&page.includes('PAIR-01'),'whitepaper verification scope '+l);
 }
 check(read('../WHITEPAPER.md').includes('All 13 verification requirements')&&read('../WHITEPAPER.md').includes('REPRODUCIBILITY.md'),'Markdown verification scope');
-check(read('../llms.txt').includes('143 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 84 source descriptions.'),'machine-readable record counts');
-check(read('../narrative.js').includes('143 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 143 records'),'narrative record counts');
+check(read('../llms.txt').includes('146 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 87 source descriptions.'),'machine-readable record counts');
+check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 146 records'),'narrative record counts');
 
 }
 
@@ -130,7 +130,7 @@ check(read('../narrative.js').includes('143 kayıtlı teknik araştırma dizini'
   check(Object.keys(x.glossary).length===12&&new Set(used).size===12,'glossary coverage '+l);
   check(used.every(k=>x.glossary[k].every(Boolean)),'glossary definitions '+l);
   check(format('A [[zero-click]] [[e2ee]] B',x).includes('data-term="e2ee"'),'inline term control '+l);
-  check(x.contextSources.items.length===19,'context source count '+l);
+  check(x.contextSources.items.length===22,'context source count '+l);
   const html=read('../research/'+l+'/index.html');
   check(x.contextSources.items.every(([,u])=>html.includes(u)),'static source parity '+l);
  }

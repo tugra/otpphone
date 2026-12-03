@@ -168,12 +168,12 @@ with sync_playwright() as p:
                         assert page.locator('#footer .site-footer-grid').count()==1
                         check_geometry(page,(name,path))
                         if path.startswith('technical-register'):
-                            assert page.locator('section[id^="register-"] article').count()==143
+                            assert page.locator('section[id^="register-"] article').count()==146
                             assert page.locator('section[id^="register-"] article:visible').count()==8
                             page.locator('#record-next').click()
-                            assert page.locator('#record-page').inner_text()=='2 / 18'
+                            assert page.locator('#record-page').inner_text()=='2 / 19'
                             page.locator('#record-search').fill('FORCEDENTRY')
-                            assert 0<page.locator('section[id^="register-"] article:visible').count()<143
+                            assert 0<page.locator('section[id^="register-"] article:visible').count()<146
                         else:
                             assert page.locator('.document-section details').count()>0,(path,'document sections')
                         assert page.locator('.reference-related a').count()==3
@@ -208,7 +208,7 @@ with sync_playwright() as p:
                             page.locator('.provision-timeline a').nth(2).click()
                             assert page.locator('#topic-2 details').get_attribute('open') is not None
                         else:
-                            assert page.locator('.register-stats strong').first.inner_text()=='143'
+                            assert page.locator('.register-stats strong').first.inner_text()=='146'
                             page.locator('#record-clear').click()
                             assert page.locator('section[id^="register-"] article:visible').count()==8
                             page.locator('.register-categories a').last.click()
