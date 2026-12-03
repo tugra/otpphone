@@ -223,5 +223,751 @@
       "Alle technischen Experimente und Entwicklungswerkzeuge",
       "?lang=en#topic-guide"
     ]
-  ]
+  ],
+  "otp": {
+    "title": "Mit Papier und Stift ausprobieren",
+    "intro": "Die Reihenfolge der Symbole und die Alphabetgröße bestimmen die Rechnung. Es handelt sich um einen gemeinsamen Zeichenvorrat, nicht um eine physische Tastaturbelegung. Verwenden Sie Ihre eigene Tastatur oder wählen Sie andere Zeichen.",
+    "alphabet": "Verschlüsselungsalphabet",
+    "custom": "Eigener Zeichenvorrat",
+    "follow": "Sprache der Website übernehmen",
+    "sample": "Beispielhafter Zeichenvorrat für dieses Schriftsystem, keine vollständige Schrift. Ergänzen Sie bei Bedarf eigene Zeichen.",
+    "customLabel": "Zeichen in Reihenfolge eingeben (Leerzeichen möglich)",
+    "apply": "Alphabet übernehmen",
+    "size": "Anzahl der Zeichen",
+    "msg": "Nachricht",
+    "key": "Beispielschlüssel",
+    "cipher": "Chiffrat",
+    "decoded": "Wiederhergestellte Nachricht",
+    "example": "Beispiel neu laden",
+    "mode": "Operation",
+    "encrypt": "Verschlüsseln",
+    "decrypt": "Entschlüsseln",
+    "alternative": "Dem gleichen Chiffrat eine andere Bedeutung geben",
+    "alternativeInput": "Andere Nachricht gleicher Länge",
+    "alternateKey": "Schlüssel, der diese Nachricht ergibt",
+    "formula": "In jeder Spalte addieren oder subtrahieren, modulo der Alphabetgröße.",
+    "invalid": "Nur Zeichen des Alphabets verwenden; Eingabe und Schlüssel müssen gleich lang sein (1–64 Zeichen).",
+    "invalidAlphabet": "2–256 unterschiedliche gültige Zeichen verwenden.",
+    "privacy": "Die Berechnung erfolgt im Browser. Keine echten geheimen Schlüssel eingeben.",
+    "inputRow": "Eingabe",
+    "keyRow": "Schlüssel",
+    "outputRow": "Ergebnis",
+    "prior": "Dasselbe Chiffrat passt zu zwei verschiedenen Nachrichten. Vorwissen darüber, welche Nachricht wahrscheinlicher war, bleibt unverändert; das Chiffrat liefert keine zusätzliche Information.",
+    "bitTitle": "Dasselbe Prinzip im Computer: XOR",
+    "bitText": "Im Binärsystem enthält das Alphabet nur 0 und 1. Addition modulo 2 entspricht XOR. Eine zweite XOR-Verknüpfung mit demselben Schlüssel stellt die Nachricht wieder her. Für echte Kommunikation ist für jedes Nachrichtenbit ein neues geheimes Bit erforderlich. Deshalb arbeitet das tatsächliche Gerät mit digitalen Bits statt mit Buchstaben.",
+    "cipherInput": "Chiffrat",
+    "lengthHelp": "Ändert sich die Nachrichtenlänge, werden Beispielschlüssel und alternative Nachricht entsprechend angepasst. Beide bleiben bearbeitbar."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, Kopfhörer, Display",
+    "Physikalische Entropie, geheime Schlüssel, Prozessor",
+    "Unabhängiger Akku",
+    "Netzwerkprozessor",
+    "WLAN / Mobilfunk",
+    "Unabhängiger Akku",
+    "Zwei optische Richtungen",
+    "Internet"
+  ],
+  "bits": {
+    "title": "Ein Bit ändern und das Ergebnis beobachten",
+    "msg": "Nachrichtenbits",
+    "key": "Schlüsselbits",
+    "cipher": "Chiffratbits",
+    "decoded": "Wiederhergestellte Bits",
+    "click": "Tippen Sie auf die Bits der ersten beiden Zeilen. XOR ergibt bei unterschiedlichen Bits 1, bei gleichen Bits 0."
+  },
+  "auth": {
+    "title": "Kann der Angreifer das richtige Tag erraten?",
+    "intro": "Ein kleines Lehrmodell: ein Zahlensystem mit 17 Elementen, geheime Werte a und b und das Tag t = (a × x + b) mod 17. a und b werden unabhängig und gleichverteilt gewählt. Der Angreifer sieht ein gültiges Paar aus Nachricht und Tag: x = 5, t = 8, und möchte die Nachricht in 9 ändern.",
+    "guess": "Vom Angreifer geratenes Tag",
+    "pairs": "Mit der Beobachtung vereinbare geheime Schlüsselpaare",
+    "match": "Schlüsselpaare, die den geratenen Wert akzeptieren",
+    "prob": "Erfolgswahrscheinlichkeit eines Versuchs",
+    "explain": "Alle 17 möglichen geheimen Paare sind gleich wahrscheinlich. Unabhängig vom geratenen Tag akzeptiert genau ein Paar den Wert. Die Berechnung aller Paare verrät dem Angreifer nicht, welches verwendet wurde.",
+    "detail": "Modell einer einmalig verwendeten universellen Hashfunktion. Wegman–Carter erfordert separate Masken, eine geeignete Hashfamilie und eine Fälschungsschranke über die Prüfversuche hinweg.",
+    "table": [
+      "Geheimes a",
+      "Geheimes b",
+      "Neues Tag",
+      "Geratener Wert"
+    ],
+    "yes": "Akzeptieren",
+    "no": "Ablehnen",
+    "tableToggle": "Alle 17 möglichen Schlüsselpaare untersuchen"
+  },
+  "method": {
+    "title": "Sicherheit als Kette gestalten",
+    "items": [
+      [
+        "Schlüssel könnten über ein Netzwerk gestohlen werden",
+        "Offline-Erzeugung in RED und ausschließlich vertrauenswürdige physische Übertragung."
+      ],
+      [
+        "Zufall könnte vorhersagbar sein",
+        "Modell der physikalischen Quelle, Entropieuntergrenze, Unabhängigkeit, geeignete Extraktion und Funktionstests. Bei Fehlern stoppen; keine deterministische Expansion."
+      ],
+      [
+        "Ein Schlüssel könnte erneut verwendet werden",
+        "Separate Richtungs- und Authentifizierungsreserven; dauerhafte Reservierung vor Verbrauch, unsichere Bereiche verwerfen und bei erkanntem Rollback stoppen."
+      ],
+      [
+        "Ein Paket wird verändert oder erneut gesendet",
+        "Separates geheimes Authentifizierungsmaterial, authentifizierte Zähler und keine Klartextfreigabe vor der Prüfung."
+      ],
+      [
+        "Ein Gerät oder Schlüssel wird physisch kompromittiert",
+        "Physische Obhut, vertrauenswürdiger Speicher, betroffene Reserven nach einem Vorfall außer Betrieb nehmen und persönlich neue Schlüssel bereitstellen. Diese Maßnahmen müssen verifiziert werden."
+      ]
+    ],
+    "toggle": "Risiken und technische Gegenmaßnahmen untersuchen"
+  },
+  "entropy": {
+    "title": "Woher kommt der Zufall?",
+    "intro": "Stellen Sie sich zwei unabhängige, faire sechsseitige Würfel vor. Zusammen haben sie 36 gleich wahrscheinliche Ergebnisse. Nummerieren Sie diese von 0 bis 35; akzeptieren Sie die Werte 0–31 und schreiben Sie sie als fünf Bits. Verwerfen Sie die übrigen vier und würfeln Sie erneut.",
+    "dice1": "Erster Würfel",
+    "dice2": "Zweiter Würfel",
+    "value": "Ergebnisnummer",
+    "bits": "Fünf resultierende Bits",
+    "discard": "Dieses Ergebnis verwerfen und erneut würfeln.",
+    "accept": "Jedes der 32 akzeptierten Ergebnisse steht für genau eine unterschiedliche Fünf-Bit-Folge.",
+    "explain": "Unabhängige faire Würfel haben 36 gleich wahrscheinliche Ergebnisse. Die ersten 32 liefern fünf gleichverteilte Bits; die übrigen vier werden verworfen.",
+    "tech": "Wie lässt sich das auf die Erzeugung im Gerät übertragen?",
+    "steps": [
+      [
+        "Physikalische Quelle wählen",
+        "Elektronisches Lawinenrauschen oder Quantenereignisse sind mögliche Quellen in RED. Benutzer müssen keine Umgebungsgeräusche aufnehmen."
+      ],
+      [
+        "Entropie charakterisieren",
+        "Rohdaten, Abhängigkeiten und Vorhersagbarkeit bewerten; eine begründete Untergrenze festlegen. Ein Bibliotheksaufruf oder scheinbar zufällige Ausgabe reicht als Nachweis nicht aus."
+      ],
+      [
+        "Aufbereiten und überwachen",
+        "Geeignete Extraktion beziehungsweise Konditionierung unter angegebenen Annahmen und kontinuierliche Funktionstests verwenden. Die deterministische Expansion eines kurzen Startwerts erzeugt keine neue geheime Entropie."
+      ],
+      [
+        "Geheime Reserven vorbereiten",
+        "Die Zielverteilung mit ausreichender Quellenentropie begründen; separate Richtungs- und Authentifizierungsreserven vorbereiten und übereinstimmende Kopien durch vertrauenswürdige physische Übertragung verteilen."
+      ]
+    ],
+    "note": "Das Ergebnis für faire Würfel ist exakt; reale physikalische Quellen erfordern Messungen, ein Quellenmodell und eine Sicherheitsanalyse statt einer angenommenen Gleichverteilung. Statistische Tests allein beweisen keine perfekte Geheimhaltung.",
+    "source": "NIST SP 800-90B: Entropiequellen"
+  },
+  "budget": {
+    "title": "Wie viel Schlüsselmaterial verbraucht ein Anruf?",
+    "intro": "OTP verbraucht Schlüsselmaterial entsprechend der Datenmenge. Dieses Beispiel nutzt die gemeinsame Reserve beider Richtungen pro Gerät und nimmt eine separate Authentifizierungsmaske pro Rahmen an.",
+    "capacity": "Gesamtreserve pro Gerät",
+    "rate": "Sprachbitrate pro Richtung",
+    "frame": "Rahmendauer",
+    "tag": "Beispielhafte geheime Authentifizierungsmaske pro Rahmen",
+    "payload": "Stündlicher Sprachdatenverbrauch",
+    "auth": "Stündlicher Verbrauch an Authentifizierungsmasken",
+    "hours": "Geschätzte Dauer eines bidirektionalen Anrufs",
+    "note": "Dezimale GB/MB; kontinuierliche bidirektionale Sprache, Nutzdaten auf ganze Bytes aufgerundet. Ohne Einrichtung des Hashschlüssels, Padding, verworfene Reserven und Protokoll-Overhead."
+  },
+  "journey": {
+    "title": "Einen Rahmen zwischen den beiden Geräten verfolgen",
+    "intro": "Vier Bits, die Alices Stimme darstellen, werden in RED verschlüsselt. Verfolgen Sie den Rahmen bis zu Bob und beobachten Sie, was geschieht, wenn Mallory ihn verändert oder erneut sendet.",
+    "modes": [
+      "Normale Übertragung",
+      "Veränderter Rahmen",
+      "Erneut gesendeter Rahmen"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Die Tonprobe und neue geheime Bits liegen in Alices RED-Domäne. Chiffrat und Tag werden hier berechnet.",
+      "Der optische Rahmen enthält weder unverschlüsselte Audiodaten noch Schlüssel, die BLACK lesen könnte.",
+      "Eve kann den verschlüsselten Rahmen beobachten. Mallory kann ihn verändern, verzögern oder erneut senden.",
+      "Bobs BLACK-Computer leitet den Rahmen an RED weiter. Eingehende Daten gelten als nicht vertrauenswürdig.",
+      "RED prüft Format, Tag und Wiedergabeschutzstatus des Rahmens; nur bei Erfolg stellt es die Tonprobe wieder her."
+    ],
+    "normal": "Das Netzwerk überträgt den ursprünglichen Rahmen.",
+    "tamper": "Mallory kippt ein Chiffratbit und behält das ursprüngliche Tag bei.",
+    "replay": "Mallory sendet einen bereits akzeptierten Rahmen erneut.",
+    "accepted": "Akzeptiert: unverschlüsselte Audiodaten innerhalb von RED wiederhergestellt.",
+    "rejected": "Tag stimmt nicht überein: keine Klartext-Audiodaten freigegeben.",
+    "duplicate": "Zähler bereits akzeptiert: Wiederholung abgelehnt.",
+    "plain": "Unverschlüsselte Probe",
+    "key": "Beispiel-OTP-Schlüssel",
+    "cipher": "Verschlüsselte Probe",
+    "tag": "Tag",
+    "counter": "Zähler",
+    "output": "Klartextausgabe des empfangenden RED",
+    "none": "Keine",
+    "prev": "Vorheriger Schritt",
+    "next": "Nächster Schritt",
+    "note": "Vier-Bit-XOR, Tag modulo 257 und Zählerprüfung."
+  },
+  "media": {
+    "title": "Was lässt sich mit einer Schlüsselreserve tun?",
+    "intro": "Sprache, Video, Text oder Dateien: Für OTP sind es alles Bits. Der Schlüsselverbrauch folgt der verschlüsselten Datenmenge. Ein Anruf nutzt die Reserven beider Richtungen; eine Dateiübertragung nutzt die Reserve der Senderichtung.",
+    "modes": [
+      "Sprachanruf",
+      "Videoanruf",
+      "Textnachricht",
+      "Sprachaufnahme",
+      "Foto",
+      "Videodatei",
+      "PDF / andere Datei"
+    ],
+    "mode": "Kommunikationsart",
+    "gb": "microSD-Kapazität pro Gerät (GB)",
+    "peers": "Anzahl gekoppelter Kontakte",
+    "reserve": "Speicher ohne Schlüssel / Reserve (%)",
+    "audio": "Audiobitrate (kbps / Richtung)",
+    "video": "Zusätzliche Videobitrate (kbps / Richtung)",
+    "minutes": "Dauer eines Anrufs / einer Aufnahme (min)",
+    "mb": "Größe einer Datei (MB)",
+    "textBytes": "UTF-8-Größe einer Nachricht (Bytes)",
+    "count": "Anzahl der Anrufe / Übertragungen",
+    "frame": "Beispielhaftes Live-Rahmenintervall (ms)",
+    "tag": "Geheime Maske pro Rahmen / Block (Bits)",
+    "chunk": "Datei- / Nachrichtenblock (Bytes)",
+    "advanced": "Berechnungsannahmen anpassen",
+    "pair": "Einem Kontakt zugeteilte bidirektionale Reserve",
+    "dir": "Reserve pro Richtung",
+    "used": "Gesamtverbrauch der gewählten Vorgänge",
+    "remaining": "Verbleibende Reserve der Senderichtung",
+    "limit": "Maximale vollständige Vorgänge pro Kopplung",
+    "hours": "Maximaler kontinuierlicher bidirektionaler Anruf",
+    "fit": "Die ausgewählten Vorgänge passen in diese Reserve.",
+    "over": "Die ausgewählten Vorgänge überschreiten die Richtungsreserve; vor Übertragungsbeginn stoppen.",
+    "payload": "Nutzdaten pro Vorgang in einer Richtung",
+    "auth": "Authentifizierungsmaske pro Vorgang in einer Richtung",
+    "copyRate": "Effektive physische Übertragungsrate (Mbps)",
+    "entropyRate": "Qualifizierte Erzeugungsrate geheimer Bits (Mbps)",
+    "replenish": "Schlüssel vorbereiten und auffüllen",
+    "copyTime": "Kopierzeit für die bidirektionale Reserve eines Kontakts",
+    "generateTime": "Zeit zur vollständigen Neuerzeugung dieser Reserve",
+    "mesh": "Unterschiedliche Paare bei Kopplung aller Beteiligten untereinander",
+    "note": "Die Kapazität wird gleichmäßig nach Kontakt und Richtung aufgeteilt; GB/MB sind dezimal. Authentifizierungsmasken sind enthalten; Hashschlüsseleinrichtung, Bestätigungen, Padding und weiterer Protokoll-Overhead sind ausgeschlossen. Eine Maske von null Bits zeigt nur den Verschlüsselungsaufwand.",
+    "invalid": "Eine Zahl innerhalb des gültigen Bereichs eingeben.",
+    "powerTitle": "Schlüsselkapazität und Akkulaufzeit sind verschieden",
+    "powerIntro": "Geschätzte Laufzeit zweier unabhängiger Akkus. Passen Sie die durchschnittliche Last an die gewählte Kommunikationsart an; der tatsächliche Energiebedarf der Videoverarbeitung muss gemessen werden.",
+    "redWh": "RED-Akkuenergie (Wh)",
+    "blackWh": "BLACK-Akkuenergie (Wh)",
+    "redW": "Durchschnittliche RED-Last (W)",
+    "blackW": "Durchschnittliche BLACK-Last (W)",
+    "eff": "Umwandlungswirkungsgrad (%)",
+    "powerReserve": "Energiereserve des Akkus (%)",
+    "powerResult": "Geschätzte Laufzeit pro Ladung",
+    "powerNote": "Nur ein Durchschnittslastmodell; keine Ladezeitschätzung oder Akkuempfehlung. Das Auffüllen der Schlüssel und das Laden der Akkus sind unabhängig.",
+    "mixedTitle": "Gemischte Nutzung mit einem Kontakt",
+    "mixedIntro": "Stellen Sie sich eine Kopplung vor: Anrufe, gesendete und empfangene Nachrichten sowie Dateien verbrauchen Material aus den beiden unabhängigen Richtungsreserven. Passen Sie die beispielhaften Größen und Zeiten an.",
+    "item": "Kommunikationsart",
+    "amount": "Dauer (min) / Größe (MB oder Bytes)",
+    "quantity": "Anzahl",
+    "direction": "Richtung",
+    "directions": [
+      "Gesendet",
+      "Empfangen",
+      "Beide Richtungen"
+    ],
+    "outgoing": "Alice → Bob: Verbrauch",
+    "incoming": "Bob → Alice: Verbrauch",
+    "outRemaining": "Alice → Bob: Restreserve",
+    "inRemaining": "Bob → Alice: Restreserve",
+    "mixedNote": "Live-Anrufe nutzen in beiden Richtungen dieselbe Dauer und Bitrate. Bei anderen Arten gilt die Anzahl separat pro gewählter Richtung. Jede Größe gilt pro Vorgang. Dieselben Annahmen zu Bitrate, Rahmen und Maske gelten. Geplant wird die Reserve eines Kontakts; Schlüssel anderer Kontakte werden nicht verwendet.",
+    "redCharge": "RED-Ladeeingangsleistung (W)",
+    "blackCharge": "BLACK-Ladeeingangsleistung (W)",
+    "chargeEff": "Beispielhafter Ladewirkungsgrad (%)",
+    "chargeResult": "Ideale Dauer bei parallelem Laden beider Akkus",
+    "chargeNote": "Konstante mittlere Eingangsleistung, getrennte Ladequellen, ideale Berechnung von leer bis voll; ohne Ladekurven, Wärme, aktiven Geräteverbrauch und Akkusicherheit. Keine gemeinsame Stromverbindung angenommen.",
+    "help": {
+      "mode": "Die Kommunikationsart bestimmt, welche Daten und Richtungen Schlüssel verbrauchen.",
+      "gb": "Gesamtkapazität der Karte. 1 GB = eine Milliarde Bytes.",
+      "peers": "Jeder Kontakt besitzt separate Schlüssel. Die nutzbare Kapazität wird gleichmäßig aufgeteilt.",
+      "reserve": "Anteil für Dateisystem und andere Zwecke.",
+      "audio": "Bits pro Sekunde komprimierten Tons. 16 kbps = 16.000 Bits oder 2.000 Bytes pro Sekunde. Höhere Raten verbrauchen meist mehr Daten und Schlüssel. Live-Anrufe zählen jede Richtung separat.",
+      "video": "Zusätzliche Videodaten zum Ton. 1.000 kbps = 125.000 Bytes pro Sekunde; Qualität hängt von Codec und Szene ab.",
+      "minutes": "Dauer eines Anrufs oder einer Aufnahme in Minuten.",
+      "mb": "Größe eines Fotos, Videos oder einer Datei. 1 MB = eine Million Bytes.",
+      "textBytes": "Nachrichtengröße in UTF-8-Bytes. Ein Zeichen kann mehrere Bytes belegen.",
+      "count": "Anzahl der Vorgänge der angegebenen Größe oder Dauer.",
+      "frame": "Intervall zwischen Live-Rahmen. 20 ms = 50 Rahmen pro Sekunde.",
+      "tag": "Geheime Maske pro Authentifizierungstag. 128 Bits = 16 Bytes. Null zeigt nur Verschlüsselungsaufwand.",
+      "chunk": "Größe jedes authentifizierten Datei- oder Nachrichtenblocks in Bytes. Kleinere Blöcke benötigen mehr Tags.",
+      "linkMbps": "Millionen übertragener Bits pro Sekunde. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Netto-Rate geheimer Bits nach Extraktion, nicht Rohabtastrate.",
+      "redWh": "RED-Akkuenergie. Idealerweise versorgen 15 Wh eine Last von 1 W für 15 Stunden.",
+      "blackWh": "BLACK-Akkuenergie. Idealerweise versorgen 15 Wh eine Last von 1 W für 15 Stunden.",
+      "redW": "Durchschnittliche RED-Leistungsaufnahme.",
+      "blackW": "Durchschnittliche BLACK-Leistungsaufnahme.",
+      "eff": "Anteil der in nutzbare Energie umgewandelten Energie.",
+      "powerReserve": "Anteil der ungenutzten Akkuenergie.",
+      "redCharge": "Durchschnittliche RED-Ladeeingangsleistung.",
+      "blackCharge": "Durchschnittliche BLACK-Ladeeingangsleistung.",
+      "chargeEff": "Anteil der im Akku gespeicherten Eingangsenergie.",
+      "genGb": "Lokal zu erzeugende geheime Materialmenge in dezimalen GB.",
+      "genRate": "Millionen geheimer Bits pro Sekunde nach Extraktion, nicht Rohquellengeschwindigkeit.",
+      "genWrite": "Millionen pro Sekunde auf microSD geschriebener Bytes.",
+      "genLink": "Millionen pro Sekunde über die physische Verbindung übertragener Bits."
+    },
+    "info": "Erläuterung",
+    "close": "Schließen"
+  },
+  "pairing": {
+    "title": "Physische Kopplung pro Kontakt",
+    "intro": "Wenn Sie fünfzehn Freunde haben, können Sie jeden einzeln treffen und die Geräte koppeln. Eine einem Freund zugewiesene Reserve wird nie für die Kommunikation mit einem anderen verwendet. Jede Kopplung besitzt zwei eigene geheime Richtungsreserven und separates Authentifizierungsmaterial.",
+    "you": "Sie",
+    "contact": "Kontakt",
+    "local": "Lokale Kopplungen",
+    "independent": "Jede Linie steht für eine unabhängige Schlüsselbeziehung. Freunde, die untereinander kommunizieren möchten, benötigen eine eigene Kopplung.",
+    "cableTitle": "RED → RED beim persönlichen Treffen",
+    "cableIntro": "Eine Möglichkeit ist eine dedizierte physische Verbindung ausschließlich zwischen den RED-Domänen beider Geräte zur Schlüsselübertragung. Die Netzwerkcomputer haben keinen Zugriff darauf. Eine weitere Möglichkeit ist die persönliche Übergabe vorbereiteter Wechselmedien mit übereinstimmendem Inhalt.",
+    "steps": [
+      [
+        "Persönlich verifizieren",
+        "Beide Personen prüfen die Identität und das Gerät des Gegenübers. Auf RED wird ein eigener, vom Benutzer gestarteter Kopplungsmodus geöffnet."
+      ],
+      [
+        "Geheimes Material vorbereiten",
+        "Paarspezifische Richtungsreserven und separates Authentifizierungsmaterial werden aus ausreichendem, zuvor in RED erzeugtem geheimem Material zugeteilt."
+      ],
+      [
+        "RED zu RED übertragen",
+        "Ein dedizierter Anschluss als Entwurfskandidat wird ausschließlich an RED angeschlossen. Keine BLACK-Verbindung; bevorzugt wird eine dedizierte optische Verbindung, die die elektrische Isolation wahrt. Eine Kupferkabelalternative erfordert eine Prüfung der Isolation, Stromversorgung und Fehlerbedingungen."
+      ],
+      [
+        "Kopplung abschließen",
+        "Beide Endpunkte bestätigen lokal, dass die abgeschlossene Übertragung der vorgesehenen Zuordnung entspricht; unterbrochene oder unsichere Übertragungen werden nicht aktiviert. Verbindung trennen und Kopplungsanschluss im Normalbetrieb deaktivieren."
+      ]
+    ],
+    "note": "Übertragungsintegrität, konsistenter Zustand beider Geräte und der Umgang mit verbleibenden Kopien sind Anforderungen an das Kopplungsprotokoll.",
+    "visual": {
+      "title": "Schlüsselübertragung zwischen RED-Domänen",
+      "labels": [
+        "Erzeugung im Gerät",
+        "Übereinstimmende geheime Reserven",
+        "Persönliches Treffen",
+        "Übertragung nur über RED",
+        "Getrennte Netzwerkdomänen"
+      ],
+      "caption": "Für beide Richtungen werden übereinstimmende geheime Reserven vorbereitet. Die vorgeschlagene physische Verbindung gehört ausschließlich zu RED; BLACK nimmt nicht an der Schlüsselübertragung teil."
+    }
+  },
+  "visual": {
+    "caption": "Hardwaredomänen RED und BLACK",
+    "assembled": "Zusammengebaut",
+    "exploded": "Explosionsansicht",
+    "slider": "Abstand der Baugruppen",
+    "layers": [
+      [
+        "Vorderseite",
+        "Touchscreen, Kamera, Mikrofon und vertrauenswürdige Benutzerschnittstelle gehören zu RED."
+      ],
+      [
+        "RED",
+        "Klartext, physikalisches Entropiemodul, geheime Schlüssel, Prozessor und unabhängige Stromversorgung."
+      ],
+      [
+        "Optische Grenze",
+        "Licht überträgt Daten in zwei getrennten Richtungen; kein gemeinsamer elektrischer Datenweg."
+      ],
+      [
+        "BLACK",
+        "Netzwerkprozessor und unabhängige Stromversorgung. Verarbeitet keine unverschlüsselten Gesprächsinhalte."
+      ]
+    ],
+    "note": "",
+    "scroll": "Forschung erkunden",
+    "touch": {
+      "inside": "Innenansicht",
+      "outside": "Außenansicht",
+      "screen": "Private Kommunikation",
+      "ready": "Bereit zur Verbindung",
+      "contacts": "Kontakte",
+      "messages": "Nachrichten",
+      "keys": "Schlüsselreserve",
+      "power": "Stromversorgung",
+      "emergency": "Notfallschutz",
+      "ports": "Physische Schnittstellen",
+      "items": [
+        [
+          "Touchoberfläche",
+          "Kamera und sensible Ein- und Ausgaben gehören ausschließlich zu RED."
+        ],
+        [
+          "Notfallschutztaste",
+          "Ein geschütztes Notfallbedienelement soll die Kommunikation stoppen, Reserven außer Betrieb nehmen und die überprüfbare Vernichtung von Schlüsselmedien ermöglichen. Physische Zerstörung gehört zu den zu untersuchenden Optionen; die Nichtwiederherstellbarkeit aller lokalen Schlüsselkopien und die Benutzersicherheit müssen validiert werden."
+        ],
+        [
+          "microSD / SIM",
+          "RED-Schlüsselmedien und BLACK-SIM-Steckplätze sind physisch getrennt, zugänglich und sollen Verwechslungen verhindern."
+        ],
+        [
+          "Kopplungsanschluss",
+          "Dedizierte physische Übertragungsschnittstelle nur für RED; optischer Entwurfskandidat. Unabhängige Ladewege."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Physische Anschlüsse und Kartensteckplätze",
+      "intro": "Karten-, Kopplungs- und Ladeanschlüsse der Geheimschlüsseldomäne und Netzwerkdomäne müssen physisch getrennt sein.",
+      "side": "Seitenansicht · konzeptionelle Anordnung",
+      "labels": [
+        "Touchscreen und Kamera",
+        "Geschütztes Notfallbedienelement",
+        "RED microSD",
+        "RED-Kopplung",
+        "BLACK SIM",
+        "Unabhängiges Laden von RED / BLACK"
+      ],
+      "detail": ""
+    }
+  },
+  "learning": {
+    "endpointTitle": "Eine Nachricht, drei Beobachtungspunkte",
+    "endpointIntro": "Alice verschlüsselt die Nachricht und Bob stellt sie mit dem gemeinsamen Schlüssel wieder her. Eve beobachtet die verschlüsselten Daten auf dem Netzwerkweg. Vergleichen Sie die drei Beobachtungspunkte.",
+    "locations": [
+      "Alices Endpunkt",
+      "Internet",
+      "Bobs Endpunkt"
+    ],
+    "nodes": [
+      "Alice",
+      "Verschlüsselte Übertragung",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Für den Angreifer zugängliche Daten",
+    "views": [
+      "GO ",
+      "Verschlüsselte Daten",
+      "GO "
+    ],
+    "outcomes": [
+      "Ist die Klartextumgebung des Senders vollständig kompromittiert, kann die Nachricht vor der Verschlüsselung gelesen werden.",
+      "Eve sieht das Chiffrat und beobachtbare Verkehrsinformationen. Der nächste Abschnitt erklärt, wie OTP den Inhalt schützt.",
+      "Ist die Klartextumgebung des Empfängers vollständig kompromittiert, kann die Nachricht nach der Entschlüsselung gelesen werden."
+    ],
+    "endpointTake": "Die Lösung: Verschlüsselung und Endgerätetrennung gemeinsam entwerfen.",
+    "proofTitle": "Warum reicht unbegrenzte Rechenleistung nicht aus?",
+    "proofIntro": "Betrachten Sie ein festes Vier-Bit-Chiffrat. Eve probiert alle 16 Schlüssel. Jede mögliche Vier-Bit-Nachricht erscheint genau einmal.",
+    "cipher": "Chiffrat",
+    "message": "Mögliche Nachricht",
+    "key": "Passender Schlüssel",
+    "proofResult": "16 Schlüssel, 16 verschiedene Nachrichten. Das Chiffrat macht keinen Kandidaten wahrscheinlicher als zuvor.",
+    "proofNote": "Die vorherigen Nachrichtenwahrscheinlichkeiten bleiben unverändert; die Nachrichten selbst müssen nicht gleich wahrscheinlich sein. Dieses Beispiel setzt einen unabhängigen, gleichverteilten OTP-Schlüssel fester Länge voraus.",
+    "maskTitle": "Das Wegman–Carter-Prinzip: den Hash maskieren",
+    "maskIntro": "Wir verwenden 17 mögliche Werte, 0–16. 17 ist lediglich eine kleine Primzahl; modulo 17 bezeichnet den Rest nach Division durch 17. hₐ(x)=a×x mod 17, Tag t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Geheimer Hashschlüssel",
+      "Nachricht / Rahmen",
+      "Hashergebnis",
+      "Einmalige geheime Maske",
+      "Übertragenes Tag"
+    ],
+    "maskFirst": "Erste Nachricht",
+    "maskSecond": "Zweite Nachricht",
+    "maskModes": [
+      "Neue Masken verwenden",
+      "Dieselbe Maske wiederverwenden"
+    ],
+    "maskObserve": "Der Angreifer kennt beide Nachrichten und beide Tags.",
+    "maskPossible": "Mit den Beobachtungen vereinbare geheime Hashschlüssel",
+    "maskConclusion": [
+      "Alle 17 Kandidaten bleiben möglich. Dies ist keine Entschlüsselungswahrscheinlichkeit. In diesem Modell gelingt ein Versuch, ein Tag für eine veränderte Nachricht zu fälschen, mit Wahrscheinlichkeit 1/17.",
+      "Wird eine Maske wiederverwendet, hebt sie sich in der Tagdifferenz auf. Nur einer von 17 Kandidaten bleibt übrig; der Angreifer erfährt den Hashschlüssel."
+    ],
+    "maskNote": "Modell modulo 17 für Nachrichten fester Länge mit einem Symbol. Hashfamilie, unabhängige Masken und Gesamtzahl der Prüfversuche bestimmen die Fälschungsschranke des realen Protokolls.",
+    "advanced": "Mathematisches Detail: ein gefälschtes Tag erraten",
+    "authPlain": "Bob berechnet das erwartete Tag mit geheimem Authentifizierungsmaterial. Verändert Mallory die Nachricht, muss Mallory auch das richtige Tag erraten. In einem kleinen Modell mit 17 gleich wahrscheinlichen Tags gelingt ein einzelner Versuch mit Wahrscheinlichkeit 1/17. Ein reales System verwendet einen wesentlich größeren Tagraum."
+  },
+  "story": {
+    "boundary": "Zwei unterschiedliche Sicherheitsziele",
+    "goals": [
+      [
+        "Inhalt",
+        "Perfekte Nachrichtengeheimhaltung gegenüber unbegrenzter Rechenleistung."
+      ],
+      [
+        "Endgerät",
+        "Klartext und Schlüssel physisch vom Netzwerkcomputer trennen."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Schlüsselreservierung und Umgang mit Unterbrechungen",
+    "intro": "Jede Kopplung hat getrennte Sende- und Empfangsreserven. In diesem kleinen Modell gibt es 12 beispielhafte Einheiten pro Richtung. Vor dem Senden reservieren wir drei Einheiten dauerhaft; entsteht Unsicherheit, verwenden wir diese Einheiten nie erneut.",
+    "direction": "Kommunikationsrichtung",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Ereignis wählen",
+    "scenarios": [
+      "Normale Übertragung",
+      "Stromunterbrechung",
+      "Wiederhergestellter alter Zustand"
+    ],
+    "steps": [
+      "Bereit",
+      "Dauerhafte Reservierung",
+      "Übertragung / Ereignis",
+      "Neustart"
+    ],
+    "legend": [
+      "Verfügbar",
+      "Reserviert",
+      "Verbraucht",
+      "Außer Betrieb"
+    ],
+    "remaining": "Verfügbare Einheiten",
+    "cursor": "Dauerhafte Fortschrittsmarkierung",
+    "anchor": "Unabhängig verifizierter Fortschritt",
+    "other": "Reserve der Gegenrichtung",
+    "prev": "Vorheriger Schritt",
+    "next": "Nächster Schritt",
+    "status": [
+      "Bereit für eine neue Übertragung.",
+      "Drei Einheiten werden vor der Übertragung dauerhaft reserviert.",
+      "Übertragung abgeschlossen; diese Einheiten werden nie wieder verwendet.",
+      "Nach dem Neustart im nächsten sicheren Bereich fortfahren.",
+      "Der Ausgang der Übertragung ist nach dem Stromausfall unsicher. Die reservierten Einheiten außer Betrieb nehmen.",
+      "Nach dem Neustart nie zum außer Betrieb genommenen Bereich zurückkehren.",
+      "Ein alter Datensatz wurde wiederhergestellt: Er liegt hinter der unabhängigen Fortschrittsmarkierung.",
+      "Abweichung erkannt. Die Kommunikation mit dieser Reserve wird gestoppt."
+    ],
+    "stopped": "Nutzung ausgesetzt",
+    "note": "Erfordert dauerhafte Aufzeichnungen und unabhängige Rollback-Erkennung. Die Außerbetriebnahme einer Reserve bedeutet keine physische Löschung."
+  },
+  "detail": {
+    "xor": "Bitverschlüsselung und mathematischen Beweis erkunden",
+    "reserve": "Schlüsselverwaltung bei Unterbrechungen",
+    "budget": "Kommunikation und Schlüsselkapazität berechnen",
+    "mask": "Mathematik der Authentifizierung erkunden",
+    "summary": "Vertraulichkeit, Authentifizierung und physische Trennung wirken zusammen."
+  },
+  "generation": {
+    "title": "Schlüsselerzeugung im Gerät",
+    "intro": "Eine Berührung startet die Erzeugung. Entropiesammlung, Extraktion und Speicherung erfolgen innerhalb von RED.",
+    "stages": [
+      [
+        "Physikalische Quelle",
+        "Elektronisches Rauschen oder Quantenereignisse"
+      ],
+      [
+        "Funktionstests",
+        "Kontinuierliche Überwachung der Rohdaten"
+      ],
+      [
+        "Mathematische Extraktion",
+        "Begrenzte Ausgabe aus ausreichender Entropie"
+      ],
+      [
+        "RED microSD",
+        "Lokale, noch nicht geteilte Reserve"
+      ]
+    ],
+    "button": "Schlüssel erzeugen",
+    "fault": "Quellenfehler anzeigen",
+    "reset": "Zurücksetzen",
+    "states": [
+      "Bereit zum Start",
+      "Lokale Reserve bereit. Physische Kopplung erforderlich.",
+      "Quellenfehler: Erzeugung gestoppt. Kein neues Material freigegeben.",
+      "Speicherfehler: Keine neue Reserve freigegeben. Unsicheres Material wird nicht erneut zugeteilt."
+    ],
+    "note": "Nach einem Fehler müssen Quelle und Reserve erneut validiert werden.",
+    "calc": "Dauer der Schlüsselerzeugung berechnen",
+    "capacity": "Zu erzeugendes Material (GB)",
+    "rate": "Nettorate nach Extraktion (Mbit/s, angenommen)",
+    "write": "microSD-Schreibrate (MB/s, angenommen)",
+    "link": "Physische Übertragungsrate (Mbit/s, angenommen)",
+    "results": [
+      "Physikalische Erzeugung",
+      "Lokales Schreiben auf microSD",
+      "Physisches Kopieren (ideale Verbindung)",
+      "Gesamtdauer bei sequenzieller Ausführung"
+    ],
+    "hours": "Stunden",
+    "minutes": "min",
+    "days": "Tage",
+    "calcNote": "Dezimale GB. Erzeugungsrate bezeichnet die Nettoausgabe nach Extraktion. Schreibzeit am Ziel und Protokoll-Overhead sind ausgeschlossen.",
+    "deep": "Mathematik des Zufalls erkunden",
+    "principles": [
+      "Physikalische Entropie",
+      "Keine deterministische Schlüsselexpansion",
+      "Keine Netzwerkabhängigkeit",
+      "Bei Fehlern stoppen"
+    ],
+    "screenTitle": "Schlüsselreserve",
+    "screenSub": "Erzeugung im Gerät",
+    "screenStates": [
+      "Bereit",
+      "Lokale Reserve bereit",
+      "Quellenfehler",
+      "Speicherfehler"
+    ],
+    "screenNotes": [
+      "Mit einer Berührung starten.",
+      "Zum Teilen ist eine physische Kopplung erforderlich.",
+      "Neue Schlüsselerzeugung ausgesetzt.",
+      "Geschriebenes Material wurde nicht aktiviert."
+    ],
+    "faultDetail": "Fehlerszenarien erkunden",
+    "storageFault": "Speicherfehler anzeigen",
+    "idle": "Wartet",
+    "done": "Abgeschlossen",
+    "blocked": "Gestoppt"
+  },
+  "daily": {
+    "title": "Schlüsselreserven pro Kontakt",
+    "intro": "Alice kann Bob, Carol oder Dave auswählen, um eine Nachricht zu senden oder einen Anruf zu starten. Das Gerät prüft die beiden Richtungsreserven dieser Kopplung. Jede Kopplung besitzt eine unabhängige Reserve.",
+    "features": [
+      [
+        "Sprachanruf",
+        "Erstes Prototypziel"
+      ],
+      [
+        "Videoanruf",
+        "Künftiges Ziel"
+      ],
+      [
+        "Nachrichten und Aufnahmen",
+        "Künftiges Ziel"
+      ],
+      [
+        "Fotos, Videos und Dateien",
+        "Künftiges Ziel"
+      ]
+    ],
+    "open": "Kommunikationsoberfläche erkunden",
+    "contacts": "Kopplungen",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Senden",
+    "in": "Empfangen",
+    "actions": [
+      "Eine kurze Nachricht senden",
+      "10 min Sprachanruf",
+      "Eine 5 MB große Datei senden",
+      "Eine 5 MB große Datei empfangen"
+    ],
+    "actionNames": [
+      "Kurznachricht",
+      "Sprachanruf",
+      "Dateiübertragung",
+      "Dateiempfang"
+    ],
+    "status": [
+      "Kontakt und Vorgang wählen.",
+      "Schlüsselverbrauch von der Reserve abgezogen.",
+      "Unzureichende Schlüsselreserve. Vorgang nicht gestartet."
+    ],
+    "reset": "Zurücksetzen",
+    "note": "Berechnung: Nachrichten mit 500 Bytes, Sprache mit 16 kbps pro Richtung, 20 ms Rahmen, 128-Bit-Masken und Blöcke mit 4096 Bytes. Protokoll-Overhead ausgeschlossen.",
+    "detail": "Einen Rahmen auf dem Netzwerkweg verfolgen",
+    "low": "Geringe Reserve",
+    "ready": "Gekoppelt",
+    "used": "Kosten des letzten Vorgangs",
+    "none": "Noch kein Vorgang"
+  },
+  "contextSources": {
+    "title": "Nachweise und Quellen",
+    "more": "Dokumentierte Ereignisse und Quellen erkunden",
+    "items": [
+      [
+        "PCLOB · US-Überwachungsaufsicht",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypt-Hinweise (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kryptografische Schwächen (Juli 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Bewertung der Post-Quanten-Forschung (1. Dez. 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Aufgabenzeithorizonte",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Offener Brief zur Pause (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Sicherheitsziele",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Einschränkungen",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Sichere Nutzung",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Perfekte Geheimhaltung (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Forensische Bestätigung von Graphite (Juni 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Sicherheitsaudit und -prozess (21. November 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27. September 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Vereinte Nationen · Debatte des Sicherheitsrats über KI (19. Dezember 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Sofortiger Übergang zur Post-Quanten-Kryptografie",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA und CISA · Gemeinsame Erklärung zur kryptografischen Sicherheit",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Acht Technologieunternehmen · Gemeinsame Erklärung zum PQC-Übergang",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
 }
