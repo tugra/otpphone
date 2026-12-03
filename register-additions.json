@@ -1300,5 +1300,122 @@
       ],
       "link": "https://blog.cryptographyengineering.com/2026/02/02/whatsapp-encryption-a-lawsuit-and-a-lot-of-noise/"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "International AI Safety Report 2026",
+      "fields": [
+        [
+          "Category",
+          "Scientific assessment"
+        ],
+        [
+          "Date",
+          "2026-02"
+        ],
+        [
+          "Description",
+          "Independent synthesis of research on general-purpose AI capabilities, misuse and loss-of-control risks. Documents cyber capability gains and reported misuse; severe future loss of control depends on capabilities, behavior and deployment conditions."
+        ]
+      ],
+      "link": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+    },
+    "tr": {
+      "title": "International AI Safety Report 2026",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel değerlendirme"
+        ],
+        [
+          "Tarih",
+          "2026-02"
+        ],
+        [
+          "Açıklama",
+          "Genel amaçlı yapay zekanın yetenekleri, kötüye kullanımı ve kontrol kaybı riskleri üzerine bağımsız bilimsel sentez. Siber yeteneklerde ilerlemeyi ve bildirilen kötüye kullanımı belgeliyor; gelecekteki ciddi kontrol kaybı yeteneklere, davranışa ve kullanım koşullarına bağlıdır."
+        ]
+      ],
+      "link": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Bletchley Declaration",
+      "fields": [
+        [
+          "Category",
+          "Intergovernmental declaration"
+        ],
+        [
+          "Date",
+          "2023-11-01"
+        ],
+        [
+          "Description",
+          "International statement recognizing frontier AI safety risks and the importance of research, cooperation and responsible development."
+        ]
+      ],
+      "link": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023"
+    },
+    "tr": {
+      "title": "Bletchley Declaration",
+      "fields": [
+        [
+          "Kategori",
+          "Hükümetler arası bildiri"
+        ],
+        [
+          "Tarih",
+          "2023-11-01"
+        ],
+        [
+          "Açıklama",
+          "İleri düzey yapay zekanın güvenlik risklerini, bilimsel araştırmanın, iş birliğinin ve sorumlu geliştirmenin önemini kabul eden uluslararası bildiri."
+        ]
+      ],
+      "link": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Center for AI Safety · Statement on AI Extinction Risk",
+      "fields": [
+        [
+          "Category",
+          "Public expert statement"
+        ],
+        [
+          "Date",
+          "2023-05-30"
+        ],
+        [
+          "Description",
+          "Signatories including Geoffrey Hinton and Yoshua Bengio call for mitigating AI extinction risk as a global priority. A statement of concern and priorities."
+        ]
+      ],
+      "link": "https://safe.ai/work/statement-on-ai-extinction-risk"
+    },
+    "tr": {
+      "title": "Center for AI Safety · Statement on AI Extinction Risk",
+      "fields": [
+        [
+          "Kategori",
+          "Uzmanların kamuya açık bildirisi"
+        ],
+        [
+          "Tarih",
+          "2023-05-30"
+        ],
+        [
+          "Açıklama",
+          "Geoffrey Hinton ve Yoshua Bengio dahil imzacılar, yapay zekadan kaynaklanabilecek yok oluş riskinin azaltılmasını küresel öncelik olarak ele alma çağrısı yapıyor. Kaygı ve öncelikleri ifade eden bildiri."
+        ]
+      ],
+      "link": "https://safe.ai/work/statement-on-ai-extinction-risk"
+    }
   }
 ]

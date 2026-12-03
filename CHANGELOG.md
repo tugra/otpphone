@@ -164,3 +164,7 @@ The current narrative uses a touch-first layered device illustration, optional d
 - Add primary authored expert commentary on cryptographic trust and compartmentalization to both research editions and the indexed source library (152 records, 93 sources).
 - Align static endpoint examples with Alice, Bob, Eve and Mallory; remove repeated Session V2 wording.
 - Regenerate the bilingual register and extend source parity checks.
+
+## R3.33
+- Add International AI Safety Report 2026, Bletchley Declaration and CAIS statement to the bilingual governance research and indexed source library (155 records, 96 sources).
+- Distinguish documented cyber capability, hypothetical loss of control, governance priorities and communication-layer assumptions. Regenerate register and update pagination regression checks.

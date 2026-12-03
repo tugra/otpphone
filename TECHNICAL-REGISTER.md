@@ -1186,3 +1186,24 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2026-02-02
 - **Description:** Technical commentary on end-to-end encryption, client trust, backups and metadata. Green considers the sweeping lawsuit allegations unsupported by the evidence presented.
 - [Original documentation](https://blog.cryptographyengineering.com/2026/02/02/whatsapp-encryption-a-lawsuit-and-a-lot-of-noise/)
+
+### International AI Safety Report 2026
+
+- **Category:** Scientific assessment
+- **Date:** 2026-02
+- **Description:** Independent synthesis of research on general-purpose AI capabilities, misuse and loss-of-control risks. Documents cyber capability gains and reported misuse; severe future loss of control depends on capabilities, behavior and deployment conditions.
+- [Original documentation](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026)
+
+### Bletchley Declaration
+
+- **Category:** Intergovernmental declaration
+- **Date:** 2023-11-01
+- **Description:** International statement recognizing frontier AI safety risks and the importance of research, cooperation and responsible development.
+- [Original documentation](https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023)
+
+### Center for AI Safety · Statement on AI Extinction Risk
+
+- **Category:** Public expert statement
+- **Date:** 2023-05-30
+- **Description:** Signatories including Geoffrey Hinton and Yoshua Bengio call for mitigating AI extinction risk as a global priority. A statement of concern and priorities.
+- [Original documentation](https://safe.ai/work/statement-on-ai-extinction-risk)
