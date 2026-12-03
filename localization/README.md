@@ -17,3 +17,6 @@ R3.34 remains the frozen technical-reference baseline. R3.40 replaces the first-
 
 ## R3.41
 German register: 59/155 records staged in `localization/de/register-partial.json` (13 requirements, 17 hardware, 10 interfaces, 19 incident records). Remaining: 96 source records, then assemble the full reference, integrate and review. All original source titles, field order, URLs and source record snapshots retained. R3.40 first-screen and device regression CI succeeded.
+
+## R3.42
+German technical register complete: 155/155 records, including all 96 source records. Full reference main generated with exact source tag and text-leaf parity. Superseded partial removed. All German narrative and reference drafts now exist; reusable runtime integration, inline-string review, accessibility, metadata and browser/linguistic QA remain before activation.

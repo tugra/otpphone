@@ -195,3 +195,6 @@ The current narrative uses a touch-first layered device illustration, optional d
 
 ## R3.41
 - Translate the first 59 German technical-register records (requirements, hardware, interface allocation and documented incidents), plus register labels. Validate source record identity, field order and links before counting progress. No locale activated.
+
+## R3.42
+- Complete German source-library translation and assemble all 155 technical-register records in the full German reference draft. Preserve source links, fields and markup; remove superseded partial. No runtime edition activated.
