@@ -169,13 +169,13 @@
   },
   "auth": {
     "title": "L'attaquant peut-il deviner la bonne étiquette ?",
-    "intro": "Construisons un petit modèle pédagogique : un système numérique à 17 éléments, des valeurs secrètes a et b, et l'étiquette t = (a × x + b) mod 17. Choisissons a et b indépendamment et uniformément. L'attaquant observe une paire message-étiquette valide : x = 5, t = 8, et souhaite remplacer le message par 9.",
+    "intro": "Un modèle pédagogique volontairement petit, pas un MAC de production : 17 valeurs, a et b secrets, étiquette t = (a × x + b) mod 17. Choisissons a et b indépendamment et uniformément. L'attaquant observe la paire valide x = 5, t = 8 et tente de remplacer x par 9.",
     "guess": "Étiquette devinée par l'attaquant",
     "pairs": "Paires de clés secrètes compatibles avec l'observation",
     "match": "Paires acceptant la valeur devinée",
-    "prob": "Probabilité de succès pour une tentative",
+    "prob": "Une tentative dans le modèle pédagogique",
     "explain": "Les 17 paires secrètes possibles sont équiprobables. Quelle que soit l'étiquette devinée, exactement une paire l'accepte. Calculer toutes les paires ne révèle pas à l'attaquant celle qui a été utilisée.",
-    "detail": "Modèle de hachage universel à usage unique. Wegman–Carter exige des masques distincts, une famille de hachage appropriée et une borne de falsification sur l'ensemble des tentatives de vérification.",
+    "detail": "Le résultat 1/17 ne concerne que ce modèle affine à une observation. Une construction Wegman–Carter réelle nécessite une famille de hachage appropriée, des masques indépendants et une borne sur toutes les tentatives de vérification.",
     "table": [
       "Secret a",
       "Secret b",
@@ -404,7 +404,7 @@
     "none": "Aucune",
     "prev": "Étape précédente",
     "next": "Étape suivante",
-    "note": "XOR sur quatre bits, étiquette modulo 257 et contrôle du compteur."
+    "note": "Démonstration pédagogique uniquement : XOR sur quatre bits, étiquette modulo 257 et contrôle du compteur. Ni 257 ni l'étiquette d'exemple ne constituent un paramètre de sécurité de production."
   },
   "media": {
     "title": "Que peut-on faire avec une réserve de clés ?",
@@ -660,7 +660,7 @@
     "proofResult": "16 clés, 16 messages différents. Le texte chiffré ne rend aucun candidat plus probable qu'auparavant.",
     "proofNote": "Les probabilités a priori des messages restent inchangées ; les messages eux-mêmes ne sont pas nécessairement équiprobables. Cet exemple suppose une clé OTP de longueur fixée, indépendante et uniforme.",
     "maskTitle": "Le principe Wegman–Carter : masquer le hachage",
-    "maskIntro": "Nous utilisons 17 valeurs possibles, de 0 à 16. 17 est simplement un petit nombre premier ; le modulo 17 est le reste de la division par 17. hₐ(x)=a×x mod 17, étiquette t=(hₐ(x)+r) mod 17.",
+    "maskIntro": "Modèle pédagogique uniquement : nous choisissons volontairement le petit nombre premier 17 afin de montrer toutes les possibilités à l'écran. Les valeurs vont de 0 à 16 ; le modulo 17 est le reste de la division par 17. hₐ(x)=a×x mod 17, étiquette t=(hₐ(x)+r) mod 17.",
     "maskSteps": [
       "Clé secrète de hachage",
       "Message / trame",
@@ -677,12 +677,16 @@
     "maskObserve": "L'adversaire connaît les deux messages et les deux étiquettes.",
     "maskPossible": "Clés secrètes de hachage compatibles avec les observations",
     "maskConclusion": [
-      "Les 17 candidats restent possibles. Il ne s'agit pas d'une probabilité de déchiffrement. Dans ce modèle, une tentative de falsification d'étiquette pour un message modifié réussit avec une probabilité de 1/17.",
+      "Les 17 candidats restent possibles. Dans ce petit modèle pédagogique, une tentative de falsification d'étiquette pour un message modifié réussit avec une probabilité de 1/17 (environ 5,88 %). Ce n'est ni une probabilité de déchiffrement ni une estimation de la sécurité d'otpphone.",
       "La réutilisation d'un masque l'annule dans la différence des étiquettes. Un seul candidat sur 17 subsiste ; l'attaquant apprend la clé de hachage."
     ],
-    "maskNote": "Modèle modulo 17 pour des messages d'un seul symbole de longueur fixée. La famille de hachage, les masques indépendants et le nombre total de tentatives de vérification déterminent la borne de falsification du protocole réel.",
+    "maskNote": "L'expérience modulo 17 illustre des messages de longueur fixée composés d'un symbole, et non des tailles réelles d'étiquette. La famille de hachage, les masques indépendants et le nombre total de tentatives déterminent la borne réelle de falsification.",
     "advanced": "Détail mathématique : deviner une étiquette falsifiée",
-    "authPlain": "Bob calcule l'étiquette attendue à partir du matériel secret d'authentification. Si Mallory modifie le message, il doit également deviner la bonne étiquette. Dans un petit modèle comportant 17 étiquettes équiprobables, une tentative réussit avec une probabilité de 1/17. Un système réel utilise un espace d'étiquettes bien plus grand."
+    "authPlain": "Bob calcule l'étiquette attendue à l'aide du matériel secret d'authentification. On peut voir cette étiquette comme un code de contrôle secret du message. Si Mallory modifie le message, l'étiquette falsifiée doit également passer ce contrôle. Le nombre 17 dans les expériences suivantes est un exemple pédagogique volontairement petit, et non un paramètre de sécurité ni un résultat mesuré pour otpphone.",
+    "authToy": "Modèle pédagogique uniquement",
+    "authIdeal": "Exemple : étiquette idéale de 128 bits",
+    "authScale": "Si l'étiquette correcte de 128 bits est uniforme et imprévisible, il existe 2¹²⁸ étiquettes possibles. Une tentative à l'aveugle réussit avec une probabilité de 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Même avec mille milliards de tentatives indépendantes par seconde pendant 13,8 milliards d'années, la probabilité d'au moins un succès serait seulement d'environ une chance sur 780 millions.",
+    "authCaveat": "L'exemple de 128 bits ne constitue ni un paramètre arrêté d'otpphone ni une garantie générale contre la falsification pour Wegman–Carter. La borne réelle dépend de la famille de hachage, de l'encodage des messages, des masques secrets indépendants, des tentatives autorisées et de l'implémentation. Ces choix et leur validation restent des sujets de recherche."
   },
   "story": {
     "boundary": "Deux objectifs de sécurité distincts",

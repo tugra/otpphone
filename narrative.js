@@ -204,13 +204,13 @@ window.OTPNarrative={
     },
     "auth": {
       "title": "Saldırgan doğru etiketi bulabilir mi?",
-      "intro": "Küçük bir eğitim modeli kuralım: 17 elemanlı bir sayı sistemi, gizli a ve b değerleri ve t = (a × x + b) mod 17 etiketi. a ve b bağımsız ve eşit olasılıkla seçiliyor. Saldırgan bir geçerli mesaj-etiket çifti görüyor: x = 5, t = 8. Mesajı 9 ile değiştirmek istiyor.",
+      "intro": "Üretim MAC'i değil, özellikle küçük seçilmiş bir eğitim modeli: 17 değer, gizli a ve b, t = (a × x + b) mod 17 etiketi. a ve b bağımsız ve eşit olasılıkla seçilir. Saldırgan x = 5, t = 8 geçerli çiftini görür ve x değerini 9 ile değiştirmek ister.",
       "guess": "Saldırganın tahmin ettiği etiket",
       "pairs": "Gözlemle uyumlu gizli anahtar çiftleri",
       "match": "Tahmini kabul eden çift",
-      "prob": "Bir tahminin başarı olasılığı",
+      "prob": "Eğitim modelinde tek tahmin",
       "explain": "17 olası gizli çiftin her biri eşit olasılıklıdır. Hangi etiket seçilirse seçilsin yalnızca bir çift kabul eder. Bütün çiftleri hesaplamak saldırgana hangisinin kullanıldığını söylemez.",
-      "detail": "Tek kullanımlık evrensel hash modeli. Wegman–Carter için ayrı maskeler, uygun hash ailesi ve toplam doğrulama denemelerine göre sahtecilik sınırı gerekir.",
+      "detail": "1/17 sonucu yalnızca tek gözlemli bu afin modele aittir. Gerçek Wegman–Carter yapısı uygun bir hash ailesi, bağımsız maskeler ve tüm doğrulama denemeleri için bir sınır gerektirir.",
       "table": [
         "Gizli a",
         "Gizli b",
@@ -328,7 +328,7 @@ window.OTPNarrative={
       "none": "Yok",
       "prev": "Önceki adım",
       "next": "Sonraki adım",
-      "note": "Dört bitlik XOR, mod 257 etiketi ve sayaç denetimi."
+      "note": "Yalnızca eğitim gösterimi: dört bitlik XOR, mod 257 etiket ve sayaç kontrolü. 257 ve örnek etiket, üretim güvenlik parametresi değildir."
     },
     "chapterMenu": "Bölümler",
     "media": {
@@ -612,7 +612,7 @@ window.OTPNarrative={
       "proofResult": "16 anahtar, 16 farklı mesaj. Şifreli veri hiçbir adayı diğerlerinden daha olası yapmaz.",
       "proofNote": "Önceden bilinen mesaj olasılıkları değişmez; adayların kendiliğinden eşit olasılıklı olması gerekmez. Örnek sabit uzunluklu, bağımsız ve uniform OTP anahtarı varsayar.",
       "maskTitle": "Wegman–Carter fikri: hash sonucunu gizle",
-      "maskIntro": "Bu hesapta 0–16 arasındaki 17 olası değeri kullanıyoruz. 17 yalnızca küçük bir asal sayı örneği; mod 17, 17'ye bölündüğünde kalan sayıdır. hₐ(x)=a×x mod 17, etiket t=(hₐ(x)+r) mod 17.",
+      "maskIntro": "Yalnızca eğitim modeli: tüm olasılıkları ekranda gösterebilmek için küçük bir asal sayı olan 17'yi seçiyoruz. Değerler 0–16 arasındadır; mod 17, 17'ye bölündüğünde kalan sayıdır. hₐ(x)=a×x mod 17, etiket t=(hₐ(x)+r) mod 17.",
       "maskSteps": [
         "Gizli hash anahtarı",
         "Mesaj / çerçeve",
@@ -629,12 +629,16 @@ window.OTPNarrative={
       "maskObserve": "Saldırgan iki mesajı ve iki etiketi biliyor.",
       "maskPossible": "Gözlemle uyumlu gizli hash anahtarları",
       "maskConclusion": [
-        "17 adayın tamamı mümkün. Bu şifre çözme olasılığı değildir. Bu modelde, değiştirilmiş bir mesaj için tek bir sahte etiket tahmini 1/17 olasılıkla başarılı olur.",
+        "17 adayın tamamı mümkün. Bu küçük eğitim modelinde değiştirilmiş mesaj için tek bir sahte etiket tahmini 1/17 (yaklaşık %5,88) olasılıkla başarılı olur. Bu, ne şifre çözme olasılığıdır ne de otpphone'un güvenliğine ilişkin bir tahmindir.",
         "Maske tekrarlandığında etiket farkı maskeyi ortadan kaldırır. 17 adaydan yalnızca biri kalır; saldırgan hash anahtarını öğrenir."
       ],
-      "maskNote": "Mod 17, sabit uzunluklu tek sembollü mesaj modeli. Gerçek protokolde hash ailesi, bağımsız maskeler ve toplam doğrulama denemeleri sahtecilik sınırını belirler.",
+      "maskNote": "Mod 17 deneyi sabit uzunluklu, tek sembollü mesajları örnekler; gerçek etiket boyutlarını göstermez. Gerçek sahtecilik sınırını hash ailesi, bağımsız maskeler ve toplam doğrulama denemeleri belirler.",
       "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini",
-      "authPlain": "Bob, gizli doğrulama bilgisiyle beklenen etiketi hesaplar. Mallory mesajı değiştirirse doğru etiketi de tutturmalıdır. 17 eşit olasılıklı etiket içeren küçük modelde tek tahminin başarı olasılığı 1/17'dir. Gerçek sistemde etiket alanı çok daha büyük olur."
+      "authPlain": "Bob, gizli doğrulama bilgisiyle beklenen etiketi hesaplar. Bu etiketi mesaja ait gizli bir kontrol kodu gibi düşünebilirsin. Mallory mesajı değiştirirse sahte etiketin de bu kontrolden geçmesi gerekir. Aşağıdaki deneylerde kullanılan 17, matematiği kolayca göstermek için seçilmiş küçük bir eğitim örneğidir; otpphone'un güvenlik parametresi veya ölçülmüş güvenlik sonucu değildir.",
+      "authToy": "Yalnızca eğitim modeli",
+      "authIdeal": "İdeal 128 bitlik etiket örneği",
+      "authScale": "Doğru 128 bitlik etiket eşit olasılıklı ve tahmin edilemez ise 2¹²⁸ olası etiket vardır. Tek bir kör tahminin başarı olasılığı 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹ olur. Varsayımsal olarak 13,8 milyar yıl boyunca saniyede bir trilyon bağımsız tahmin yapılsa bile en az bir başarı olasılığı yaklaşık 780 milyonda bir olur.",
+      "authCaveat": "128 bitlik örnek, otpphone için kesinleşmiş bir parametre veya Wegman–Carter yönteminin genel sahtecilik garantisi değildir. Gerçek sınır hash ailesine, mesaj kodlamasına, bağımsız gizli maskelere, izin verilen deneme sayısına ve uygulamaya bağlıdır. Bu seçimler ve doğrulamaları araştırma aşamasındadır."
     },
     "story": {
       "boundary": "İki farklı güvenlik hedefi",
@@ -1178,13 +1182,13 @@ window.OTPNarrative={
     },
     "auth": {
       "title": "Can the attacker guess the correct tag?",
-      "intro": "Build a small teaching model: a number system of 17 elements, secret values a and b, and the tag t = (a × x + b) mod 17. Choose a and b independently and uniformly. The attacker sees one valid message-tag pair: x = 5, t = 8, and wants to change the message to 9.",
+      "intro": "A deliberately small teaching model, not a production MAC: 17 values, secret a and b, tag t = (a × x + b) mod 17. Choose a and b independently and uniformly. The attacker sees a valid pair x = 5, t = 8 and tries to replace x with 9.",
       "guess": "Attacker's guessed tag",
       "pairs": "Secret key pairs consistent with the observation",
       "match": "Pairs accepting the guess",
-      "prob": "Success probability for one guess",
+      "prob": "One guess in the teaching model",
       "explain": "All 17 possible secret pairs are equally likely. Whichever tag is guessed, exactly one pair accepts it. Computing all pairs does not tell the attacker which was used.",
-      "detail": "One-use universal hash model. Wegman–Carter requires separate masks, an appropriate hash family and a forgery bound across verification attempts.",
+      "detail": "The 1/17 result belongs only to this single-observation affine model. A real Wegman–Carter construction needs an appropriate hash family, independent masks and a bound across verification attempts.",
       "table": [
         "Secret a",
         "Secret b",
@@ -1302,7 +1306,7 @@ window.OTPNarrative={
       "none": "None",
       "prev": "Previous step",
       "next": "Next step",
-      "note": "Four-bit XOR, modulo-257 tag and counter check."
+      "note": "Teaching demonstration only: four-bit XOR, modulo-257 tag and counter check. Neither 257 nor the example tag is a production security parameter."
     },
     "chapterMenu": "Chapters",
     "media": {
@@ -1586,7 +1590,7 @@ window.OTPNarrative={
       "proofResult": "16 keys, 16 different messages. The ciphertext makes no candidate more likely than before.",
       "proofNote": "Prior message probabilities remain unchanged; messages themselves need not be equally probable. This example assumes a fixed-length, independent, uniform OTP key.",
       "maskTitle": "The Wegman–Carter idea: mask the hash",
-      "maskIntro": "We use 17 possible values, 0–16. 17 is just a small prime; modulo 17 is the remainder after division by 17. hₐ(x)=a×x mod 17, tag t=(hₐ(x)+r) mod 17.",
+      "maskIntro": "Teaching model only: we deliberately choose the small prime 17 so every possibility can be shown on screen. Values range from 0 to 16; modulo 17 is the remainder after division by 17. hₐ(x)=a×x mod 17, tag t=(hₐ(x)+r) mod 17.",
       "maskSteps": [
         "Secret hash key",
         "Message / frame",
@@ -1603,12 +1607,16 @@ window.OTPNarrative={
       "maskObserve": "The adversary knows both messages and both tags.",
       "maskPossible": "Secret hash keys consistent with observations",
       "maskConclusion": [
-        "All 17 candidates remain possible. This is not a decryption probability. In this model, one forged tag guess for a changed message succeeds with probability 1/17.",
+        "All 17 candidates remain possible. In this small teaching model, one forged tag guess for a changed message succeeds with probability 1/17 (about 5.88%). That is neither a decryption probability nor an estimate of otpphone security.",
         "Reusing a mask cancels it in the tag difference. Only one of 17 candidates remains; the attacker learns the hash key."
       ],
-      "maskNote": "Modulo-17 model for fixed-length, single-symbol messages. The hash family, independent masks and total verification attempts determine the real protocol's forgery bound.",
+      "maskNote": "The modulo-17 experiment illustrates fixed-length, single-symbol messages, not real tag sizes. The hash family, independent masks and total verification attempts determine the real forgery bound.",
       "advanced": "Mathematical detail: guessing a forged tag",
-      "authPlain": "Bob calculates the expected tag using secret authentication material. If Mallory changes the message, Mallory must also guess the correct tag. In a small model with 17 equally likely tags, a single guess succeeds with probability 1/17. A real system uses a much larger tag space."
+      "authPlain": "Bob uses secret authentication material to calculate an expected tag, like a secret check code for the message. If Mallory changes a message, the forged tag must also pass this check. The number 17 in the experiments below is a deliberately small teaching example, not a security parameter or a measured result for otpphone.",
+      "authToy": "Teaching model only",
+      "authIdeal": "Ideal 128-bit tag example",
+      "authScale": "If the correct 128-bit tag is uniformly unpredictable, there are 2¹²⁸ possible tags and one blind guess succeeds with probability 1/2¹²⁸ ≈ 2.94 × 10⁻³⁹. Even a hypothetical trillion independent guesses per second for 13.8 billion years would give a success probability of only about 1 in 780 million.",
+      "authCaveat": "The 128-bit example is not an adopted otpphone parameter or a general Wegman–Carter forgery guarantee. The real bound depends on the hash family, message encoding, independent secret masks, permitted attempts and implementation. These choices and their validation remain research work."
     },
     "story": {
       "boundary": "Two different security goals",

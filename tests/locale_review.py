@@ -37,6 +37,9 @@ with sync_playwright() as p:
                 assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                 assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
                 assert page.locator('#alphabet-select option').count()==43
+                assert page.locator('#authentication .auth-comparison').is_visible()
+                assert page.locator('#authentication .auth-comparison strong').all_text_contents()==['1/17','1/2¹²⁸']
+                assert '10⁻³⁹' in page.locator('#authentication .auth-comparison').inner_text()
                 assert 'OPTICAL' not in page.locator('#hero-device svg').first.text_content()
                 assert page.locator('html').get_attribute('dir')=='ltr'
                 check_geometry(page,(engine,theme,width,'main'))

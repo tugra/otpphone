@@ -28,7 +28,7 @@ Throughout the examples, Alice and Bob are the communicating parties. Eve observ
 
 ## 3. Authentication and protocol status
 
-OTP is malleable and does not provide integrity. The proposed design requires a reviewed Wegman–Carter style construction with independent authentication material, explicit hash-family properties, key schedule and per-attempt and cumulative forgery bounds. Authenticate relevant headers and ciphertext before releasing plaintext. Sequence state, freshness and replay rejection are required. The final wire format, authentication construction, state machine and proof are not yet specified or independently reviewed. The website's affine tag modulo 17 is a teaching model only, not a production MAC.
+OTP is malleable and does not provide integrity. The proposed design requires a reviewed Wegman–Carter style construction with independent authentication material, explicit hash-family properties, key schedule and per-attempt and cumulative forgery bounds. Authenticate relevant headers and ciphertext before releasing plaintext. Sequence state, freshness and replay rejection are required. The final wire format, authentication construction, state machine and proof are not yet specified or independently reviewed. The website's affine tag modulo 17 is a teaching model only, not a production MAC. The 17 values are deliberately small. For an ideal uniformly unpredictable 128-bit tag, one blind guess succeeds with probability 1/2¹²⁸, about 2.94 × 10⁻³⁹. This is an illustrative comparison, not a selected device parameter or a general bound for the construction below.
 
 ### Independent per-frame authentication candidate
 

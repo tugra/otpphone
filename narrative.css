@@ -100,3 +100,6 @@
 .instrument .cols>*,.flow>*,.daily-layout>*,.generation-layout>*,.library-grid>*,.mixed-row>*,.mask-columns>*,.bit-row>*{min-inline-size:0}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.daily-features,.media-metrics,.mixed-row{grid-template-columns:repeat(2,minmax(0,1fr))}.pair-cable strong{min-inline-size:0}.device-rotation{grid-template-columns:minmax(0,1fr) 42px}.device-rotation label{grid-column:1/-1}}
+
+/* Visible comparison: never imply the demonstration is a product guarantee. */
+.auth-comparison{margin:1.4rem 0;padding:var(--card-pad);border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0;overflow-wrap:anywhere}.auth-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:1rem}.auth-compare-grid>div{min-width:0;border-top:1px solid var(--line);padding-top:.75rem}.auth-compare-grid span{display:block;font-size:.8em;color:var(--muted)}.auth-compare-grid strong{display:block;font-size:clamp(1.45rem,3vw,2rem);font-variant-numeric:tabular-nums}.auth-comparison p:last-child{margin-bottom:0}@media(max-width:400px){.auth-compare-grid{grid-template-columns:1fr}}

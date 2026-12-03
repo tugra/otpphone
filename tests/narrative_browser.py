@@ -52,6 +52,9 @@ with sync_playwright() as p:
                         assert result,(name,w,'rail mismatch')
                         assert page.locator('#footer .site-footer-grid').count()==1
                         assert page.locator('.library-card').count()==4
+                        assert page.locator('#authentication .auth-comparison').is_visible()
+                        assert page.locator('#authentication .auth-comparison strong').all_text_contents()==['1/17','1/2¹²⁸']
+                        assert '10⁻³⁹' in page.locator('#authentication .auth-comparison').inner_text()
                         assert page.locator('a[href*="research-explorer.html"]').count()==0
                         assert page.locator('.interface-labels li').count()==6
                         assert page.locator('.pairing-art').count()==1
