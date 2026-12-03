@@ -2,7 +2,7 @@
   "source": "R3.34",
   "kind": "technical-register",
   "totalRecords": 155,
-  "translatedRecords": 40,
+  "translatedRecords": 59,
   "labels": {
     "Requirement": "Requisito",
     "Verification method": "Método de verificación",
@@ -2017,6 +2017,1355 @@
           ]
         ],
         "link": ""
+      }
+    },
+    {
+      "index": 40,
+      "source": {
+        "title": "The Million Dollar Dissident",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "August 2016"
+          ],
+          [
+            "Publication",
+            "2016-08-24"
+          ],
+          [
+            "Finding",
+            "Researchers analyzed an attempted Pegasus intrusion targeting a human rights defender in the UAE and reproduced the attack on a test device."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "A device can be the target, rather than the encrypted channel."
+          ],
+          [
+            "Limitation",
+            "The report documents an attempted intrusion, not a confirmed infection of the targeted person&#39;s phone."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/million-dollar-dissident-iphone-zero-day-nso-group-uae/"
+      },
+      "target": {
+        "title": "The Million Dollar Dissident",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Agosto de 2016"
+          ],
+          [
+            "Publicación",
+            "2016-08-24"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores analizaron un intento de intrusión con Pegasus dirigido a un defensor de derechos humanos en Emiratos Árabes Unidos y reprodujeron el ataque en un dispositivo de prueba."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "El objetivo puede ser un dispositivo en lugar del canal cifrado."
+          ],
+          [
+            "Limitación",
+            "El informe documenta un intento de intrusión, no una infección confirmada del teléfono de la persona atacada."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/million-dollar-dissident-iphone-zero-day-nso-group-uae/"
+      }
+    },
+    {
+      "index": 41,
+      "source": {
+        "title": "Hide and Seek",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "Aug 2016–Aug 2018"
+          ],
+          [
+            "Publication",
+            "2018-09-18"
+          ],
+          [
+            "Finding",
+            "Internet measurements identified suspected Pegasus infrastructure and operations associated with 45 countries."
+          ],
+          [
+            "Affected layer",
+            "Surveillance infrastructure"
+          ],
+          [
+            "Lesson",
+            "Commercial spyware can operate across national borders."
+          ],
+          [
+            "Limitation",
+            "Infrastructure observations do not count individual victims or prove infection in every country."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/hide-and-seek-tracking-nso-groups-pegasus-spyware-to-operations-in-45-countries/"
+      },
+      "target": {
+        "title": "Hide and Seek",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Ago. 2016–ago. 2018"
+          ],
+          [
+            "Publicación",
+            "2018-09-18"
+          ],
+          [
+            "Hallazgo",
+            "Las mediciones de Internet identificaron infraestructura y operaciones presuntamente relacionadas con Pegasus en 45 países."
+          ],
+          [
+            "Capa afectada",
+            "Infraestructura de vigilancia"
+          ],
+          [
+            "Lección",
+            "El software espía comercial puede operar a través de fronteras nacionales."
+          ],
+          [
+            "Limitación",
+            "Las observaciones de infraestructura no cuentan víctimas individuales ni demuestran infecciones en todos los países."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/hide-and-seek-tracking-nso-groups-pegasus-spyware-to-operations-in-45-countries/"
+      }
+    },
+    {
+      "index": 42,
+      "source": {
+        "title": "WhatsApp targeting",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "May 2019"
+          ],
+          [
+            "Publication",
+            "2019-10-29"
+          ],
+          [
+            "Finding",
+            "Researchers identified more than 100 civil-society members targeted in the WhatsApp spyware campaign."
+          ],
+          [
+            "Affected layer",
+            "Messaging endpoint"
+          ],
+          [
+            "Lesson",
+            "Incoming calls can expose vulnerable software without an answered call."
+          ],
+          [
+            "Limitation",
+            "Targeting does not establish successful infection of every identified person."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/nso-q-cyber-technologies-100-new-abuse-cases/"
+      },
+      "target": {
+        "title": "Ataques dirigidos mediante WhatsApp",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Mayo de 2019"
+          ],
+          [
+            "Publicación",
+            "2019-10-29"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores identificaron a más de 100 miembros de la sociedad civil como objetivos de la campaña de software espía de WhatsApp."
+          ],
+          [
+            "Capa afectada",
+            "Terminal de mensajería"
+          ],
+          [
+            "Lección",
+            "Las llamadas entrantes pueden exponer software vulnerable aunque no se conteste la llamada."
+          ],
+          [
+            "Limitación",
+            "Ser objetivo no establece que todas las personas identificadas hayan sido infectadas con éxito."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/nso-q-cyber-technologies-100-new-abuse-cases/"
+      }
+    },
+    {
+      "index": 43,
+      "source": {
+        "title": "The Great iPwn",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "Jul–Aug 2020"
+          ],
+          [
+            "Publication",
+            "2020-12-20"
+          ],
+          [
+            "Finding",
+            "Researchers documented Pegasus infections affecting 36 phones belonging to Al Jazeera staff. The reported delivery mechanism was a suspected zero-click chain."
+          ],
+          [
+            "Affected layer",
+            "Compromised endpoint"
+          ],
+          [
+            "Lesson",
+            "Protecting transport does not by itself protect a compromised phone."
+          ],
+          [
+            "Limitation",
+            "The report is not a measure of worldwide infection prevalence."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/the-great-ipwn-journalists-hacked-with-suspected-nso-group-imessage-zero-click-exploit/"
+      },
+      "target": {
+        "title": "The Great iPwn",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Jul.–ago. 2020"
+          ],
+          [
+            "Publicación",
+            "2020-12-20"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores documentaron infecciones con Pegasus en 36 teléfonos de miembros del personal de Al Jazeera. El mecanismo de entrega señalado era una presunta cadena sin interacción."
+          ],
+          [
+            "Capa afectada",
+            "Terminal comprometido"
+          ],
+          [
+            "Lección",
+            "Proteger el transporte no protege por sí solo un teléfono comprometido."
+          ],
+          [
+            "Limitación",
+            "El informe no mide la prevalencia mundial de infecciones."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/the-great-ipwn-journalists-hacked-with-suspected-nso-group-imessage-zero-click-exploit/"
+      }
+    },
+    {
+      "index": 44,
+      "source": {
+        "title": "From Pearl to Pegasus",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "Jun 2020–Feb 2021"
+          ],
+          [
+            "Publication",
+            "2021-08-24"
+          ],
+          [
+            "Finding",
+            "Forensic analysis identified nine Bahraini activists whose iPhones were compromised; some cases involved zero-click exploits."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "Persistent targeted surveillance can span multiple software generations."
+          ],
+          [
+            "Limitation",
+            "Not every infection was attributed to a specific exploit chain."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/bahrain-hacks-activists-with-nso-group-zero-click-iphone-exploits/"
+      },
+      "target": {
+        "title": "From Pearl to Pegasus",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Jun. 2020–feb. 2021"
+          ],
+          [
+            "Publicación",
+            "2021-08-24"
+          ],
+          [
+            "Hallazgo",
+            "El análisis forense identificó a nueve activistas bahreiníes cuyos iPhone estaban comprometidos; algunos casos implicaron exploits sin interacción."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "La vigilancia dirigida persistente puede abarcar varias generaciones de software."
+          ],
+          [
+            "Limitación",
+            "No todas las infecciones se atribuyeron a una cadena de explotación concreta."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/bahrain-hacks-activists-with-nso-group-zero-click-iphone-exploits/"
+      }
+    },
+    {
+      "index": 45,
+      "source": {
+        "title": "FORCEDENTRY",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "At least Feb 2021"
+          ],
+          [
+            "Publication",
+            "2021-09-13"
+          ],
+          [
+            "Finding",
+            "Citizen Lab recovered evidence of a zero-click exploit used against a Saudi activist. Apple assigned CVE-2021-30860."
+          ],
+          [
+            "Affected layer",
+            "Incoming data parsing"
+          ],
+          [
+            "Lesson",
+            "An apparently harmless incoming message can expose an endpoint through a software flaw."
+          ],
+          [
+            "Limitation",
+            "This finding does not establish that E2EE algorithms were broken."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      },
+      "target": {
+        "title": "FORCEDENTRY",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Al menos feb. 2021"
+          ],
+          [
+            "Publicación",
+            "2021-09-13"
+          ],
+          [
+            "Hallazgo",
+            "Citizen Lab recuperó pruebas de un exploit sin interacción utilizado contra un activista saudí. Apple le asignó CVE-2021-30860."
+          ],
+          [
+            "Capa afectada",
+            "Análisis de datos entrantes"
+          ],
+          [
+            "Lección",
+            "Un mensaje entrante aparentemente inofensivo puede exponer un terminal mediante un fallo de software."
+          ],
+          [
+            "Limitación",
+            "Este hallazgo no demuestra que se hayan roto los algoritmos de cifrado de extremo a extremo."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      }
+    },
+    {
+      "index": 46,
+      "source": {
+        "title": "Pegasus vs. Predator",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "June 2021"
+          ],
+          [
+            "Publication",
+            "2021-12-16"
+          ],
+          [
+            "Finding",
+            "Forensic analysis confirmed Predator infections in two devices; one was also infected with Pegasus."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "Different spyware systems can target the same endpoint."
+          ],
+          [
+            "Limitation",
+            "These were documented cases, not evidence of universal compromise."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/pegasus-vs-predator-dissidents-doubly-infected-iphone-reveals-cytrox-mercenary-spyware/"
+      },
+      "target": {
+        "title": "Pegasus vs. Predator",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Junio de 2021"
+          ],
+          [
+            "Publicación",
+            "2021-12-16"
+          ],
+          [
+            "Hallazgo",
+            "El análisis forense confirmó infecciones con Predator en dos dispositivos; uno también estaba infectado con Pegasus."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "Distintos sistemas de software espía pueden atacar el mismo terminal."
+          ],
+          [
+            "Limitación",
+            "Son casos documentados, no pruebas de compromiso universal."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/pegasus-vs-predator-dissidents-doubly-infected-iphone-reveals-cytrox-mercenary-spyware/"
+      }
+    },
+    {
+      "index": 47,
+      "source": {
+        "title": "Android Predator campaigns",
+        "fields": [
+          [
+            "Institution",
+            "Google TAG"
+          ],
+          [
+            "Incident / discovery",
+            "2021"
+          ],
+          [
+            "Publication",
+            "2022-05-19"
+          ],
+          [
+            "Finding",
+            "Google documented three campaigns targeting Android users and assessed with high confidence that Cytrox packaged the exploits."
+          ],
+          [
+            "Affected layer",
+            "Browser and operating system"
+          ],
+          [
+            "Lesson",
+            "Commercial surveillance targets multiple mobile ecosystems."
+          ],
+          [
+            "Limitation",
+            "The report does not establish a successful infection count for all targets."
+          ]
+        ],
+        "link": "https://blog.google/threat-analysis-group/protecting-android-users-from-0-day-attacks/"
+      },
+      "target": {
+        "title": "Campañas Predator en Android",
+        "fields": [
+          [
+            "Institución",
+            "Google TAG"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "2021"
+          ],
+          [
+            "Publicación",
+            "2022-05-19"
+          ],
+          [
+            "Hallazgo",
+            "Google documentó tres campañas dirigidas a usuarios de Android y evaluó con alta confianza que Cytrox había agrupado los exploits."
+          ],
+          [
+            "Capa afectada",
+            "Navegador y sistema operativo"
+          ],
+          [
+            "Lección",
+            "La vigilancia comercial se dirige a varios ecosistemas móviles."
+          ],
+          [
+            "Limitación",
+            "El informe no establece un recuento de infecciones exitosas de todos los objetivos."
+          ]
+        ],
+        "link": "https://blog.google/threat-analysis-group/protecting-android-users-from-0-day-attacks/"
+      }
+    },
+    {
+      "index": 48,
+      "source": {
+        "title": "Sweet QuaDreams",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "2019–2021; suspected chain in 2021"
+          ],
+          [
+            "Publication",
+            "2023-04-11"
+          ],
+          [
+            "Finding",
+            "Investigators identified at least five civil-society victims and evidence of a suspected iOS zero-click mechanism associated with QuaDream."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "Mercenary spyware risks extend beyond a single vendor."
+          ],
+          [
+            "Limitation",
+            "The suspected ENDOFDAYS mechanism is not FORCEDENTRY; evidence confidence varies by victim."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/spyware-vendor-quadream-exploits-victims-customers/"
+      },
+      "target": {
+        "title": "Sweet QuaDreams",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "2019–2021; presunta cadena en 2021"
+          ],
+          [
+            "Publicación",
+            "2023-04-11"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores identificaron al menos cinco víctimas de la sociedad civil y pruebas de un presunto mecanismo iOS sin interacción asociado a QuaDream."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "Los riesgos del software espía mercenario no se limitan a un proveedor."
+          ],
+          [
+            "Limitación",
+            "El presunto mecanismo ENDOFDAYS no es FORCEDENTRY; la confianza en las pruebas varía según la víctima."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/spyware-vendor-quadream-exploits-victims-customers/"
+      }
+    },
+    {
+      "index": 49,
+      "source": {
+        "title": "Triple Threat",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "2022"
+          ],
+          [
+            "Publication",
+            "2023-04-18"
+          ],
+          [
+            "Finding",
+            "Forensic analysis identified three Pegasus zero-click chains used during 2022 against civil-society targets."
+          ],
+          [
+            "Affected layer",
+            "Complex software surface"
+          ],
+          [
+            "Lesson",
+            "Multiple ordinary phone features can contribute to an attack surface; hardening and updates remain valuable."
+          ],
+          [
+            "Limitation",
+            "The findings do not prove that every phone or operating system can be compromised at will."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/nso-groups-pegasus-spyware-returns-in-2022/"
+      },
+      "target": {
+        "title": "Triple Threat",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "2022"
+          ],
+          [
+            "Publicación",
+            "2023-04-18"
+          ],
+          [
+            "Hallazgo",
+            "El análisis forense identificó tres cadenas de Pegasus sin interacción utilizadas durante 2022 contra objetivos de la sociedad civil."
+          ],
+          [
+            "Capa afectada",
+            "Superficie de software compleja"
+          ],
+          [
+            "Lección",
+            "Varias funciones habituales del teléfono pueden contribuir a la superficie de ataque; el endurecimiento y las actualizaciones siguen siendo valiosos."
+          ],
+          [
+            "Limitación",
+            "Los hallazgos no demuestran que todos los teléfonos o sistemas operativos puedan comprometerse a voluntad."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/nso-groups-pegasus-spyware-returns-in-2022/"
+      }
+    },
+    {
+      "index": 50,
+      "source": {
+        "title": "BLASTPASS",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "Late Aug 2023 (discovery)"
+          ],
+          [
+            "Publication",
+            "2023-09-07"
+          ],
+          [
+            "Finding",
+            "Citizen Lab reported an actively exploited zero-click vulnerability discovered while examining a civil-society worker’s device."
+          ],
+          [
+            "Affected layer",
+            "Compromised endpoint"
+          ],
+          [
+            "Lesson",
+            "User caution alone cannot prevent attacks that require no user action."
+          ],
+          [
+            "Limitation",
+            "This is a documented attack and subsequent mitigation, not proof that current patched devices remain vulnerable."
+          ]
+        ],
+        "link": "https://citizenlab.ca/blastpass-nso-group-iphone-zero-click-zero-day-exploit-captured-in-the-wild/"
+      },
+      "target": {
+        "title": "BLASTPASS",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Finales de ago. 2023 (descubrimiento)"
+          ],
+          [
+            "Publicación",
+            "2023-09-07"
+          ],
+          [
+            "Hallazgo",
+            "Citizen Lab informó de una vulnerabilidad sin interacción explotada activamente, descubierta al examinar el dispositivo de una persona que trabajaba en la sociedad civil."
+          ],
+          [
+            "Capa afectada",
+            "Terminal comprometido"
+          ],
+          [
+            "Lección",
+            "La precaución del usuario por sí sola no puede impedir ataques que no requieren ninguna acción del usuario."
+          ],
+          [
+            "Limitación",
+            "Es un ataque documentado y su posterior mitigación, no una prueba de que dispositivos actualmente parcheados sigan siendo vulnerables."
+          ]
+        ],
+        "link": "https://citizenlab.ca/blastpass-nso-group-iphone-zero-click-zero-day-exploit-captured-in-the-wild/"
+      }
+    },
+    {
+      "index": 51,
+      "source": {
+        "title": "Predator in the Wires",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "May–Sep 2023"
+          ],
+          [
+            "Publication",
+            "2023-09-22"
+          ],
+          [
+            "Finding",
+            "Researchers documented repeated targeting of a former Egyptian MP, including network injection. They attributed the network injection to the Egyptian government with high confidence."
+          ],
+          [
+            "Affected layer",
+            "Network-facing software"
+          ],
+          [
+            "Lesson",
+            "Network control can create additional opportunities to target a device."
+          ],
+          [
+            "Limitation",
+            "The 2023 report distinguishes targeting attempts from an earlier confirmed infection."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/predator-in-the-wires-ahmed-eltantawy-targeted-with-predator-spyware-after-announcing-presidential-ambitions/"
+      },
+      "target": {
+        "title": "Predator in the Wires",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "May.–sept. 2023"
+          ],
+          [
+            "Publicación",
+            "2023-09-22"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores documentaron ataques dirigidos repetidos contra un exdiputado egipcio, incluida la inyección de red. Atribuyeron esta inyección al gobierno egipcio con alta confianza."
+          ],
+          [
+            "Capa afectada",
+            "Software expuesto a la red"
+          ],
+          [
+            "Lección",
+            "El control de la red puede crear oportunidades adicionales para atacar un dispositivo."
+          ],
+          [
+            "Limitación",
+            "El informe de 2023 distingue los intentos de ataque de una infección anterior confirmada."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/predator-in-the-wires-ahmed-eltantawy-targeted-with-predator-spyware-after-announcing-presidential-ambitions/"
+      }
+    },
+    {
+      "index": 52,
+      "source": {
+        "title": "Watering-hole campaigns",
+        "fields": [
+          [
+            "Institution",
+            "Google TAG"
+          ],
+          [
+            "Incident / discovery",
+            "Nov 2023–Jul 2024"
+          ],
+          [
+            "Publication",
+            "2024-08-29"
+          ],
+          [
+            "Finding",
+            "Google reported campaigns on compromised Mongolian government websites that targeted older mobile software with already-patched vulnerabilities."
+          ],
+          [
+            "Affected layer",
+            "Browser and session security"
+          ],
+          [
+            "Lesson",
+            "Browsers and network-facing software require continual maintenance. This case also demonstrates the value of timely updates."
+          ],
+          [
+            "Limitation",
+            "The attribution to APT29 was assessed at moderate confidence; this is not a report of a cryptographic break."
+          ]
+        ],
+        "link": "https://blog.google/threat-analysis-group/state-backed-attackers-and-commercial-surveillance-vendors-repeatedly-use-the-same-exploits/"
+      },
+      "target": {
+        "title": "Campañas de sitios web trampa",
+        "fields": [
+          [
+            "Institución",
+            "Google TAG"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Nov. 2023–jul. 2024"
+          ],
+          [
+            "Publicación",
+            "2024-08-29"
+          ],
+          [
+            "Hallazgo",
+            "Google informó de campañas en sitios web gubernamentales mongoles comprometidos que atacaban software móvil antiguo mediante vulnerabilidades ya parcheadas."
+          ],
+          [
+            "Capa afectada",
+            "Seguridad del navegador y de la sesión"
+          ],
+          [
+            "Lección",
+            "Los navegadores y el software expuesto a la red requieren mantenimiento continuo. Este caso también demuestra el valor de actualizar a tiempo."
+          ],
+          [
+            "Limitación",
+            "La atribución a APT29 se evaluó con confianza moderada; no es un informe de ruptura criptográfica."
+          ]
+        ],
+        "link": "https://blog.google/threat-analysis-group/state-backed-attackers-and-commercial-surveillance-vendors-repeatedly-use-the-same-exploits/"
+      }
+    },
+    {
+      "index": 53,
+      "source": {
+        "title": "Virtue or Vice?",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "2024–2025"
+          ],
+          [
+            "Publication",
+            "2025-03-19"
+          ],
+          [
+            "Finding",
+            "Researchers examined Paragon infrastructure and forensic evidence; WhatsApp notified approximately 90 accounts of suspected targeting."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "Notifications and forensic confirmation are distinct forms of evidence."
+          ],
+          [
+            "Limitation",
+            "The notification count is not a confirmed infection count."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/a-first-look-at-paragons-proliferating-spyware-operations/"
+      },
+      "target": {
+        "title": "Virtue or Vice?",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "2024–2025"
+          ],
+          [
+            "Publicación",
+            "2025-03-19"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores examinaron la infraestructura de Paragon y pruebas forenses; WhatsApp notificó a aproximadamente 90 cuentas que eran presuntos objetivos."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "Las notificaciones y la confirmación forense son formas distintas de evidencia."
+          ],
+          [
+            "Limitación",
+            "El número de notificaciones no equivale al número de infecciones confirmadas."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/a-first-look-at-paragons-proliferating-spyware-operations/"
+      }
+    },
+    {
+      "index": 54,
+      "source": {
+        "title": "Graphite Caught",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "Jan–Feb 2025 (one confirmed infection)"
+          ],
+          [
+            "Publication",
+            "2025-06-12"
+          ],
+          [
+            "Finding",
+            "Forensic findings linked two journalists to Paragon’s Graphite targeting; one device had a confirmed compromise in January and early February."
+          ],
+          [
+            "Affected layer",
+            "Compromised endpoint"
+          ],
+          [
+            "Lesson",
+            "Endpoint threats are not limited to a single spyware vendor. Reducing network-facing trusted code is a meaningful research objective."
+          ],
+          [
+            "Limitation",
+            "Targeting and confirmed infection are distinct; the report does not establish universal compromise."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      },
+      "target": {
+        "title": "Graphite Caught",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Ene.–feb. 2025 (una infección confirmada)"
+          ],
+          [
+            "Publicación",
+            "2025-06-12"
+          ],
+          [
+            "Hallazgo",
+            "Los hallazgos forenses vincularon a dos periodistas con ataques dirigidos de Graphite de Paragon; un dispositivo presentaba un compromiso confirmado en enero y principios de febrero."
+          ],
+          [
+            "Capa afectada",
+            "Terminal comprometido"
+          ],
+          [
+            "Lección",
+            "Las amenazas a los terminales no se limitan a un proveedor de software espía. Reducir el código de confianza expuesto a la red es un objetivo de investigación pertinente."
+          ],
+          [
+            "Limitación",
+            "Ser objetivo y tener una infección confirmada son cosas distintas; el informe no establece un compromiso universal."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      }
+    },
+    {
+      "index": 55,
+      "source": {
+        "title": "Espionage for Repression",
+        "fields": [
+          [
+            "Institution",
+            "Access Now"
+          ],
+          [
+            "Incident / discovery",
+            "Oct 2023 and Jan 2024"
+          ],
+          [
+            "Publication",
+            "2026-04-08"
+          ],
+          [
+            "Finding",
+            "Access Now reported attempts to compromise the online accounts of two Egyptian civil-society figures. Neither account was ultimately compromised in those attempts."
+          ],
+          [
+            "Affected layer",
+            "Account security"
+          ],
+          [
+            "Lesson",
+            "Social engineering can target people and accounts rather than cryptography."
+          ],
+          [
+            "Limitation",
+            "The researchers could not confidently identify the government behind the campaign."
+          ]
+        ],
+        "link": "https://www.accessnow.org/mena-phishing-2026/"
+      },
+      "target": {
+        "title": "Espionage for Repression",
+        "fields": [
+          [
+            "Institución",
+            "Access Now"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Oct. 2023 y ene. 2024"
+          ],
+          [
+            "Publicación",
+            "2026-04-08"
+          ],
+          [
+            "Hallazgo",
+            "Access Now informó de intentos de comprometer las cuentas en línea de dos figuras de la sociedad civil egipcia. Ninguna de las dos cuentas llegó a verse comprometida en esos intentos."
+          ],
+          [
+            "Capa afectada",
+            "Seguridad de cuentas"
+          ],
+          [
+            "Lección",
+            "La ingeniería social puede dirigirse a personas y cuentas en lugar de a la criptografía."
+          ],
+          [
+            "Limitación",
+            "Los investigadores no pudieron identificar con confianza al gobierno responsable de la campaña."
+          ]
+        ],
+        "link": "https://www.accessnow.org/mena-phishing-2026/"
+      }
+    },
+    {
+      "index": 56,
+      "source": {
+        "title": "European Parliament espionage",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "During PEGA committee activity"
+          ],
+          [
+            "Publication",
+            "2026-07-03"
+          ],
+          [
+            "Finding",
+            "Citizen Lab confirmed repeated Pegasus infections of a former European Parliament member while serving on its spyware inquiry committee."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "Sensitive institutional communications can be exposed through personal endpoints."
+          ],
+          [
+            "Limitation",
+            "The investigators did not attribute the infections to a particular government."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/"
+      },
+      "target": {
+        "title": "Espionaje en el Parlamento Europeo",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Durante la actividad de la comisión PEGA"
+          ],
+          [
+            "Publicación",
+            "2026-07-03"
+          ],
+          [
+            "Hallazgo",
+            "Citizen Lab confirmó infecciones repetidas con Pegasus de un exmiembro del Parlamento Europeo mientras formaba parte de la comisión de investigación sobre software espía."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "Las comunicaciones institucionales sensibles pueden exponerse mediante terminales personales."
+          ],
+          [
+            "Limitación",
+            "Los investigadores no atribuyeron las infecciones a un gobierno concreto."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/member-of-committee-investigating-spyware-hacked-with-pegasus/"
+      }
+    },
+    {
+      "index": 57,
+      "source": {
+        "title": "Serbian student activist",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "Dec 2025–Jan 2026"
+          ],
+          [
+            "Publication",
+            "2026-09-02"
+          ],
+          [
+            "Finding",
+            "Citizen Lab and SHARE Foundation reported high-confidence forensic indicators of Pegasus infection through an iMessage zero-click exploit."
+          ],
+          [
+            "Affected layer",
+            "Mobile endpoint"
+          ],
+          [
+            "Lesson",
+            "Advanced surveillance also targets participants in civic movements."
+          ],
+          [
+            "Limitation",
+            "The observed infection period does not rule out other infections."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/pegasus-spyware-infection-of-serbian-activist/"
+      },
+      "target": {
+        "title": "Activista estudiantil serbio",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "Dic. 2025–ene. 2026"
+          ],
+          [
+            "Publicación",
+            "2026-09-02"
+          ],
+          [
+            "Hallazgo",
+            "Citizen Lab y SHARE Foundation informaron de indicadores forenses de alta confianza de infección con Pegasus mediante un exploit de iMessage sin interacción."
+          ],
+          [
+            "Capa afectada",
+            "Terminal móvil"
+          ],
+          [
+            "Lección",
+            "La vigilancia avanzada también se dirige a participantes en movimientos cívicos."
+          ],
+          [
+            "Limitación",
+            "El periodo de infección observado no descarta otras infecciones."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/pegasus-spyware-infection-of-serbian-activist/"
+      }
+    },
+    {
+      "index": 58,
+      "source": {
+        "title": "AdFection",
+        "fields": [
+          [
+            "Institution",
+            "Citizen Lab"
+          ],
+          [
+            "Incident / discovery",
+            "2024–2025"
+          ],
+          [
+            "Publication",
+            "2026-10-15"
+          ],
+          [
+            "Finding",
+            "Investigators linked targeted advertising to Candiru infections at Al Jazeera; at least 45 devices were targeted during the campaigns."
+          ],
+          [
+            "Affected layer",
+            "Advertising and endpoint"
+          ],
+          [
+            "Lesson",
+            "Ordinary web content can expose a network-facing computer even without a click."
+          ],
+          [
+            "Limitation",
+            "The number of targeted devices is not the number confirmed infected; the incidents occurred before the 2026 report."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/"
+      },
+      "target": {
+        "title": "AdFection",
+        "fields": [
+          [
+            "Institución",
+            "Citizen Lab"
+          ],
+          [
+            "Incidente / descubrimiento",
+            "2024–2025"
+          ],
+          [
+            "Publicación",
+            "2026-10-15"
+          ],
+          [
+            "Hallazgo",
+            "Los investigadores vincularon la publicidad dirigida con infecciones de Candiru en Al Jazeera; al menos 45 dispositivos fueron objetivos de las campañas."
+          ],
+          [
+            "Capa afectada",
+            "Publicidad y terminal"
+          ],
+          [
+            "Lección",
+            "El contenido web ordinario puede exponer un ordenador conectado a la red incluso sin pulsar un enlace."
+          ],
+          [
+            "Limitación",
+            "El número de dispositivos objetivo no es el número de infecciones confirmadas; los incidentes ocurrieron antes del informe de 2026."
+          ]
+        ],
+        "link": "https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/"
       }
     }
   ]
