@@ -41,3 +41,8 @@ Retain the requirement identifier, device and board revisions, firmware and test
 Perfect secrecy is an ideal mathematical theorem. The physical entropy source requires justified distribution and side-information assumptions; authentication requires a separate bound. Account for both and for declared leakage in the combined protocol. Electrical isolation alone does not establish parser integrity or resistance to physical and side-channel attacks. A passing website test is not physical security evidence.
 
 All six physical-device gates remain open. The final protocol, schematic, firmware, entropy module and validated integration are not yet available.
+
+
+## Authentication candidate checks
+
+The [independent per-frame candidate](WHITEPAPER.md#independent-per-frame-authentication-candidate) separates the fresh hash key and tag mask from each other and from the pad. G3/G4 qualification must check injective framing, index-to-key allocation, a single authorized verification per index, atomic retirement of rejected attempts, and the absence of state reuse after interruption. Loss/reordering behavior must be specified before selecting a production protocol. A small-field exhaustive polynomial-root test checks the mathematical model, not a GF(2^128) implementation or device.

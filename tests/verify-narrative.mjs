@@ -201,4 +201,25 @@ check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini'
  dialog.open=true;make(dialog,document,target)();check(focused===1,'stale close does not restore while reopened');
 }
 
+{
+ // Exhaust every nonzero coefficient vector of degrees 1..3 over F_17,
+ // and every additive tag difference. Prime-field teaching check only.
+ const p=17,mod=n=>((n%p)+p)%p;
+ let cases=0,maxRoots=0;
+ for(let a=0;a<p;a++)for(let b=0;b<p;b++)for(let c=0;c<p;c++){
+  if(a===0&&b===0&&c===0)continue;
+  const counts=Array(p).fill(0),degree=c?3:b?2:1;
+  for(let x=0;x<p;x++)counts[mod(a*x+b*x*x+c*x*x*x)]++;
+  for(const roots of counts){check(roots<=degree,'polynomial difference root bound');cases++;maxRoots=Math.max(maxRoots,roots);}
+ }
+ check(cases===83504&&maxRoots===3,'complete small-field enumeration');
+ check(16*1e9*2**-128<2**-94,'illustrative cumulative forgery bound');
+ const bytes=2*50*(40+32)*3600;
+ check(bytes===25920000&&Math.abs(115.2e9/bytes-4444.444444444444)<1e-8,'independent authentication storage budget');
+ for(const l of ['en','tr']){
+  const page=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html');
+  check(page.includes('id="authentication-budget"')&&page.includes('GF(2^t)')&&page.includes('2^(-94)'),'authentication budget '+l);
+ }
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

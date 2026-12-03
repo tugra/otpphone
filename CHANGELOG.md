@@ -145,3 +145,7 @@ The current narrative uses a touch-first layered device illustration, optional d
 ## R3.28
 - Prevent delayed help-dialog close events from stealing subsequent input focus; preserve fallback focus restoration. Keep empty-input and mode-switch browser assertions, and check all six new qualification scenarios.
 - Add a conditional statistical-distance extraction budget to the bilingual whitepaper and provisioning note, with explicit seed, side-information and composition assumptions. No measured entropy claim.
+
+## R3.29
+- Specify an independent per-frame polynomial authentication research candidate, including encoding, attempt retirement, root-count and cumulative forgery bounds, and a separate storage budget, in EN/TR whitepaper and verification plan.
+- Exhaust small-field polynomial difference equations and verify the illustrative bound and storage arithmetic. No production protocol selected.
