@@ -1,0 +1,326 @@
+{
+  "title": "otpphone | L'avenir des communications privées",
+  "nav": [
+    "Pourquoi ?",
+    "Mathématiques",
+    "Matériel",
+    "Clés",
+    "Recherche"
+  ],
+  "language": "Langue du site",
+  "theme": "Changer de thème",
+  "skip": "Aller au contenu",
+  "fallback": "Cette version linguistique n'est pas encore prête. Vous consultez l'édition anglaise ; l'alphabet de l'expérience peut être modifié séparément.",
+  "eyebrow": "PROJET D'INGÉNIERIE INDÉPENDANT · PHASE DE RECHERCHE",
+  "hero": "Un téléphone conçu pour les appels privés",
+  "lead": "otpphone est un concept de téléphone conçu pour résister aux écoutes. Avec des clés à usage unique correctement utilisées, même les supercalculateurs et les ordinateurs quantiques ne peuvent déchiffrer la conversation chiffrée. Pour réduire les risques liés aux logiciels espions, la conception sépare physiquement la voix et les clés secrètes du matériel connecté à Internet.",
+  "start": "Découvrir le fonctionnement",
+  "expert": "Explorer la recherche",
+  "concept": "Concept d'appareil · pas encore construit",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "POURQUOI",
+      "title": "Surveillance numérique et intelligence artificielle",
+      "paragraphs": [
+        "Dans 1984, George Orwell décrit une société où la possibilité d'une observation permanente modifie la manière de penser et de parler. Les révélations d'Edward Snowden en 2013 ont placé les programmes de surveillance gouvernementaux au cœur du débat public. Aux États-Unis, le Privacy and Civil Liberties Oversight Board (PCLOB) a enquêté sur la collecte massive de relevés téléphoniques et d'autres pouvoirs de surveillance. Même les [[metadata]] d'un appel peuvent révéler des relations et des habitudes.",
+        "Les attaques les plus sophistiquées peuvent rester secrètes pendant des années. EternalBlue est devenu largement connu en 2017 et a été utilisé dans WannaCry après la publication d'un correctif par Microsoft. En 2021, Citizen Lab a documenté FORCEDENTRY, une faille iMessage exploitée sans interaction ([[zero-click]]) pour installer un logiciel espion. Une vulnérabilité [[zero-day]] peut être exploitée bien avant que son existence soit rendue publique. Tant que nous dépendons d'appareils connectés, les vulnérabilités inconnues font partie de notre modèle de menace.",
+        "L'intelligence artificielle ouvre de nouvelles possibilités en cryptanalyse. En juillet 2026, Anthropic a fait état d'avancées concernant le schéma de signature candidat HAWK et des versions d'AES à nombre de tours réduit. Ses recherches de fin novembre ont porté sur les hypothèses relatives aux réseaux euclidiens qui sous-tendent la [[pqc]]. Le NCSC britannique a évalué le résultat théorique le 1er décembre et maintenu sa confiance dans ML-KEM et ML-DSA tels qu'ils sont déployés. De futures découvertes mathématiques pourraient modifier les hypothèses de sécurité dont dépendent les systèmes financiers et les communications privées.",
+        "Le 2 décembre 2026, la NSA a annoncé que des entreprises à la pointe de l'IA avaient communiqué des découvertes concernant certains systèmes cryptographiques en usage. Elle a exhorté les opérateurs de systèmes de sécurité nationale à accélérer leur transition vers la cryptographie post-quantique. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI et Oracle ont publié une déclaration commune en faveur d'une migration plus rapide vers les normes du NIST. Le rythme des découvertes mathématiques est désormais une préoccupation concrète pour les gouvernements et le secteur technologique. Comment préserver la confidentialité des communications au fil des générations de puissance de calcul ?",
+        "METR suit la durée et la complexité des tâches que les agents d'IA peuvent accomplir. L'International AI Safety Report 2026 rassemble des données sur les capacités cyber croissantes de l'IA et diverses évaluations scientifiques d'une éventuelle perte de contrôle future. Les essais de Dario Amodei et la lettre ouverte de 2023 du Future of Life Institute attirent également l'attention sur les conséquences de ces technologies. Qui maîtrisera les avancées accélérées par la concurrence entre laboratoires, entreprises et États ?",
+        "Imaginons qu'une future [[asi]], un État ou un laboratoire de recherche découvre un algorithme mathématique bien plus efficace. Une telle avancée pourrait être tenue secrète pour conserver un avantage stratégique. Le problème ouvert [[pnp]] illustre des questions plus fondamentales de théorie du calcul ; même sans le résoudre, une découverte peut invalider une hypothèse cryptographique particulière. La confidentialité des communications mérite un fondement qui reste valable même si la puissance de calcul d'un adversaire devient illimitée."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SÉCURITÉ DES TERMINAUX",
+      "title": "Sécurité des terminaux",
+      "paragraphs": [
+        "Quand Alice appelle Bob, son téléphone capte sa voix, la chiffre et l'envoie sur le réseau. Le téléphone de Bob déchiffre les données et restitue le son. Le [[e2ee]] protège le contenu en transit. Les deux appareils manipulent du [[plaintext]] : leur [[endpoint]] est donc tout aussi importante. Eve observe passivement le trafic réseau ; Mallory est un adversaire actif capable de modifier, bloquer ou rejouer les messages.",
+        "Android, iOS, Windows, macOS et Linux offrent des mécanismes de sécurité utiles. Signal, SimpleX et Session protègent les messages, Qubes OS sépare les domaines de sécurité, tandis que Tails et Tor Browser améliorent la confidentialité et l'anonymat. Toutes ces approches dépendent de l'intégrité des composants qui manipulent les données lisibles. Un attaquant contrôlant cet environnement peut capter une conversation à sa source.",
+        "Un microphone compromis, un composant du micrologiciel ou un processus privilégié peut capter une conversation avant son chiffrement. Les mises à jour et le cloisonnement réduisent l'exposition aux attaques connues. La séparation physique, inspirée du principe d'[[airgap]], permet de supprimer l'accès direct au réseau depuis le matériel sensible lui-même.",
+        "L'environnement physique compte également. Les téléphones, montres, ordinateurs portables et microphones à proximité peuvent enregistrer les paroles. Un appareil compromis sous tension pourrait conserver les enregistrements hors ligne et les transmettre lors de sa reconnexion. Les pochettes de blindage radio agissent sur les signaux radio ; la confidentialité acoustique exige des précautions distinctes, notamment éloigner les appareils d'enregistrement inutiles.",
+        "otpphone applique ce principe au moyen d'un domaine RED électriquement isolé, doté de son propre processeur, de sa propre alimentation, d'interfaces audio et d'un stockage secret. BLACK assure la mise en réseau. Deux liaisons optiques directionnelles dédiées transportent des trames chiffrées et authentifiées entre les domaines. Le RED récepteur valide la structure de la trame, sa fraîcheur et l'étiquette d'authentification Wegman–Carter avant de restituer le texte en clair. Cette combinaison vise à restreindre fortement l'accès de l'ordinateur réseau aux opérations sensibles ; l'analyseur de trames, le micrologiciel et la frontière physique font l'objet de vérifications d'ingénierie explicites."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "MASQUE JETABLE",
+      "title": "Secret parfait avec le masque jetable",
+      "paragraphs": [
+        "En 1949, Claude Shannon a formalisé une propriété appelée secret parfait. Un [[otp]] correctement utilisé garantit le [[its]] : sous les hypothèses précises relatives à la clé, le texte chiffré d'un message de longueur fixée n'apporte à l'adversaire aucune information supplémentaire sur son contenu, même avec une puissance de calcul illimitée.",
+        "Essayez sans ordinateur. Choisissez un alphabet et numérotez chaque symbole à partir de zéro. Additionnez chaque nombre du message avec le nombre correspondant de la clé secrète, en revenant au début de l'alphabet lorsque vous en atteignez la fin. Le destinataire soustrait les mêmes nombres de la clé.",
+        "Pour tout message de même longueur, il existe exactement une clé correspondante. Si le masque est uniforme, indépendant du message, secret et jamais réutilisé, le texte chiffré observé a la même vraisemblance pour tous les messages possibles. L'attaquant n'apprend rien de plus sur le message envoyé.",
+        "L'objectif d'otpphone est d'incarner cette propriété mathématique dans le matériel. La génération de clés hors ligne, l'appairage sécurisé, l'authentification informationnellement sûre et la séparation physique constituent les fondements techniques de l'appareil proposé."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTHENTIFICATION DES MESSAGES",
+      "title": "Authentification des messages",
+      "paragraphs": [
+        "Si Mallory modifie une partie du texte chiffré d'Alice, le message que Bob déchiffre peut également changer. Bob doit vérifier que le message provient d'Alice et qu'il n'a pas été altéré. L'authentification des messages apporte cette protection supplémentaire.",
+        "L'approche Wegman–Carter utilise du matériel secret d'authentification distinct. L'expéditeur calcule une étiquette à partir du message et du matériel secret. Le destinataire effectue la vérification correspondante et rejette les données qui échouent à ce contrôle.",
+        "L'authentification Wegman–Carter protège une étiquette dérivée du message au moyen d'un nouveau masque secret. Un attaquant qui modifie une trame doit également produire une étiquette valide. La famille de fonctions de hachage choisie, la longueur de l'étiquette et le nombre de tentatives de vérification autorisées déterminent la borne de falsification."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARCHITECTURE MATÉRIELLE",
+      "title": "Domaines matériels RED et BLACK",
+      "paragraphs": [
+        "Le domaine RED proposé ne comporte aucune interface réseau ni matériel de communication sans fil. La connexion à Internet relève de BLACK. Les échanges de données à travers la frontière sont limités aux interfaces optiques prévues à cet effet.",
+        "RED gère le microphone, la sortie audio filaire, l'écran et le stockage des clés secrètes. Une caméra appartiendrait à RED si la communication vidéo était étudiée par la suite. RED et BLACK disposent de processeurs, de mémoires et d'alimentations indépendants.",
+        "Chaque sens utilise un émetteur et un récepteur optiques dédiés, préservant la séparation électrique des deux ordinateurs. RED chiffre les données utiles et ajoute une étiquette d'authentification. BLACK transporte la trame opaque obtenue. À l'autre extrémité, RED contrôle la taille et le format de la trame, vérifie sa fraîcheur et son authentification, puis décode le son. Ces interfaces optiques étroitement définies sont les seuls chemins de données prévus en fonctionnement normal."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "CYCLE DE VIE DES CLÉS",
+      "title": "Génération hors ligne et appairage",
+      "paragraphs": [
+        "Dans le fonctionnement envisagé, Alice appuie sur un bouton. Un module d'aléa physique situé dans RED génère du matériel secret hors ligne et l'écrit sur sa propre carte microSD. L'objectif est de réaliser cette opération sans ordinateur distinct.",
+        "La source physique doit fournir suffisamment d'entropie secrète. Des tests de bon fonctionnement de la source et une extraction mathématique appropriée sont appliqués ; une courte graine n'est jamais développée en un long masque. Si la source échoue, la génération s'arrête, sans solution de repli calculatoire.",
+        "Alice et Bob se rencontrent en personne et partagent, via la connexion RED, des réserves directionnelles propres à leur paire ainsi que du matériel d'authentification distinct. Les bits secrets affectés à chaque sens ne sont utilisés qu'une fois."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "PARCOURS D'UN APPEL",
+      "title": "Communication privée et consommation des clés",
+      "paragraphs": [
+        "Après un appairage sécurisé, Alice et Bob se séparent. Lorsqu'Alice parle, son domaine RED encode le son, le chiffre avec de nouveaux bits de clé et ajoute une étiquette d'authentification.",
+        "L'ordinateur BLACK d'Alice transporte la trame sur le réseau jusqu'à l'ordinateur BLACK de Bob. Le domaine RED de Bob vérifie la trame, la déchiffre à l'aide de la clé correspondante et restitue le son dans des écouteurs filaires. Le trafic de Bob vers Alice utilise une réserve distincte.",
+        "L'objectif est une architecture de communication qui n'exige pas de faire confiance à l'opérateur du réseau. En pratique, cela suppose de gérer soigneusement les réserves secrètes finies et de protéger le matériel de confiance.",
+        "La voix constitue le premier objectif matériel. Les appels vidéo, messages textuels, enregistrements vocaux, photos, vidéos et transferts de fichiers peuvent utiliser le même principe du masque jetable ; ils constituent des objectifs ultérieurs d'interface, de stockage et de performance."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "RECHERCHE",
+      "title": "Recherche scientifique et ingénierie",
+      "paragraphs": [
+        "otpphone se trouve en phase de recherche et de conception. La génération de clés, la séparation physique et l'authentification sont développées conjointement pour transposer les résultats mathématiques dans un appareil de communication.",
+        "Notre programme de vérification porte sur le matériel de confiance, le cycle de vie des clés, le micrologiciel, l'analyseur de trames, la provenance des composants, les fuites physiques et électromagnétiques ainsi que les métadonnées du trafic. Six étapes de qualification physique définissent les preuves nécessaires à la qualification de l'architecture proposée.",
+        "La bibliothèque de recherche rassemble les démonstrations mathématiques, les composants candidats, la conception du protocole, les contre-mesures techniques et les expériences nécessaires à leur évaluation."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Téléphone d'Alice",
+    "Réseau",
+    "Téléphone de Bob",
+    "Texte en clair",
+    "Texte chiffré",
+    "Texte en clair",
+    "Un téléphone compromis peut exposer le texte en clair."
+  ],
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Microphone, écouteurs, écran",
+    "Entropie physique, clés secrètes, processeur",
+    "Batterie indépendante",
+    "Processeur réseau",
+    "Wi-Fi / réseau cellulaire",
+    "Batterie indépendante",
+    "Deux sens optiques",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Mathématiques et livre blanc",
+      "whitepaper/"
+    ],
+    [
+      "Modèle de sécurité technique",
+      "research/en/"
+    ],
+    [
+      "Mise à disposition des clés et architecture future",
+      "provisioning/en/"
+    ],
+    [
+      "Registre de recherche technique : 155 fiches",
+      "technical-register/"
+    ],
+    [
+      "Toutes les expériences techniques et outils d'ingénierie",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Recherche indépendante et non commerciale. Aucun suivi. Aucun compte.",
+  "chapterMenu": "Chapitres",
+  "bits": {
+    "title": "Modifiez un bit et observez le résultat",
+    "msg": "Bits du message",
+    "key": "Bits de la clé",
+    "cipher": "Bits du texte chiffré",
+    "decoded": "Bits retrouvés",
+    "click": "Touchez les bits des deux premières lignes. XOR donne 1 pour des bits différents et 0 pour des bits identiques."
+  },
+  "auth": {
+    "title": "L'attaquant peut-il deviner la bonne étiquette ?",
+    "intro": "Construisons un petit modèle pédagogique : un système numérique à 17 éléments, des valeurs secrètes a et b, et l'étiquette t = (a × x + b) mod 17. Choisissons a et b indépendamment et uniformément. L'attaquant observe une paire message-étiquette valide : x = 5, t = 8, et souhaite remplacer le message par 9.",
+    "guess": "Étiquette devinée par l'attaquant",
+    "pairs": "Paires de clés secrètes compatibles avec l'observation",
+    "match": "Paires acceptant la valeur devinée",
+    "prob": "Probabilité de succès pour une tentative",
+    "explain": "Les 17 paires secrètes possibles sont équiprobables. Quelle que soit l'étiquette devinée, exactement une paire l'accepte. Calculer toutes les paires ne révèle pas à l'attaquant celle qui a été utilisée.",
+    "detail": "Modèle de hachage universel à usage unique. Wegman–Carter exige des masques distincts, une famille de hachage appropriée et une borne de falsification sur l'ensemble des tentatives de vérification.",
+    "table": [
+      "Secret a",
+      "Secret b",
+      "Nouvelle étiquette",
+      "Valeur devinée"
+    ],
+    "yes": "Accepter",
+    "no": "Rejeter",
+    "tableToggle": "Examiner les 17 paires de clés possibles"
+  },
+  "otp": {
+    "title": "Essayez avec un crayon et du papier",
+    "intro": "L'ordre des symboles et la taille de l'alphabet définissent le calcul. Il s'agit d'un ensemble de symboles commun, et non d'une disposition physique de clavier. Utilisez votre propre clavier ou choisissez un autre ensemble.",
+    "alphabet": "Alphabet de chiffrement",
+    "custom": "Mon propre ensemble de symboles",
+    "follow": "Suivre la langue du site",
+    "sample": "Ensemble de symboles illustratif pour ce système d'écriture, et non écriture exhaustive. Ajoutez vos propres symboles si nécessaire.",
+    "customLabel": "Saisir les symboles dans l'ordre (espace autorisé)",
+    "apply": "Appliquer l'alphabet",
+    "size": "Nombre de symboles",
+    "msg": "Message",
+    "key": "Clé pédagogique",
+    "cipher": "Texte chiffré",
+    "decoded": "Message retrouvé",
+    "example": "Recharger l'exemple",
+    "mode": "Opération",
+    "encrypt": "Chiffrer",
+    "decrypt": "Déchiffrer",
+    "alternative": "Donner un autre sens au même texte chiffré",
+    "alternativeInput": "Autre message de même longueur",
+    "alternateKey": "Clé produisant ce message",
+    "formula": "Additionnez ou soustrayez dans chaque colonne, modulo la taille de l'alphabet.",
+    "invalid": "Utilisez des symboles de l'alphabet ; l'entrée et la clé doivent avoir la même longueur (1–64 symboles).",
+    "invalidAlphabet": "Utilisez de 2 à 256 symboles valides et distincts.",
+    "privacy": "Calcul effectué dans votre navigateur. Ne saisissez aucune clé secrète réelle.",
+    "inputRow": "Entrée",
+    "keyRow": "Clé",
+    "outputRow": "Résultat",
+    "prior": "Observez comment un même texte chiffré correspond à deux messages différents. Les connaissances a priori sur le message le plus probable restent inchangées ; le texte chiffré n'apporte aucune information nouvelle.",
+    "bitTitle": "Le même principe dans un ordinateur : XOR",
+    "bitText": "En binaire, l'alphabet ne contient que 0 et 1. L'addition modulo 2 correspond à XOR. Appliquer une deuxième fois la même clé avec XOR permet de retrouver le message. Une communication réelle exige un nouveau bit secret pour chaque bit du message. C'est pourquoi l'appareil réel utilise des bits numériques plutôt qu'un alphabet de lettres.",
+    "cipherInput": "Texte chiffré",
+    "lengthHelp": "Lorsque la longueur du message change, la clé pédagogique et le message alternatif sont redimensionnés. Les deux restent modifiables."
+  },
+  "method": {
+    "title": "Concevoir la sécurité comme une chaîne",
+    "items": [
+      [
+        "Les clés pourraient être volées sur un réseau",
+        "Génération hors ligne dans RED et transfert physique de confiance uniquement."
+      ],
+      [
+        "L'aléa pourrait être prévisible",
+        "Modèle de source physique, borne inférieure d'entropie, indépendance, extraction appropriée et tests de bon fonctionnement. Arrêt en cas d'échec ; aucune expansion déterministe."
+      ],
+      [
+        "Une clé pourrait être réutilisée",
+        "Réserves directionnelles et d'authentification distinctes ; réservation persistante avant consommation, mise au rebut des plages incertaines et arrêt en cas de retour en arrière détecté."
+      ],
+      [
+        "Un paquet est modifié ou rejoué",
+        "Matériel secret d'authentification distinct, compteurs authentifiés et aucune restitution du texte en clair avant vérification."
+      ],
+      [
+        "Un appareil ou une clé est physiquement compromis",
+        "Garde physique, stockage de confiance, retrait des réserves touchées après un incident et remise de nouvelles clés en personne. Ces contrôles nécessitent une vérification."
+      ]
+    ],
+    "toggle": "Examiner les risques et les contre-mesures techniques"
+  },
+  "glossary": {
+    "metadata": [
+      "métadonnées",
+      "Heure, taille, adresses et autres informations sur la communication plutôt que sur son contenu."
+    ],
+    "zero-day": [
+      "zero-day",
+      "Vulnérabilité pour laquelle les défenseurs n'ont pas encore eu la possibilité effective d'appliquer un correctif."
+    ],
+    "zero-click": [
+      "zero-click",
+      "Attaque ne nécessitant aucune action de la victime, comme cliquer sur un lien."
+    ],
+    "endpoint": [
+      "sécurité des terminaux",
+      "Protection des appareils et environnements qui manipulent des messages lisibles ou du son."
+    ],
+    "e2ee": [
+      "chiffrement de bout en bout",
+      "Chiffrement dans lequel les terminaux qui communiquent chiffrent et déchiffrent le contenu. La sécurité du texte en clair dépend de l'intégrité de ces appareils."
+    ],
+    "pqc": [
+      "cryptographie post-quantique",
+      "Algorithmes conçus pour résister aux attaques quantiques et classiques connues, toujours fondés sur des hypothèses calculatoires."
+    ],
+    "pnp": [
+      "P contre NP",
+      "Problème ouvert : tout problème de décision dont la solution est vérifiable efficacement admet-il une solution efficace ? P = NP exclurait asymptotiquement les fonctions à sens unique calculatoires standard ; P ≠ NP ne suffit pas à établir leur existence. Les conséquences pratiques dépendent des coûts algorithmiques."
+    ],
+    "asi": [
+      "superintelligence artificielle",
+      "Forme hypothétique d'IA dépassant les capacités humaines dans un large éventail de tâches cognitives."
+    ],
+    "airgap": [
+      "isolement physique (air gap)",
+      "Déconnexion physique d'un système sensible des réseaux. otpphone applique ce principe avec un matériel RED sans radio, une alimentation indépendante et des liaisons optiques transportant des données chiffrées et authentifiées. Les interfaces optiques constituent des chemins de données contrôlés."
+    ],
+    "otp": [
+      "masque jetable",
+      "Masque uniforme, indépendant, secret, au moins aussi long que le message et jamais réutilisé."
+    ],
+    "its": [
+      "secret au sens de la théorie de l'information",
+      "Confidentialité fondée sur les limites mathématiques de l'information accessible à un adversaire, indépendamment de sa puissance de calcul."
+    ],
+    "plaintext": [
+      "texte en clair",
+      "Contenu lisible avant chiffrement ou après déchiffrement."
+    ]
+  },
+  "library": {
+    "title": "Documents de recherche et fiches techniques",
+    "intro": "Après la présentation principale, choisissez le sujet que vous souhaitez approfondir.",
+    "cards": [
+      [
+        "Mathématiques et livre blanc",
+        "Théorème de Shannon, authentification et hypothèses d'ingénierie.",
+        "whitepaper/"
+      ],
+      [
+        "Modèle de sécurité",
+        "Architecture, objectifs de recherche et limites de vérification.",
+        "research/en/"
+      ],
+      [
+        "Mise à disposition des clés et futur appareil",
+        "Rencontres physiques, génération hors ligne et vision du smartphone.",
+        "provisioning/en/"
+      ],
+      [
+        "Fiches techniques et sources",
+        "Matériel, cas documentés, sources et exigences de vérification.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Explorer"
+  }
+}
