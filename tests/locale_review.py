@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Non-published review package smoke tests; German activation remains blocked."""
+"""German release and review package browser checks."""
 import sys
 from urllib.parse import urljoin
 import json
@@ -7,7 +7,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 base=sys.argv[1].rstrip('/')+'/'
 manifest=json.loads((Path(__file__).resolve().parent.parent/'localization/releases.json').read_text())
-expected_codes={'en','tr',*manifest['active'],*manifest['review']}
+review='--production' not in sys.argv[2:]
+expected_codes={'en','tr',*manifest['active'],*(manifest['review'] if review else [])}
+assert 'de' in expected_codes
 def check_geometry(page, context):
     report=page.evaluate("""() => ({
         viewport: innerWidth, document: document.documentElement.scrollWidth,
@@ -33,8 +35,10 @@ with sync_playwright() as p:
                 assert page.locator('html').get_attribute('lang')=='de'
                 assert page.locator('.hero h1').inner_text()=='Ein Telefon für private Gespräche'
                 assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
-                assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
+                assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
                 assert page.locator('#alphabet-select option').count()==43
+                assert 'OPTICAL' not in page.locator('#hero-device svg').first.text_content()
+                assert page.locator('html').get_attribute('dir')=='ltr'
                 check_geometry(page,(engine,theme,width,'main'))
                 page.locator('#hero-inside').click()
                 assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
@@ -76,8 +80,13 @@ with sync_playwright() as p:
                     assert page.locator('html').get_attribute('lang')=='de'
                     assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                     assert page.locator('#footer .site-footer-grid').count()==1
-                    assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
+                    assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
                     check_geometry(page,(engine,theme,width,kind))
+                    expected_alternates={'en','tr',*manifest['active'],'x-default'}
+                    assert set(page.locator('link[rel=alternate][hreflang]').evaluate_all('(es)=>es.map(e=>e.hreflang)'))==expected_alternates
+                    assert page.locator('link[rel=canonical]').get_attribute('href')=='https://tugrateng.com/otpphone/'+kind+'/de/'
+                    assert page.locator('.reference-related a').count()==3
+                    assert all('/de/' in href for href in page.locator('.reference-related a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href"))'))
                     if kind=='technical-register':
                         assert page.locator('section[id^="register-"] article').count()==155
                         assert page.locator('#record-next').inner_text()=='Weiter'
@@ -102,4 +111,4 @@ with sync_playwright() as p:
             assert not errors,errors
             ctx.close()
         browser.close()
-print('German review-package smoke checks passed across three engines, two themes and three viewports.')
+print('German '+('review' if review else 'production')+' package checks passed across three engines, two themes and three viewports.')

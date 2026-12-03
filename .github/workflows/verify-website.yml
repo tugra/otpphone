@@ -54,6 +54,7 @@ jobs:
           done
           "$RUNNER_TEMP/browser-venv/bin/python" tests/narrative_browser.py http://127.0.0.1:8765/otpphone/ --engine chromium --engine firefox --engine webkit --screenshots "$RUNNER_TEMP/otp-screenshots"
           "$RUNNER_TEMP/browser-venv/bin/python" tests/theme_browser.py http://127.0.0.1:8765/otpphone/
+          "$RUNNER_TEMP/browser-venv/bin/python" tests/locale_review.py http://127.0.0.1:8765/otpphone/ --production
           "$RUNNER_TEMP/browser-venv/bin/python" tests/locale_review.py http://127.0.0.1:8765/review/
       - name: Preserve browser evidence
         if: always()
