@@ -173,3 +173,8 @@ The current narrative uses a touch-first layered device illustration, optional d
 - Refine P versus NP and one-way-function implications across the narrative, glossary and research documents; distinguish asymptotic results from practical attack costs.
 - Align Alice/Bob pairing and call text, clarify candidate hardware and future camera scope, simplify RED/BLACK explanation and synthesize already indexed AI research in the main narrative.
 - Align README authentication research status and document revision dates. No new source count, visual or localization change.
+
+## R3.35
+- Freeze R3.34 EN/TR with owner approval and restart 39 target locales against the active narrative.
+- Remove superseded translation packs and beta reference editions; site selector shows available editions, teaching alphabets remain. Replace obsolete audit with active narrative coverage and token/identity validation.
+- Start fresh German draft, inactive pending integration and review.

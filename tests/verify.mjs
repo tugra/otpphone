@@ -147,8 +147,7 @@ assert.equal(voiceLab.analyze("1,5\n2.5",2).late,1);assert.equal(voiceLab.analyz
 for(let n=1;n<=100;n++)for(const limit of [1,10,25,50,100,200]){const raw=Array.from({length:n},(_,i)=>i%7===0?"loss":String(i)).join("\n");const a=voiceLab.analyze(raw,limit);assert.ok(a.total===n&&a.received+a.lost===n&&a.missRate>=a.lossRate&&a.missRate<=100&&a.late<=a.received);}
 vm.runInContext(read('locale.js'),ctx);
 const localeLib=ctx.window.OTPLocale;
-assert.equal(localeLib.codes.length,12);assert.equal(localeLib.normalize("pt-BR"),"pt");assert.equal(localeLib.normalize("unknown"),null);
-for(const code of localeLib.codes.filter(c=>!localeLib.isFull(c))){const p=localeLib.packs[code];assert.equal(p.length,24);assert.ok(p.every(v=>typeof v==="string"&&v.length>0));const html=localeLib.markup(code);assert.ok(html.includes(p[6])&&html.includes('?lang=en')&&html.includes('?lang=tr'));assert.equal((html.match(/class="chapter locale-chapter"/g)||[]).length,4);}
+assert.equal(localeLib.codes.length,2);assert.equal(localeLib.normalize("pt-BR"),null);assert.equal(localeLib.normalize("unknown"),null);
 vm.runInContext(read('vision.js'),ctx);
 const vision=ctx.window.OTPVision;
 assert.equal(JSON.stringify(shape(vision.locales.en)),JSON.stringify(shape(vision.locales.tr)));
@@ -157,12 +156,8 @@ vm.runInContext(read('mission.js'),ctx);
 const mission=ctx.window.OTPMission;
 assert.equal(JSON.stringify(shape(mission.locales.en)),JSON.stringify(shape(mission.locales.tr)));
 assert.equal(mission.model(-1),0);assert.equal(mission.model(100),2);assert.equal(mission.model(1.5),0);
-vm.runInContext(read('translations-de.js'),ctx);
-assert.equal(JSON.stringify(ctx.window.OTPTranslationData),JSON.stringify(JSON.parse(read('localization/de.json'))));
-vm.runInContext(read('translations-fr.js'),ctx);
-assert.equal(JSON.stringify(ctx.window.OTPTranslationFrench),JSON.stringify(JSON.parse(read('localization/fr.json'))));
 vm.runInContext(read('translation-runtime.js'),ctx);
-assert.match(build.wiring('en'),/RED TX/);assert.match(build.wiring('tr'),/BLACK TX/);assert.match(build.wiring('de'),/Ausgehender Pfad/);
+assert.match(build.wiring('en'),/RED TX/);assert.match(build.wiring('tr'),/BLACK TX/);
 vm.runInContext(read('site.js'),ctx);
 assert.match(node('main').innerHTML,/id="provisioning"/);assert.match(node('vision-phone-screen').innerHTML,/BLACK/);node('vision-mode-1').onclick();assert.match(node('vision-phone-screen').innerHTML,/RED/);node('vision-mode-0').onclick();
 assert.match(node('main').innerHTML,/id="voice-validation"/);assert.match(node('voice-output').innerHTML,/25%/);
@@ -216,7 +211,5 @@ node("source-more").onclick();assert.equal((node("sources").innerHTML.match(/cla
 node("source-all").onclick();assert.equal((node("sources").innerHTML.match(/class="source"/g)||[]).length,SOURCES.length);
 node("source-all").onclick();assert.equal((node("sources").innerHTML.match(/class="source"/g)||[]).length,12);
 assert.match(node("main").innerHTML,/data-heading=/);assert.match(node("flow").innerHTML,/flow-symbol/);
-node('lang').value='de';node('lang').onchange();assert.equal(document.documentElement.lang,'de');assert.equal((node('main').innerHTML.match(/class="chapter /g)||[]).length,8);assert.match(node('main').innerHTML,/Interaktive Vorschau/);assert.match(node('case-detail').innerHTML,/Werbung und Endgerät/);assert.match(node('build-parts-grid').innerHTML,/Entwicklungsplatine/);assert.match(node('vision-mode-description').textContent,/Gewöhnliche Anwendungen/);node('source-search').value='Datenträgern';node('source-search').oninput();assert.match(node('sources').innerHTML,/Bereinigung von Datenträgern/);node('source-clear').onclick();node('lang').value='en';node('lang').onchange();assert.equal(document.documentElement.lang,'en');
-for(const lang of ['en','tr','de','fr']){node('lang').value=lang;node('lang').onchange();assert.match(node('main').innerHTML,/id="research-question"/);assert.match(node('main').innerHTML,/id="research-horizons"/);for(let i=0;i<3;i++){node('mission-mode-'+i).onclick();assert.match(node('mission-result').innerHTML,new RegExp('data-scenario="'+i+'"'));assert.ok(node('mission-result').innerHTML.includes(mission.locales[lang].outcomes[i][1]));}}node('lang').value='en';node('lang').onchange();
-node('lang').value='fr';node('lang').onchange();assert.equal(document.documentElement.lang,'fr');assert.equal((node('main').innerHTML.match(/class="chapter /g)||[]).length,8);assert.match(node('main').innerHTML,/Version interactive bêta/);assert.match(node('case-detail').innerHTML,/Publicité et terminal/);assert.match(node('build-parts-grid').innerHTML,/Carte de développement STM32H743/);assert.match(node('reg-detail').innerHTML,/Domaines électriques indépendants/);assert.match(node('vision-mode-description').textContent,/Les applications ordinaires/);node('source-search').value='assainissement des supports';node('source-search').oninput();assert.match(node('sources').innerHTML,/assainissement des supports/);node('source-clear').onclick();assert.match(build.wiring('fr'),/Voie sortante/);assert.ok(ctx.window.OTPGuide.matching('encombrement',-1,'fr').length);node('lang').value='en';node('lang').onchange();
+for(const lang of ['en','tr']){node('lang').value=lang;node('lang').onchange();assert.match(node('main').innerHTML,/id="research-question"/);assert.match(node('main').innerHTML,/id="research-horizons"/);for(let i=0;i<3;i++){node('mission-mode-'+i).onclick();assert.match(node('mission-result').innerHTML,new RegExp('data-scenario="'+i+'"'));assert.ok(node('mission-result').innerHTML.includes(mission.locales[lang].outcomes[i][1]));}}node('lang').value='en';node('lang').onchange();
 console.log('Logic smoke tests passed: locale shapes, source records, initial render, language switch, fixed ciphertext, authentication illustration, key budget and progress. Not a browser test.');

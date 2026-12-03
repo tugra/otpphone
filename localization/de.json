@@ -1,1628 +1,227 @@
 {
-  "COPY": {
-    "skip": "Zum Inhalt springen",
-    "nav": [
-      "Bedrohung",
-      "Mathematik",
-      "Architektur",
-      "Belege",
-      "Forschung"
-    ],
-    "navFull": [
-      "Bedrohung",
-      "Zukunft",
-      "Mathematik",
-      "Architektur",
-      "Technik",
-      "Vergleich",
-      "Belege",
-      "Forschung"
-    ],
-    "navLabel": "Kapitel erkunden",
-    "kicker": "UNABHÄNGIGE FORSCHUNG / OTPPHONE",
-    "hero": [
-      "Privatsphäre.",
-      "Mathematisch begründet."
-    ],
-    "lead": "Kann private Kommunikation einem Angreifer mit übermenschlichen Rechen- und Cyberfähigkeiten standhalten? Ein Forschungskonzept mit One-Time Pads und physisch getrennter Hardware.",
-    "cta": "Architektur entdecken",
-    "status": "Offene Forschung · Designkonzept",
-    "stage": "KONZEPTUELLES SYSTEM / KEIN SCHALTPLAN",
-    "stageFoot": "Nur authentifizierte, verschlüsselte Datenrahmen sollen die Grenze überqueren.",
-    "stats": [
-      [
-        "One-Time Pad",
-        "Perfekte Geheimhaltung auf mathematischer Grundlage"
-      ],
-      [
-        "RED / BLACK",
-        "Zwei isolierte Hardwarebereiche"
-      ],
-      [
-        "Offene Forschung",
-        "Nichtkommerziell. Kein Tracking."
+  "title": "otpphone | Die Zukunft privater Kommunikation",
+  "nav": [
+    "Warum?",
+    "Mathematik",
+    "Hardware",
+    "Schlüssel",
+    "Forschung"
+  ],
+  "language": "Sprache der Website",
+  "theme": "Farbschema wechseln",
+  "skip": "Zum Inhalt springen",
+  "fallback": "Diese Sprachfassung ist noch nicht fertig. Sie lesen die englische Ausgabe; das Alphabet des Experiments lässt sich separat ändern.",
+  "eyebrow": "UNABHÄNGIGE KRYPTOGRAFIE- UND HARDWAREFORSCHUNG",
+  "hero": "Private Kommunikation mit physisch getrennter Hardware",
+  "lead": "otpphone ist ein Forschungsprojekt, das One-Time-Pad-Verschlüsselung, Offline-Schlüsselerzeugung und zwei unabhängige Computer verbindet. Ziel ist die Vertraulichkeit von Nachrichten unabhängig von Grenzen der Rechenleistung eines Angreifers.",
+  "start": "So funktioniert es",
+  "expert": "Technische Forschung erkunden",
+  "concept": "Gerätekonzept",
+  "footer": "Unabhängige, nichtkommerzielle Forschung. Kein Tracking. Keine Konten.",
+  "chapterMenu": "Kapitel",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "WARUM",
+      "title": "Digitale Überwachung und künstliche Intelligenz",
+      "paragraphs": [
+        "George Orwells Roman 1984 beschreibt eine Gesellschaft, in der die Möglichkeit ständiger Beobachtung beeinflusst, wie Menschen denken und sprechen. Edward Snowdens Enthüllungen von 2013 rückten staatliche Überwachungsprogramme in die öffentliche Debatte. Das US-amerikanische Privacy and Civil Liberties Oversight Board untersuchte die massenhafte Erfassung von Telefondaten und weitere Überwachungsbefugnisse. Schon die [[metadata]] eines Anrufs können Beziehungen und Gewohnheiten offenlegen.",
+        "Besonders leistungsfähige Angriffe können jahrelang geheim bleiben. EternalBlue wurde 2017 allgemein bekannt und kam bei WannaCry zum Einsatz, nachdem Microsoft einen Patch veröffentlicht hatte. 2021 dokumentierte Citizen Lab FORCEDENTRY, einen [[zero-click]]-Exploit in iMessage, mit dem Spähsoftware eingeschleust wurde. Eine [[zero-day]]-Schwachstelle kann lange vor ihrer öffentlichen Bekanntgabe ausgenutzt werden. Solange wir auf vernetzte Geräte angewiesen sind, müssen wir auch unentdeckte Schwachstellen in unser Bedrohungsmodell einbeziehen.",
+        "Künstliche Intelligenz eröffnet neue Möglichkeiten in der Kryptoanalyse. Im Juli 2026 berichtete Anthropic über Fortschritte beim Signaturkandidaten HAWK und bei AES mit reduzierter Rundenzahl. Die Forschung von Ende November betraf Gitterannahmen, die der [[pqc]] zugrunde liegen. Das britische NCSC bewertete das theoretische Ergebnis am 1. Dezember und hielt an seinem Vertrauen in die eingesetzten Standards ML-KEM und ML-DSA fest. Künftige mathematische Entdeckungen könnten die Sicherheitsannahmen verändern, auf denen Finanzsysteme und private Kommunikation beruhen.",
+        "Am 2. Dezember 2026 berichtete die NSA, dass führende KI-Unternehmen Entdeckungen mit Auswirkungen auf einige eingesetzte kryptografische Systeme offengelegt hatten. Sie forderte die Betreiber nationaler Sicherheitssysteme zu einem beschleunigten Übergang zur Post-Quanten-Kryptografie auf. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI und Oracle unterstützten gemeinsam eine schnellere Einführung der NIST-Standards. Das Tempo mathematischer Entdeckungen beschäftigt nun konkret Regierungen und die Technologiebranche. Wie kann private Kommunikation über aufeinanderfolgende Generationen von Rechentechnik hinweg sicher bleiben?",
+        "METR untersucht Dauer und Komplexität der Aufgaben, die KI-Agenten bewältigen können. Der International AI Safety Report 2026 bündelt Erkenntnisse über wachsende Cyberfähigkeiten und unterschiedliche wissenschaftliche Einschätzungen eines möglichen künftigen Kontrollverlusts. Auch Dario Amodeis Essays und der offene Brief des Future of Life Institute von 2023 lenken den Blick auf die Folgen dieser Technologien. Wer wird die Durchbrüche kontrollieren, die der Wettbewerb zwischen Laboren, Unternehmen und Staaten beschleunigt?",
+        "Stellen wir uns vor, eine zukünftige [[asi]], ein Staat oder ein Forschungslabor entdeckt einen erheblich effizienteren mathematischen Algorithmus. Ein solcher Durchbruch könnte aus strategischen Gründen geheim gehalten werden. Das ungelöste [[pnp]]-Problem veranschaulicht grundlegende Fragen der Berechnung; auch ohne seine Lösung kann eine Entdeckung eine bestimmte kryptografische Annahme entkräften. Private Kommunikation verdient eine Grundlage, die selbst bei unbegrenzter Rechenleistung eines Angreifers Bestand hat."
       ]
-    ],
-    "chapters": [
-      [
-        "01",
-        "Verschlüsselung ist nur die halbe Lösung.",
-        "Eine Nachricht ist vor der Verschlüsselung und nach der Entschlüsselung lesbar. Ist das Gerät kompromittiert, muss ein Angreifer die Verschlüsselung unter Umständen gar nicht brechen."
-      ],
-      [
-        "02",
-        "Das Zeitalter der Überwachung.",
-        "Jede Verbindung hinterlässt Spuren. KI kann es erleichtern, diese Spuren zu verknüpfen, Gespräche auszuwerten und Software-Schwachstellen zu entdecken."
-      ],
-      [
-        "03",
-        "Jenseits rechnerischer Sicherheit.",
-        "Ein One-Time Pad schützt eine Nachricht durch eine mathematische Eigenschaft, nicht dadurch, dass die Entschlüsselung aufwendig ist. Seine Garantie beruht auf dem Schlüssel."
-      ],
-      [
-        "04",
-        "Zwei Systeme. Ein Gerät.",
-        "Das Netzwerk gehört zu BLACK. Stimme, Display und geheime Schlüssel gehören zu RED. Licht ist der einzige vorgesehene Datenweg zwischen beiden."
-      ],
-      [
-        "05",
-        "Jedes Bit zählt.",
-        "Perfekte Geheimhaltung hat einen materiellen Preis: Für jedes verschlüsselte Bit wird ein neues geheimes Bit benötigt. Berechnen Sie den Schlüsselbedarf eines Gesprächs."
-      ],
-      [
-        "06",
-        "Sicherheit, Schicht für Schicht.",
-        "Signal, SimpleX, Tor und Qubes lösen wichtige Probleme. Erfahren Sie, was ihr Schutz umfasst und wo otpphone einen anderen Ansatz verfolgt."
-      ],
-      [
-        "07",
-        "Die Belege.",
-        "Lesen Sie die Originalberichte, verfolgen Sie dokumentierte Vorfälle und erkunden Sie die wissenschaftlichen Grundlagen des Entwurfs."
-      ],
-      [
-        "08",
-        "Entwickelt, um hinterfragt zu werden.",
-        "Offene Forschung bedeutet, den Entwurf, seine Annahmen und die Verifikationsarbeit einer unabhängigen Prüfung zugänglich zu machen."
-      ]
-    ],
-    "flowModes": [
-      "Normale Ende-zu-Ende-Verschlüsselung",
-      "Kompromittiertes Endgerät",
-      "Getrennte Hardware"
-    ],
-    "flowNodes": [
-      [
-        "Absender",
-        "Klartext",
-        "Netzwerk",
-        "Chiffrat",
-        "Empfänger",
-        "Klartext"
-      ],
-      [
-        "Absender",
-        "Offengelegter Klartext",
-        "Netzwerk",
-        "Chiffrat",
-        "Empfänger",
-        "Klartext"
-      ],
-      [
-        "RED",
-        "Klartext",
-        "BLACK",
-        "Chiffrat",
-        "Netzwerk",
-        "Chiffrat"
-      ]
-    ],
-    "flowNotes": [
-      "Ein Netzwerkbeobachter sieht Chiffrat; beide Geräte verarbeiten weiterhin lesbare Nachrichten.",
-      "Ein kompromittiertes Gerät kann die Nachricht an beiden Enden offenlegen. Dazu muss keine Verschlüsselung gebrochen werden.",
-      "RED hält Klartext und Schlüssel vom Netzwerkrechner fern. BLACK verarbeitet dem Entwurf zufolge verschlüsselte Datenrahmen."
-    ],
-    "flowTitle": "Den Weg einer Nachricht verfolgen",
-    "flowAside": "Ein sicherer Kanal ist kein sicheres Gerät.",
-    "flowText": "Ein Zero-Day ist eine Schwachstelle, für die keine wirksame Korrektur verfügbar ist. Ein Zero-Click-Exploit erfordert keine Handlung des Ziels. Reale Vorfälle zeigen, warum das Gerät selbst entscheidend ist.",
-    "flowDetail": "Wer braucht Endgeräteschutz?",
-    "flowDetailText": "Private Gespräche sind für alle Menschen wichtig. Journalisten, Rechtsanwälte, Forschende und Amtsträger können besonders leistungsfähigen Angreifern ausgesetzt sein. Ein sinnvoller Entwurf beginnt mit den tatsächlichen Bedrohungen, nicht mit dem Namen einer App.",
-    "panels": [
-      [
-        "Beobachten",
-        "Zeitpunkte, Standorte und Kontaktmuster können mehr verraten als der Inhalt einer einzelnen Nachricht."
-      ],
-      [
-        "Verknüpfen",
-        "Einzelne Beobachtungen werden aussagekräftiger, wenn sie zusammengeführt werden."
-      ],
-      [
-        "Schlussfolgern",
-        "KI kann dabei helfen, Muster zu erkennen und Schwachstellenforschung zu beschleunigen. Ihre Schlussfolgerungen sind nicht immer richtig."
-      ]
-    ],
-    "mathIntro": "1949 formalisierte Claude Shannon die perfekte Geheimhaltung. Bei einem unabhängigen, gleichverteilten, geheimen Schlüssel, der so lang wie die Nachricht ist und genau einmal verwendet wird, gibt es für jede mögliche Nachricht dieser Länge einen passenden Schlüssel. Das Chiffrat allein liefert keine zusätzliche Information über die Nachricht.",
-    "secretTitle": "Ein Chiffrat, viele mögliche Nachrichten",
-    "secretHelp": "Wählen Sie eine mögliche Nachricht aus zwei Zeichen. Zu jeder gehört ein Schlüssel, der dieselben beiden verschlüsselten Bytes erzeugt.",
-    "secretLabels": [
-      "Festes Chiffrat",
-      "Mögliche Nachricht",
-      "Passender Schlüssel"
-    ],
-    "stageAria": "Zwei unabhängige RED- und BLACK-Bereiche, verbunden durch gerichtete optische Datenwege",
-    "mathTitle": "XOR-Labor",
-    "mathHelp": "Ändern Sie Nachrichten- und Schlüsselbits. Chiffrat und wiederhergestellte Nachricht werden sofort aktualisiert. Dies sind acht Lehrbits, niemals echte Schlüssel.",
-    "bitLabels": [
-      "Nachricht",
-      "Schlüssel",
-      "Chiffrat",
-      "Wiederhergestellt"
-    ],
-    "proof": "Warum alle Nachrichten möglich bleiben",
-    "proofText": "Für eine feste Nachricht m und ein Chiffrat c erzeugt genau ein Schlüssel k = m XOR c das Chiffrat c. Ein gleichverteilter n-Bit-Schlüssel liefert daher P(C=c | M=m)=2⁻ⁿ. Dies ist unabhängig von m, sodass nach der Bayes-Regel P(M=m | C=c)=P(M=m) gilt, sofern die bedingte Wahrscheinlichkeit definiert ist. Länge und Metadaten müssen gesondert behandelt werden.",
-    "macTitle": "Die Nachricht vor Veränderungen schützen.",
-    "macText": "OTP bietet Vertraulichkeit. Die Wegman–Carter-Authentifizierung ergänzt Integrität mithilfe unabhängigen geheimen Materials und einer geeigneten universellen Hashfamilie. Die Fälschungswahrscheinlichkeit ist auch bei unbegrenzter Rechenleistung beschränkt.",
-    "macButton": "Ein Chiffratbit ändern",
-    "macReset": "Ursprüngliches Paket wiederherstellen",
-    "macOriginal": "Originalpaket: In dieser Veranschaulichung akzeptiert die Authentifizierung das Paket.",
-    "macAltered": "Verändertes Paket: In dieser Veranschaulichung weist die Authentifizierung das Paket zurück. Die tatsächliche Fälschungswahrscheinlichkeit hängt von der gewählten Konstruktion und ihren Parametern ab.",
-    "macNote": "Konzeptuelle Veranschaulichung, keine Implementierung von Wegman–Carter.",
-    "red": [
-      "RED / vertrauenswürdig",
-      "Klartext und Schlüssel",
-      "Mikrofon und Audioausgabe",
-      "Display und Eingabe",
-      "Unabhängige CPU, RAM und Batterie",
-      "Keine WLAN-, Mobilfunk-, NFC- oder Bluetooth-Hardware"
-    ],
-    "black": [
-      "BLACK / nicht vertrauenswürdig",
-      "Nur verschlüsselte Datenrahmen",
-      "WLAN; optional Mobilfunk und SIM",
-      "Kein Mikrofon, keine Kamera, keine Audioausgabe",
-      "Unabhängige CPU, RAM und Batterie",
-      "Kein gemeinsamer elektrischer Datenweg"
-    ],
-    "optic": "OPTISCH",
-    "archNote": "RED und BLACK sind etablierte Begriffe der Sicherheitstechnik. Getrennte optische Sende- und Empfangswege erhalten die elektrische Trennung und ermöglichen zugleich Datenaustausch. Sprache ist das erste Entwurfsziel; Video folgt später.",
-    "archMore": "Technische Anforderungen und verbleibende Risiken",
-    "archMoreText": "Der optische Empfänger muss Datenrahmen validieren, vor der Freigabe authentifizieren und Wiedereinspielungen zurückweisen. Die bidirektionale Verbindung ist kein striktes Air Gap. Parserfehler, Seitenkanäle, Lieferkette, Kopplung über die Stromversorgung und physischer Zugriff müssen überprüft werden.",
-    "budgetTitle": "Schlüsselbudget",
-    "rate": "Bitrate pro Richtung",
-    "capacity": "Gesamtes Pad pro Gerät (GB)",
-    "duration": "Gesprächsdauer (Stunden)",
-    "used": "Verbrauchtes Pad",
-    "available": "Geschätzte Gesprächskapazität",
-    "budgetNote": "Zwei Richtungen, dezimale GB. Unterstellt eine feste Nutzdatenrate und berücksichtigt weder Authentifizierung, Header, Padding noch ungenutzt verworfene reservierte Bereiche. Es werden keine produktiven Schlüssel erzeugt.",
-    "engineering": [
-      [
-        "Entropie",
-        "Physikalisches Rauschen erfordert ein messtechnisch überprüftes Entropiemodell. Akustisches Rauschen allein kann beobachtbar oder manipulierbar sein. Ein deterministischer Generator kann aus einem kurzen Seed keine informationstheoretische Entropie erzeugen."
-      ],
-      [
-        "Schlüssellebenszyklus",
-        "Getrennte Vorräte je Richtung und separates Authentifizierungsmaterial. Jeden Bereich einmal verbrauchen, Zuweisungen unterbrechungssicher speichern und bei Erschöpfung in einen sicheren Sperrzustand wechseln."
-      ],
-      [
-        "Physische Sicherheit",
-        "Unabhängige Stromversorgung und ein minimaler vertrauenswürdiger Software-Stack sind Ziele. Wechselmedien, Firmware-Herkunft und sichere Datenbereinigung müssen getestet werden. Eine Notfallschutzfunktion ist eine noch nicht validierte Anforderung."
-      ]
-    ],
-    "compareHead": [
-      "Werkzeug",
-      "Schützt",
-      "Belegt nicht"
-    ],
-    "compare": [
-      [
-        "Signal / SimpleX",
-        "Ende-zu-Ende-Verschlüsselung; unterschiedliche Metadatenkonzepte",
-        "Sicherheit eines vollständig kompromittierten Endgeräts"
-      ],
-      [
-        "Tails",
-        "Amnesisches Betriebssystem und Tor-orientierte Arbeitsabläufe",
-        "Vertrauen in kompromittierte Firmware oder Hardware"
-      ],
-      [
-        "Tor Browser",
-        "Netzwerkprivatsphäre und Anonymitätsschutz",
-        "Perfekte Anonymität oder vertrauenswürdige lokale Hardware"
-      ],
-      [
-        "Qubes OS",
-        "Isolation zwischen Sicherheitsbereichen",
-        "Immunität gegen sämtliche Hardware- oder Hypervisor-Kompromittierungen"
-      ],
-      [
-        "PQC",
-        "Widerstand gegen bekannte Quantenangriffsmethoden unter bestimmten Annahmen",
-        "Informationstheoretische Geheimhaltung"
-      ],
-      [
-        "otpphone",
-        "Forschungsziel: bedingte perfekte Geheimhaltung plus Hardwaretrennung",
-        "Validierte Sicherheit des Gesamtgeräts, Anonymität oder Widerstand gegen physischen Zwang"
-      ]
-    ],
-    "sourceLink": "Primärquelle ↗",
-    "filter": [
-      "Alle",
-      "Vorfälle",
-      "Grundlagen",
-      "Standards",
-      "Werkzeuge"
-    ],
-    "sourceIntro": "Erkunden Sie Originalberichte, Forschungsarbeiten und Standards. Der Vorfallatlas unterscheidet Ereignis- und Veröffentlichungsdaten.",
-    "research": [
-      [
-        "Bewiesene Eigenschaft",
-        "Perfekte Geheimhaltung von OTP unter seinen genauen Annahmen; informationstheoretische Authentifizierung mit einer expliziten Fälschungsschranke."
-      ],
-      [
-        "Vorgeschlagene Architektur",
-        "Unabhängige RED- und BLACK-Bereiche, optische Datenrahmen, Offline-Schlüsselbereitstellung, zunächst Sprache und später Video."
-      ],
-      [
-        "Offene Fragen",
-        "Entropieabsicherung, Schlüsselwechsel, Parsersicherheit, Verkehrsanalyse, elektromagnetische Abstrahlung, physische Manipulation, reproduzierbare Firmware und unabhängige Prüfung."
-      ]
-    ],
-    "manifesto": "Privatsphäre sollte nicht von der Rechenleistung eines Angreifers abhängen.",
-    "manifestoBody": "Private Kommunikation ist kein Privileg. Sie sollte ein Recht sein. otpphone ist ein unabhängiges, nichtkommerzielles Forschungsprojekt, das untersucht, wie Mathematik und Hardware dieses Recht schützen können.",
-    "footer": "Forschungsausgabe · R2.0 · 2026",
-    "footer2": "Kein Tracking. Keine Konten. Unabhängige Forschung."
-  },
-  "OTPStudio": {
-    "image": "Konzeptillustration der Vorderseite des vorgeschlagenen otpphone-Gehäuses",
-    "product": "INDUSTRIEDESIGN / V0.1",
-    "concept": "Konzeptillustration",
-    "primary": "Entwurf erkunden",
-    "secondary": "Warum es wichtig ist",
-    "scroll": "Entdecken",
-    "principle": "Privatsphäre sollte nicht von der Rechenleistung eines Angreifers abhängen.",
-    "pillar": [
-      "Mathematik statt Rechenleistung.",
-      "Physische Trennung statt einer weiteren App.",
-      "Private Kommunikation als Recht."
-    ],
-    "statusTitle": "Der Forschungsstand",
-    "statusText": "Die mathematische Eigenschaft von OTP ist bewiesen. otpphone ist ein Hardware-Forschungsentwurf, kein gefertigtes oder unabhängig geprüftes Gerät. Perfekte Geheimhaltung setzt gleichverteilte, unabhängige, geheime Einmalschlüssel ausreichender Länge voraus. Bei der Authentifizierung ist die Fälschungswahrscheinlichkeit beschränkt. Schlüsselverteilung, Implementierung, physische Sicherheit und Metadaten erfordern gesonderten Schutz.",
-    "statusLink": "Technische Details erkunden",
-    "caption": "Zwei Bereiche. Zwei Stromversorgungen. Optische Datenwege.",
-    "labels": [
-      "Sensible Daten / RED",
-      "Netzwerktransport / BLACK"
-    ]
-  },
-  "OTPStory": {
-    "kicker": "EINE ANDERE ART VON TELEFON",
-    "title": "Was wäre, wenn das Netzwerk Sie niemals hören könnte?",
-    "intro": "Drei Ideen erklären den otpphone-Entwurf. Folgen Sie ihnen beim Scrollen.",
-    "steps": [
-      [
-        "Frei sprechen",
-        "Ihr Gespräch beginnt im privaten Teil des Geräts. Dort befinden sich Mikrofon, Bildschirm und geheime Schlüssel."
-      ],
-      [
-        "Geheimnisse getrennt halten",
-        "Zwei unabhängige Rechner teilen sich ein Gehäuse. Eine lichtbasierte Verbindung überträgt verschlüsselte Datenrahmen zwischen ihnen, ohne gemeinsame elektrische Datenverbindung."
-      ],
-      [
-        "Nur Chiffrat wird übertragen",
-        "Der Netzwerkrechner soll verschlüsselte Daten sehen, nicht Ihr Gespräch oder dessen Schlüssel. Der private Rechner des Empfängers prüft und entschlüsselt die Daten."
-      ]
-    ],
-    "nodes": [
-      "Ihre Stimme",
-      "Privater Rechner",
-      "Netzwerkrechner",
-      "Internet"
-    ],
-    "labels": [
-      "Lesbar",
-      "Verschlüsselt",
-      "Optische Verbindung"
-    ],
-    "caption": "Konzeptentwurf · Sprache zuerst",
-    "more": "Technische Architektur erkunden",
-    "advanced": "Mathematik und Experimente erkunden",
-    "advancedDesc": "Interaktive Beweise, Binäroperationen und Nachrichtenauthentifizierung.",
-    "eng": "Detaillierte Hardware- und Paketdiagramme",
-    "engDesc": "Erkunden Sie Komponenten, Grenzen und Nachrichtenfluss.",
-    "theme": "Darstellung folgt der Geräteeinstellung"
-  },
-  "OTPDevice": {
-    "caption": "Ein Gehäuse. Unabhängige Hardwarebereiche.",
-    "a": "Private Hardware",
-    "b": "Optische Datenverbindung",
-    "c": "Netzwerkhardware",
-    "steps": [
-      "Ihre Stimme bleibt in RED.",
-      "Getrennte Stromversorgung, Verarbeitung und Speicherung.",
-      "Nur authentifizierte, verschlüsselte Datenrahmen sollen die Grenze überqueren."
-    ]
-  },
-  "StoryPlain": {
-    "title": "Eine verschlüsselte Nachricht. Mehrere mögliche Bedeutungen.",
-    "intro": "Stellen Sie sich eine abgefangene Nachricht vor. Bei einem korrekt verwendeten One-Time Pad kann jede gleich lange Nachricht mit einem passenden Schlüssel dasselbe Chiffrat erzeugen.",
-    "message": "Mögliche Nachricht",
-    "cipher": "Dieselben verschlüsselten Daten",
-    "key": "Passender Schlüssel",
-    "note": "Öffentliche Lehrwerte, keine echten geheimen Schlüssel. Unter den OTP-Annahmen lässt sich die Nachricht nicht allein aus dem Chiffrat bestimmen.",
-    "options": [
-      "KOMM",
-      "HALT"
-    ]
-  },
-  "OTPVoice": {
-    "kicker": "LABORVERIFIKATION / SW-03",
-    "title": "Das Gespräch messen, nicht nur die Bitrate.",
-    "intro": "Speicher- und Leitungsratenberechnungen belegen keine Sprachqualität. Definieren Sie vor der Bewertung des Prototyps eine Messgrenze, eine Zeitvorgabe und einen wiederholbaren Test.",
-    "steps": [
-      [
-        "01",
-        "Messgrenze definieren",
-        "Verwenden Sie für Sprache von Ende zu Ende einen synthetischen akustischen Reiz und einen unabhängig beobachteten Ausgang. Nutzen Sie eine kalibrierte gemeinsame Zeitreferenz oder bestimmen Sie den Uhrenfehler separat; verbinden Sie niemals die RED- und BLACK-Masse über Messgeräte."
-      ],
-      [
-        "02",
-        "Messlauf erfassen",
-        "Dokumentieren Sie Richtung, Firmware-Hashes, Codec-Einstellungen, Rahmenintervall, Netzwerkbedingungen, Anzahl geplanter Versuche und Messzeitlimit. Fehlende Beobachtungen ausdrücklich mitzählen, nicht verwerfen."
-      ],
-      [
-        "03",
-        "Auswerten und bewahren",
-        "Bewahren Sie Rohbeobachtungen, Zeitmessunsicherheit und Fehler auf, vergleichen Sie mit vorab definierten Grenzen und wiederholen Sie unter Last und in beiden unabhängigen Stromzuständen. Ein Latenzergebnis ist keine Sicherheitszertifizierung."
-      ]
-    ],
-    "input": "Latenzbeobachtungen (Millisekunden)",
-    "help": "Pro Zeile ein nichtnegativer Wert oder loss für einen geplanten Versuch ohne beobachtetes Ergebnis. Dezimalpunkt oder -komma zulässig. Höchstens 10.000 Beobachtungen. Nur öffentliche synthetische Testdaten verwenden.",
-    "deadline": "Beispielhafte Zeitvorgabe",
-    "reset": "Synthetisches Beispiel wiederherstellen",
-    "sample": "Synthetisches Beispiel, nicht gemessen",
-    "edited": "Nutzereingaben, nicht unabhängig verifiziert",
-    "invalid": "Geben Sie mindestens eine gültige Beobachtung ein: 0–600000 ms oder loss, eine pro Zeile.",
-    "metrics": [
-      "Geplante Versuche",
-      "Empfangen",
-      "Fehlend",
-      "Median (Nearest Rank)",
-      "95. Perzentil",
-      "Maximum",
-      "Verlustrate",
-      "Zeitvorgabe verfehlt"
-    ],
-    "note": "Perzentile beschreiben nur empfangene Beobachtungen nach der Nearest-Rank-Methode. Verfehlte Zeitvorgaben umfassen alle fehlenden Versuche und alle empfangenen Beobachtungen oberhalb der gewählten Frist. Kleine Stichproben begründen keine statistische Sicherheit oder Abnahme.",
-    "scope": "SW-03 · Transport- und Audioressourcenbudget",
-    "link": "Verifikationsanforderungen ansehen",
-    "unit": "ms",
-    "chart": [
-      "Innerhalb der Frist",
-      "Verspätet",
-      "Fehlend"
-    ],
-    "privacy": "Berechnungen erfolgen lokal. Eingaben werden nicht gespeichert oder übertragen. Keine echten Gesprächsinhalte, Identifikatoren oder geheimen Schlüssel eingeben."
-  },
-  "OTPExperience": {
-    "menu": "Menü",
-    "close": "Menü schließen",
-    "product": "INDUSTRIEDESIGN-STUDIE / 01",
-    "concept": "Konzeptillustration · Kein gebautes Gerät",
-    "labels": [
-      "RED · sensible Schnittstelle",
-      "Optische Isolation",
-      "BLACK · Netzwerkschnittstelle"
-    ],
-    "overview": "Wählen Sie Ihren Einstieg",
-    "paths": [
-      [
-        "01 / HIER BEGINNEN",
-        "Das Problem verstehen",
-        "Eine visuelle Einführung in kompromittierte Endgeräte und digitale Überwachung.",
-        "threat"
-      ],
-      [
-        "02 / DIE WISSENSCHAFT",
-        "Mathematik erkunden",
-        "Lernen Sie perfekte Geheimhaltung, Schlüsselwiederverwendung und Authentifizierung anhand interaktiver Experimente kennen.",
-        "math"
-      ],
-      [
-        "03 / DAS SYSTEM",
-        "Die Architektur untersuchen",
-        "Verfolgen Sie die Grenze zwischen vertrauenswürdigen und nicht vertrauenswürdigen Hardwarebereichen.",
-        "architecture"
-      ]
-    ],
-    "networkTitle": "Von der Beobachtung zur Schlussfolgerung",
-    "networkIntro": "Ein Konzeptmodell dafür, wie aus Beobachtungen ein Profil entstehen kann. Wählen Sie eine Stufe. Es werden keine realen Daten erhoben; das Diagramm stellt kein bestimmtes Überwachungssystem dar.",
-    "networkSteps": [
-      "Erfassen",
-      "Verknüpfen",
-      "Schlussfolgern"
-    ],
-    "networkNodes": [
-      [
-        "Zeitpunkt",
-        "Standort",
-        "Kontakt",
-        "Gerät"
-      ],
-      [
-        "Zeitmuster",
-        "Gemeinsamer Ort",
-        "Kontaktgraph",
-        "Geräteverknüpfung"
-      ],
-      [
-        "Routine",
-        "Beziehungen",
-        "Mögliche Interessen",
-        "Unsichere Identität"
-      ]
-    ],
-    "networkText": [
-      "Einzelne Beobachtungen können Verhaltensfragmente offenlegen. Verschlüsselte Inhalte und Metadaten sind nicht dasselbe.",
-      "Die Korrelation einzelner Beobachtungen kann Muster offenlegen, die kein einzelner Datensatz enthält. Die Aussagekraft hängt von den Daten ab.",
-      "Modelle können mögliche Eigenschaften oder Verhaltensweisen ableiten; solche Schlussfolgerungen sind jedoch probabilistisch und können falsch sein. Dies ist kein Beleg für allgegenwärtige Überwachung."
-    ],
-    "networkCenter": [
-      "Beobachtungen",
-      "Korrelation",
-      "Probabilistisches Profil"
-    ],
-    "mobileProcessing": [
-      "Beobachtungen bleiben getrennt",
-      "Datensatzübergreifende Muster entstehen",
-      "Modell leitet mögliche Eigenschaften ab"
-    ],
-    "networkCaption": "Veranschaulichendes Modell, kein Datensatz oder quantifizierter Risikoschätzer.",
-    "search": "Quellenbibliothek durchsuchen",
-    "searchPlaceholder": "Nach Titel, Thema oder Institution suchen",
-    "results": "angezeigte Quellen",
-    "empty": "Keine passenden Quellen. Versuchen Sie eine andere Suche oder Kategorie.",
-    "clear": "Suche löschen",
-    "sourceDates": "Veröffentlichungsdaten, sofern nicht anders angegeben."
-  },
-  "OTPResearch": {
-    "hardware": "Im Inneren eines Gehäuses",
-    "sub": "Eine interaktive konzeptuelle Schnittdarstellung. Wählen Sie eine Schicht, um ihre Vertrauensgrenze zu untersuchen. Kein CAD-Modell oder elektrisch validierter Schaltplan.",
-    "layers": [
-      "Vordere Bedienoberfläche",
-      "RED-Prozessor",
-      "Optische Barriere",
-      "BLACK-Prozessor",
-      "Unabhängige Stromversorgung"
-    ],
-    "descs": [
-      "Bildschirm, physische Tastatur, Mikrofon und kabelgebundenes Audio gehören zu RED. Videoaufnahme ist ein späteres Forschungsziel.",
-      "Der vertrauenswürdige Prozessor erhält Klartext und Schlüsselmaterial. Die microSD ist nur ein möglicher Speicher; Manipulationsschutz wird nicht vorausgesetzt.",
-      "Getrennte optische Sende- und Empfangswege übertragen gerahmte Daten. Optische Isolation beseitigt einen leitenden Pfad, nicht die logische Angriffsfläche.",
-      "Der Netzwerktransport gilt als kompromittiert. Er verfügt dem Entwurf zufolge weder über Mikrofon, Kamera und Audioausgabe noch über Zugriff auf geheime Pads.",
-      "Zwei isolierte Stromversorgungen, keine gemeinsame Masse und kein elektrischer Datenbus. Getrennte, ausschließlich der Stromversorgung dienende Ladewege müssen physisch überprüft werden."
-    ],
-    "labels": [
-      "Display / Eingabe",
-      "RED-CPU / Schlüssel",
-      "Optische TX / RX",
-      "BLACK-CPU / Funk",
-      "Getrennte Batterien"
-    ],
-    "caption": "KONZEPTSCHNITT · NICHT MASSSTABSGETREU",
-    "selected": "Ausgewählte Komponente",
-    "send": "Einen Sprachdatenrahmen verfolgen",
-    "steps": [
-      "Audio in RED erfassen und kodieren.",
-      "Neue Pad-Bits verbrauchen und den verschlüsselten Datenrahmen authentifizieren.",
-      "Den Datenrahmen über die optische Grenze an BLACK senden.",
-      "Transport über das nicht vertrauenswürdige Netzwerk; der Empfänger prüft und entschlüsselt in seinem eigenen RED."
-    ],
-    "step": "Schritt",
-    "next": "Nächster Schritt",
-    "reset": "Neu starten",
-    "reuseTitle": "Was geschieht bei Schlüsselwiederverwendung?",
-    "reuseHelp": "Zwei unterschiedliche Klartextbytes werden verschlüsselt. Wechseln Sie zwischen neuen unabhängigen Schlüsseln und einem wiederverwendeten Schlüssel. Der Beobachter sieht nur die verschlüsselten Bytes; bei Wiederverwendung offenbart ihr XOR jedoch das XOR der ursprünglichen Nachrichten.",
-    "reuseModes": [
-      "Neue Schlüssel",
-      "Wiederverwendeter Schlüssel"
-    ],
-    "reuseLabels": [
-      "Nachricht 1",
-      "Nachricht 2",
-      "Schlüssel 1",
-      "Schlüssel 2",
-      "Chiffrat 1",
-      "Chiffrat 2",
-      "C₁ XOR C₂",
-      "M₁ XOR M₂"
-    ],
-    "reuseSafe": "Unabhängige Schlüssel: Das XOR enthält weiterhin unabhängige geheime Zufälligkeit. Gleichheit kann zufällig eintreten, ist aber keine allgemeine Identität.",
-    "reuseBad": "Wiederverwendeter Schlüssel: C₁ XOR C₂ = M₁ XOR M₂. Die geheimen Schlüsselterme heben sich auf und offenbaren eine Beziehung zwischen den Klartexten.",
-    "macTitle": "Ein kleines mathematisches Authentifizierungsmodell",
-    "macHelp": "Wählen Sie im Körper der ganzen Zahlen modulo 17 unabhängig und gleichverteilt a und b. Ein Lehr-Tag t = ax+b mod 17 authentifiziert einen Wert. Zu einem gültigen Paar (x,t) gibt es für einen anderen Wert x′ genau einen passenden Schlüssel für jedes mögliche Tag. Dies veranschaulicht universelles Hashing zur einmaligen Verwendung, nicht das produktive Wegman–Carter-Protokoll.",
-    "macGuess": "Vorgeschlagenes Tag für den veränderten Wert",
-    "macOriginal": "Beobachtetes Paar (x,t)",
-    "macChanged": "Veränderter Wert x′",
-    "macKeys": "Konsistente geheime Schlüssel",
-    "macSuccess": "Schlüssel, die das geratene Tag akzeptieren",
-    "macBound": "Wahrscheinlichkeit für einen einzelnen Rateversuch",
-    "macNote": "Jeder Punkt steht für einen gleich wahrscheinlichen geheimen Schlüssel, der mit dem beobachteten Tag vereinbar ist. Der hervorgehobene Punkt akzeptiert die gewählte Fälschung. Dem Angreifer wird kein tatsächlicher geheimer Schlüssel angezeigt. Wiederholte Versuche und Schlüsselwiederverwendung erfordern gesonderte Schranken.",
-    "futureTitle": "Drei mögliche Zukünfte, ein Unterschied",
-    "future": [
-      [
-        "Quantencomputing",
-        "Ein hinreichend leistungsfähiger Quantencomputer würde RSA und ECC gefährden. NIST hat quantenresistente Algorithmen standardisiert; auch sie beruhen auf rechnerischen Annahmen."
-      ],
-      [
-        "Heute sammeln, später entschlüsseln",
-        "Ein Angreifer kann abgefangenes Chiffrat speichern und bei späteren kryptoanalytischen Fortschritten zu entschlüsseln versuchen. Langlebige Geheimnisse benötigen einen expliziten Vertraulichkeitshorizont."
-      ],
-      [
-        "Fortgeschrittene KI",
-        "KI könnte Schwachstellenforschung und Kryptoanalyse beschleunigen. Daraus folgt weder ein gesicherter Zeitplan noch die Garantie eines kryptografischen Durchbruchs."
-      ]
-    ],
-    "futureConclusion": "Ein korrekt eingesetztes OTP beseitigt rechnerische Härteannahmen für die Vertraulichkeit, nicht die Notwendigkeit, Schlüssel, Endgeräte, Metadaten und Implementierungen abzusichern.",
-    "enumerateTitle": "Alle möglichen Vier-Bit-Nachrichten",
-    "enumerateHelp": "Das Chiffrat 1010 ist fest vorgegeben. Zu jedem möglichen Vier-Bit-Klartext gibt es genau einen passenden Vier-Bit-Schlüssel. Bei einem gleichverteilten unabhängigen Pad erzeugt jeder dieses Chiffrat mit derselben Wahrscheinlichkeit.",
-    "enumerateLabels": [
-      "Nachricht",
-      "Passender Schlüssel",
-      "P(C=c | M=m)"
-    ],
-    "enumNote": "Sechzehn Möglichkeiten. Dies ist eine Likelihood, keine Behauptung, dass alle realen Nachrichten dieselbe A-priori-Wahrscheinlichkeit besitzen."
-  },
-  "OTPLink": {
-    "kicker": "TECHNISCHES LABOR / 02",
-    "title": "Unsichtbare Kosten sichtbar machen.",
-    "intro": "Eine reale Sprachverbindung hat Nutzdaten, Authentifizierungsmaterial, Rahmenbildung und Zeitbedingungen. Ändern Sie die Annahmen, um das technische Budget zu erkunden, nicht ein fertiges Protokoll.",
-    "params": "Modellannahmen",
-    "rate": "Kodierte Sprache pro Richtung",
-    "frame": "Rahmenintervall",
-    "tag": "Beispielhafte Tag-Länge",
-    "header": "Öffentlicher Header",
-    "transport": "Zusätzlicher Leitungs-Overhead",
-    "capacity": "Gesamter nutzbarer Geheimspeicher pro Gerät",
-    "reserve": "Speicherreserve",
-    "baud": "Mögliche optische serielle Leitungsrate",
-    "metrics": [
-      "Leitungsrate / Richtung",
-      "Geheimnisverbrauch / Stunde",
-      "Budget für bidirektionale Gespräche",
-      "Auslastung der seriellen Leitung"
-    ],
-    "payload": "Sprachchiffrat",
-    "head": "Öffentlicher Header",
-    "auth": "Authentifizierungs-Tag",
-    "over": "Sonstiger Leitungs-Overhead",
-    "packet": "Ein beispielhafter Datenrahmen",
-    "wire": "Leitungsbytes pro Rahmen",
-    "secret": "Geheime Bytes pro Rahmen",
-    "fps": "Rahmen pro Sekunde",
-    "serialization": "Serialisierung pro Richtung",
-    "warning": "Der angenommene serielle 8N1-Transport verwendet 10 Leitungsbits pro Byte. Es werden keine Aussagen über gemessenen Durchsatz, Codec-Verzögerung, optisches Timing oder Netzwerkleistung getroffen.",
-    "pool": "Es werden dezimale GB/MB verwendet. Opus ist ein möglicher Codec; tatsächliche Rahmengrößen und CPU-/RAM-Bedarf eingebetteter Systeme müssen gemessen werden. Der Gesamtspeicher umfasst beide unabhängigen Richtungen und beispielhafte einmalige Authentifizierungsmasken. Einrichtung der Hashfamilien-Schlüssel, Bereitstellungsaufwand, Wiederholungen, Metadaten-Padding und unbrauchbarer Speicher sind ausgeschlossen. Eine Tag-Länge ist allein keine bewiesene Fälschungsschranke.",
-    "limit": "Leitungsbudget überschritten",
-    "ok": "Innerhalb des angenommenen Leitungsbudgets",
-    "life": "Denselben Schlüssel niemals zweimal verbrauchen.",
-    "lifeIntro": "Erkunden Sie einen kleinen synthetischen Allokator. Wird ein Bereich vor der Verwendung reserviert, kann eine normale Wiederherstellung nach einem Absturz ihn nicht erneut ausgeben, sofern der dauerhafte Zustand vertrauenswürdig ist. Ein Rollback des dauerhaften Zustands selbst unterläuft diese Annahme.",
-    "reserveAction": "Vor dem Senden reservieren",
-    "normal": "Normales Senden",
-    "crash": "Stromunterbrechung",
-    "rollback": "Alter Zustand wiederhergestellt",
-    "reset": "Lehrmodell zurücksetzen",
-    "states": [
-      "Unbenutzt",
-      "Reserviert",
-      "Verbraucht / verworfen",
-      "Wiederverwendet (Fehler)"
-    ],
-    "cursor": "Dauerhafter Reservierungszeiger",
-    "eventTitle": "Ereignisablauf",
-    "eventNames": {
-      "reserve": "Bereich reservieren",
-      "emit": "Senden / verbrauchen",
-      "crash": "Absturz / verwerfen",
-      "rollback": "Alten Zeiger wiederherstellen"
     },
-    "eventCursor": "Zeiger",
-    "explain": [
-      "Reservieren Sie vor dem Senden einen Bereich dauerhaft. Nach dem simulierten Senden ist dieser Bereich verbraucht.",
-      "Nach Verbrauch der ersten vier Blöcke werden vier weitere reserviert. Ein Absturz vor bestätigtem Abschluss verwirft auch diese vier. Die Wiederherstellung setzt bei Block neun fort.",
-      "Die Wiederherstellung eines alten Reservierungszeigers kann einen bereits verbrauchten Bereich erneut verfügbar machen. Das Modell meldet Wiederverwendung. Ein reales Gerät muss Rollback erkennen und anhalten."
-    ],
-    "failure": "Unsicher: Der alte Zustand ermöglicht Wiederverwendung. Ein realer Entwurf muss in einen sicheren Sperrzustand wechseln.",
-    "safe": "Keine Wiederverwendung in diesem vereinfachten Szenario. Kein Beweis physischer Speichersicherheit.",
-    "reserved": "Die ersten vier Blöcke wurden dauerhaft reserviert, aber noch nicht gesendet. Bei einem Stromausfall muss die Reservierung verworfen werden.",
-    "pending": "Wählen Sie ein Szenario. Alle Werte sind öffentliche Lehrzähler.",
-    "note": "Dies veranschaulicht nur die Sicherheit der Zuweisung, keine kryptografische Konstruktion, keinen Rollback-Schutz und keine Löschgarantie. Verwenden Sie die Lehrwerte nicht als Schlüssel."
-  },
-  "OTPPhysical": {
-    "kicker": "TECHNISCHES LABOR / 03",
-    "title": "Passt der Entwurf in Ihre Hand?",
-    "intro": "Ein tragbares Gerät benötigt mehr als eine funktionierende Verschlüsselung. Unabhängige Batterien, Speichergrenzen und mechanische Freiräume entscheiden, ob die Architektur zu einem praktischen Gerät werden kann.",
-    "power": "Zwei Stromversorgungen statt einer.",
-    "powerIntro": "Beispielhaftes Energiebudget. Alle Lastwerte sind veränderbare Annahmen, keine Messungen oder Batterieempfehlungen. Jede unabhängige Versorgung muss ihren eigenen Bereich unterstützen; die zuerst erschöpfte Versorgung beendet das Gespräch.",
-    "redCap": "Energie des RED-Akkus",
-    "blackCap": "Energie des BLACK-Akkus",
-    "redLoad": "Mittlere RED-Last",
-    "blackLoad": "Mittlere BLACK-Last",
-    "eff": "Umwandlungswirkungsgrad",
-    "reserve": "Energiereserve",
-    "redTime": "RED-Betriebsdauer",
-    "blackTime": "BLACK-Betriebsdauer",
-    "runtime": "Gemeinsame Betriebsdauer",
-    "limiting": "Begrenzender Bereich",
-    "heat": "Geschätzte Eingangsleistung",
-    "powerNote": "Nur ein Modell mittlerer Last. Spitzenstrom, Batterieschutz, Wirkungsgrad bei unterschiedlichen Lasten, Ladeisolation, Zellalterung und thermisches Verhalten erfordern fachgerechte Messungen. Energie darf nicht zwischen den Bereichen geteilt werden.",
-    "memory": "Das Display konkurriert mit Audio um RAM.",
-    "memoryIntro": "Der STM32H743ZI bietet bis zu 480 MHz, 2 MB Flash und 1 MB RAM. Der Speicher ist in separate Bänke unterteilt. Diese Rechnung ist ein Planungsbudget, keine Linker-Map und kein Beweis der DMA-Kompatibilität.",
-    "display": "Displaypuffer-Strategie",
-    "displayOptions": [
-      "20-Zeilen-Kachel, doppelt gepuffert",
-      "Ein RGB565-Framebuffer",
-      "Zwei RGB565-Framebuffer"
-    ],
-    "audio": "PCM-Abtastrate",
-    "frame": "PCM-Pufferdauer",
-    "codec": "RAM-Budget für Codec / Arbeitsspeicher",
-    "system": "RAM-Budget für sonstige Firmware",
-    "memTotal": "Geschätzter belegter RAM",
-    "memLeft": "Nicht belegter nomineller RAM",
-    "memLabels": [
-      "Display",
-      "PCM-Puffer",
-      "Codec / Arbeitsspeicher",
-      "Firmware-Budget"
-    ],
-    "memNote": "RGB565 = 2 Bytes/Pixel. PCM-Annahme: Mono, 16 Bit, zwei Richtungen, zwei Puffer pro Richtung. Codec- und Firmware-Budgets sind Schätzungen, die durch Messungen ersetzt werden müssen; Stack, Cache-Ausrichtung, DMA-zugängliche Bereiche und Linker-Platzierung sind zu prüfen. Ein negativer Rest bedeutet, dass bereits das nominelle Gesamtbudget überschritten wird.",
-    "fit": "Grundfläche vor der Gehäusekonstruktion.",
-    "fitIntro": "Vergleichen Sie veröffentlichte zweidimensionale Grundflächen mit der vorgeschlagenen Außenfläche von 185 × 95 mm. Dies ist keine vollständige Einbauplanung: Dicke, Innenwände, Batterien, Steckverbinder, Faserführung und Montagetoleranzen sind nicht enthalten.",
-    "fitNote": "Die Tiefe von 58 mm und die Masse von 450–650 g bleiben frühere Entwurfsziele, keine validierten Abmessungen. Die Laborplatinen sind keine endgültige Produkthardware. Die Außenabmessungen des LCD-Moduls sind größer als seine aktive Anzeigefläche.",
-    "caseLabel": "Äußere Zielabmessungen",
-    "screenLabel": "LCD-Modul",
-    "activeLabel": "Aktive Anzeigefläche",
-    "piLabel": "Pi Zero 2 W",
-    "notFit": "Nominelles RAM-Budget überschritten",
-    "fitRam": "Nur innerhalb des nominellen RAM-Budgets",
-    "both": "Beide Bereiche",
-    "bench": "Nächste Messungen",
-    "checks": [
-      [
-        "Stromversorgung / Spitzenlast",
-        "Messen Sie RED und BLACK unabhängig beim Start, im Leerlauf, bei Displayaktualisierung, kontinuierlicher Audioverarbeitung und Netzwerkspitzen."
-      ],
-      [
-        "Speicher / DMA",
-        "Erstellen Sie eine Linker-Map, Stack-Höchststandsangaben, Prüfungen der DMA-Speicherbereiche sowie tatsächliche RAM- und Taktzyklusmessungen des Codecs."
-      ],
-      [
-        "Mechanik / Temperatur",
-        "Messen Sie bestückte Platinenhöhen, Steckverbinderfreiräume, Faserbiegeradien und Temperaturen auf einer nichtleitenden Vorrichtung, bevor das Gehäuse entworfen wird."
-      ],
-      [
-        "Fehlerverhalten",
-        "Testen Sie Unterspannung, Wiederherstellung nach Reset, Verlust optischer Daten und Erschöpfung öffentlicher Testpads. Gehen Sie nicht zur Verarbeitung sensibler Daten über."
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "ENDGERÄTESICHERHEIT",
+      "title": "Sicherheit der Endgeräte",
+      "paragraphs": [
+        "Wenn Alice Bob anruft, erfasst ihr Telefon ihre Stimme, verschlüsselt sie und sendet sie über das Netz. Bobs Telefon entschlüsselt die Daten und gibt den Ton wieder. [[e2ee]] schützt den Inhalt während der Übertragung. Da beide Geräte [[plaintext]] verarbeiten, ist ihre [[endpoint]] ebenso wichtig. Eve beobachtet den Netzwerkverkehr passiv; Mallory ist ein aktiver Angreifer, der Nachrichten verändern, blockieren oder erneut senden kann.",
+        "Android, iOS, Windows, macOS und Linux bieten wertvolle Sicherheitsmechanismen. Signal, SimpleX und Session schützen Nachrichten, Qubes OS trennt Sicherheitsdomänen, Tails und Tor Browser verbessern Privatsphäre und Anonymität. All diese Ansätze hängen von der Integrität der Komponenten ab, die lesbare Daten verarbeiten. Wer diese Umgebung kontrolliert, kann ein Gespräch an seiner Quelle erfassen.",
+        "Ein kompromittiertes Mikrofon, eine Firmware-Komponente oder ein privilegierter Prozess kann ein Gespräch vor der Verschlüsselung erfassen. Updates und Kompartimentierung verringern die Angriffsfläche für bekannte Angriffe. Eine vom Prinzip des [[airgap]] inspirierte physische Trennung kann den direkten Netzwerkzugang der sensiblen Hardware beseitigen.",
+        "Auch die physische Umgebung spielt eine Rolle. Telefone, Uhren, Laptops und Mikrofone in der Nähe können Sprache aufzeichnen. Ein kompromittiertes Gerät mit Stromversorgung könnte Aufnahmen offline speichern und nach erneuter Verbindung übertragen. Abschirmtaschen wirken gegen Funksignale; akustische Vertraulichkeit erfordert zusätzliche Vorkehrungen, etwa das Entfernen unnötiger Aufnahmegeräte.",
+        "otpphone setzt dieses Prinzip mit einer elektrisch isolierten RED-Domäne um, die einen eigenen Prozessor, eine eigene Stromversorgung, Audioschnittstellen und einen geheimen Speicher besitzt. BLACK übernimmt die Netzwerkkommunikation. Zwei dedizierte gerichtete optische Verbindungen übertragen authentifizierte verschlüsselte Rahmen zwischen den Domänen. Die empfangende RED-Domäne prüft Struktur, Aktualität und das Wegman–Carter-Authentifizierungstag, bevor sie Klartext freigibt. Diese Kombination soll den Zugriff des Netzwerkcomputers auf sensible Vorgänge stark einschränken; Parser, Firmware und physische Grenze sind ausdrücklich Gegenstand technischer Verifikation."
       ]
-    ]
-  },
-  "OTPExhibition": {
-    "journeyLabel": "SIGNALWEG / INTERAKTIVE STUDIE",
-    "journeyTitle": "Das Netzwerk muss Ihre Stimme niemals hören.",
-    "journeyIntro": "Verfolgen Sie ein beispielhaftes Byte vom sendenden zum empfangenden Gerät. Sowohl die physische Trennung als auch die kryptografischen Annahmen sind notwendig. Dies ist ein Konzeptmodell; es werden keine echten Nachrichten oder Schlüssel verwendet.",
-    "modes": [
-      "Normaler Transport",
-      "Netzwerk beobachtet",
-      "Paket verändert"
-    ],
-    "steps": [
-      "Erfassen",
-      "Verschlüsseln + authentifizieren",
-      "Optischen Link überqueren",
-      "Netzwerktransport",
-      "Prüfen + wiederherstellen"
-    ],
-    "red": "RED · vertrauenswürdig",
-    "black": "BLACK · nicht vertrauenswürdig",
-    "sender": "ABSENDER",
-    "receiver": "EMPFÄNGER",
-    "internet": "NICHT VERTRAUENSWÜRDIGES NETZWERK",
-    "boundary": "OPTISCH",
-    "plaintext": "Klartext",
-    "ciphertext": "Chiffrat",
-    "tampered": "Verändertes Chiffrat",
-    "rejected": "Abgewiesen",
-    "noData": "Nicht vorhanden",
-    "waiting": "Warten auf Datenrahmen",
-    "observer": "Beobachter",
-    "metadata": "Zeitpunkte und Größe bleiben sichtbar",
-    "tag": "Authentifizierungs-Tag (konzeptuell)",
-    "tagCheck": "Verifikation",
-    "status": [
-      "Die Eingabe gehört zum sendenden RED-Bereich.",
-      "Das beispielhafte XOR wird innerhalb von RED berechnet. Eine separate geheime Authentifizierungskonstruktion ist erforderlich.",
-      "Die ausgehende optische Schnittstelle trägt verschlüsselte, authentifizierte Daten, keine Sprachsamples oder Pad-Bytes.",
-      "BLACK und das Netzwerk verarbeiten den verschlüsselten Datenrahmen. Der Transport kann ihn untersuchen, verzögern, verwerfen oder verändern.",
-      "Der empfangende RED-Bereich prüft den Datenrahmen, bevor er den wiederhergestellten Klartext freigibt."
-    ],
-    "observed": "Ein Beobachter sieht Chiffrat und Netzwerkmetadaten; perfekte Geheimhaltung umfasst unter ihren Annahmen nur den Inhalt.",
-    "altered": "Ein veränderter Rahmen erreicht die Verifikationsgrenze. Die Veranschaulichung zeigt eine Abweisung; echte Authentifizierung hat eine konstruktionsabhängige, von null verschiedene Fälschungsschranke.",
-    "prev": "Zurück",
-    "next": "Nächster Schritt",
-    "restart": "Neu starten",
-    "caption": "Öffentliche Lehrwerte: M = 0x41, K = 0xAD, C = 0xEC. Keine echten Geheimnisse; Tag-Verhalten ist konzeptuell.",
-    "step": "Schritt",
-    "unknown": "Noch nicht erreicht",
-    "threatLabel": "BEDROHUNGSMODELL / EXPLORER",
-    "threatTitle": "Welche Schicht wird angegriffen?",
-    "threatIntro": "Vergleichen Sie Sicherheitsziele, statt einen absoluten Sicherheitswert zu vergeben. Jedes Szenario verändert, was der Angreifer beobachten oder kontrollieren kann.",
-    "scenarios": [
-      "Abgefangenes Chiffrat",
-      "Kompromittierter Netzwerkrechner",
-      "Kompromittiertes vertrauenswürdiges Endgerät",
-      "Verkehrsanalyse"
-    ],
-    "columns": [
-      "Herkömmliche E2EE",
-      "Hardwaretrennung + OTP",
-      "Restrisiko"
-    ],
-    "matrix": [
-      [
-        "Eine korrekt implementierte moderne Chiffre schützt den Inhalt unter ihren rechnerischen Annahmen.",
-        "Unter den genauen OTP-Annahmen liefert die Beobachtung des Chiffrats keine zusätzlichen Informationen über eine Nachricht fester Länge.",
-        "Nachrichtenlänge, Metadaten, Schlüsseloffenlegung und Implementierungsfehler bleiben relevant."
-      ],
-      [
-        "Ist das Nachrichtenendgerät kompromittiert, kann Klartext vor der Verschlüsselung oder nach der Entschlüsselung zugänglich sein.",
-        "Der vorgeschlagene BLACK-Bereich verarbeitet weder Klartext noch geheime Pads. Ein kompromittiertes BLACK liegt außerhalb der vorgesehenen Klartextgrenze.",
-        "Optische Eingabeparser, Dienstverweigerung, Zeitverhalten, Seitenkanäle und RED-Implementierung müssen validiert werden."
-      ],
-      [
-        "Das kompromittierte vertrauenswürdige Endgerät kann Klartext oder Schlüssel offenlegen.",
-        "Auch der vorgeschlagene RED-Bereich ist ein vertrauenswürdiges Endgerät. Ein kompromittiertes RED kann Klartext oder Schlüssel offenlegen.",
-        "Physischer Zugriff, bösartige Firmware, Lieferkette und Zwang werden durch OTP nicht gelöst."
-      ],
-      [
-        "Netzwerkprivatsphäre hängt vom Routingprotokoll, der Offenlegung von Metadaten und dem Angreifermodell ab.",
-        "OTP allein verbirgt weder Teilnehmer noch Verkehrsvolumen, Standort oder Zeitpunkte.",
-        "Padding, Routing und Anonymitätsschutz erfordern gesonderte Entwürfe und Abwägungen."
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Perfekte Geheimhaltung mit dem One-Time Pad",
+      "paragraphs": [
+        "1949 formalisierte Claude Shannon die Eigenschaft der perfekten Geheimhaltung. Ein korrekt verwendetes [[otp]] erreicht [[its]]: Unter den genauen Schlüsselannahmen liefert das Chiffrat einer Nachricht fester Länge einem Angreifer selbst bei unbegrenzter Rechenleistung keine zusätzliche Information über ihren Inhalt.",
+        "Probieren wir es ohne Computer aus. Wählen Sie ein Alphabet und nummerieren Sie jedes Symbol ab null. Addieren Sie zu jeder Nachrichtenzahl die entsprechende geheime Schlüsselzahl und beginnen Sie am Ende des Alphabets wieder von vorn. Der Empfänger subtrahiert dieselben Schlüsselzahlen.",
+        "Für jede Nachricht gleicher Länge gibt es genau einen passenden Schlüssel. Ist das Pad gleichverteilt, von der Nachricht unabhängig, geheim und wird es nie wiederverwendet, hat das beobachtete Chiffrat für jede mögliche Nachricht dieselbe Wahrscheinlichkeit. Der Angreifer erfährt nichts Zusätzliches darüber, welche Nachricht gesendet wurde.",
+        "otpphone soll diese mathematische Eigenschaft in Hardware verwirklichen. Offline-Schlüsselerzeugung, sichere Kopplung, informationstheoretische Authentifizierung und physische Trennung bilden die technische Grundlage des vorgeschlagenen Geräts."
       ]
-    ],
-    "verdicts": [
-      [
-        "Rechnerisch",
-        "Informationstheoretisch (bedingt)",
-        "Metadaten bleiben"
-      ],
-      [
-        "Endgeräteabhängig",
-        "Isolationsziel",
-        "Nicht validierte Grenze"
-      ],
-      [
-        "Nicht geschützt",
-        "Nicht geschützt",
-        "Vertrauenswürdiger Bereich kompromittiert"
-      ],
-      [
-        "Protokollabhängig",
-        "Nicht durch OTP bereitgestellt",
-        "Gesonderte Forschung"
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "NACHRICHTENAUTHENTIFIZIERUNG",
+      "title": "Nachrichtenauthentifizierung",
+      "paragraphs": [
+        "Verändert Mallory einen Teil von Alices Chiffrat, kann sich auch die Nachricht verändern, die Bob entschlüsselt. Bob muss prüfen können, ob die Nachricht von Alice stammt und unverändert ist. Nachrichtenauthentifizierung bietet diesen zusätzlichen Schutz.",
+        "Der Wegman–Carter-Ansatz verwendet separates geheimes Authentifizierungsmaterial. Der Sender erzeugt aus Nachricht und geheimem Material ein Tag. Der Empfänger führt die entsprechende Prüfung durch und verwirft Daten, die sie nicht bestehen.",
+        "Die Wegman–Carter-Authentifizierung schützt ein aus der Nachricht abgeleitetes Tag mit einer neuen geheimen Maske. Wer einen Rahmen verändert, muss auch ein gültiges Tag erzeugen. Die gewählte Hashfamilie, die Taglänge und die zulässigen Prüfversuche bestimmen die obere Schranke der Fälschungswahrscheinlichkeit."
       ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "HARDWAREARCHITEKTUR",
+      "title": "Die Hardwaredomänen RED und BLACK",
+      "paragraphs": [
+        "Die vorgeschlagene RED-Domäne besitzt weder eine Netzwerkschnittstelle noch Hardware für drahtlose Kommunikation. Die Internetverbindung gehört zu BLACK. Der Datenaustausch über die Grenze ist auf festgelegte optische Schnittstellen beschränkt.",
+        "RED verwaltet Mikrofon, kabelgebundene Audioausgabe, Display und geheimen Schlüsselspeicher. Eine Kamera würde zu RED gehören, falls künftig Videokommunikation erforscht wird. RED und BLACK haben unabhängige Prozessoren, Speicher und Stromversorgungen.",
+        "Jede Richtung nutzt einen eigenen optischen Sender und Empfänger, sodass die elektrische Trennung beider Computer erhalten bleibt. RED verschlüsselt die Nutzdaten und fügt ein Authentifizierungstag hinzu. BLACK überträgt den daraus entstehenden undurchsichtigen Rahmen. Auf der Gegenseite prüft RED Größe, Format, Aktualität und Authentifizierung des Rahmens und dekodiert anschließend den Ton. Diese eng begrenzten optischen Schnittstellen sind die einzigen vorgesehenen Datenwege im normalen Kommunikationsbetrieb."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "SCHLÜSSELLEBENSZYKLUS",
+      "title": "Offline-Schlüsselerzeugung und Kopplung",
+      "paragraphs": [
+        "Im vorgesehenen Ablauf drückt Alice eine Taste. Ein physikalisches Zufallsmodul in RED erzeugt geheimes Material offline und schreibt es auf die eigene microSD-Karte. Ziel ist, diesen Vorgang ohne separaten Computer auszuführen.",
+        "Die physikalische Quelle muss ausreichend geheime Entropie liefern. Funktionstests der Quelle und geeignete mathematische Extraktion werden angewendet; ein kurzer Startwert wird niemals zu einem langen Pad expandiert. Bei einem Fehler der Quelle stoppt die Erzeugung ohne Rückgriff auf rechnerbasierte Verfahren.",
+        "Alice und Bob treffen sich persönlich und teilen über die RED-Verbindung paarbezogene Richtungsreserven sowie separates Authentifizierungsmaterial. Die jeder Richtung zugewiesenen geheimen Bits werden nur einmal verwendet."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "DER WEG EINES ANRUFS",
+      "title": "Private Kommunikation und Schlüsselverbrauch",
+      "paragraphs": [
+        "Nach der sicheren Kopplung gehen Alice und Bob getrennte Wege. Wenn Alice spricht, kodiert ihre RED-Domäne den Ton, verschlüsselt ihn mit neuen Schlüsselbits und fügt ein Authentifizierungstag hinzu.",
+        "Alices BLACK-Computer transportiert den Rahmen über das Netz zu Bobs BLACK-Computer. Bobs RED-Domäne prüft den Rahmen, entschlüsselt ihn mit dem passenden Schlüssel und gibt den Ton über kabelgebundene Kopfhörer aus. Der Verkehr von Bob zu Alice nutzt eine separate Reserve.",
+        "Ziel ist eine Kommunikationsarchitektur, die keinen vertrauenswürdigen Netzbetreiber voraussetzt. In der Praxis bedeutet das, endliche geheime Reserven sorgfältig zu verwalten und die vertrauenswürdige Hardware zu schützen.",
+        "Sprachkommunikation ist das erste Hardwareziel. Videoanrufe, Textnachrichten, Sprachaufnahmen, Fotos, Videos und Dateiübertragungen können dasselbe OTP-Prinzip nutzen; sie sind nachfolgende Ziele für Schnittstellen, Speicher und Leistung."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "FORSCHUNG",
+      "title": "Wissenschaftliche und technische Forschung",
+      "paragraphs": [
+        "otpphone befindet sich in der Forschungs- und Entwurfsphase. Schlüsselerzeugung, physische Trennung und Authentifizierung werden gemeinsam entwickelt, um die mathematischen Ergebnisse in ein Kommunikationsgerät zu übertragen.",
+        "Unser Verifikationsprogramm konzentriert sich auf vertrauenswürdige Hardware, den Schlüssellebenszyklus, Firmware, Parser, Herkunft der Komponenten, physische und elektromagnetische Abstrahlung sowie Verkehrsmetadaten. Sechs physische Verifikationsstufen definieren die erforderlichen Nachweise zur Qualifizierung der vorgeschlagenen Architektur.",
+        "Die Forschungsbibliothek vereint mathematische Beweise, mögliche Komponenten, Protokollentwürfe, technische Gegenmaßnahmen und die zu ihrer Bewertung erforderlichen Experimente."
+      ]
+    }
+  ],
+  "glossary": {
+    "metadata": [
+      "Metadaten",
+      "Zeitpunkt, Größe, Adressen und andere Informationen über die Kommunikation, unabhängig von ihrem Inhalt."
     ],
-    "threatNote": "Der Vergleich erklärt die Entwurfsebene. Er ist weder ein Audit noch die Behauptung, bestehende Werkzeuge seien in jedem Bedrohungsmodell unsicher."
-  },
-  "OTPAtlas": {
-    "title": "Eine Geschichte, geschrieben in Belegen.",
-    "subtitle": "Ausgewählte dokumentierte Vorfälle, keine vollständige Liste und kein Maß für Häufigkeit. Erkunden Sie den Unterschied zwischen einem kompromittierten Endgerät und einer gebrochenen Chiffre.",
-    "kicker": "FALLSTUDIEN / 2016–2026",
-    "incident": "Vorfall oder Entdeckung",
-    "published": "Veröffentlichung",
-    "finding": "Was wurde dokumentiert?",
-    "layer": "Betroffene Schicht",
-    "lesson": "Was lässt sich daraus lernen?",
-    "limit": "Was wird dadurch nicht belegt?",
-    "read": "Originalbericht lesen",
-    "categories": [
-      "Alle Fälle",
+    "zero-day": [
+      "Zero-Day",
+      "Eine Schwachstelle, für die Verteidiger noch keine wirksame Gelegenheit zur Behebung hatten."
+    ],
+    "zero-click": [
       "Zero-Click",
-      "Spionagesoftware",
-      "Browser",
-      "Phishing"
+      "Ein Angriff, der keine Handlung des Opfers wie das Anklicken eines Links erfordert."
     ],
-    "timeline": "Dokumentierten Fall auswählen",
-    "mathKicker": "SICHERHEITSMODELL / 02",
-    "mathTitle": "Zwei grundverschiedene Versprechen.",
-    "mathIntro": "Eine rechnerische Chiffre macht die Wiederherstellung der Nachricht unter bestimmten Annahmen unpraktikabel. Ein One-Time Pad offenbart bei Einhaltung seiner genauen Annahmen überhaupt keine zusätzliche Nachrichteninformation. Erkunden Sie ein bewusst kleines Modell.",
-    "budget": "Untersuchte Schlüsselkandidaten",
-    "candidates": "Verbleibende Schlüsselkandidaten",
-    "computational": "Beispielhafte Schlüsselsuche",
-    "otp": "One-Time-Pad-Likelihood",
-    "computationalNote": "Lehrmodell: Es wird angenommen, dass genau ein Schlüssel durch einen unabhängigen Gültigkeitstest erkennbar ist. Reale Chiffren, Angriffe und Validierungsverfahren sind komplexer; dies ist keine Prognose einer Angriffszeit.",
-    "otpNote": "Bei einem festen 4-Bit-Chiffrat bleiben alle 16 möglichen Klartexte mit jeweils genau einem Schlüssel vereinbar. Ihre A-priori-Wahrscheinlichkeiten müssen nicht gleich sein. Mehr Rechenleistung allein liefert keinen unabhängigen Gültigkeitstest.",
-    "fixed": "Festes Chiffrat",
-    "possible": "Mögliche Klartexte",
-    "checked": "Untersucht",
-    "unexamined": "Nicht untersucht",
-    "valid": "Identifizierbarer Kandidat",
-    "horizon": "Sicherheitshorizont",
-    "horizonText": "Quantenresistente rechnerische Kryptografie ist wertvoll. Die NIST-Standards von 2024 adressieren bekannte Quantenbedrohungen, bieten aber keine informationstheoretische Geheimhaltung. OTP verändert die mathematische Annahme; sichere Schlüsselverteilung, Implementierung und Endgerätesicherheit bleiben unerlässlich.",
-    "source": "NIST: Post-Quanten-Kryptografie",
-    "glossary": "Begriffe für den weiteren Inhalt",
-    "terms": [
-      [
-        "Zero-Click",
-        "Ein Exploit, der keine Interaktion des Opfers erfordert."
-      ],
-      [
-        "Zero-Day",
-        "Eine Schwachstelle, für die zum relevanten Zeitpunkt keine wirksame Korrektur verfügbar ist."
-      ],
-      [
-        "Endgerät",
-        "Das Gerät oder die Ausführungsumgebung, in der Klartext erzeugt oder verarbeitet wird."
-      ],
-      [
-        "Perfekte Geheimhaltung",
-        "Unter den Modellannahmen verändert das Chiffrat die Wahrscheinlichkeitsverteilung der Nachricht nicht."
-      ],
-      [
-        "Metadaten",
-        "Informationen über Kommunikation statt über ihren Inhalt, etwa Zeitpunkte oder Größe."
-      ],
-      [
-        "Vertrauenswürdige Rechenbasis",
-        "Hardware und Software, deren korrektes Verhalten für eine Sicherheitseigenschaft erforderlich ist."
-      ]
+    "endpoint": [
+      "Endgerätesicherheit",
+      "Schutz von Geräten und Umgebungen, die lesbare Nachrichten oder Audiodaten verarbeiten."
+    ],
+    "e2ee": [
+      "Ende-zu-Ende-Verschlüsselung",
+      "Verschlüsselung, bei der die kommunizierenden Endpunkte Inhalte ver- und entschlüsseln. Der Schutz des Klartexts hängt von der Integrität dieser Geräte ab."
+    ],
+    "pqc": [
+      "Post-Quanten-Kryptografie",
+      "Algorithmen, die gegen bekannte Quanten- und klassische Angriffe ausgelegt sind und weiterhin auf Berechnungsannahmen beruhen."
+    ],
+    "pnp": [
+      "P versus NP",
+      "Offenes Problem, ob jedes effizient überprüfbare Entscheidungsproblem effizient lösbar ist. P = NP würde standardmäßige rechnerbasierte Einwegfunktionen asymptotisch ausschließen; P ≠ NP allein beweist ihre Existenz nicht. Praktische Folgen hängen von den Algorithmuskosten ab."
+    ],
+    "asi": [
+      "künstliche Superintelligenz",
+      "Eine hypothetische KI, die menschliche Fähigkeiten bei einem breiten Spektrum kognitiver Aufgaben übertrifft."
+    ],
+    "airgap": [
+      "Air Gap",
+      "Physische Trennung eines sensiblen Systems von Netzwerken. otpphone setzt das Prinzip durch funkfreie RED-Hardware, unabhängige Stromversorgung und optische Verbindungen für authentifizierte verschlüsselte Daten um. Die optischen Schnittstellen bilden kontrollierte Datenwege."
+    ],
+    "otp": [
+      "One-Time Pad",
+      "Ein gleichverteiltes, unabhängiges, geheimes Pad, mindestens so lang wie die Nachricht, das nie wiederverwendet wird."
+    ],
+    "its": [
+      "informationstheoretische Geheimhaltung",
+      "Vertraulichkeit, die auf mathematischen Grenzen der für einen Angreifer verfügbaren Information beruht, unabhängig von seiner Rechenleistung."
+    ],
+    "plaintext": [
+      "Klartext",
+      "Lesbarer Inhalt vor der Verschlüsselung oder nach der Entschlüsselung."
     ]
   },
-  "WireCopy": {
-    "title": "Welche Verbindung gehört wohin?",
-    "intro": "Schnittstellenzuordnung für den ersten Laboraufbau. Bewusst keine Pinbelegungstabelle: Vor der Verkabelung müssen exakte Platinenrevision, Spannungspegel, Taktsignale, Isolation und Konflikte bei der Pin-Multiplexierung geprüft werden.",
-    "headers": [
-      "Bereich",
-      "Verbindung",
-      "Schnittstelle",
-      "Entwurfsregel"
+  "endpointLabels": [
+    "Alices Telefon",
+    "Netzwerk",
+    "Bobs Telefon",
+    "Klartext",
+    "Chiffrat",
+    "Klartext",
+    "Ein kompromittiertes Telefon kann Klartext offenlegen."
+  ],
+  "library": {
+    "title": "Forschungsdokumente und technische Nachweise",
+    "intro": "Wählen Sie nach der Einführung das Thema, das Sie vertiefen möchten.",
+    "cards": [
+      [
+        "Mathematik und Whitepaper",
+        "Shannons Theorem, Authentifizierung und technische Annahmen.",
+        "whitepaper/"
+      ],
+      [
+        "Sicherheitsmodell",
+        "Architektur, Forschungsziele und Verifikationsgrenzen.",
+        "research/en/"
+      ],
+      [
+        "Schlüsselbereitstellung und das zukünftige Gerät",
+        "Persönliche Treffen, Offline-Erzeugung und Smartphone-Vision.",
+        "provisioning/en/"
+      ],
+      [
+        "Technische Nachweise und Quellen",
+        "Hardware, dokumentierte Fälle, Quellen und Verifikationsanforderungen.",
+        "technical-register/"
+      ]
     ],
-    "rule": "Kein Kabel, Debugger, Ladegerät oder metallischer Montagepfad darf eine unbeabsichtigte Brücke zwischen RED und BLACK erzeugen."
+    "open": "Erkunden"
   },
-  "OTPBuild": {
-    "kicker": "PROTOTYPENENTWICKLUNG / V0.1",
-    "title": "Vom Konzept zum funktionsfähigen Prototyp.",
-    "intro": "Was wäre tatsächlich nötig, um zwei Geräte zu bauen? Beginnen Sie mit einem instrumentierten Laboraufbau und ersetzen Sie dann inkompatible Entwicklungshardware durch einen eigenen Entwurf. Dies ist ein vorgeschlagener Aufbauplan, kein getestetes Produkt und keine Kaufgarantie.",
-    "callout": "Ein Demonstrator aus zwei Laborgeräten ist der erste Meilenstein. Bis die Kryptografie-, Isolations- und Schlüsselspeichertests bestanden sind, dürfen nur öffentliche Testvektoren und synthetische Audiodaten verwendet werden.",
-    "assembly": "Den Aufbau verfolgen",
-    "assemblyIntro": "Wählen Sie eine Stufe, um zu sehen, wo sich die einzelnen Bauteile befinden. Die Zeichnung zeigt funktionale Anordnung, keine Fertigungszeichnung und keinen Schaltplan auf Pin-Ebene.",
-    "prev": "Zurück",
-    "next": "Nächste Stufe",
-    "partsTitle": "Die Bauteilübersicht",
-    "partsIntro": "Mengen gelten für ein Gehäuse bzw. ein Gerätepaar; alternative Platinen sind nicht zu addieren. Kandidaten müssen vor der Bestellung auf elektrische Kompatibilität geprüft werden. Herstellerlinks beschreiben Bauteile, keine Zertifizierung von otpphone.",
-    "groups": [
-      "Alle Bauteile",
-      "RED",
-      "Optischer Link",
-      "BLACK",
-      "Stromversorgung & Gehäuse"
+  "links": [
+    [
+      "Mathematik und Whitepaper",
+      "whitepaper/"
     ],
-    "statuses": {
-      "lab": "Nur Labor",
-      "target": "Entwurfsalternative",
-      "candidate": "Kandidat",
-      "deferred": "Zurückgestellt"
-    },
-    "qty": "Pro Gerät",
-    "pair": "Zwei Geräte",
-    "interface": "Schnittstelle",
-    "verify": "Vor der Integration",
-    "data": "Herstellerdokumentation",
-    "softwareTitle": "Zwei Software-Stacks. Eine schmale Grenze.",
-    "softwareIntro": "Der Netzwerkprozessor sollte nicht wissen müssen, wie ein Sprachdatenrahmen verschlüsselt wird. RED übernimmt die sicherheitskritische Logik. BLACK transportiert ausschließlich undurchsichtige Datenrahmen.",
-    "checkTitle": "Prüfmeilensteine statt Sicherheitsversprechen.",
-    "checkIntro": "Jeder Meilenstein hat eine ausdrückliche Bestehensbedingung. Eine fehlgeschlagene Prüfung blockiert den Fortschritt und ist nicht bloß ein Kontrollkästchen in einem Dokument.",
-    "steps": [
-      [
-        "Zwei isolierte Bereiche vorbereiten",
-        "Montieren Sie RED- und BLACK-Platinen auf getrennten isolierenden Vorrichtungen. Prüfen Sie jede mit ihrer eigenen Stromquelle; verbinden Sie sie nicht über einen gemeinsamen USB-Hub, Oszilloskop-Masseanschluss oder Programmieradapter."
-      ],
-      [
-        "RED lokal in Betrieb nehmen",
-        "Schließen Sie Display, Tasten, Audio-Codec und ausschließlich für Tests vorgesehenes Schlüsselmedium an RED an. Weisen Sie lokale Aufnahme, Wiedergabe und einen XOR-Test mit bekanntem Ergebnis nach, bevor ein optischer Empfänger angeschlossen wird."
-      ],
-      [
-        "Zwei optische Wege einbauen",
-        "Jede Platine erhält ihren eigenen Sender und Empfänger. Führen Sie zwei unabhängige Fasern in entgegengesetzter Richtung durch die isolierende Trennwand. Prüfen Sie die elektrische Grenze mit einer qualifizierten Prüfanordnung."
-      ],
-      [
-        "BLACK-Transport in Betrieb nehmen",
-        "Verwenden Sie eine Linux-Entwicklungsplatine, um öffentliche Testdatenrahmen zwischen zwei Laboraufbauten weiterzuleiten. Audio- und Schlüsselmedien bleiben von BLACK getrennt; die Sicherheit darf nicht von der Netzwerkseite abhängen."
-      ],
-      [
-        "Integrieren und messen",
-        "Testen Sie bidirektionale synthetische Sprache, beschädigte Rahmen, Stromunterbrechungen und erschöpfte Testschlüssel. Erfassen Sie Latenz, Datenverlust, Schlüsselverbrauch und Isolationsfehler; überarbeiten Sie den Entwurf vor sensibler Nutzung."
-      ]
+    [
+      "Technisches Sicherheitsmodell",
+      "research/en/"
     ],
-    "labels": [
-      "Separate Stromversorgung",
-      "Lokale RED-E/A",
-      "Optische Grenze",
-      "BLACK-Transport",
-      "Zwei-Geräte-Test"
+    [
+      "Schlüsselbereitstellung und zukünftige Architektur",
+      "provisioning/en/"
     ],
-    "phase": [
-      "Laboranordnung",
-      "Lokale RED-Funktionen",
-      "Optische Links",
-      "Netzwerkweiterleitung",
-      "Integrierter Test"
+    [
+      "Technisches Forschungsregister: 155 Einträge",
+      "technical-register/"
     ],
-    "soft": [
-      [
-        "RED / vertrauenswürdige Firmware",
-        "Teilmenge von STM32CubeH7 HAL; kein Netzwerk-Stack. UI, Audio, Pad-Allokator, Authentifizierung und begrenzter Rahmenparser werden getrennt. Debug- und Produktionsprofile bleiben getrennt."
-      ],
-      [
-        "Ausgehender Pfad",
-        "Mikrofon → Audio-Codec → kodierte Nutzdaten fester Größe → frisches richtungsbezogenes Pad → Header und Chiffrat authentifizieren → optischer Sender. Zunächst öffentliche Testvektoren mit bekanntem Ergebnis verwenden."
-      ],
-      [
-        "Eingehender Pfad",
-        "Optischer Empfänger → begrenzter Rahmenparser → Länge und authentifizierte Header validieren → Tag und Replay-Zustand prüfen → reserviertes Pad verbrauchen → entschlüsseln → dekodieren → kabelgebundene Kopfhörer. Ungültige Daten vor der Dekodierung abweisen."
-      ],
-      [
-        "BLACK / nicht vertrauenswürdiger Dienst",
-        "Minimales Linux-Abbild, möglicher Rust- oder Go-Relay, Netzwerktransport, begrenzte Warteschlangen und Ratenlimits. Nur undurchsichtige Rahmen, öffentliche Adressierung und Transportmetadaten; niemals RED-Schlüssel, dekodiertes Audio oder sensible Protokolle."
-      ],
-      [
-        "Schlüssellebenszyklus",
-        "Offline-Bereitstellung in disjunkten richtungsbezogenen Pad- und Authentifizierungsvorräten, dauerhafte Reservierung vor dem Senden, Verwerfen unsicherer Bereiche nach Unterbrechung, Verweigerung bei Wiederverwendung und Erschöpfung. Schutz gegen Flash-Rollback bleibt ein Entwurfsproblem."
-      ],
-      [
-        "Booten und Updates",
-        "Signierte RED-Firmware und Offline-Updateprozess; Vertrauensanker und Rollback-Prävention prüfen. BLACK separat aktualisieren. Im ersten Prototyp keine Firmware-Übertragung von BLACK an RED."
-      ]
-    ],
-    "gates": [
-      [
-        "Lokale Peripherie",
-        "Audio und Display funktionieren unabhängig; RED hat keine angeschlossene Netzwerk- oder BLACK-Peripherie."
-      ],
-      [
-        "Elektrische Isolation",
-        "Kein leitender Pfad über die Trennwand in vorgesehenen Betriebs-, Lade- und Debugzuständen; qualifizierter Labortest erforderlich."
-      ],
-      [
-        "Optische Rahmung",
-        "Bidirektionaler Testverkehr innerhalb vereinbarter Fehler- und Latenzgrenzen; fehlerhafte und übergroße Rahmen werden sicher abgewiesen."
-      ],
-      [
-        "Kryptografisches Verhalten",
-        "Unabhängige Tests mit bekannten Ergebnissen; ungültige Tags und Replay werden abgewiesen; unterbrochene Allokation verwendet nie einen Pad-Bereich erneut. Konstruktion und kumulative Fälschungsschranke prüfen."
-      ],
-      [
-        "Ende-zu-Ende-Sprache",
-        "Zwei Laboraufbauten kommunizieren mit synthetischem Audio bei der Zielbitrate; Latenz, Jitter, Verlust, Puffergröße und tatsächlichen Pad-Overhead erfassen."
-      ],
-      [
-        "Physische und Implementierungsprüfung",
-        "Unabhängige Firmware-Prüfung, Entropiebewertung, Speicher-/Rollback-Experimente, elektromagnetische, akustische und thermische Messungen. Keine sensible Nutzung bis zur Risikoprüfung."
-      ]
+    [
+      "Alle technischen Experimente und Entwicklungswerkzeuge",
+      "?lang=en#topic-guide"
     ]
-  },
-  "OTPGuide": {
-    "kicker": "FORSCHUNGSWEGWEISER / 001",
-    "title": "Finden Sie Ihren eigenen Weg durch die Forschung.",
-    "intro": "Lesen Sie von Anfang an oder springen Sie direkt zu einer technischen Frage. Jedes Thema bleibt im selben Dokument.",
-    "search": "Themen suchen",
-    "placeholder": "Versuchen Sie Raspberry Pi, Entropie, Batterie…",
-    "clear": "Löschen",
-    "groups": [
-      "Warum es wichtig ist",
-      "Mathematik & Belege",
-      "Prototyp aufbauen",
-      "Technisches Labor"
-    ],
-    "all": "Alle Themen",
-    "empty": "Keine passenden Themen. Versuchen Sie einen allgemeineren Begriff.",
-    "count": "Themen",
-    "jump": "Themenverzeichnis",
-    "registry": "VERIFIKATIONSREGISTER / V0.1",
-    "regTitle": "Ein Entwurf ist kein Testergebnis.",
-    "regIntro": "Zwölf vorgeschlagene Abnahmeanforderungen verbinden die Forschung mit den noch benötigten Nachweisen. Kein Eintrag wurde an einem physischen Prototyp verifiziert. Das Register beschreibt geplante Verifikation, keine Ergebnisse.",
-    "categories": [
-      "Hardware",
-      "Kryptografie",
-      "Software",
-      "Betrieb"
-    ],
-    "pending": "Verifikation ausstehend",
-    "requirement": "Anforderung",
-    "method": "Verifikationsmethode",
-    "evidence": "Erforderlicher Nachweis",
-    "related": "Zugehöriger Entwurfsabschnitt",
-    "regCount": "Anforderungen",
-    "select": "Eine Anforderung untersuchen",
-    "allReq": "Alle Anforderungen"
-  },
-  "ThemeCopy": {
-    "light": "Hell",
-    "dark": "Dunkel",
-    "switchLight": "Zu hellem Design wechseln",
-    "switchDark": "Zu dunklem Design wechseln",
-    "system": "Systemdesign verwenden",
-    "active": "Aktuelles Design: "
-  },
-  "TopicDescriptions": [
-    [
-      "Im Inneren des Geräts",
-      "Gehäuse Konzept Schichten RED BLACK optisch"
-    ],
-    [
-      "Kompromittiertes Endgerät",
-      "Spionagesoftware Zero-Click Telefon"
-    ],
-    [
-      "Überwachung und Metadaten",
-      "KI Zukunft Panoptikum"
-    ],
-    [
-      "Perfekte Geheimhaltung",
-      "OTP Shannon XOR Beweis"
-    ],
-    [
-      "Das feste Chiffrat ausprobieren",
-      "Nachricht Schlüssel Lehrversuch"
-    ],
-    [
-      "RED / BLACK-Grenze",
-      "Hardware optische Isolation"
-    ],
-    [
-      "Aufbaureihenfolge",
-      "Prototyp Labor Animation"
-    ],
-    [
-      "Bauteilkatalog",
-      "BOM STM32 Nucleo Raspberry Pi Zero LCD WM8960 Broadcom SIM7600"
-    ],
-    [
-      "Schnittstellenzuordnung",
-      "SPI I2C SAI UART SDMMC Faser"
-    ],
-    [
-      "Firmware und Transport",
-      "Software Linux RED BLACK Code"
-    ],
-    [
-      "Abnahmekriterien für den Aufbau",
-      "Verifikation Labor Prototyp"
-    ],
-    [
-      "Grundlegendes Schlüsselbudget",
-      "Speicher Audio Video Kapazität"
-    ],
-    [
-      "Sprach- und optisches Verbindungsbudget",
-      "Opus seriell Rahmung Bitrate Paket"
-    ],
-    [
-      "Reservierung und Rollback",
-      "Absturz Schlüsselwiederverwendung Pad Zustand"
-    ],
-    [
-      "Unabhängiges Energiebudget",
-      "Batterie Energie Betriebsdauer Wh"
-    ],
-    [
-      "RAM-Planung",
-      "Speicher Display PCM DMA Codec"
-    ],
-    [
-      "Physische Abmessungen",
-      "Größe Gewicht Gehäuse Maße CAD"
-    ],
-    [
-      "Messung von Sprachlatenz und Verlust",
-      "synthetisch Audio Latenz Frist Messung Perzentil"
-    ],
-    [
-      "Anforderungen und Verifikation",
-      "Test Nachweis Validierung Sicherheit"
-    ],
-    [
-      "Sicherheitswerkzeuge vergleichen",
-      "Signal SimpleX Qubes Tor"
-    ],
-    [
-      "Dokumentierte Fälle",
-      "Pegasus Predator Vorfall Forschung"
-    ],
-    [
-      "Quellenbibliothek",
-      "Referenzen Dokumentation Standards"
-    ],
-    [
-      "Forschungsstand und Grenzen",
-      "nicht validierter Prototyp Risiko"
-    ]
-  ],
-  "ConnectionDescriptions": [
-    "Displaybefehle und Pixel; die Touch-Steuerung ist separat.",
-    "Steuerbus, getrennte Geräteadressen und kompatible Logikpegel.",
-    "Getaktetes digitales Vollduplex-Audio. MCLK, Bittakt und Rahmenzeit prüfen.",
-    "Zugriff auf Test-Pads und Reservierungszustand bleiben auf RED. Speichermedien physisch vom BLACK-Bootspeicher trennen.",
-    "Nur lokale Anruf-, Navigations- und Sperrsteuerung.",
-    "Ausgehender Pfad. Keine Kupferdatenleitung oder gemeinsame Masse überquert die Grenze.",
-    "Eingehender Pfad; feindliche Daten annehmen und die Verarbeitung auf RED strikt begrenzen.",
-    "Möglicher Byte-Transport innerhalb von BLACK; Leitungscodierung, Spannung und Timing vor der Treiberauswahl prüfen.",
-    "Nur Weiterleitung synthetischer Rahmen; Mobilfunkintegration zurückgestellt.",
-    "Zwei getrennte geregelte Versorgungen, Rückleitungen und Ladewege. Keine gemeinsame elektrische Verbindung."
-  ],
-  "RequirementDescriptions": [
-    [
-      "Unabhängige elektrische Bereiche",
-      "Keine unbeabsichtigte leitende Verbindung in den vorgesehenen Betriebs-, Debug- und Ladekonfigurationen.",
-      "Schaltplan und mechanischen Aufbau prüfen; ein entsprechend qualifiziertes Labor prüft die Isolation in allen unterstützten Zuständen.",
-      "Isolationsbericht mit Prüfvorrichtungen, Gerätekalibrierung, Testzuständen und gemessenen Grenzwerten."
-    ],
-    [
-      "Peripherieinventar",
-      "RED besitzt keine bestückte Netzwerkschnittstelle. BLACK hat keinen direkten Zugriff auf sensibles Audio, Schlüsselmedien oder nicht genehmigte Funkmodule und Sensoren.",
-      "Schaltplan, Stückliste, Platinenrevisionen und physische Schnittstellen mit dem erlaubten Peripherieinventar abgleichen. Laborplatinen sind ausdrücklich von der Produktionsfreigabe ausgeschlossen.",
-      "Geprüftes Peripherieinventar, beschriftete Platinenbilder und unterzeichneter Prüfvermerk."
-    ],
-    [
-      "Unabhängige Stromversorgung und sicheres Abschalten",
-      "Der Ausfall einer Versorgung beendet die sensible Kommunikation, ohne eine elektrische Brücke oder unsichere Schlüsselwiederverwendung zu verursachen.",
-      "Unabhängige Lasten und Unterspannungen mit öffentlichen Testdaten messen. Neustartverhalten und Batteriesicherheit separat prüfen.",
-      "Leistungsverläufe, Fehlerprotokolle und geprüfter Lade- und Schutzentwurf."
-    ],
-    [
-      "Physische und umgebungsbezogene Machbarkeit",
-      "Der reale Bauteilaufbau erfüllt die festgelegten Freiräume und sicheren Betriebsbedingungen; aktuelle Gehäuseabmessungen sind nur Ziele.",
-      "Maßhaltiges CAD anhand gemessener Komponenten erstellen und thermische, mechanische, akustische sowie elektromagnetische Kopplung nach einem definierten Prüfplan untersuchen.",
-      "Versioniertes CAD, Freiraumbericht, Umgebungsprüfbericht und dokumentierte Restrisiken."
-    ],
-    [
-      "Unabhängiges geheimes Schlüsselmaterial",
-      "Jede Richtung und jeder Authentifizierungszweck besitzt disjunktes geheimes Material. Kein kurz initialisierter PRNG wird als OTP dargestellt.",
-      "Entropiequelle, Konditionierungsannahmen, Bereitstellung und Schlüsseltrennung prüfen; Abweichungen und Vertrauensannahmen quantifizieren, statt aus statistischen Tests exakte Gleichverteilung abzuleiten.",
-      "Entropiebewertung, Bedrohungsmodell der Bereitstellung und geprüftes Schlüsselinventarkonzept."
-    ],
-    [
-      "Keine Wiederverwendung nach Unterbrechung",
-      "Unsichere geheime Bereiche werden nach einer Unterbrechung nicht erneut zugewiesen. Rollback des dauerhaften Zustands wird erkannt oder das Gerät verweigert den sensiblen Betrieb.",
-      "Fehlerinjektion an einem realen Allokator mit öffentlichen Test-Pads, einschließlich unterbrochener Aktualisierungen und wiederhergestellter Speicherabbilder. Das Lehrmodell belegt keinen physischen Schutz.",
-      "Allokatorinvarianten, reproduzierbare Fehlertestprotokolle und unabhängige Prüfung der Rollback-Annahmen."
-    ],
-    [
-      "Authentifizierung vor sensibler Dekodierung",
-      "Die gewählte geprüfte Authentifizierungskonstruktion bindet die vorgesehenen Header und das Chiffrat; ungültige oder erneut eingespielte Rahmen werden vor sensibler Dekodierung abgewiesen.",
-      "Konstruktion, Tag-/Schlüsselschema und kumulative Fälschungsschranke prüfen; unabhängige Tests mit bekannten Ergebnissen und ungültigen Eingaben durchführen. Eine Tag-Größe allein ist keine Schranke.",
-      "Kryptografische Prüfung, ausdrückliche Sicherheitsannahmen, Testvektoren und Verifikationsunterlagen."
-    ],
-    [
-      "Begrenzte Eingabeverarbeitung auf RED",
-      "Nicht vertrauenswürdige optische Eingaben können die festgelegten Grenzen für Parsing, Puffer und Verarbeitung nicht überschreiten; fehlerhafte Daten führen zu sicherem Fehlerverhalten.",
-      "Geprüften Parsercode, statische Analyse, abdeckungsgeleitete Tests und Ressourcenprüfungen mit öffentlichen synthetischen Eingaben verwenden.",
-      "Versionierte Parser-Spezifikation, Abdeckungsergebnisse und Messungen des Ressourcenverbrauchs."
-    ],
-    [
-      "Unabhängiger Firmware-Lebenszyklus",
-      "RED und BLACK verfügen über getrennte Freigabe- und Aktualisierungsprozesse. RED-Firmwareänderungen erfordern einen ausdrücklich geprüften Offline-Autorisierungspfad.",
-      "Bootvertrauen, Updateautorisierung, Reproduzierbarkeit, Downgrade-Verhalten und deaktivierte Produktions-Debugschnittstellen prüfen.",
-      "Build-Manifeste, Release-Hashes, Boot-/Update-Testunterlagen und dokumentierte Vertrauensankerannahmen."
-    ],
-    [
-      "Transport- und Audioressourcenbudget",
-      "Der synthetische Anruf zwischen zwei Geräten bleibt innerhalb vorab festgelegter, gemessener Grenzen für Latenz, Speicher, Durchsatz und Warteschlangen.",
-      "Codec und Link vermessen, Linker-Map und DMA-Bereiche prüfen, Verlust/Jitter und maximale Ressourcenbelegung messen. Abnahmekriterien vor den Versuchen festlegen.",
-      "Benchmark-Konfiguration, Rohdaten und versionierter Prüfbericht; aktuelle Rechner liefern Schätzungen."
-    ],
-    [
-      "Verbleibende Exposition verstehen",
-      "Nutzer verstehen, dass OTP-Nutzdatenvertraulichkeit weder Metadaten verbirgt noch Verfügbarkeit garantiert oder kompromittierte Endgeräte schützt.",
-      "Bedrohungsmodell, Oberflächentexte und Dokumentation prüfen; Verständnis mit repräsentativen Lesern testen, ohne sensible Informationen zu erheben.",
-      "Prüfung des Bedrohungsmodells, dokumentierte Grenzen und Erkenntnisse zur Nutzbarkeit."
-    ],
-    [
-      "Unabhängige Prüfung vor vertrauensvoller Nutzung",
-      "Ein Prototyp darf nicht allein aufgrund seines mathematischen Prinzips als zertifiziertes sicheres Kommunikationsgerät dargestellt werden.",
-      "Prüfungen von Hardware, Firmware, Entropie, Authentifizierung und Betrieb zusammentragen; offene Befunde verfolgen und Freigabekriterien ausdrücklich definieren.",
-      "Unabhängige Prüfberichte, reproduzierbare Testartefakte, Risikoregister und ausdrückliche Freigabeentscheidung."
-    ]
-  ],
-  "OTPVision": {
-    "kicker": "PERSÖNLICHE VERTRAUENSBILDUNG / 01",
-    "title": "Persönlich treffen. Vertrauen offline aufbauen.",
-    "intro": "Zwei kompatible Geräte und ein endlicher gemeinsamer Geheimnisvorrat. Der erste Entwurf tauscht bewusst den Komfort des Online-Schlüsselaustauschs gegen eine physisch kontrollierte Schlüsselbereitstellung.",
-    "steps": [
-      [
-        "Offline-Erzeugung",
-        "Eine dedizierte, vom Netz getrennte Station sammelt physikalische Entropie, charakterisiert die Quelle, konditioniert Stichproben und führt Zustandstests durch. Eine gewöhnliche Tonaufnahme oder pseudorandomisierte Expansion ist kein hinreichender Nachweis gleichverteilter unabhängiger Pad-Bits."
-      ],
-      [
-        "Passende Speichermedien vorbereiten",
-        "Übereinstimmende Kopien zweier unabhängiger richtungsbezogener Pads und separates Authentifizierungsmaterial werden auf Wechselmedien vorbereitet. Die Bereitstellungsstation selbst muss vertrauenswürdig sein und darf keine unbeabsichtigten Kopien behalten."
-      ],
-      [
-        "Treffen und Schlüssel bereitstellen",
-        "Die beiden Personen treffen sich, stellen die gegenseitige Identität fest und installieren ihr passendes Material direkt in ihren RED-Bereichen. Kein Online-Austausch der geheimen Pads. Jedes Paar benötigt einen eigenen Vorrat."
-      ],
-      [
-        "Kommunizieren und Vorrat erneuern",
-        "Die Geräte verwenden jedes reservierte geheime Bit genau einmal. Ist der Vorrat erschöpft, endet die Kommunikation bis zur sicheren Bereitstellung neuen Materials. Ein Treffen genügt nur für die Lebensdauer seines endlichen Vorrats."
-      ]
-    ],
-    "diagram": [
-      "Offline-Station",
-      "Physikalische Entropie",
-      "Passende microSD-Medien",
-      "Person A",
-      "Person B",
-      "RED",
-      "BLACK",
-      "Nur verschlüsselte Datenrahmen"
-    ],
-    "futureKicker": "ZUKÜNFTIGES PRODUKTKONZEPT / 02",
-    "futureTitle": "Ein Smartphone für den Alltag. Darin ein separates privates Telefon.",
-    "futureIntro": "Stellen Sie sich ein künftiges Gerät mit einer gewöhnlichen Android-ähnlichen Umgebung für Browser, Karten und Apps neben einem tatsächlich getrennten privaten Kommunikationssystem vor. Dies erweitert die Forschungsvision; es ist nicht der aktuelle Prototyp.",
-    "modes": [
-      "Alltagsmodus",
-      "Privater Modus"
-    ],
-    "modeText": [
-      "Gewöhnliche Anwendungen nutzen den Netzwerkbereich. Ihre Daten und Gespräche unterliegen den Sicherheitseigenschaften dieser Umgebung, nicht der perfekten OTP-Geheimhaltung.",
-      "Eine vertrauenswürdige RED-Oberfläche würde nur lokal eingerichtete kompatible Gegenstellen anzeigen. Private Sprache, Nachrichten, Bilder, Videos und Dateien würden an beiden Endpunkten unabhängiges einmaliges Geheimnismaterial verbrauchen."
-    ],
-    "apps": [
-      "Web",
-      "Karten",
-      "Apps",
-      "Kamera",
-      "Sprache",
-      "Nachrichten",
-      "Medien",
-      "Dateien"
-    ],
-    "peer": "Eingerichtete Gegenstelle",
-    "peerStatus": "Passendes Material installiert",
-    "phoneLabel": "Oberflächenkonzept, kein funktionsfähiges Gerät",
-    "boundary": "Unabhängige vertrauenswürdige Eingabe, Ausgabe, Audioverarbeitung und Speicherung sind unverzichtbar. Eine normale Android-App kann entschlüsselte private Inhalte nicht sicher über ein kompromittiertes Android-System anzeigen. Der private Modus erfordert RED-eigene oder unabhängig isolierte Schnittstellen; ein gemeinsam genutztes Display oder eine Kamera darf nicht einfach als sicher angenommen werden.",
-    "limits": "Der Entwurf kann keinen unbegrenzten Geheimnisvorrat erzeugen, Anonymität garantieren oder einen kompromittierten RED-Bereich schützen. Physische Schlüsselhandhabung, Entropie, Parsersicherheit, Authentifizierung, elektrische Trennung und Seitenkanäle müssen verifiziert werden. Noch keine Hardware hat diese Prüfungen bestanden.",
-    "ref": "Forschungsnotiz zur Bereitstellung und zukünftigen Architektur lesen"
-  },
-  "SourceDescriptions": [
-    "GTIG berichtet über einen beobachteten Zero-Day-Exploit, der nach seiner Einschätzung mit KI entwickelt wurde; dies ist eine Einschätzung, keine allgemeine Aussage.",
-    "Bericht über eine vollständige iOS-Exploit-Kette mit mehreren Zero-Days.",
-    "Ein Zero-Click- und Zero-Day-Exploit für das iPhone; Veröffentlichung im September 2023.",
-    "Ein in freier Wildbahn dokumentierter Zero-Click-Spionagesoftware-Exploit.",
-    "Universelles Hashing und Authentifizierung.",
-    "Mathematische Grundlage der perfekten Geheimhaltung.",
-    "Endgültiger Übergangsfahrplan von quantengefährdeten Public-Key-Standards zu PQC; dies belegt keinen praktischen Bruch von PQC.",
-    "Leitlinien zur Bereinigung von Datenträgern; Flash-Speicher erfordert sorgfältige Verifikation.",
-    "ML-KEM: standardisierte quantenresistente Schlüsselverkapselung unter rechnerischen Annahmen.",
-    "Entwurf und Validierung von Entropiequellen; kein automatischer Nachweis der OTP-Qualität.",
-    "Etablierte RED/BLACK-Terminologie der Sicherheitstechnik.",
-    "Die offizielle englische Dokumentation erläutert Kompromittierungen von Firmware und physischer Hardware.",
-    "Offizielle SPQR-Ankündigung: Quantenresistenz mit den Zielen Forward Secrecy und Wiederherstellung der Sicherheit nach einer Kompromittierung.",
-    "Durch das Projekt dokumentierte Sicherheit durch Kompartimentierung.",
-    "Offizielle Hinweise erläutern die Grenzen des Anonymitätsschutzes.",
-    "Bedrohungsmodell des Projekts und Geltungsbereich für Schwachstellen.",
-    "Vorfall: Juli–August 2020. Citizen Lab dokumentierte Pegasus-Infektionen auf 36 Telefonen von Al-Jazeera-Mitarbeitern; der Bericht benennt die vermutete Zero-Click-Kette.",
-    "Forensische Analysen identifizierten drei Pegasus-Zero-Click-Ketten, die 2022 gegen zivilgesellschaftliche Ziele eingesetzt wurden.",
-    "Google berichtete über Kampagnen auf kompromittierten mongolischen Regierungswebsites, die ältere Mobilsoftware mit bereits behobenen Schwachstellen angriffen.",
-    "Forensische Befunde brachten zwei Journalisten mit Paragons Graphite in Verbindung; auf einem Gerät wurde eine Kompromittierung im Januar und Anfang Februar bestätigt.",
-    "Überblick über Quantenrisiken und das Prinzip „Heute sammeln, später entschlüsseln“.",
-    "Forschende analysierten einen versuchten Pegasus-Angriff auf einen Menschenrechtsverteidiger in den VAE und reproduzierten ihn auf einem Testgerät.",
-    "Internetmessungen identifizierten mutmaßliche Pegasus-Infrastruktur und Aktivitäten mit Bezug zu 45 Ländern.",
-    "Forensische Analysen bestätigten Predator-Infektionen auf zwei Geräten; eines war zusätzlich mit Pegasus infiziert.",
-    "Forschende dokumentierten wiederholte Angriffe auf einen ehemaligen ägyptischen Abgeordneten, darunter Netzwerkinjektion. Letztere schrieben sie mit hoher Sicherheit der ägyptischen Regierung zu.",
-    "Access Now berichtete über Versuche, Onlinekonten zweier Personen der ägyptischen Zivilgesellschaft zu kompromittieren. Bei diesen Versuchen wurde keines der Konten letztlich kompromittiert.",
-    "Mobilforensische Forschung und Methodik zur Erkennung von Pegasus-Spuren.",
-    "Anforderungen an Zufälligkeit in der Sicherheitstechnik und Risiken unzureichender Entropie.",
-    "ML-DSA-Standard für digitale Signaturen.",
-    "SLH-DSA-Standard für zustandslose hashbasierte Signaturen.",
-    "Entwurf des Ratchet-Protokolls und Schutz bei späterer Schlüsselkompromittierung.",
-    "Technische Nachrichtenformate und Protokolldefinitionen.",
-    "Offizielle Erörterung der Grenzen hinsichtlich Verkehrskorrelation und Zeitverhalten.",
-    "Kompartimentierung und die Rolle des Hypervisors.",
-    "Forschende identifizierten mehr als 100 Personen aus der Zivilgesellschaft, die Ziel der WhatsApp-Spionagesoftware-Kampagne waren.",
-    "Forensische Analysen identifizierten neun bahrainische Aktivisten mit kompromittierten iPhones; einige Fälle umfassten Zero-Click-Exploits.",
-    "Google dokumentierte drei Kampagnen gegen Android-Nutzer und bewertete mit hoher Sicherheit, dass Cytrox die Exploits zusammengestellt hatte.",
-    "Ermittler identifizierten mindestens fünf Opfer aus der Zivilgesellschaft und Hinweise auf einen mutmaßlichen iOS-Zero-Click-Mechanismus im Zusammenhang mit QuaDream.",
-    "Forschende untersuchten Paragon-Infrastruktur und forensische Belege; WhatsApp benachrichtigte rund 90 Konten über vermutete Angriffe.",
-    "Citizen Lab bestätigte wiederholte Pegasus-Infektionen eines ehemaligen Mitglieds des Europäischen Parlaments während seiner Tätigkeit im Untersuchungsausschuss für Spionagesoftware.",
-    "Citizen Lab und SHARE Foundation berichteten über forensische Hinweise mit hoher Beweissicherheit auf eine Pegasus-Infektion durch einen iMessage-Zero-Click-Exploit.",
-    "Ermittler brachten gezielte Werbung mit Candiru-Infektionen bei Al Jazeera in Verbindung; mindestens 45 Geräte waren Ziel der Kampagnen.",
-    "Konstruktionen für Zufallsbitgeneratoren, die Entropiequellen mit Generatormechanismen kombinieren. Deterministische Expansion allein liefert keine frische OTP-Entropie.",
-    "Leitlinien zum Schutz von Plattform-Firmware, zur Erkennung unbefugter Änderungen und zur Wiederherstellung.",
-    "Spezifikation quantenresistenter Schlüsselvereinbarung und ihrer Sicherheitsannahmen.",
-    "Entwurf zur Verringerung der dem Dienst zugänglichen Absender-Metadaten.",
-    "Forschung zum Ökosystem kommerzieller Überwachungsanbieter, keine Erfassung aller Opfer.",
-    "Berichtete Kampagnen gegen Mobilplattformen mit sowohl neu entdeckten als auch bereits behobenen Schwachstellen.",
-    "Aussage vor dem US-Kongress zum kommerziellen Spionagesoftwaremarkt und zu Abwehrmaßnahmen.",
-    "Herstellerspezifikationen des möglichen RED-Mikrocontrollers; Hardware und Firmware müssen weiterhin geprüft werden.",
-    "Die Entwicklungsplatine besitzt Netzwerk- und Debugschnittstellen und ist daher nicht die endgültige RED-Plattform.",
-    "Entwicklungsplatine mit WLAN und Bluetooth; nicht der eingeschränkte BLACK-Produktionsentwurf.",
-    "Alternative Laborplatine ohne integrierten Funk, jedoch weiterhin mit ungenutzten Schnittstellen.",
-    "Mobilfunkmodulfamilie mit GNSS; wegen strengerer Bauteilanforderungen zurückgestellt.",
-    "Möglicher optischer 650-nm-Sender für unabhängige kurze Faserstrecken.",
-    "Passender optischer Empfängerkandidat; Integration erfordert elektrische und optische Validierung.",
-    "Dokumentation des Audio-Codec-Moduls einschließlich lokaler Steuer- und Datenschnittstellen.",
-    "Mögliches Display mit 320 × 480 Pixeln und getrennten Display- und Touchschnittstellen.",
-    "MCU-Firmwarepaket, für RED nur als minimale geprüfte Teilmenge ohne Netzwerkfunktionen vorgesehen.",
-    "Referenz für einen möglichen Sprachcodec: Rahmendauer, Bitrate und Codierungsabwägungen. Die Leistung auf eingebetteter Hardware muss gemessen werden.",
-    "Ein serielles 8N1-Zeichen umfasst zehn Leitungsbits für acht Datenbits. Dies ist eine Rahmungsannahme, kein gemessener optischer Link.",
-    "Herstellerübersicht: Cortex-M7, bis zu 480 MHz, getrennte SRAM-Bänke und 1–2 MB Flash innerhalb der Baureihe.",
-    "Veröffentlichte Abmessungen und Speicherangaben des Zero 2 W; Abmessungen ohne Einbaufreiraum.",
-    "Der Hersteller nennt 61 × 92,44 mm Modulgröße und 48,96 × 73,44 mm aktive Anzeigefläche."
-  ],
-  "CaseDescriptions": [
-    [
-      "August 2016",
-      "Forschende analysierten einen versuchten Pegasus-Angriff auf einen Menschenrechtsverteidiger in den VAE und reproduzierten ihn auf einem Testgerät.",
-      "Mobiles Endgerät",
-      "Das Gerät statt des verschlüsselten Kanals kann Ziel eines Angriffs sein.",
-      "Der Bericht dokumentiert einen Angriffsversuch, keine bestätigte Infektion des Telefons der Zielperson."
-    ],
-    [
-      "Aug. 2016–Aug. 2018",
-      "Internetmessungen identifizierten mutmaßliche Pegasus-Infrastruktur und Aktivitäten mit Bezug zu 45 Ländern.",
-      "Überwachungsinfrastruktur",
-      "Kommerzielle Spionagesoftware kann grenzüberschreitend eingesetzt werden.",
-      "Infrastrukturbeobachtungen zählen keine einzelnen Opfer und belegen keine Infektion in jedem Land."
-    ],
-    [
-      "Mai 2019",
-      "Forschende identifizierten mehr als 100 Personen aus der Zivilgesellschaft, die Ziel der WhatsApp-Spionagesoftware-Kampagne waren.",
-      "Messaging-Endgerät",
-      "Eingehende Anrufe können verwundbare Software auch ohne Gesprächsannahme exponieren.",
-      "Eine Zielerfassung belegt nicht die erfolgreiche Infektion jeder identifizierten Person."
-    ],
-    [
-      "Juli–Aug. 2020",
-      "Forschende dokumentierten Pegasus-Infektionen auf 36 Telefonen von Al-Jazeera-Mitarbeitern. Der vermutete Übertragungsweg war eine Zero-Click-Kette.",
-      "Kompromittiertes Endgerät",
-      "Transportschutz schützt nicht automatisch ein kompromittiertes Telefon.",
-      "Der Bericht misst nicht die weltweite Infektionshäufigkeit."
-    ],
-    [
-      "Juni 2020–Feb. 2021",
-      "Forensische Analysen identifizierten neun bahrainische Aktivisten mit kompromittierten iPhones; einige Fälle umfassten Zero-Click-Exploits.",
-      "Mobiles Endgerät",
-      "Anhaltende gezielte Überwachung kann mehrere Softwaregenerationen umfassen.",
-      "Nicht jede Infektion wurde einer bestimmten Exploit-Kette zugeordnet."
-    ],
-    [
-      "Mindestens Feb. 2021",
-      "Citizen Lab sicherte Belege für einen Zero-Click-Exploit gegen einen saudischen Aktivisten. Apple vergab CVE-2021-30860.",
-      "Verarbeitung eingehender Daten",
-      "Eine scheinbar harmlose eingehende Nachricht kann das Endgerät über einen Softwarefehler gefährden.",
-      "Der Befund belegt keinen Bruch von E2EE-Algorithmen."
-    ],
-    [
-      "Juni 2021",
-      "Forensische Analysen bestätigten Predator-Infektionen auf zwei Geräten; eines war zusätzlich mit Pegasus infiziert.",
-      "Mobiles Endgerät",
-      "Verschiedene Spionagesysteme können dasselbe Endgerät angreifen.",
-      "Dies waren dokumentierte Fälle, kein Beleg für allgemeine Kompromittierung."
-    ],
-    [
-      "2021",
-      "Google dokumentierte drei Kampagnen gegen Android-Nutzer und bewertete mit hoher Sicherheit, dass Cytrox die Exploits zusammengestellt hatte.",
-      "Browser und Betriebssystem",
-      "Kommerzielle Überwachung betrifft mehrere mobile Ökosysteme.",
-      "Der Bericht nennt keine bestätigte Zahl erfolgreicher Infektionen für sämtliche Ziele."
-    ],
-    [
-      "2019–2021; vermutete Kette 2021",
-      "Ermittler identifizierten mindestens fünf Opfer aus der Zivilgesellschaft und Hinweise auf einen mutmaßlichen iOS-Zero-Click-Mechanismus im Zusammenhang mit QuaDream.",
-      "Mobiles Endgerät",
-      "Risiken kommerzieller Spionagesoftware gehen über einen einzelnen Anbieter hinaus.",
-      "Der vermutete ENDOFDAYS-Mechanismus ist nicht FORCEDENTRY; die Beweissicherheit variiert je Opfer."
-    ],
-    [
-      "2022",
-      "Forensische Analysen identifizierten drei Pegasus-Zero-Click-Ketten, die 2022 gegen zivilgesellschaftliche Ziele eingesetzt wurden.",
-      "Komplexe Software-Angriffsfläche",
-      "Mehrere alltägliche Telefonfunktionen können zur Angriffsfläche beitragen; Härtung und Updates bleiben wertvoll.",
-      "Die Befunde beweisen nicht, dass jedes Telefon oder Betriebssystem beliebig kompromittiert werden kann."
-    ],
-    [
-      "Ende Aug. 2023 (Entdeckung)",
-      "Citizen Lab berichtete über eine aktiv ausgenutzte Zero-Click-Schwachstelle, die bei der Untersuchung des Geräts einer Person aus der Zivilgesellschaft entdeckt wurde.",
-      "Kompromittiertes Endgerät",
-      "Vorsicht der Nutzer allein verhindert keine Angriffe, die keine Nutzerhandlung benötigen.",
-      "Dies ist ein dokumentierter Angriff mit anschließender Abhilfe, kein Beweis fortbestehender Verwundbarkeit aktuell gepatchter Geräte."
-    ],
-    [
-      "Mai–Sept. 2023",
-      "Forschende dokumentierten wiederholte Angriffe auf einen ehemaligen ägyptischen Abgeordneten, darunter Netzwerkinjektion. Letztere schrieben sie mit hoher Sicherheit der ägyptischen Regierung zu.",
-      "Netzwerkexponierte Software",
-      "Netzwerkkontrolle kann zusätzliche Gelegenheiten für Angriffe auf Geräte schaffen.",
-      "Der Bericht von 2023 unterscheidet Angriffsversuche von einer früher bestätigten Infektion."
-    ],
-    [
-      "Nov. 2023–Juli 2024",
-      "Google berichtete über Kampagnen auf kompromittierten mongolischen Regierungswebsites, die ältere Mobilsoftware mit bereits behobenen Schwachstellen angriffen.",
-      "Browser- und Sitzungssicherheit",
-      "Browser und netzwerkexponierte Software erfordern laufende Wartung. Der Fall zeigt auch den Nutzen zeitnaher Updates.",
-      "Die Zuordnung zu APT29 wurde mit mittlerer Sicherheit bewertet; dies ist kein Bericht über einen kryptografischen Bruch."
-    ],
-    [
-      "2024–2025",
-      "Forschende untersuchten Paragon-Infrastruktur und forensische Belege; WhatsApp benachrichtigte rund 90 Konten über vermutete Angriffe.",
-      "Mobiles Endgerät",
-      "Benachrichtigungen und forensische Bestätigung sind unterschiedliche Belegarten.",
-      "Die Zahl der Benachrichtigungen entspricht nicht der Zahl bestätigter Infektionen."
-    ],
-    [
-      "Jan.–Feb. 2025 (eine bestätigte Infektion)",
-      "Forensische Befunde brachten zwei Journalisten mit Paragons Graphite in Verbindung; auf einem Gerät wurde eine Kompromittierung im Januar und Anfang Februar bestätigt.",
-      "Kompromittiertes Endgerät",
-      "Bedrohungen für Endgeräte beschränken sich nicht auf einen Spionagesoftwareanbieter. Die Reduktion netzwerkexponierten vertrauenswürdigen Codes ist ein sinnvolles Forschungsziel.",
-      "Zielerfassung und bestätigte Infektion sind verschieden; der Bericht belegt keine allgemeine Kompromittierung."
-    ],
-    [
-      "Okt. 2023 und Jan. 2024",
-      "Access Now berichtete über Versuche, Onlinekonten zweier Personen der ägyptischen Zivilgesellschaft zu kompromittieren. Bei diesen Versuchen wurde keines der Konten letztlich kompromittiert.",
-      "Kontosicherheit",
-      "Social Engineering kann Personen und Konten statt Kryptografie angreifen.",
-      "Die Forschenden konnten die Regierung hinter der Kampagne nicht mit hinreichender Sicherheit identifizieren."
-    ],
-    [
-      "Während der Tätigkeit im PEGA-Ausschuss",
-      "Citizen Lab bestätigte wiederholte Pegasus-Infektionen eines ehemaligen Mitglieds des Europäischen Parlaments während seiner Tätigkeit im Untersuchungsausschuss für Spionagesoftware.",
-      "Mobiles Endgerät",
-      "Sensible institutionelle Kommunikation kann über persönliche Endgeräte offengelegt werden.",
-      "Die Ermittler ordneten die Infektionen keiner bestimmten Regierung zu."
-    ],
-    [
-      "Dez. 2025–Jan. 2026",
-      "Citizen Lab und SHARE Foundation berichteten über forensische Hinweise mit hoher Beweissicherheit auf eine Pegasus-Infektion durch einen iMessage-Zero-Click-Exploit.",
-      "Mobiles Endgerät",
-      "Fortgeschrittene Überwachung richtet sich auch gegen Teilnehmende zivilgesellschaftlicher Bewegungen.",
-      "Der beobachtete Infektionszeitraum schließt weitere Infektionen nicht aus."
-    ],
-    [
-      "2024–2025",
-      "Ermittler brachten gezielte Werbung mit Candiru-Infektionen bei Al Jazeera in Verbindung; mindestens 45 Geräte waren Ziel der Kampagnen.",
-      "Werbung und Endgerät",
-      "Alltägliche Webinhalte können einen netzwerkexponierten Rechner auch ohne Klick gefährden.",
-      "Die Zahl der angegriffenen Geräte ist nicht die Zahl bestätigter Infektionen; die Vorfälle ereigneten sich vor dem Bericht von 2026."
-    ]
-  ],
-  "PartDescriptions": [
-    [
-      "STM32H743-Entwicklungsplatine für isolierte Firmware-, Audio- und UI-Tests. Die Nucleo-Platine besitzt Ethernet- und Debug-Hardware; sie ist nicht die endgültige RED-Platine.",
-      "UM2407 Rev. 6 konsultieren, insbesondere Platinenlayout und Ethernet/I2S-Pinkonflikt. MB1364-Pin-Multiplexierung prüfen; bei Isolationstests weder Ethernet noch USB-Netzwerk noch gemeinsamen Debug-Host verwenden."
-    ],
-    [
-      "Möglicher MCU für eine eigene RED-Platine ohne Ethernet-PHY, Antenne, Netzwerkanschluss oder zugänglichen Datenport. Ein internes MAC-Peripheriemodul ist keine bestückte Netzwerkschnittstelle.",
-      "Schaltplan, Takt-/Stromversorgungsentwurf, Speicher, Booten und Peripherie-Pinbelegung vor der Fertigung prüfen."
-    ],
-    [
-      "320 × 480 IPS-Display, ST7796S-Controller und FT6336U-Touchcontroller. Display und Touchbus gehören ausschließlich zu RED.",
-      "Modulrevision, Spannungspegel, Displaybandbreite, UI-Speicher und Steckerbelegung bestätigen."
-    ],
-    [
-      "Audio-Codec-Modul für Mikrofoneingang und Kopfhörerausgang. Kabelgebundene Kopfhörer verwenden; Mikrofon und Audiobusse werden niemals mit BLACK verbunden.",
-      "Taktkompatibilität, Vollduplexbetrieb, Rauschen und Latenz messen; kabelgebundenes Headset qualifizieren."
-    ],
-    [
-      "Herausnehmbarer lokaler Pad-Speicher für Labortests. Die Karte ist kein Secure Element und nicht nachweislich gegen Rollback oder forensische Wiederherstellung geschützt.",
-      "Industrietaugliche Medien nach Unterbrechungs-, Aufbewahrungs- und Schlüsselzyklustests auswählen. Keine echten Geheimnisse in frühen Prototypen."
-    ],
-    [
-      "Lokale Anruf-, Navigations- und Sperrbedienelemente. Passive Schalter und kompatibles kabelgebundenes Audiozubehör auswählen.",
-      "Audio-Pinbelegung, Schalterentprellung und sicher sperrendes Fehlerverhalten prüfen."
-    ],
-    [
-      "Separater optischer Sender in jedem Bereich; niemals eine Kupferdatenverbindung über die Trennwand.",
-      "Verfügbarkeit, Versorgungsspannung, Logikschwellen, Kopplung und Link-Timing anhand des genauen Datenblatts bestätigen."
-    ],
-    [
-      "Passender optischer Empfänger in jedem Bereich. Jeder Pfad besitzt einen eigenen Sender und Empfänger; die Richtungen sind entgegengesetzt.",
-      "Fehlerrate, Empfänger-Ruhezustand, fehlerhafte Rahmen und elektrische Isolation messen; genaue Modulrevision prüfen."
-    ],
-    [
-      "Zwei unabhängige kurze Faserstrecken innerhalb des Gehäuses. Keine gemeinsame elektrische Masse über die Barriere.",
-      "Biegeradius, mechanische Befestigung und optisches Budget bestätigen."
-    ],
-    [
-      "Praktische Linux-Transporttestplatine mit integriertem WLAN und Bluetooth. Bluetooth- und CSI-Hardware widersprechen dem strengeren Ziel; das Deaktivieren von Diensten ist keine physische Entfernung.",
-      "Nur für synthetische Daten. Produktionskandidaten benötigen ein geprüftes Peripherieinventar."
-    ],
-    [
-      "Alternative Laborplattform ohne integrierten Funk; benötigt separat qualifizierten WLAN-Adapter oder anderen Transport. CSI und andere ungenutzte Schnittstellen bleiben vorhanden, daher keine endgültige Hardware.",
-      "Eigene BLACK-Platine ohne unerwünschte Sensoren/Funkmodule auswählen; Transport vermessen und Modemperipherie prüfen."
-    ],
-    [
-      "Früherer Mobilfunkkandidat mit GNSS. Mobilfunkintegration bis zur Auswahl eines konformen Modems zurückstellen; zunächst rein WLAN-basierter synthetischer Transport.",
-      "Regionale Frequenzbänder, Spitzenleistung, Antenne und GNSS-/Audiofunktionen prüfen. Nicht behaupten, GNSS-Deaktivierung entferne die Hardware."
-    ],
-    [
-      "Unabhängiger BLACK-Betriebssystemspeicher ohne RED-Pads oder Klartext.",
-      "Reproduzierbare Images verwenden und dauerhafte Verkehrsprotokolle minimieren."
-    ],
-    [
-      "Zwei unabhängig geschützte Versorgungen, Regler und Ladewege. Während der Validierung keine gemeinsame Masse und kein gemeinsames Ladegerät.",
-      "Mit unabhängigen zertifizierten Laborversorgungen oder Powerbanks beginnen; Batterieintegration, Strom- und Temperaturschutz fachgerecht prüfen lassen."
-    ],
-    [
-      "Isolierende mechanische Trennwand, getrennte Halterungen und geschützte Kabelführung. Endgültige Maße erfordern ein reales Bauteillayout.",
-      "Keine leitenden Brücken über Befestigungselemente, Abschirmungen, Anschlüsse oder Zubehör zulassen; thermische und elektromagnetische Kopplung testen."
-    ]
-  ],
-  "OTPMission": {
-    "kicker": "DIE FORSCHUNGSFRAGE",
-    "title": "Was, wenn der Angreifer schneller denken kann als der Verteidiger?",
-    "intro": "Kann private menschliche Kommunikation einem Angreifer mit übermenschlichen Rechen- und Cyberfähigkeiten standhalten? Allgemeine künstliche Intelligenz (AGI) und künstliche Superintelligenz (ASI) sind mögliche Zukunftsszenarien, keine Vorhersagen. Die Forschung fragt, welche Garantien sinnvoll bleiben, wenn Rechenleistung keine verlässliche Begrenzung mehr darstellt.",
-    "contextTitle": "Das digitale Panoptikum",
-    "context": "Orwells Großer Bruder und das Panoptikum sind kulturelle Metaphern dafür, wie die Möglichkeit der Beobachtung Freiheit einschränken kann. Sie belegen keine unvermeidliche Zukunft. Automatisierte Überwachung und leistungsfähigere Cyberangriffe motivieren die Erforschung unabhängiger Kommunikation.",
-    "evidence": "Kontrollierte Untersuchungen des britischen AI Security Institute dokumentieren Fortschritte bei den Cyberfähigkeiten von KI. Sie bestimmen weder einen ASI-Zeitplan noch den Ausgang realer Angriffe. Artikel 17 des Internationalen Pakts über bürgerliche und politische Rechte schützt Privatleben und Korrespondenz vor willkürlichen oder rechtswidrigen Eingriffen.",
-    "sources": [
-      "AI Security Institute: Frontier AI Trends Report",
-      "Internationaler Pakt über bürgerliche und politische Rechte, Artikel 17"
-    ],
-    "model": "Drei unterschiedliche Angreifermodelle",
-    "note": "Qualitative Szenarien, keine Geräteprüfung, Prognose oder Sicherheitsbewertung. Die Annahmen ändern sich je Szenario.",
-    "modes": [
-      "Unbegrenzte Rechenleistung",
-      "BLACK kompromittiert",
-      "RED kompromittiert"
-    ],
-    "labels": [
-      "Chiffrat",
-      "BLACK",
-      "RED"
-    ],
-    "remaining": "Verbleibende Risiken",
-    "outcomes": [
-      [
-        "Mathematisches Ergebnis",
-        "Bedingte perfekte Geheimhaltung",
-        "Bei gleichverteilten, unabhängigen, geheimen Einmalschlüsseln ausreichender Länge kann unbegrenzte Rechenleistung allein aus dem Chiffrat keine zusätzlichen Informationen über Klartext fester Länge gewinnen.",
-        "Länge, Verkehrsmetadaten, Schlüsselsicherheit und Implementierung liegen außerhalb des Satzes."
-      ],
-      [
-        "Technisches Entwurfsziel",
-        "Eindämmung durch Architektur",
-        "Ein kompromittierter BLACK-Netzwerkbereich soll keinen direkten Zugriff auf Klartext oder Pads haben. Elektrische Trennung und optische Verbindungen schließen bösartige Eingaben nicht aus.",
-        "RED-Parser, Firmware, physische Grenze und Seitenkanäle erfordern unabhängige Verifikation."
-      ],
-      [
-        "Außerhalb des Schutzmodells",
-        "Keine Vertraulichkeitsgarantie",
-        "Ist RED kompromittiert oder erhält der Angreifer das relevante Pad oder den Klartext, kann OTP diese Information nicht schützen.",
-        "Implantate, akustische und elektromagnetische Abstrahlung, Zwang und kompromittierte Bereitstellung bleiben eigenständige Risiken."
-      ]
-    ],
-    "roadTitle": "Von dedizierter Hardware zu interoperabler Kommunikation.",
-    "roadIntro": "Drei bedingte Forschungshorizonte, abhängig von Nachweisen statt einem Veröffentlichungstermin.",
-    "horizons": [
-      [
-        "01 / KURZFRISTIG",
-        "Dedizierte Geräte",
-        "Separate Sprachgeräte für kompatible Gesprächspartner mit persönlich bereitgestellten endlichen Geheimnisvorräten. Alltagstelefone bleiben getrennt. Die Nischennutzung ist eine bewusste Abwägung.",
-        "Voraussetzung: Isolation, Authentifizierung, Schlüssellebenszyklus und gemessene Sprachleistung nachweisen."
-      ],
-      [
-        "02 / MITTELFRISTIG",
-        "Praktische Hardware",
-        "Kleinere, benutzerfreundlichere Geräte und ein allgemeines Smartphone mit geschütztem privatem Subsystem erforschen. Gewöhnliche Mikrofone, Kameras und Sensoren können private Aktivität auch ohne elektrische Brücke beobachten.",
-        "Voraussetzung: gemeinsame und benachbarte Schnittstellen, akustische und elektromagnetische Abstrahlung, Stromversorgung und vertrauenswürdige E/A qualifizieren, ohne das Modell zu schwächen."
-      ],
-      [
-        "03 / LANGFRISTIG",
-        "Offenes Kommunikationsökosystem",
-        "Dokumentierte offene Protokolle, sichere Module, prüfbare Schlüsselverwaltung und gemeinsame physische Grenzen erforschen. Interoperabilität und dezentraler Transport lösen Schlüsselverteilung oder Metadaten nicht allein.",
-        "Voraussetzung: geprüfte Spezifikationen, kompatible Implementierungen und unabhängige Bewertung."
-      ]
-    ],
-    "closing": "Die Fähigkeit der Menschheit zur privaten Kommunikation sollte nicht allein von den rechnerischen Grenzen ihrer Gegner abhängen. Dies ist eine Forschungsmotivation, keine Behauptung universeller physischer Sicherheit.",
-    "link": "Forschungsrichtung lesen (Englisch)"
-  }
+  ]
 }

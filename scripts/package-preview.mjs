@@ -7,7 +7,7 @@ if(!source||!destination)throw Error('Usage: package-preview.mjs SOURCE DESTINAT
 const src=resolve(source),dest=resolve(destination);
 if(src===dest||dest.startsWith(src+'/'))throw Error('Destination must be outside source snapshot');
 const html=readFileSync(join(src,'index.html'),'utf8');
-const names=new Set(['index.html','reference.css','shared.css','shared-ui.js','research/en/index.html','research/tr/index.html','llms.txt','whitepaper/index.html','whitepaper/tr/index.html','technical-register/index.html','technical-register/tr/index.html','provisioning/en/index.html','provisioning/tr/index.html','provisioning/de/index.html','research/de/index.html','research/fr/index.html','provisioning/fr/index.html']);
+const names=new Set(['index.html','reference.css','shared.css','shared-ui.js','research/en/index.html','research/tr/index.html','llms.txt','whitepaper/index.html','whitepaper/tr/index.html','technical-register/index.html','technical-register/tr/index.html','provisioning/en/index.html','provisioning/tr/index.html']);
 for(const m of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/gi)){
  const path=m[1];
  if(/^https:\/\/tugrateng\.com\/otpphone\/(?:research-explorer\.html)?$/.test(path)&&/rel="canonical"/.test(m[0]))continue;

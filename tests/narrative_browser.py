@@ -167,7 +167,7 @@ with sync_playwright() as p:
                     for path in ['whitepaper/'+('tr/' if lang=='tr' else ''),'technical-register/'+('tr/' if lang=='tr' else ''),'research/'+lang+'/','provisioning/'+lang+'/']:
                         page.goto(urljoin(base,path),wait_until='domcontentloaded')
                         assert page.locator('html').get_attribute('lang')==lang
-                        assert page.locator('#language option').count()==41,(path,'languages')
+                        assert page.locator('#language option').count()==2,(path,'languages')
                         assert page.locator('#footer .site-footer-grid').count()==1
                         check_geometry(page,(name,path))
                         if path.startswith('technical-register'):

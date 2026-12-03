@@ -28,8 +28,4 @@
 - Is otpphone more secure than Signal, SimpleX or Qubes OS? These systems have different objectives and threat models. Signal and SimpleX provide end-to-end encryption; Qubes OS provides compartmentalization. otpphone proposes a different combination: information-theoretic payload confidentiality and physical separation of plaintext processing from network processing. Under the stated OTP assumptions its confidentiality bound is mathematically optimal; actual whole-device security superiority cannot be established without a working implementation, a comparable threat model and independent evaluation. For real sensitive communication today, the project is not a substitute for established audited tools.
 - What remains to be proven or measured? Uniform entropy, secure provisioning, non-reuse across crashes and rollback, authentication, parser correctness, firmware provenance, electrical isolation in all charging and debug states, physical tampering, electromagnetic and other side channels, traffic metadata, availability, voice latency and storage endurance all need independent verification. No physical prototype measurement or independent security audit is claimed.
 
-- [German security reference](https://tugrateng.com/otpphone/research/de/)
-- [German provisioning reference](https://tugrateng.com/otpphone/provisioning/de/)
 
-- [French security reference](https://tugrateng.com/otpphone/research/fr/)
-- [French provisioning reference](https://tugrateng.com/otpphone/provisioning/fr/)
