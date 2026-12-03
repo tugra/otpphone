@@ -40,7 +40,7 @@ window.OTPNarrative={
         "label": "UÇ NOKTA GÜVENLİĞİ",
         "title": "Uç nokta güvenliği",
         "paragraphs": [
-          "Bir arkadaşını aradığında telefonun sesini kaydeder, şifreler ve ağ üzerinden gönderir. Karşıdaki telefon şifreyi çözer ve sesi çalar. [[e2ee]] aktarım sırasında içeriği korur. İki cihaz da [[plaintext]] işlediği için [[endpoint]] aynı derecede önemlidir.",
+          "Alice, Bob'u aradığında telefonu sesini kaydeder, şifreler ve ağ üzerinden gönderir. Bob'un telefonu şifreyi çözer ve sesi çalar. [[e2ee]] aktarım sırasında içeriği korur. İki cihaz da [[plaintext]] işlediği için [[endpoint]] aynı derecede önemlidir. Eve ağdaki iletişimi dinleyen pasif gözlemcidir; Mallory ise iletileri değiştirebilen, engelleyebilen veya yeniden gönderebilen aktif saldırgandır.",
           "Android, iOS, Windows, macOS ve Linux değerli güvenlik mekanizmaları sunar. Signal, SimpleX ve Session mesajları korur; Qubes OS güvenlik alanlarını birbirinden ayırır; Tails ve Tor Browser mahremiyeti ve anonimliği güçlendirir. Bu yaklaşımların tümü, okunabilir veriyi işleyen bileşenlerin güvenilirliğine dayanır. O ortamı kontrol eden bir saldırgan konuşmayı kaynağında ele geçirebilir.",
           "Ele geçirilmiş bir mikrofon, firmware bileşeni veya ayrıcalıklı süreç, konuşmayı henüz şifrelenmeden kaydedebilir. Güncellemeler ve bölümlendirme bilinen saldırılara karşı maruziyeti azaltır. [[airgap]] ilkesinden esinlenen fiziksel ayrım, hassas donanımın doğrudan ağ erişimini ortadan kaldırmanın bir yoludur.",
           "Konuşmanın yapıldığı fiziksel ortam da önemlidir. Yakındaki telefonlar, saatler, bilgisayarlar ve mikrofonlar sesi kaydedebilir. Ele geçirilmiş, enerjisi bulunan bir cihaz çevrimdışıyken kayıt yapıp yeniden bağlantı kurduğunda aktarabilir. Faraday çantaları radyo sinyallerini hedefler; akustik gizlilik için kayıt yapabilen gereksiz cihazları ortamdan uzak tutmak gibi ayrı önlemler gerekir.",
@@ -65,7 +65,7 @@ window.OTPNarrative={
         "label": "MESAJ DOĞRULAMA",
         "title": "Mesaj doğrulama",
         "paragraphs": [
-          "OTP gizliliği sağlar, ancak saldırgan şifreli verinin bir kısmını değiştirdiğinde alıcının çözdüğü mesaj da değişebilir. Alıcının verinin gerçekten göndericiden geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir.",
+          "Alice'in şifreli mesajını ele geçiren Mallory, verinin bir kısmını değiştirirse Bob'un çözdüğü mesaj da değişebilir. Bob'un mesajın Alice'ten geldiğini ve değiştirilmediğini kontrol edebilmesi gerekir. Bunun için gizliliğe ek olarak mesaj doğrulaması kullanılır.",
           "Wegman–Carter yaklaşımı bunun için ayrı gizli doğrulama malzemesi kullanır. Gönderici mesajdan ve gizli malzemeden bir etiket üretir. Alıcı aynı kontrolü yapar; uyuşmayan veriyi kabul etmez.",
           "Wegman–Carter doğrulaması, mesajdan hesaplanan etiketi yeni bir gizli maskeyle korur. Çerçeveyi değiştiren saldırganın geçerli bir etiket de üretmesi gerekir. Kullanılan hash ailesi, etiket uzunluğu ve izin verilen doğrulama denemeleri sahtecilik olasılığının üst sınırını belirler."
         ]
@@ -117,9 +117,9 @@ window.OTPNarrative={
       }
     ],
     "endpointLabels": [
-      "Gönderici telefon",
+      "Alice'in telefonu",
       "Ağ",
-      "Alıcı telefon",
+      "Bob'un telefonu",
       "Açık mesaj",
       "Şifreli veri",
       "Açık mesaj",
@@ -293,29 +293,29 @@ window.OTPNarrative={
     },
     "journey": {
       "title": "Bir çerçeveyi iki cihaz arasında takip et",
-      "intro": "Bir ses örneğini temsil eden dört bit, önce göndericinin RED alanında şifrelenir. Adım adım ilerle; sonra ağın çerçeveyi değiştirmesi veya tekrar göndermesi halinde ne olduğunu gör.",
+      "intro": "Alice'in sesini temsil eden dört bit, RED alanında şifrelenir. Bob'a ulaşan çerçeveyi adım adım takip et; Mallory çerçeveyi değiştirdiğinde veya tekrar gönderdiğinde ne olduğunu gör.",
       "modes": [
         "Normal iletim",
         "Değiştirilmiş çerçeve",
         "Tekrar gönderilen çerçeve"
       ],
       "steps": [
-        "A · RED",
-        "A · BLACK",
+        "Alice · RED",
+        "Alice · BLACK",
         "İnternet",
-        "B · BLACK",
-        "B · RED"
+        "Bob · BLACK",
+        "Bob · RED"
       ],
       "details": [
-        "Ses örneği ve yeni gizli bitler yalnızca A'nın RED alanındadır. Şifreli veri ve etiket burada hesaplanır.",
+        "Ses örneği ve yeni gizli bitler Alice'in RED alanındadır. Şifreli veri ve etiket burada hesaplanır.",
         "Işık üzerinden taşınan çerçeve, BLACK'in okuyabileceği açık ses veya anahtar içermez.",
-        "Ağ, çerçevenin içeriğini görebilir ve kopyalayabilir; ses örneğinin kendisini göremez.",
-        "Alıcının BLACK bilgisayarı aldığı çerçeveyi RED'e iletir. Gelen veri güvenilmez kabul edilir.",
+        "Eve ağdaki şifreli çerçeveyi gözlemleyebilir. Mallory çerçeveyi değiştirebilir, geciktirebilir veya tekrar gönderebilir.",
+        "Bob'un BLACK bilgisayarı aldığı çerçeveyi RED'e iletir. Gelen veri güvenilmez kabul edilir.",
         "RED çerçeveyi biçim, etiket ve tekrar açısından kontrol eder; yalnızca başarılı olursa ses örneğini geri elde eder."
       ],
       "normal": "Ağ orijinal çerçeveyi taşıyor.",
-      "tamper": "Ağ şifreli verinin bir bitini değiştiriyor; orijinal etiket korunuyor.",
-      "replay": "Ağ daha önce kabul edilmiş aynı çerçeveyi yeniden gönderiyor.",
+      "tamper": "Mallory şifreli verinin bir bitini değiştiriyor; orijinal etiket korunuyor.",
+      "replay": "Mallory daha önce kabul edilmiş aynı çerçeveyi yeniden gönderiyor.",
       "accepted": "Kabul edildi: açık ses RED içinde geri elde edildi.",
       "rejected": "Etiket uyuşmadı: açık ses üretilmedi.",
       "duplicate": "Sayaç daha önce kabul edilmiş: tekrar reddedildi.",
@@ -579,16 +579,16 @@ window.OTPNarrative={
     },
     "learning": {
       "endpointTitle": "Aynı mesaj, üç farklı erişim noktası",
-      "endpointIntro": "Gönderici mesajı şifreler; alıcı kendi anahtarıyla açar. Ağ üzerinden açık mesaj yerine şifreli veri geçer. Sonraki bölümde şifrelemenin nasıl çalıştığını göreceğiz.",
+      "endpointIntro": "Alice mesajı şifreler, Bob paylaşılan anahtarla açar. Eve ağ üzerinden taşınan şifreli veriyi gözlemler. Üç erişim noktasını karşılaştır.",
       "locations": [
-        "Gönderici uç noktası",
+        "Alice'in uç noktası",
         "İnternet",
-        "Alıcı uç noktası"
+        "Bob'un uç noktası"
       ],
       "nodes": [
-        "Gönderici",
+        "Alice",
         "Şifreli taşıma",
-        "Alıcı"
+        "Bob"
       ],
       "sample": "GEL",
       "visible": "Saldırganın erişebildiği veri",
@@ -599,12 +599,12 @@ window.OTPNarrative={
       ],
       "outcomes": [
         "Göndericinin açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj şifrelenmeden önce okunabilir.",
-        "Ağ gözlemcisi açık mesajı değil, şifreli veriyi görür. Korumanın nasıl sağlandığını sonraki bölümde inceleyeceğiz.",
+        "Eve şifreli veriyi ve gözlemlenebilir trafik bilgilerini görür. Sonraki bölümde OTP'nin içerik gizliliğini nasıl sağladığını inceleyeceğiz.",
         "Alıcının açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj çözüldükten sonra okunabilir."
       ],
       "endpointTake": "Çözüm: şifreleme ile uç nokta ayrımını birlikte tasarlamak.",
       "proofTitle": "Sınırsız hesaplama neden yetmiyor?",
-      "proofIntro": "Dört bitlik sabit bir şifreli metin düşün. Saldırgan bütün 16 anahtarı denesin. Her olası dört bitlik mesaj tam bir kez ortaya çıkar.",
+      "proofIntro": "Dört bitlik sabit bir şifreli metin düşün. Eve bütün 16 anahtarı denesin. Her olası dört bitlik mesaj tam bir kez ortaya çıkar.",
       "cipher": "Şifreli metin",
       "message": "Olası mesaj",
       "key": "Onu üreten anahtar",
@@ -633,7 +633,7 @@ window.OTPNarrative={
       ],
       "maskNote": "Mod 17, sabit uzunluklu tek sembollü mesaj modeli. Gerçek protokolde hash ailesi, bağımsız maskeler ve toplam doğrulama denemeleri sahtecilik sınırını belirler.",
       "advanced": "Matematiksel ayrıntı: bir sahte etiket tahmini",
-      "authPlain": "Alıcı, gizli doğrulama bilgisiyle beklenen etiketi hesaplar. Saldırgan mesajı değiştirirse doğru etiketi de tutturmalıdır. 17 eşit olasılıklı etiket içeren küçük modelde tek bir tahminin başarı olasılığı 1/17'dir. Gerçek sistemde etiket alanı çok daha büyük olur."
+      "authPlain": "Bob, gizli doğrulama bilgisiyle beklenen etiketi hesaplar. Mallory mesajı değiştirirse doğru etiketi de tutturmalıdır. 17 eşit olasılıklı etiket içeren küçük modelde tek tahminin başarı olasılığı 1/17'dir. Gerçek sistemde etiket alanı çok daha büyük olur."
     },
     "story": {
       "boundary": "İki farklı güvenlik hedefi",
@@ -653,8 +653,8 @@ window.OTPNarrative={
       "intro": "Her eşleşmede gönderme ve alma için ayrı rezervler bulunur. Aşağıdaki küçük modelde her yönde 12 örnek birim var. Gönderimden önce üç birimi kalıcı olarak ayırıyoruz; belirsizlik oluşursa o birimleri yeniden kullanmıyoruz.",
       "direction": "İletişim yönü",
       "directions": [
-        "A → B",
-        "B → A"
+        "Alice → Bob",
+        "Bob → Alice"
       ],
       "scenario": "Olayı seç",
       "scenarios": [
@@ -775,7 +775,7 @@ window.OTPNarrative={
     },
     "daily": {
       "title": "Kişiye özel anahtar rezervleri",
-      "intro": "Önerilen cihazda kişilerini seçip mesaj gönderebilir veya görüşme başlatabilirsin. Uygulama ilgili eşleşmenin kalan iki yönlü rezervini denetler. Bir kişinin rezervi diğerine aktarılmaz.",
+      "intro": "Alice, eşleştirdiği Bob, Carol veya Dave'i seçerek mesaj gönderebilir ya da görüşme başlatabilir. Cihaz ilgili eşleşmenin iki yönlü anahtar rezervini denetler. Her eşleşmenin rezervi bağımsızdır.",
       "features": [
         [
           "Sesli görüşme",
@@ -797,9 +797,9 @@ window.OTPNarrative={
       "open": "İletişim arayüzünü incele",
       "contacts": "Eşleşmeler",
       "names": [
-        "Alex",
-        "Emma",
-        "James"
+        "Bob",
+        "Carol",
+        "Dave"
       ],
       "out": "Gönderme",
       "in": "Alma",
@@ -1013,7 +1013,7 @@ window.OTPNarrative={
         "label": "ENDPOINT SECURITY",
         "title": "Endpoint security",
         "paragraphs": [
-          "When you call a friend, your phone captures your voice, encrypts it and sends it across the network. The other phone decrypts the data and plays the sound. [[e2ee]] protects content in transit. Both devices handle [[plaintext]], so their [[endpoint]] is equally important.",
+          "When Alice calls Bob, her phone captures her voice, encrypts it and sends it across the network. Bob's phone decrypts the data and plays the sound. [[e2ee]] protects content in transit. Both devices handle [[plaintext]], so their [[endpoint]] is equally important. Eve is a passive observer of network traffic; Mallory is an active adversary who can alter, block or replay messages.",
           "Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX and Session protect messages, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source.",
           "A compromised microphone, firmware component or privileged process can capture a conversation before encryption. Updates and compartmentalization reduce exposure to known attacks. Physical separation, inspired by the [[airgap]] principle, offers a way to remove direct network access from the sensitive hardware itself.",
           "The physical environment matters too. Nearby phones, watches, laptops and microphones can record speech. A compromised powered device could store recordings offline and transmit them when it reconnects. Radio-shielding bags address radio signals; acoustic privacy requires separate precautions, including keeping unnecessary recording devices away.",
@@ -1038,7 +1038,7 @@ window.OTPNarrative={
         "label": "MESSAGE AUTHENTICATION",
         "title": "Message authentication",
         "paragraphs": [
-          "OTP provides confidentiality, but changing part of the ciphertext can change the message the receiver decrypts. The receiver must be able to check whether the data came from the sender and whether it has been altered.",
+          "If Mallory changes part of Alice's ciphertext, the message Bob decrypts can change as well. Bob needs to check that the message came from Alice and has not been altered. Message authentication provides this additional protection.",
           "The Wegman–Carter approach uses separate secret authentication material. The sender generates a tag from the message and secret material. The receiver performs the corresponding check and rejects data that fails it.",
           "Wegman–Carter authentication protects a message-derived tag with a fresh secret mask. An attacker changing a frame must produce a valid tag as well. The selected hash family, tag length and permitted verification attempts determine the forgery bound."
         ]
@@ -1090,9 +1090,9 @@ window.OTPNarrative={
       }
     ],
     "endpointLabels": [
-      "Sender's phone",
+      "Alice's phone",
       "Network",
-      "Receiver's phone",
+      "Bob's phone",
       "Plaintext",
       "Ciphertext",
       "Plaintext",
@@ -1266,29 +1266,29 @@ window.OTPNarrative={
     },
     "journey": {
       "title": "Follow one frame between the two devices",
-      "intro": "Four bits representing a sound sample are encrypted in the sender's RED domain. Advance step by step, then see what happens if the network modifies or replays the frame.",
+      "intro": "Four bits representing Alice's voice are encrypted in RED. Follow the frame to Bob, then see what happens when Mallory modifies or replays it.",
       "modes": [
         "Normal transport",
         "Modified frame",
         "Replayed frame"
       ],
       "steps": [
-        "A · RED",
-        "A · BLACK",
+        "Alice · RED",
+        "Alice · BLACK",
         "Internet",
-        "B · BLACK",
-        "B · RED"
+        "Bob · BLACK",
+        "Bob · RED"
       ],
       "details": [
-        "The sound sample and fresh secret bits are only in A's RED domain. Ciphertext and tag are calculated here.",
+        "The sound sample and fresh secret bits are in Alice's RED domain. Ciphertext and tag are calculated here.",
         "The optical frame contains neither plaintext audio nor the keys for BLACK to read.",
-        "The network can see and copy the frame, but not the sound sample itself.",
-        "The receiver's BLACK computer forwards the frame to RED. Incoming data is treated as untrusted.",
+        "Eve can observe the encrypted frame. Mallory can modify, delay or replay it.",
+        "Bob's BLACK computer forwards the frame to RED. Incoming data is treated as untrusted.",
         "RED checks the frame's format, tag and replay state; only on success does it recover the audio sample."
       ],
       "normal": "The network carries the original frame.",
-      "tamper": "The network flips one ciphertext bit while retaining the original tag.",
-      "replay": "The network sends an already accepted frame again.",
+      "tamper": "Mallory flips one ciphertext bit while retaining the original tag.",
+      "replay": "Mallory sends an already accepted frame again.",
       "accepted": "Accepted: plaintext audio recovered inside RED.",
       "rejected": "Tag mismatch: no plaintext audio released.",
       "duplicate": "Counter already accepted: replay rejected.",
@@ -1552,16 +1552,16 @@ window.OTPNarrative={
     },
     "learning": {
       "endpointTitle": "One message, three observation points",
-      "endpointIntro": "The sender encrypts the message; the recipient recovers it with a key. Encrypted data, not plaintext, crosses the network. The next section explains encryption.",
+      "endpointIntro": "Alice encrypts the message and Bob recovers it using their shared key. Eve observes the encrypted data crossing the network. Compare the three observation points.",
       "locations": [
-        "Sending endpoint",
+        "Alice's endpoint",
         "Internet",
-        "Receiving endpoint"
+        "Bob's endpoint"
       ],
       "nodes": [
-        "Sender",
+        "Alice",
         "Encrypted transport",
-        "Receiver"
+        "Bob"
       ],
       "sample": "GO ",
       "visible": "Data accessible to the adversary",
@@ -1572,12 +1572,12 @@ window.OTPNarrative={
       ],
       "outcomes": [
         "If the sender's plaintext-processing environment is fully compromised, the message can be read before encryption.",
-        "The observer sees encrypted data rather than plaintext. The next section explains how this protection works.",
+        "Eve sees the ciphertext and observable traffic information. The next section explains how OTP protects the content.",
         "If the recipient's plaintext-processing environment is fully compromised, the message can be read after decryption."
       ],
       "endpointTake": "The solution: design encryption and endpoint separation together.",
       "proofTitle": "Why is unlimited computation not enough?",
-      "proofIntro": "Consider a fixed four-bit ciphertext. Let an adversary try all 16 keys. Every possible four-bit message appears exactly once.",
+      "proofIntro": "Consider a fixed four-bit ciphertext. Let Eve try all 16 keys. Every possible four-bit message appears exactly once.",
       "cipher": "Ciphertext",
       "message": "Possible message",
       "key": "Matching key",
@@ -1606,7 +1606,7 @@ window.OTPNarrative={
       ],
       "maskNote": "Modulo-17 model for fixed-length, single-symbol messages. The hash family, independent masks and total verification attempts determine the real protocol's forgery bound.",
       "advanced": "Mathematical detail: guessing a forged tag",
-      "authPlain": "The recipient calculates the expected tag using secret authentication material. An attacker changing a message must also guess the correct tag. In a small model with 17 equally likely tags, a single guess succeeds with probability 1/17. A real system uses a much larger tag space."
+      "authPlain": "Bob calculates the expected tag using secret authentication material. If Mallory changes the message, Mallory must also guess the correct tag. In a small model with 17 equally likely tags, a single guess succeeds with probability 1/17. A real system uses a much larger tag space."
     },
     "story": {
       "boundary": "Two different security goals",
@@ -1626,8 +1626,8 @@ window.OTPNarrative={
       "intro": "Every pairing has separate sending and receiving reserves. In this small model there are 12 illustrative units in each direction. Before sending, we durably reserve three units; if uncertainty arises, we never use those units again.",
       "direction": "Communication direction",
       "directions": [
-        "A → B",
-        "B → A"
+        "Alice → Bob",
+        "Bob → Alice"
       ],
       "scenario": "Choose an event",
       "scenarios": [
@@ -1748,7 +1748,7 @@ window.OTPNarrative={
     },
     "daily": {
       "title": "Per-contact key reserves",
-      "intro": "On the proposed device, select a contact to send a message or start a call. The interface checks the two directional reserves of that pairing. One contact's reserve cannot be transferred to another.",
+      "intro": "Alice can select Bob, Carol or Dave to send a message or start a call. The device checks the two directional key reserves of that pairing. Each pairing has an independent reserve.",
       "features": [
         [
           "Voice call",
@@ -1770,9 +1770,9 @@ window.OTPNarrative={
       "open": "Explore the communication interface",
       "contacts": "Pairings",
       "names": [
-        "Alex",
-        "Emma",
-        "James"
+        "Bob",
+        "Carol",
+        "Dave"
       ],
       "out": "Send",
       "in": "Receive",

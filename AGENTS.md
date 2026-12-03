@@ -1,3 +1,5 @@
 # Contributor development guide
 
 This is the public research website and technical documentation. Distinguish mathematical results, engineering proposals and measured evidence. Use only synthetic fixtures; never publish actual keys, credentials or personal files. Public documentation is English; website translations must preserve technical meaning. Run `node tests/verify.mjs`, `node tests/verify-narrative.mjs`, `node scripts/localization-audit.mjs`, and `node scripts/generate-register.mjs --check`. Browser and linguistic review is required before promoting a translation from beta. No redistribution license has yet been selected. See README and RESEARCH-DIRECTION.md for research scope and status.
+
+Use the conventional cryptographic participant names in all new examples: Alice and Bob for the communicating parties, Eve for passive observation, Mallory for active adversarial actions, Carol and Dave for additional legitimate peers. Preserve names across languages and distinguish fictional examples from documented incidents.

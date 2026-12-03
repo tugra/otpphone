@@ -149,3 +149,8 @@ The current narrative uses a touch-first layered device illustration, optional d
 ## R3.29
 - Specify an independent per-frame polynomial authentication research candidate, including encoding, attempt retirement, root-count and cumulative forgery bounds, and a separate storage budget, in EN/TR whitepaper and verification plan.
 - Exhaust small-field polynomial difference equations and verify the illustrative bound and storage arithmetic. No production protocol selected.
+
+## R3.30
+- Standardize active EN/TR educational examples on Alice, Bob, Eve, Mallory, Carol and Dave; align endpoint, OTP, authentication, reserve and contact lessons.
+- Clarify confidentiality, authenticity and availability roles in the whitepaper; add the key-recycling research alternative with Portmann's 2014 publication. Preserve the independent candidate and its budget.
+- Add terminology and browser regression checks; no layout or localization expansion.

@@ -222,4 +222,18 @@ check(read('../narrative.js').includes('146 kayıtlı teknik araştırma dizini'
  }
 }
 
+{
+ for(const l of ['en','tr']){
+  const n=C[l];
+  check(n.daily.names.join(',')==='Bob,Carol,Dave','consistent legitimate peers '+l);
+  check(n.journey.steps[0]==='Alice · RED'&&n.journey.steps[4]==='Bob · RED','named frame journey '+l);
+  check(n.reserveLesson.directions.join(',')==='Alice → Bob,Bob → Alice','named direction labels '+l);
+  check(n.chapters[1].paragraphs[0].includes('Eve')&&n.chapters[1].paragraphs[0].includes('Mallory'),'passive/active names '+l);
+  check(n.journey.tamper.includes('Mallory')&&n.journey.replay.includes('Mallory'),'active adversary roles '+l);
+  const html=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html');
+  check(html.includes('id="communication-roles"')&&html.includes('id="key-recycling"'),'named roles and recycling research '+l);
+ }
+ check(!/\b(?:Alex|Emma|James)\b/.test(read('../narrative.js')),'retired arbitrary sample names');
+}
+
 console.log(checks+' mathematical/structural checks passed. Not a browser, entropy or hardware security test.');

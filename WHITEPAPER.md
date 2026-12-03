@@ -22,6 +22,10 @@ Computationally unbounded and physically unbounded adversaries are distinct. See
 
 Let M and K be n-bit strings, K uniform and independent of M, secret and used once. C=M⊕K; M=C⊕K. For every fixed m,c there is exactly one matching k=m⊕c. Thus Pr(C=c|M=m)=2^(-n), and by Bayes Pr(M=m|C=c)=Pr(M=m) whenever defined. Equivalently, I(M;C)=0 for the fixed-length model. No encryption can leak less than zero mutual information; this is optimal payload confidentiality under these assumptions, not unconditional security of a physical product. Quantum computation cannot improve inference from ciphertext alone in this model. Message length, traffic timing, key exposure and implementation leaks lie outside the theorem.
 
+### Communication roles
+
+Throughout the examples, Alice and Bob are the communicating parties. Eve observes network traffic, while Mallory may also modify, inject, delay or suppress it. Carol and Dave denote additional legitimate peers, whose pairwise reserves are independent. These roles separate the secrecy question from the authenticity and availability questions: Eve should learn nothing additional about fixed-length payloads under ideal OTP assumptions; Mallory's forged-frame acceptance is bounded by the authentication design, and neither mechanism can force a hostile network to deliver a frame.
+
 ## 3. Authentication and protocol status
 
 OTP is malleable and does not provide integrity. The proposed design requires a reviewed Wegman–Carter style construction with independent authentication material, explicit hash-family properties, key schedule and per-attempt and cumulative forgery bounds. Authenticate relevant headers and ciphertext before releasing plaintext. Sequence state, freshness and replay rejection are required. The final wire format, authentication construction, state machine and proof are not yet specified or independently reviewed. The website's affine tag modulo 17 is a teaching model only, not a production MAC.
@@ -37,6 +41,12 @@ For example, t=128, d=16 and Q=10^9 give a bound below 2^(-94). This candidate c
 This candidate defines an auditable mathematical comparison point. Field representation, exact wire layout, receiver behavior on loss, durable state, implementation, side-channel analysis and independent review remain open. If the joint actual secret distribution has statistical distance δ from the ideal independent keys in this classical model, the probability bound for an overall forgery event increases by at most δ; do not interpret this as a bound conditioned on arbitrary rare transcripts.
 
 [Wegman & Carter (1981)](https://doi.org/10.1016/0022-0000(81)90033-7).
+
+### Key recycling as an alternative
+
+Key recycling is a separate research option. Portmann's 2014 composable analysis explains why acceptance and rejection feedback matters when a hash key is reused, even with fresh one-time tag masks. The independent per-frame candidate avoids this particular reuse dependency by consuming a fresh hash key as well as a mask. Before selecting a lower-consumption alternative, specify the authentication construction, feedback model, synchronization and cumulative security budget together.
+
+[Portmann (2014), Key Recycling in Authentication](https://doi.org/10.1109/TIT.2014.2317312).
 
 ## 4. Physical architecture
 

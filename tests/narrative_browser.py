@@ -81,6 +81,7 @@ with sync_playwright() as p:
                     check_geometry(page,(name,'generation'))
                     screenshot(page,name+'-generation')
                     page.locator('#daily-contacts').locator('xpath=ancestor::details[1]').evaluate('(e)=>e.open=true')
+                    assert page.locator('#daily-contacts button span:last-child').all_text_contents()==['Bob','Carol','Dave']
                     first=page.locator('#daily-reserves article').nth(0)
                     other=page.locator('#daily-reserves article').nth(1)
                     old=int(first.get_attribute('data-out'))
@@ -162,7 +163,7 @@ with sync_playwright() as p:
                     page.locator('#reserve-steps button').nth(3).click()
                     assert page.locator('#reserve-result .stopped').count()==1
                     page.locator('#reserve-direction').select_option('1')
-                    assert page.locator('#reserve-result .reserve-pool.active').inner_text().startswith('B → A')
+                    assert page.locator('#reserve-result .reserve-pool.active').inner_text().startswith('Bob → Alice')
                     for path in ['whitepaper/'+('tr/' if lang=='tr' else ''),'technical-register/'+('tr/' if lang=='tr' else ''),'research/'+lang+'/','provisioning/'+lang+'/']:
                         page.goto(urljoin(base,path),wait_until='domcontentloaded')
                         assert page.locator('html').get_attribute('lang')==lang
