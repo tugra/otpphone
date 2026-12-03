@@ -198,3 +198,6 @@ The current narrative uses a touch-first layered device illustration, optional d
 
 ## R3.42
 - Complete German source-library translation and assemble all 155 technical-register records in the full German reference draft. Preserve source links, fields and markup; remove superseded partial. No runtime edition activated.
+
+## R3.43
+- Add reusable locale generation and language-aware shared runtime. German is available only in an explicit non-indexable review package, not normal deployment. Add cross-browser review smoke tests, retain EN/TR and teaching alphabets.

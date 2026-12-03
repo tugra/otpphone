@@ -37,6 +37,9 @@ jobs:
           test ! -e "$RUNNER_TEMP/otp-web/otpphone/tests"
           test ! -e "$RUNNER_TEMP/otp-web/otpphone/register-data.js"
           test ! -e "$RUNNER_TEMP/otp-web/otpphone/assets/readme-device.svg"
+          test ! -e "$RUNNER_TEMP/otp-web/otpphone/locale-runtime.js"
+          test ! -e "$RUNNER_TEMP/otp-web/otpphone/whitepaper/de/index.html"
+          node scripts/package-preview.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/otp-web/review" "$GITHUB_SHA-review" --review
       - name: Install browser test tools
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-venv"
@@ -51,6 +54,7 @@ jobs:
             sleep 1
           done
           "$RUNNER_TEMP/browser-venv/bin/python" tests/narrative_browser.py http://127.0.0.1:8765/otpphone/ --engine chromium --engine firefox --engine webkit --screenshots "$RUNNER_TEMP/otp-screenshots"
+          "$RUNNER_TEMP/browser-venv/bin/python" tests/locale_review.py http://127.0.0.1:8765/review/
       - name: Preserve browser evidence
         if: always()
         uses: actions/upload-artifact@v4

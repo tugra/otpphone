@@ -20,3 +20,6 @@ German register: 59/155 records staged in `localization/de/register-partial.json
 
 ## R3.42
 German technical register complete: 155/155 records, including all 96 source records. Full reference main generated with exact source tag and text-leaf parity. Superseded partial removed. All German narrative and reference drafts now exist; reusable runtime integration, inline-string review, accessibility, metadata and browser/linguistic QA remain before activation.
+
+## R3.43
+Reusable locale packaging with an explicit active/review manifest. `node scripts/package-preview.mjs SOURCE DESTINATION review --review` generates non-indexable German review pages and runtime data from staged translations. Default packaging excludes German and draft JSON. CI tests the separate review package. Review is not release approval; remaining semantic and accessibility checks must pass before promotion from review to active.

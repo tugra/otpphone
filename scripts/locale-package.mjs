@@ -1,0 +1,55 @@
+// Build localized runtime and reference pages from reviewed source dictionaries.
+// Review editions are never copied by default; source JSON is never a runtime asset.
+const base='https://tugrateng.com/otpphone/';
+const sources={whitepaper:'whitepaper/index.html',research:'research/en/index.html',provisioning:'provisioning/en/index.html','technical-register':'technical-register/index.html'};
+const kinds=Object.keys(sources);
+const route=(kind,code)=>kind+'/'+(['whitepaper','technical-register'].includes(kind)&&code==='en'?'':code+'/');
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const json=x=>JSON.stringify(x).replace(/</g,'\\u003c');
+const parse=(read,path)=>JSON.parse(read(path));
+const shape=x=>Array.isArray(x)?x.map(shape):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,shape(x[k])])):typeof x;
+const mainOf=h=>h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+const tags=s=>[...s.matchAll(/<[^>]+>/g)].map(m=>m[0]);
+const leaves=s=>[...s.matchAll(/>([^<>]+)</g)].filter(m=>m[1].trim()).length;
+export function localeFiles(read,review=false){
+ const m=parse(read,'localization/releases.json');
+ if(!Array.isArray(m.active)||!Array.isArray(m.review)||[...m.active,...m.review].some(c=>!/^[a-z]{2}$/.test(c)||['en','tr'].includes(c))||new Set([...m.active,...m.review]).size!==m.active.length+m.review.length)throw Error('Invalid locale manifest');
+ const codes=[...m.active,...(review?m.review:[])],packs={},files={};
+ if(!codes.length)return files;
+ const w={};new Function('window',read('narrative.js'))(w);
+ for(const code of codes){
+  const narrative=parse(read,'localization/'+code+'.json'),ui=parse(read,'localization/'+code+'/shared-ui.json');
+  if(JSON.stringify(shape(narrative))!==JSON.stringify(shape(w.OTPNarrative.en))||!ui.labels||!ui.overview||!ui.inline)throw Error('Incomplete locale '+code);
+  packs[code]={narrative,ui};
+  for(const kind of kinds){
+   const source=read(sources[kind]),d=parse(read,'localization/'+code+'/'+kind+'.json'),original=mainOf(source);
+   if(d.source!=='R3.34'||d.kind!==kind||!d.title||!d.description||JSON.stringify(tags(original))!==JSON.stringify(tags(d.main))||leaves(original)!==leaves(d.main)||d.leaves!==leaves(original))throw Error('Incomplete reference '+code+'/'+kind);
+   let h=source.replace(/<main\b([^>]*)>[\s\S]*?<\/main>/,(_,attrs)=>'<main'+attrs+'>'+d.main+'</main>');
+   const root='../../',target=base+route(kind,code);
+   h=h.replace(/<html lang="en">/,'<html lang="'+code+'" dir="'+(['ar','he','fa'].includes(code)?'rtl':'ltr')+'">').replace(/<title>[\s\S]*?<\/title>/,'<title>'+esc(d.title)+'</title>').replace(/(<meta name="description" content=")[^"]*"/,(_,a)=>a+esc(d.description)+'"');
+   h=h.replace(/<link rel="alternate"[^>]*>/g,'').replace(/(<link rel="canonical" href=")[^"]*"/,(_,a)=>a+target+'"');
+   h=h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(_,raw)=>{const x=JSON.parse(raw);Object.assign(x,{headline:d.title,description:d.description,url:target,inLanguage:code});return '<script type="application/ld+json">'+json(x)+'</script>'});
+   for(const [prop,val] of Object.entries({'og:title':d.title,'og:description':d.description,'og:url':target}))h=h.replace(new RegExp('(<meta property="'+prop+'" content=")[^"]*"'),(_,a)=>a+esc(val)+'"');
+   // Source reference links are root-relative via ../ or ../../. Preserve external sources.
+   h=h.replace(/\b(href|src)="([^"]+)"/g,(match,attr,value)=>{
+    if(value.startsWith(base+'?lang=en'))return attr+'="'+root+value.slice(base.length).replace('?lang=en','?lang='+code)+'"';
+    if(!value.startsWith('../'))return match;
+    const rel=value.replace(/^(?:\.\.\/)+/,''),path=rel.split(/[?#]/)[0],ref=kinds.find(k=>path===route(k,'en')||path===sources[k]);
+    if(ref)return attr+'="'+root+route(ref,code)+(rel.includes('#')?'#'+rel.split('#')[1]:'')+'"';
+    return attr+'="'+root+rel.replace(/^\?lang=en/,'?lang='+code)+'"';
+   });
+   h=h.replace(/data-root="[^"]*"/,'data-root="'+root+'"');
+   h=h.replace(/(<a id="skip"[^>]*>)[^<]+/g,(_,a)=>a+esc(narrative.skip)).replace(/(<nav id="nav" aria-label=")[^"]*("[^>]*>)[\s\S]*?<\/nav>/,(_,a,b)=>a+esc(ui.inline.navigation)+b+ui.labels.nav.map((v,i)=>'<a href="'+root+'?lang='+code+'#'+['why','math','device','keys','research'][i]+'">'+esc(v)+'</a>').join('')+'</nav>').replace(/(<button id="chapter-menu"[^>]*>)[^<]+/,(_,a)=>a+esc(ui.labels.menu)).replace(/(<label class="sr" for="language">)[^<]+/,(_,a)=>a+esc(ui.labels.language)).replace(/<select id="language">[\s\S]*?<\/select>/,'<select id="language"><option value="'+code+'">'+code.toUpperCase()+'</option></select>').replace(/(<button id="theme"[^>]*aria-label=")[^"]*"/,(_,a)=>a+esc(ui.labels.theme)+'"').replace(/aria-label="Register sections"/g,'aria-label="'+esc(ui.inline.sections)+'"');
+   if(review)h=h.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>');
+   files[route(kind,code)+'index.html']=h;
+  }
+ }
+ files['locale-runtime.js']="'use strict';\nwindow.OTPLocaleRuntime="+json({codes,packs,review})+";\nif(window.OTPNarrative)for(const code of window.OTPLocaleRuntime.codes)window.OTPNarrative[code]=window.OTPLocaleRuntime.packs[code].narrative;\n";
+ return files;
+}
+export function injectLocaleRuntime(html,root,review){
+ let out=html.replace(/<script defer src="[^"]*shared-ui\.js"><\/script>/,m=>'<script defer src="'+root+'locale-runtime.js"></script>'+m);
+ if(out===html)throw Error('Missing shared runtime');
+ if(review&&!out.includes('name="robots"'))out=out.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>');
+ return out;
+}

@@ -2,7 +2,10 @@
 // Package only the public runtime from a committed snapshot. Never copy research docs or .git.
 import {readFileSync, statSync, copyFileSync, mkdirSync, existsSync, writeFileSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
-const [source,destination,release='preview']=process.argv.slice(2);
+import {localeFiles,injectLocaleRuntime} from './locale-package.mjs';
+const [source,destination,release='preview',mode]=process.argv.slice(2);
+if(mode&&mode!=='--review')throw Error('Unknown packaging mode');
+const review=mode==='--review';
 if(!source||!destination)throw Error('Usage: package-preview.mjs SOURCE DESTINATION [RELEASE]');
 const src=resolve(source),dest=resolve(destination);
 if(src===dest||dest.startsWith(src+'/'))throw Error('Destination must be outside source snapshot');
@@ -19,7 +22,9 @@ if(!['app.js','otp-model.js','lifecycle.js','media-model.js','narrative.js','nar
 for(const asset of ['assets/wordmark.svg','assets/wordmark-dark.svg'])names.add(asset);
 for(const name of names){const file=join(src,name);if(!existsSync(file)||!statSync(file).isFile())throw Error('Missing runtime asset: '+name)}
 if(existsSync(dest))throw Error('Refusing to overwrite existing preview destination: '+dest);
-for(const name of names){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});copyFileSync(join(src,name),target)}
+const localized=localeFiles(path=>readFileSync(join(src,path),'utf8'),review);
+for(const name of names){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});if(localized['locale-runtime.js']&&name.endsWith('.html')){const root=name==='index.html'?'': '../'.repeat(name.split('/').length-1);writeFileSync(target,injectLocaleRuntime(readFileSync(join(src,name),'utf8'),root,review));}else copyFileSync(join(src,name),target)}
+for(const [name,content] of Object.entries(localized)){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,name.endsWith('.html')?injectLocaleRuntime(content,'../../',review):content);}
 writeFileSync(join(dest,'research-explorer.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://tugrateng.com/otpphone/"><meta http-equiv="refresh" content="0;url=./#research"><title>otpphone</title></head><body><a href="./#research">otpphone</a></body></html>');
 writeFileSync(join(dest,'preview-release.txt'),release+'\n');
 console.log('Packaged '+names.size+' runtime files; only allowlisted public reference pages, no private documentation or tests.');
