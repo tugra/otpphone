@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Exercise actual computed palette and native color scheme, including touch input."""
-import sys
+import argparse
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright, expect
-base=sys.argv[1].rstrip('/')+'/'
+parser=argparse.ArgumentParser()
+parser.add_argument('url')
+parser.add_argument('--engine',action='append',choices=['chromium','firefox','webkit'])
+args=parser.parse_args()
+engines=args.engine or ['chromium','firefox','webkit']
+base=args.url.rstrip('/')+'/'
 def palette(page,mode):
     expect(page.locator('html')).to_have_attribute('data-theme',mode)
     result=page.evaluate("""() => {
@@ -22,7 +27,7 @@ def palette(page,mode):
     assert result['meta']==('only light' if light else 'dark'),result
     assert page.locator('#theme').get_attribute('aria-pressed')==('false' if light else 'true')
 with sync_playwright() as p:
-    for name in ['chromium','firefox','webkit']:
+    for name in engines:
         browser=getattr(p,name).launch()
         for width,height,touch in [(320,568,True),(390,844,True),(1280,720,False)]:
             ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,color_scheme='dark',reduced_motion='reduce')
@@ -53,4 +58,4 @@ with sync_playwright() as p:
             palette(page,'dark')
             ctx.close()
         browser.close()
-print('Computed palette, manual override, touch, persistence and system reset verified in three browser engines.')
+print('Computed palette, manual override, touch, persistence and system reset verified in '+', '.join(engines)+'.')

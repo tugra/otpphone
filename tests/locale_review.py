@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Manifest-driven release and review package browser checks."""
-import sys
+import argparse
 from urllib.parse import urljoin
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
-base=sys.argv[1].rstrip('/')+'/'
+parser=argparse.ArgumentParser()
+parser.add_argument('url')
+parser.add_argument('--production',action='store_true')
+parser.add_argument('--engine',action='append',choices=['chromium','firefox','webkit'])
+args=parser.parse_args()
+engines=args.engine or ['chromium','firefox','webkit']
+base=args.url.rstrip('/')+'/'
 manifest=json.loads((Path(__file__).resolve().parent.parent/'localization/releases.json').read_text())
-review='--production' not in sys.argv[2:]
+review=not args.production
 expected_codes={'en','tr',*manifest['active'],*(manifest['review'] if review else [])}
 tested_codes=sorted(expected_codes-{'en','tr'})
 root=Path(__file__).resolve().parent.parent
@@ -23,7 +29,7 @@ def check_geometry(page, context):
     assert report['document']<=report['viewport']+1,(context,report)
 
 with sync_playwright() as p:
-    for engine in ['chromium','firefox','webkit']:
+    for engine in engines:
         browser=getattr(p,engine).launch()
         for code in tested_codes:
             narrative=json.loads((root/'localization'/f'{code}.json').read_text())
@@ -125,4 +131,4 @@ with sync_playwright() as p:
                 assert not errors,errors
                 ctx.close()
         browser.close()
-print(', '.join(tested_codes)+' '+('review' if review else 'production')+' package checks passed across three engines, two themes and three viewports.')
+print(', '.join(tested_codes)+' '+('review' if review else 'production')+' package checks passed across '+', '.join(engines)+', two themes and three viewports.')
