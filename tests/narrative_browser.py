@@ -56,11 +56,24 @@ with sync_playwright() as p:
                         assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
                         page.locator('#hero-inside').click()
                         assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
+                        page.locator('#hero-side').click()
+                        assert page.locator('#hero-device').get_attribute('data-view')=='side'
+                        assert page.locator('#hero-device .device-side-legend li:visible').count()==6
+                        assert not page.locator('#hero-device > .touch-art').is_visible()
+                        check_geometry(page,(name,w,h,'hero side'))
+                        page.locator('#hero-side').click()
+                        assert page.locator('#hero-device').get_attribute('data-view')=='exterior'
+                        assert page.locator('#hero-device > .touch-art').is_visible()
+                        assert page.locator('#symbols').evaluate("""e=>{const a=e.getBoundingClientRect();return e.scrollHeight<=e.clientHeight+1 && [...e.children].every(b=>b.getBoundingClientRect().bottom<=a.bottom+1)}"""),(name,w,'alphabet clipped')
                         if (w,h) in [(390,844),(1280,720),(768,1024)]:
                             page.evaluate('scrollTo(0,0)')
                             screenshot(page,name+'-hero-'+str(w))
                         checks+=1
                     page.set_viewport_size({'width':390,'height':844})
+                    page.locator('#assembly-side').click()
+                    assert page.locator('#assembly-device .device-side-legend li:visible').count()==6
+                    page.locator('#assembly-side').click()
+                    assert page.locator('#assembly-device').get_attribute('data-view')=='exterior'
                     page.locator('#generate-start').click()
                     assert page.locator('#generation-phone').get_attribute('data-state')=='1'
                     assert page.locator('#generate-start').is_disabled()

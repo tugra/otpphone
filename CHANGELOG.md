@@ -181,3 +181,7 @@ The current narrative uses a touch-first layered device illustration, optional d
 
 ## R3.37
 - Translate German whitepaper and provisioning main content and shared reference UI into staged drafts from R3.34; preserve source structure and mathematical notation. No new runtime edition enabled.
+
+## R3.38
+- Remove the nested alphabet scroll and height restriction across viewports. Add responsive full-grid regression checks.
+- Refine conceptual device edge geometry and provide a shared annotated side inspection on hero and assembly views. Existing exterior/exploded controls and engineering labels retained; no claim of CAD or a validated device.
