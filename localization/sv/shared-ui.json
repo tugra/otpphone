@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Varför?",
+      "Matematik",
+      "Enheten",
+      "Nycklar",
+      "Forskning"
+    ],
+    "menu": "Meny",
+    "language": "Webbplatsens språk",
+    "theme": "Byt tema",
+    "system": "Använd systemets tema",
+    "project": "Oberoende forskning",
+    "description": "Forskning om perfekt sekretess och fysiskt separerad hårdvara.",
+    "resources": "Forskning",
+    "paper": "Vetenskaplig rapport",
+    "security": "Säkerhetsmodell",
+    "provision": "Nyckeldistribution",
+    "records": "Tekniskt register",
+    "lab": "Forskningslaboratorium",
+    "source": "Källkod",
+    "home": "Huvudberättelse",
+    "top": "Tillbaka till toppen",
+    "status": "Forsknings- och konstruktionsstadium",
+    "search": "Sök i tekniska poster",
+    "filter": "Postkategori",
+    "all": "Alla kategorier",
+    "count": "Matchande poster",
+    "empty": "Inga matchande poster.",
+    "fallback": "Dokumentet är ännu inte översatt till det valda språket. Den engelska versionen visas."
+  },
+  "overview": {
+    "paper": [
+      "Perfekt sekretess och hårdvaruforskning",
+      "Satsen om ideal OTP och valideringen av den föreslagna enheten är skilda frågor.",
+      "Perfekt sekretess · när den betingade sannolikheten är definierad",
+      [
+        [
+          "Bevisad princip",
+          "Oberoende, hemlig, likformigt slumpmässig engångsnyckel."
+        ],
+        [
+          "Protokollforskning",
+          "Informationsteoretisk autentisering, separat hemligt material."
+        ],
+        [
+          "Hårdvaruforskning",
+          "Fysiska gränser, entropi och nycklarnas livscykel."
+        ]
+      ]
+    ],
+    "security": [
+      "Hot, konstruktionsåtgärd och verifiering",
+      "Minskad angreppsyta bevisar inte säkerheten hos en hel enhet.",
+      "Föreslagen åtgärd",
+      "Nödvändiga belägg",
+      [
+        [
+          "Nätverksobservation",
+          "Innehållssekretess med OTP",
+          "Nyckelantaganden och distribution",
+          "perfect-secrecy"
+        ],
+        [
+          "Komprometterad nätverksdator",
+          "Separation av RED / BLACK",
+          "Granskning av gränssnitt och isolation",
+          "red-black"
+        ],
+        [
+          "Förfalskade eller återuppspelade ramar",
+          "Autentisering och räknarkontroller",
+          "Protokoll- och feltester",
+          "auth"
+        ],
+        [
+          "Svag fysisk entropi",
+          "Källtester och säkert stopp av generering",
+          "Entropigräns och granskning av extraktor",
+          "integrated-entropy"
+        ],
+        [
+          "Komprometterad RED eller fysisk manipulation",
+          "Minska den betrodda domänen",
+          "Fysisk bedömning och sidokanalsanalys",
+          "limitations"
+        ]
+      ],
+      "Metadata, tillgänglighet och en komprometterad RED-domän skyddas inte automatiskt av arkitekturen."
+    ],
+    "provision": [
+      "Nyckelgenerering, parkoppling och påfyllning",
+      "Hemligt material förbereds inuti enheten; en delad reserv finns först efter betrodd fysisk överföring.",
+      [
+        [
+          "Generera",
+          "Fysisk entropi och lokal microSD i RED"
+        ],
+        [
+          "Tilldela",
+          "Oberoende reserver per kontakt och riktning"
+        ],
+        [
+          "Träffas",
+          "Identitetsverifiering och fysisk överföring endast via RED"
+        ],
+        [
+          "Använd / fyll på",
+          "Engångsanvändning; stoppa när reserven är slut och dela nytt material"
+        ]
+      ],
+      "Framtidsvision: en vardaglig nätverksmiljö och en separat betrodd domän för privat kommunikation."
+    ],
+    "register": [
+      "Kategorier i det tekniska registret",
+      "Krav, komponentkandidater, gränssnitt, dokumenterade incidenter och källor. Antalet poster är inte ett valideringsresultat.",
+      "Poster",
+      "Kategorier",
+      "Per sida",
+      "Rensa filter"
+    ],
+    "related": "Utforska vidare",
+    "contents": "Innehåll"
+  },
+  "inline": {
+    "previous": "Föregående",
+    "next": "Nästa",
+    "whitepaper": "VETENSKAPLIG RAPPORT",
+    "research": "SÄKERHETSMODELL",
+    "provisioning": "NYCKELDISTRIBUTION",
+    "technical-register": "TEKNISKT REGISTER",
+    "back": "← Tillbaka till forskningen",
+    "contents": "Innehåll",
+    "sections": "Forskningsavsnitt",
+    "expand": "Expandera alla",
+    "collapse": "Fäll ihop alla",
+    "navigation": "Navigering"
+  }
+}
