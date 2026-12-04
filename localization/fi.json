@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Yksityisen viestinnän tulevaisuus",
+  "nav": [
+    "Miksi?",
+    "Matematiikka",
+    "Laitteisto",
+    "Avaimet",
+    "Tutkimus"
+  ],
+  "language": "Sivuston kieli",
+  "theme": "Vaihda teemaa",
+  "skip": "Siirry sisältöön",
+  "fallback": "Tämä kieliversio ei ole vielä valmis. Luet englanninkielistä versiota; kokeen aakkostoa voi vaihtaa erikseen.",
+  "eyebrow": "RIIPPUMATON TEKNINEN PROJEKTI · TUTKIMUSVAIHE",
+  "hero": "Yksityisiin puheluihin suunniteltu puhelin",
+  "lead": "otpphone on salakuuntelun torjumiseen suunniteltu puhelinkonsepti. Kun kertakäyttöavaimia käytetään oikein, edes supertietokoneet ja kvanttitietokoneet eivät voi purkaa salattua keskustelua. Vakoiluohjelmien aiheuttaman riskin pienentämiseksi suunnitelmassa puhe ja salaiset avaimet erotetaan fyysisesti internetiin yhdistetystä laitteistosta.",
+  "start": "Katso, miten se toimii",
+  "expert": "Tutustu tutkimukseen",
+  "concept": "Laitekonsepti · ei vielä rakennettu",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "MIKSI",
+      "title": "Digitaalinen valvonta ja tekoäly",
+      "paragraphs": [
+        "George Orwellin romaani Vuonna 1984 kuvaa yhteiskuntaa, jossa jatkuvan tarkkailun mahdollisuus muuttaa ihmisten ajattelua ja puhetta. Edward Snowdenin paljastukset vuonna 2013 toivat valtioiden valvontaohjelmat julkiseen keskusteluun. Yhdysvaltain Privacy and Civil Liberties Oversight Board tutki puhelutietojen massakeräystä ja muita valvontavaltuuksia. Jo puhelun [[metadata]] voi paljastaa ihmissuhteita ja tapoja.",
+        "Kehittyneimmät hyökkäykset voivat pysyä salassa vuosia. EternalBlue tuli laajalti tunnetuksi vuonna 2017, ja sitä käytettiin WannaCryssa Microsoftin julkaistua korjauksen. Vuonna 2021 Citizen Lab dokumentoi FORCEDENTRYn, iMessagen [[zero-click]]-hyökkäyksen, jota käytettiin vakoiluohjelman toimittamiseen. [[zero-day]] voidaan hyödyntää kauan ennen sen julkituloa. Niin kauan kuin olemme riippuvaisia verkkoon liitetyistä laitteista, tuntemattomat haavoittuvuudet kuuluvat uhkamalliimme.",
+        "Tekoäly avaa uusia mahdollisuuksia kryptoanalyysissä. Heinäkuussa 2026 Anthropic raportoi edistysaskeleista HAWK-allekirjoitusehdokasta ja vähennetyn kierrosmäärän AES:ää vastaan. Marraskuun lopun tutkimus käsitteli [[pqc]]n taustalla olevia hilaoletuksia. Britannian NCSC arvioi teoreettisen tuloksen 1. joulukuuta ja säilytti luottamuksensa käytössä oleviin ML-KEM- ja ML-DSA-menetelmiin. Tulevat matemaattiset löydöt voivat muuttaa rahoitusjärjestelmien ja yksityisen viestinnän turvallisuusoletuksia.",
+        "NSA kertoi 2. joulukuuta 2026, että johtavat tekoälyyritykset olivat julkistaneet joihinkin käytössä oleviin salausjärjestelmiin vaikuttavia löydöksiä. Se kehotti kansallisten turvallisuusjärjestelmien ylläpitäjiä nopeuttamaan siirtymistä kvantinkestävään kryptografiaan. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ja Oracle vastasivat tukemalla yhdessä nopeampaa siirtymistä NIST-standardeihin. Matemaattisten löytöjen tahti on nyt valtioiden ja teknologia-alan konkreettinen huolenaihe. Miten yksityinen viestintä voi säilyä turvallisena laskentatehon kehittyessä sukupolvesta toiseen?",
+        "METR seuraa tehtävien kestoa ja monimutkaisuutta, joista tekoälyagentit suoriutuvat. International AI Safety Report 2026 kokoaa näyttöä kasvavista kyberkyvyistä ja erilaisista tieteellisistä arvioista mahdollisesta tulevasta hallinnan menetyksestä. Dario Amodein kirjoitukset ja Future of Life Instituten avoin kirje vuodelta 2023 kiinnittävät myös huomiota näiden teknologioiden seurauksiin. Kuka hallitsee läpimurtoja, joita laboratorioiden, yritysten ja valtioiden kilpailu nopeuttaa?",
+        "Kuvittele, että tuleva [[asi]], valtio tai tutkimuslaboratorio löytää huomattavasti tehokkaamman matemaattisen algoritmin. Läpimurto saatetaan pitää salassa strategisen edun vuoksi. Ratkaisematon [[pnp]]-ongelma havainnollistaa laskennan syvempiä kysymyksiä; yksittäinen löytö voi kumota tietyn kryptografisen oletuksen ratkaisematta tätä ongelmaa. Yksityinen viestintä ansaitsee perustan, joka säilyy pätevänä, vaikka vastustajan laskentateho olisi rajaton."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "PÄÄTELAITTEIDEN TURVALLISUUS",
+      "title": "Päätelaitteiden turvallisuus",
+      "paragraphs": [
+        "Kun Alice soittaa Bobille, hänen puhelimensa tallentaa äänen, salaa sen ja lähettää sen verkon kautta. Bobin puhelin purkaa salauksen ja toistaa äänen. [[e2ee]] suojaa sisältöä siirron aikana. Molemmat laitteet käsittelevät [[plaintext]], joten niiden [[endpoint]] on yhtä tärkeä. Eve tarkkailee verkkoliikennettä passiivisesti; Mallory on aktiivinen vastustaja, joka voi muuttaa, estää tai toistaa viestejä.",
+        "Android, iOS, Windows, macOS ja Linux tarjoavat arvokkaita turvamekanismeja. Signal, SimpleX ja Session suojaavat viestejä, Qubes OS erottaa turvallisuusalueet, ja Tails sekä Tor Browser parantavat yksityisyyttä ja anonymiteettiä. Kaikki nämä menetelmät riippuvat luettavaa tietoa käsittelevien osien eheydestä. Ympäristöä hallitseva hyökkääjä voi tallentaa keskustelun sen lähteellä.",
+        "Vaarantunut mikrofoni, laiteohjelmiston osa tai etuoikeutettu prosessi voi tallentaa keskustelun ennen salausta. Päivitykset ja eristäminen pienentävät altistumista tunnetuille hyökkäyksille. [[airgap]]-periaatteeseen pohjautuva fyysinen erottaminen tarjoaa keinon poistaa suora verkkoyhteys itse arkaluonteisesta laitteistosta.",
+        "Myös fyysinen ympäristö vaikuttaa. Lähellä olevat puhelimet, kellot, kannettavat tietokoneet ja mikrofonit voivat tallentaa puhetta. Vaarantunut, virtaa saava laite voi tallentaa ääntä ilman verkkoyhteyttä ja lähettää tallenteet yhteyden palattua. Radiosuojapussit suojaavat radiosignaaleilta; akustinen yksityisyys edellyttää erillisiä varotoimia, kuten tarpeettomien tallennuslaitteiden pitämistä loitolla.",
+        "otpphone soveltaa periaatetta sähköisesti eristetyn RED-alueen avulla, jolla on oma suoritin, virtalähde, ääniliitännät ja salainen tallennustila. BLACK hoitaa verkkoyhteydet. Kaksi erillistä yksisuuntaista optista yhteyttä kuljettaa todennettuja salattuja kehyksiä alueiden välillä. Vastaanottava RED tarkistaa kehyksen rakenteen, tuoreuden ja Wegman–Carter-todennustunnisteen ennen selvätekstin vapauttamista. Yhdistelmällä pyritään rajoittamaan verkkotietokoneen pääsyä arkaluonteisiin toimintoihin merkittävästi; jäsennin, laiteohjelmisto ja fyysinen raja ovat nimenomaisia teknisen verifioinnin kohteita."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "KERTAKÄYTTÖAVAIN",
+      "title": "Täydellinen salaisuus kertakäyttöavaimella",
+      "paragraphs": [
+        "Vuonna 1949 Claude Shannon esitti muodollisesti ominaisuuden, jota kutsutaan täydelliseksi salaisuudeksi. Oikein käytetty [[otp]] saavuttaa [[its]]: täsmällisten avainoletusten vallitessa kiinteän pituisen viestin salateksti ei anna vastustajalle lainkaan lisätietoa viestin sisällöstä edes rajattomalla laskentateholla.",
+        "Kokeile ilman tietokonetta. Valitse aakkosto ja numeroi merkit nollasta alkaen. Lisää jokaiseen viestin numeroon vastaava salaisen avaimen numero ja kierrä takaisin alkuun aakkoston lopussa. Vastaanottaja vähentää samat avainnumerot.",
+        "Jokaiselle samanpituiselle viestille on täsmälleen yksi vastaava avain. Jos avainmateriaali on tasaisesti satunnaista, viestistä riippumatonta, salaista eikä sitä käytetä uudelleen, havaittu salateksti on yhtä todennäköinen jokaisella mahdollisella viestillä. Hyökkääjä ei saa lisätietoa siitä, mikä viesti lähetettiin.",
+        "otpphonen tehtävänä on toteuttaa tämä matemaattinen ominaisuus laitteistossa. Avainten luominen ilman verkkoyhteyttä, turvallinen paritus, informaatioteoreettinen todennus ja fyysinen erottaminen muodostavat ehdotetun laitteen teknisen perustan."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "VIESTIEN TODENNUS",
+      "title": "Viestien todennus",
+      "paragraphs": [
+        "Jos Mallory muuttaa osaa Alicen salatekstistä, myös Bobin purkama viesti voi muuttua. Bobin on varmistettava, että viesti tuli Alicelta eikä sitä ole muutettu. Viestien todennus tarjoaa tämän lisäsuojan.",
+        "Wegman–Carter-menetelmä käyttää erillistä salaista todennusmateriaalia. Lähettäjä muodostaa tunnisteen viestistä ja salaisesta materiaalista. Vastaanottaja tekee vastaavan tarkistuksen ja hylkää datan, joka ei läpäise sitä.",
+        "Wegman–Carter-todennuksessa viestistä johdettu tunniste suojataan tuoreella salaisella maskilla. Kehystä muuttavan hyökkääjän on tuotettava myös kelvollinen tunniste. Valittu tiivistefunktioperhe, tunnisteen pituus ja sallitut tarkistusyritykset määräävät väärentämistodennäköisyyden ylärajan."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "LAITTEISTOARKKITEHTUURI",
+      "title": "RED- ja BLACK-laitteistoalueet",
+      "paragraphs": [
+        "Ehdotetulla RED-alueella ei ole verkkoliitäntää eikä langattoman viestinnän laitteistoa. Internetyhteys kuuluu BLACK-alueelle. Rajan ylittävä data rajoittuu määritettyihin optisiin liitäntöihin.",
+        "RED hoitaa mikrofonin, langallisen äänilähdön, näytön ja salaisten avainten tallennuksen. Mahdollisen tulevan videoviestinnän kamera kuuluisi RED-alueelle. RED- ja BLACK-alueilla on itsenäiset suorittimet, muistit ja virtalähteet.",
+        "Kumpaankin suuntaan käytetään erillistä optista lähetintä ja vastaanotinta, jotta kahden tietokoneen sähköinen erottaminen säilyy. RED salaa hyötykuorman ja lisää todennustunnisteen. BLACK kuljettaa syntyneen läpinäkymättömän kehyksen. Toisessa päässä RED valvoo kehyksen kokoa ja muotoa, tarkistaa tuoreuden ja todennuksen ja dekoodaa sitten äänen. Nämä rajatut optiset liitännät ovat ainoat normaalin viestinnän suunnitellut dataväylät."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "AVAINTEN ELINKAARI",
+      "title": "Avainten luominen ja paritus ilman verkkoyhteyttä",
+      "paragraphs": [
+        "Suunnitellussa työnkulussa Alice painaa yhtä painiketta. RED-alueen sisäinen fyysinen satunnaisuusmoduuli luo salaista materiaalia ilman verkkoyhteyttä ja kirjoittaa sen omalle microSD-kortilleen. Tavoitteena on toteuttaa tämä ilman erillistä tietokonetta.",
+        "Fyysisen lähteen on tuotettava riittävästi salaista entropiaa. Käytetään lähteen toimintakuntotestejä ja sopivaa matemaattista satunnaisuuden erottamista; lyhyttä siemenarvoa ei koskaan laajenneta pitkäksi kertakäyttöavaimeksi. Jos lähde vikaantuu, luominen pysähtyy ilman laskennallista varamenetelmää.",
+        "Alice ja Bob tapaavat kasvokkain ja jakavat parikohtaiset suuntavarannot sekä erillisen todennusmateriaalin RED-yhteyden kautta. Kullekin suunnalle osoitettuja salaisia bittejä käytetään vain kerran."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "PUHELUN MATKA",
+      "title": "Yksityinen viestintä ja avainten kulutus",
+      "paragraphs": [
+        "Turvallisen parituksen jälkeen Alice ja Bob lähtevät eri suuntiin. Kun Alice puhuu, hänen RED-alueensa koodaa äänen, salaa sen tuoreilla avainbiteillä ja lisää todennustunnisteen.",
+        "Alicen BLACK-tietokone kuljettaa kehyksen verkon kautta Bobin BLACK-tietokoneelle. Bobin RED-alue tarkistaa kehyksen, purkaa salauksen vastaavalla avaimella ja toistaa äänen langallisilla kuulokkeilla. Liikenne Bobista Aliceen käyttää erillistä varantoa.",
+        "Tavoitteena on viestintäarkkitehtuuri, joka ei edellytä luotettua verkkovälittäjää. Käytännössä tämä merkitsee rajallisten salaisten varantojen huolellista hallintaa ja luotetun laitteiston suojaamista.",
+        "Puhe on ensimmäinen laitteistotavoite. Videopuhelut, tekstiviestit, äänitallenteet, valokuvat, videot ja tiedostonsiirrot voivat käyttää samaa OTP-periaatetta; ne ovat myöhempiä liitäntä-, tallennus- ja suorituskykytavoitteita."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "TUTKIMUS",
+      "title": "Tieteellinen ja tekninen tutkimus",
+      "paragraphs": [
+        "otpphone on tutkimus- ja suunnitteluvaiheessa. Avainten luomista, fyysistä erottamista ja todennusta kehitetään yhdessä matemaattisten tulosten toteuttamiseksi viestintälaitteessa.",
+        "Verifiointiohjelmamme keskittyy luotettuun laitteistoon, avainten elinkaareen, laiteohjelmistoon, jäsentimeen, komponenttien alkuperään, fyysiseen ja sähkömagneettiseen vuotoon sekä liikenteen metatietoihin. Kuusi fyysistä verifiointiporttia määrittää näytön, joka vaaditaan ennen ehdotetun arkkitehtuurin hyväksyntää.",
+        "Tutkimuskirjasto kokoaa matemaattiset todistukset, komponenttiehdokkaat, protokollasuunnittelun, tekniset vastatoimet ja niiden arviointiin tarvittavat kokeet."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alicen puhelin",
+    "Verkko",
+    "Bobin puhelin",
+    "Selväteksti",
+    "Salateksti",
+    "Selväteksti",
+    "Vaarantunut puhelin voi paljastaa selvätekstin."
+  ],
+  "otp": {
+    "title": "Kokeile kynällä ja paperilla",
+    "intro": "Merkkien järjestys ja aakkoston koko määrittävät laskutoimituksen. Kyseessä on yhteinen merkkijoukko, ei fyysisen näppäimistön asettelu. Käytä omaa näppäimistöäsi tai valitse toinen joukko.",
+    "alphabet": "Salausaakkosto",
+    "custom": "Oma merkkijoukko",
+    "follow": "Seuraa sivuston kieltä",
+    "sample": "Havainnollistava merkkijoukko tälle kirjoitusjärjestelmälle, ei täydellinen merkistö. Lisää tarvittaessa omia merkkejä.",
+    "customLabel": "Syötä merkit järjestyksessä (myös välilyönti sallitaan)",
+    "apply": "Ota aakkosto käyttöön",
+    "size": "Merkkien määrä",
+    "msg": "Viesti",
+    "key": "Harjoitusavain",
+    "cipher": "Salateksti",
+    "decoded": "Palautettu viesti",
+    "example": "Lataa esimerkki uudelleen",
+    "mode": "Toiminto",
+    "encrypt": "Salaa",
+    "decrypt": "Pura salaus",
+    "alternative": "Anna samalle salatekstille toinen merkitys",
+    "alternativeInput": "Toinen samanpituinen viesti",
+    "alternateKey": "Tämän viestin tuottava avain",
+    "formula": "Laske kussakin sarakkeessa yhteen tai vähennä aakkoston koon moduloarvolla.",
+    "invalid": "Käytä aakkoston merkkejä; syötteen ja avaimen on oltava samanpituisia (1–64 merkkiä).",
+    "invalidAlphabet": "Käytä 2–256 erillistä kelvollista merkkiä.",
+    "privacy": "Laskenta tapahtuu selaimessasi. Älä syötä todellisia salaisia avaimia.",
+    "inputRow": "Syöte",
+    "keyRow": "Avain",
+    "outputRow": "Tulos",
+    "prior": "Katso, miten yksi salateksti sopii kahteen eri viestiin. Ennakkotieto siitä, kumpi viesti oli todennäköisempi, ei muutu; salateksti ei tuo uutta tietoa.",
+    "bitTitle": "Sama ajatus tietokoneessa: XOR",
+    "bitText": "Binäärimuodossa aakkosto sisältää vain 0:n ja 1:n. Yhteenlasku modulo 2 on XOR. Saman avaimen käyttäminen toistamiseen XOR-operaatiossa palauttaa viestin. Todellinen viestintä vaatii jokaiselle viestibitille uuden salaisen bitin. Siksi todellinen laite käyttää digitaalisia bittejä kirjainaakkoston sijaan.",
+    "cipherInput": "Salateksti",
+    "lengthHelp": "Viestin pituuden muuttuessa harjoitusavaimen ja vaihtoehtoisen viestin pituudet mukautuvat. Molempia voi edelleen muokata."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofoni, kuulokkeet, näyttö",
+    "Fyysinen entropia, salaiset avaimet, suoritin",
+    "Itsenäinen akku",
+    "Verkkosuoritin",
+    "Wi-Fi / matkapuhelinverkko",
+    "Itsenäinen akku",
+    "Kaksi optista suuntaa",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematiikka ja tutkimusraportti",
+      "whitepaper/"
+    ],
+    [
+      "Tekninen turvallisuusmalli",
+      "research/en/"
+    ],
+    [
+      "Avainten jakelu ja tuleva arkkitehtuuri",
+      "provisioning/en/"
+    ],
+    [
+      "Tekninen tutkimusrekisteri: 155 tietuetta",
+      "technical-register/"
+    ],
+    [
+      "Kaikki tekniset kokeet ja suunnittelutyökalut",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Riippumatonta, ei-kaupallista tutkimusta. Ei seurantaa. Ei käyttäjätilejä.",
+  "bits": {
+    "title": "Muuta bittiä ja katso tulosta",
+    "msg": "Viestibitit",
+    "key": "Avainbitit",
+    "cipher": "Salatekstin bitit",
+    "decoded": "Palautetut bitit",
+    "click": "Napauta kahden ensimmäisen rivin bittejä. XOR tuottaa arvon 1 eri biteille ja 0 samoille biteille."
+  },
+  "auth": {
+    "title": "Voiko hyökkääjä arvata oikean tunnisteen?",
+    "intro": "Tarkoituksella pieni opetusmalli, ei tuotantokäyttöön tarkoitettu MAC: 17 arvoa, salaiset a ja b, tunniste t = (a × x + b) mod 17. Valitse a ja b riippumattomasti ja tasaisesti. Hyökkääjä näkee kelvollisen parin x = 5, t = 8 ja yrittää korvata x:n arvolla 9.",
+    "guess": "Hyökkääjän arvaama tunniste",
+    "pairs": "Havainnon kanssa yhteensopivat salaiset avainparit",
+    "match": "Arvauksen hyväksyvät parit",
+    "prob": "Yksi arvaus opetusmallissa",
+    "explain": "Kaikki 17 mahdollista salaista paria ovat yhtä todennäköisiä. Arvatusta tunnisteesta riippumatta täsmälleen yksi pari hyväksyy sen. Kaikkien parien laskeminen ei kerro hyökkääjälle, mitä niistä käytettiin.",
+    "detail": "Tulos 1/17 koskee vain tätä yhden havainnon affiinista mallia. Todellinen Wegman–Carter-rakenne edellyttää sopivaa tiivistefunktioperhettä, riippumattomia maskeja ja kaikkia tarkistusyrityksiä koskevaa ylärajaa.",
+    "table": [
+      "Salainen a",
+      "Salainen b",
+      "Uusi tunniste",
+      "Arvaus"
+    ],
+    "yes": "Hyväksy",
+    "no": "Hylkää",
+    "tableToggle": "Tutki kaikkia 17 mahdollista avainparia"
+  },
+  "method": {
+    "title": "Turvallisuuden suunnittelu ketjuna",
+    "items": [
+      [
+        "Avaimia voitaisiin varastaa verkon kautta",
+        "Luominen ilman verkkoyhteyttä RED-alueella ja ainoastaan luotettu fyysinen siirto."
+      ],
+      [
+        "Satunnaisuus voisi olla ennustettavaa",
+        "Fyysisen lähteen malli, entropian alaraja, riippumattomuus, sopiva satunnaisuuden erottaminen ja toimintakuntotestit. Pysäytys vikatilanteessa; ei determinististä laajentamista."
+      ],
+      [
+        "Avain voitaisiin käyttää uudelleen",
+        "Erilliset suunta- ja todennusvarannot; pysyvä varaus ennen kulutusta, epävarmojen välien hylkäys ja pysäytys havaitun tilan palauttamisen yhteydessä."
+      ],
+      [
+        "Pakettia muutetaan tai toistetaan",
+        "Erillinen salainen todennusmateriaali, todennetut laskurit ja selvätekstin vapauttaminen vasta tarkistuksen jälkeen."
+      ],
+      [
+        "Laite tai avain vaarantuu fyysisesti",
+        "Fyysinen hallussapito, luotettu tallennus, vaarantuneiden varantojen poistaminen käytöstä tapahtuman jälkeen ja uusien avainten jakaminen kasvokkain. Nämä hallintakeinot vaativat verifiointia."
+      ]
+    ],
+    "toggle": "Tutki riskejä ja teknisiä vastatoimia"
+  },
+  "entropy": {
+    "title": "Mistä satunnaisuus tulee?",
+    "intro": "Kuvittele kaksi riippumatonta reilua kuusisivuista noppaa. Yhdessä niillä on 36 yhtä todennäköistä tulosta. Numeroi tulokset 0–35; hyväksy arvot 0–31 ja kirjoita ne viitenä bittinä, hylkää loput neljä ja heitä uudelleen.",
+    "dice1": "Ensimmäinen noppa",
+    "dice2": "Toinen noppa",
+    "value": "Tuloksen numero",
+    "bits": "Viisi tulosbittiä",
+    "discard": "Hylkää tulos ja heitä uudelleen.",
+    "accept": "Jokainen 32 hyväksytystä tuloksesta vastaa täsmälleen yhtä erillistä viiden bitin jonoa.",
+    "explain": "Riippumattomilla reiluilla nopilla on 36 yhtä todennäköistä tulosta. Ensimmäiset 32 tuottavat viisi tasaisesti jakautunutta bittiä; loput neljä hylätään.",
+    "tech": "Miten tämä liittyy avainten luomiseen laitteessa?",
+    "steps": [
+      [
+        "Valitse fyysinen lähde",
+        "Elektroninen vyörykohina tai kvanttitapahtumat ovat RED-alueen lähde-ehdokkaita. Käyttäjiä ei pyydetä keräämään ympäristön ääniä."
+      ],
+      [
+        "Karakterisoi entropia",
+        "Arvioi raakanäytteet, riippuvuudet ja ennustettavuus; määritä perusteltu alaraja. Kirjastokutsu tai satunnaiselta näyttävä tuloste ei ole riittävä näyttö."
+      ],
+      [
+        "Käsittele ja valvo",
+        "Käytä sopivaa satunnaisuuden erottamista tai käsittelyä määritellyin oletuksin ja jatkuvin toimintakuntotestein. Lyhyen siemenarvon deterministinen laajentaminen ei luo uutta salaista entropiaa."
+      ],
+      [
+        "Valmistele salaiset varannot",
+        "Perustele tavoitejakauma riittävällä lähde-entropialla; valmistele erilliset suunta- ja todennusvarannot ja jaa vastaavat kopiot luotetulla fyysisellä siirrolla."
+      ]
+    ],
+    "note": "Reiluja noppia koskeva tulos on täsmällinen; todelliset fyysiset lähteet vaativat mittauksia, lähdemallin ja turvallisuusanalyysin tasaisen jakauman olettamisen sijaan. Pelkät tilastolliset testit eivät todista täydellistä salaisuutta.",
+    "source": "NIST SP 800-90B: Entropialähteet"
+  },
+  "budget": {
+    "title": "Kuinka paljon avainmateriaalia puhelu kuluttaa?",
+    "intro": "OTP kuluttaa avainmateriaalia datamäärän mukaan. Esimerkki käyttää laitteen molempien suuntien yhteisvarantoa ja olettaa erillisen todennusmaskin jokaiselle kehykselle.",
+    "capacity": "Laitteen kokonaisvaranto",
+    "rate": "Puheen bittinopeus suuntaa kohti",
+    "frame": "Kehyksen kesto",
+    "tag": "Havainnollistava salainen todennusmaski kehystä kohti",
+    "payload": "Puheen kulutus tunnissa",
+    "auth": "Todennusmaskien kulutus tunnissa",
+    "hours": "Kaksisuuntaisen puhelun arvioitu kesto",
+    "note": "Desimaaliset GB/MB; jatkuva kaksisuuntainen puhe, hyötykuorma pyöristetty tavuihin. Ei sisällä tiivisteavainten alustusta, täytettä, hylättyjä varantoja eikä protokollan lisäkuluja."
+  },
+  "journey": {
+    "title": "Seuraa yhtä kehystä kahden laitteen välillä",
+    "intro": "Alicen ääntä kuvaavat neljä bittiä salataan RED-alueella. Seuraa kehystä Bobille ja katso sitten, mitä tapahtuu, kun Mallory muuttaa sitä tai lähettää sen uudelleen.",
+    "modes": [
+      "Normaali siirto",
+      "Muutettu kehys",
+      "Uudelleenlähetetty kehys"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Ääninäyte ja tuoreet salaiset bitit ovat Alicen RED-alueella. Salateksti ja tunniste lasketaan täällä.",
+      "Optinen kehys ei sisällä selväkielistä ääntä eikä BLACK-alueen luettavissa olevia avaimia.",
+      "Eve voi tarkkailla salattua kehystä. Mallory voi muuttaa, viivyttää tai lähettää sen uudelleen.",
+      "Bobin BLACK-tietokone välittää kehyksen RED-alueelle. Saapuvaa dataa käsitellään epäluotettavana.",
+      "RED tarkistaa kehyksen muodon, tunnisteen ja uudelleentoistotilan; ääninäyte palautetaan vain tarkistuksen onnistuessa."
+    ],
+    "normal": "Verkko kuljettaa alkuperäisen kehyksen.",
+    "tamper": "Mallory muuttaa yhden salatekstibitin mutta säilyttää alkuperäisen tunnisteen.",
+    "replay": "Mallory lähettää jo hyväksytyn kehyksen uudelleen.",
+    "accepted": "Hyväksytty: selväkielinen ääni palautettu RED-alueella.",
+    "rejected": "Tunniste ei täsmää: selväkielistä ääntä ei vapauteta.",
+    "duplicate": "Laskurin arvo on jo hyväksytty: uudelleentoisto hylätty.",
+    "plain": "Selväkielinen näyte",
+    "key": "Esimerkin OTP-avain",
+    "cipher": "Salattu näyte",
+    "tag": "Tunniste",
+    "counter": "Laskuri",
+    "output": "Vastaanottajan RED-alueen selvätekstin tuloste",
+    "none": "Ei mitään",
+    "prev": "Edellinen vaihe",
+    "next": "Seuraava vaihe",
+    "note": "Vain opetusesimerkki: neljän bitin XOR, tunniste modulo 257 ja laskurin tarkistus. Luku 257 ja esimerkkitunniste eivät ole tuotantokäytön turvallisuusparametreja."
+  },
+  "chapterMenu": "Luvut",
+  "media": {
+    "title": "Mitä avainvarannolla voi tehdä?",
+    "intro": "Puhe, video, teksti tai tiedostot: OTP:lle kaikki ovat bittejä. Avainten kulutus seuraa salatun datan määrää. Puhelu käyttää kummankin suunnan varantoa; tiedostonsiirto käyttää lähetyssuunnan varantoa.",
+    "modes": [
+      "Äänipuhelu",
+      "Videopuhelu",
+      "Tekstiviesti",
+      "Äänitallenne",
+      "Valokuva",
+      "Videotiedosto",
+      "PDF / muu tiedosto"
+    ],
+    "mode": "Viestinnän tyyppi",
+    "gb": "microSD-kapasiteetti laitetta kohti (GB)",
+    "peers": "Paritettujen yhteystietojen määrä",
+    "reserve": "Muu kuin avaintila / varatila (%)",
+    "audio": "Äänen bittinopeus (kbit/s / suunta)",
+    "video": "Videon lisäbittinopeus (kbit/s / suunta)",
+    "minutes": "Yhden puhelun / tallenteen kesto (min)",
+    "mb": "Yhden tiedoston koko (MB)",
+    "textBytes": "Yhden viestin UTF-8-koko (tavua)",
+    "count": "Puhelujen / siirtojen määrä",
+    "frame": "Havainnollistava reaaliaikainen kehysväli (ms)",
+    "tag": "Salainen maski kehystä / lohkoa kohti (bittiä)",
+    "chunk": "Tiedosto- / viestilohko (tavua)",
+    "advanced": "Säädä laskennan oletuksia",
+    "pair": "Yhdelle yhteystiedolle osoitettu kaksisuuntainen varanto",
+    "dir": "Varanto kussakin suunnassa",
+    "used": "Valittujen toimintojen kokonaiskulutus",
+    "remaining": "Lähetyssuunnan jäljellä oleva varanto",
+    "limit": "Täysien toimintojen enimmäismäärä paritusta kohti",
+    "hours": "Jatkuvan kaksisuuntaisen puhelun enimmäiskesto",
+    "fit": "Valitut toiminnot mahtuvat tähän varantoon.",
+    "over": "Valitut toiminnot ylittävät suuntavarannon; pysäytä ennen siirron aloittamista.",
+    "payload": "Yhden suunnan hyötykuorma toimintoa kohti",
+    "auth": "Yhden suunnan todennusmaski toimintoa kohti",
+    "copyRate": "Tehollinen fyysinen siirtonopeus (Mbit/s)",
+    "entropyRate": "Kelpuutettu salaisten bittien luomisnopeus (Mbit/s)",
+    "replenish": "Avainten valmistelu ja täydentäminen",
+    "copyTime": "Yhden yhteystiedon kaksisuuntaisen varannon kopiointiaika",
+    "generateTime": "Varannon luomisaika tyhjästä",
+    "mesh": "Eri parien määrä, jos kaikki parittavat kaikkien kanssa",
+    "note": "Kapasiteetti jaetaan tasan yhteystietojen ja suuntien kesken; GB/MB ovat desimaalisia. Todennusmaskit sisältyvät; tiivisteavainten alustus, kuittaukset, täyte ja muu protokollan lisäkuorma eivät sisälly. Nollan bitin maski näyttää vain salauksen kulutuksen.",
+    "invalid": "Syötä kelvollisella välillä oleva luku.",
+    "powerTitle": "Avainkapasiteetti ja akun kesto ovat eri asioita",
+    "powerIntro": "Kahden itsenäisen akun arvioitu käyttöaika. Säädä keskimääräisiä kuormia valitulle viestintätyypille; todellinen videonkäsittelyn energiankulutus on mitattava.",
+    "redWh": "RED-akun energia (Wh)",
+    "blackWh": "BLACK-akun energia (Wh)",
+    "redW": "RED-alueen keskimääräinen kuorma (W)",
+    "blackW": "BLACK-alueen keskimääräinen kuorma (W)",
+    "eff": "Muunnoksen hyötysuhde (%)",
+    "powerReserve": "Akun energiavaranto (%)",
+    "powerResult": "Arvioitu käyttöaika latausta kohti",
+    "powerNote": "Vain keskimääräisen kuorman malli; ei latausaika-arvio eikä akkusuositus. Avainten täydentäminen ja akkujen lataaminen ovat riippumattomia.",
+    "mixedTitle": "Sekakäyttö yhden yhteystiedon kanssa",
+    "mixedIntro": "Kuvittele yksi paritus: puhelut, lähetetyt ja vastaanotetut viestit ja tiedostot kuluttavat sen kahta riippumatonta suuntavarantoa. Säädä alla olevia havainnollistavia kokoja ja kestoja.",
+    "item": "Viestinnän tyyppi",
+    "amount": "Kesto (min) / koko (MB tai tavua)",
+    "quantity": "Määrä",
+    "direction": "Suunta",
+    "directions": [
+      "Lähetetty",
+      "Vastaanotettu",
+      "Molemmat suunnat"
+    ],
+    "outgoing": "Alice → Bob kulutus",
+    "incoming": "Bob → Alice kulutus",
+    "outRemaining": "Alice → Bob jäljellä",
+    "inRemaining": "Bob → Alice jäljellä",
+    "mixedNote": "Reaaliaikaisissa puheluissa käytetään samaa kestoa ja bittinopeutta molempiin suuntiin. Muissa tyypeissä määrä koskee kutakin valittua suuntaa erikseen. Koko ilmoitetaan toimintoa kohti. Samat bittinopeus-, kehys- ja maskioletukset pätevät. Tämä suunnittelee yhden yhteystiedon varantoa; muiden avaimia ei käytetä.",
+    "redCharge": "RED-latauksen syöttöteho (W)",
+    "blackCharge": "BLACK-latauksen syöttöteho (W)",
+    "chargeEff": "Havainnollistava lataushyötysuhde (%)",
+    "chargeResult": "Ihanteellinen aika, jos molempia akkuja ladataan rinnakkain",
+    "chargeNote": "Vakio keskimääräinen syöttöteho, erilliset latauslähteet, ihanteellinen laskenta tyhjästä täyteen; ei huomioi latauskäyriä, lämpöä, aktiivisen laitteen kulutusta eikä akkuturvallisuutta. Yhteistä virtaliitäntää ei oleteta.",
+    "help": {
+      "mode": "Viestinnän tyyppi määrää, mitkä tiedot ja suunnat kuluttavat avaimia.",
+      "gb": "Kortin kokonaiskapasiteetti. 1 GB = miljardi tavua.",
+      "peers": "Jokaisella yhteystiedolla on erilliset avaimet. Käytettävä kapasiteetti jaetaan tasan.",
+      "reserve": "Tiedostojärjestelmälle ja muille tarpeille varattu osuus.",
+      "audio": "Bitit yhdessä sekunnissa pakattua ääntä. 16 kbit/s = 16 000 bittiä eli 2 000 tavua sekunnissa. Suurempi nopeus kuluttaa yleensä enemmän dataa ja avaimia. Reaaliaikaiset puhelut lasketaan suunta kerrallaan.",
+      "video": "Ääneen lisätty videodata. 1 000 kbit/s = 125 000 tavua sekunnissa; laatu riippuu koodekista ja kuvasta.",
+      "minutes": "Yhden puhelun tai tallenteen kesto minuutteina.",
+      "mb": "Yhden kuvan, videon tai tiedoston koko. 1 MB = miljoona tavua.",
+      "textBytes": "Viestin koko UTF-8-tavuina. Yksi merkki voi viedä useita tavuja.",
+      "count": "Määritetyn kokoisten tai kestoisten toimintojen määrä.",
+      "frame": "Reaaliaikaisten kehysten väli. 20 ms = 50 kehystä sekunnissa.",
+      "tag": "Salaista maskia kuluu kutakin todennustunnistetta kohti. 128 bittiä = 16 tavua. Nolla näyttää vain salauksen kulutuksen.",
+      "chunk": "Kunkin todennetun tiedosto- tai viestilohkon koko tavuina. Pienemmät lohkot vaativat enemmän tunnisteita.",
+      "linkMbps": "Miljoonaa siirrettyä bittiä sekunnissa. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Salaisten bittien nettonopeus erottamisen jälkeen, ei raakanäytteenottonopeus.",
+      "redWh": "RED-akun energia. Ihanteellisesti 15 Wh syöttää 1 W:n kuormaa 15 tuntia.",
+      "blackWh": "BLACK-akun energia. Ihanteellisesti 15 Wh syöttää 1 W:n kuormaa 15 tuntia.",
+      "redW": "RED-alueen keskimääräinen tehonkulutus.",
+      "blackW": "BLACK-alueen keskimääräinen tehonkulutus.",
+      "eff": "Käyttökelpoiseksi energiaksi muunnettava osuus.",
+      "powerReserve": "Käyttämättä jätettävä akun energiaosuus.",
+      "redCharge": "RED-latauksen keskimääräinen syöttöteho.",
+      "blackCharge": "BLACK-latauksen keskimääräinen syöttöteho.",
+      "chargeEff": "Akkuun varastoituvan syöttöenergian osuus.",
+      "genGb": "Luotavan paikallisen salaisen materiaalin määrä desimaalisina gigatavuina.",
+      "genRate": "Miljoonaa salaista bittiä sekunnissa erottamisen jälkeen, ei raakalähteen nopeus.",
+      "genWrite": "Miljoonaa microSD-kortille kirjoitettua tavua sekunnissa.",
+      "genLink": "Miljoonaa fyysisen yhteyden kautta siirrettyä bittiä sekunnissa."
+    },
+    "info": "Selitys",
+    "close": "Sulje"
+  },
+  "pairing": {
+    "title": "Fyysinen paritus yhteystietoa kohti",
+    "intro": "Jos sinulla on viisitoista ystävää, voit tavata ja parittaa laitteen jokaisen kanssa erikseen. Yhdelle ystävälle osoitettua varantoa ei koskaan käytetä toisen kanssa viestimiseen. Jokaisella parituksella on omat kaksi suuntakohtaista salaista varantoa ja erillinen todennusmateriaali.",
+    "you": "Sinä",
+    "contact": "Yhteystieto",
+    "local": "Paikalliset paritukset",
+    "independent": "Jokainen viiva kuvaa riippumatonta avainsuhdetta. Keskenään viestivät ystävät tarvitsevat oman parituksensa.",
+    "cableTitle": "RED → RED fyysisessä tapaamisessa",
+    "cableIntro": "Yksi vaihtoehto on erillinen fyysinen yhteys, joka liitetään avaintensiirtoa varten vain molempien laitteiden RED-alueisiin. Verkkotietokoneet eivät pääse yhteyteen. Toinen vaihtoehto on vastaavien, valmisteltujen irrotettavien tallennusvälineiden fyysinen toimitus.",
+    "steps": [
+      [
+        "Varmista kasvokkain",
+        "Molemmat henkilöt varmistavat toistensa henkilöllisyyden ja laitteen. RED-alueella avataan erillinen käyttäjän käynnistämä paritustila."
+      ],
+      [
+        "Valmistele salainen materiaali",
+        "Parikohtaiset suuntavarannot ja erillinen todennusmateriaali osoitetaan riittävästä, aiemmin RED-alueella luodusta salaisesta materiaalista."
+      ],
+      [
+        "Siirrä RED-alueelta RED-alueelle",
+        "Ehdotettu erillinen liitin kytketään vain RED-alueeseen. Ei BLACK-yhteyttä; sähköisen eristyksen säilyttävä optinen yhteys on ensisijainen. Kuparikaapelivaihtoehdon eristys, virransyöttö ja vikatilat on arvioitava."
+      ],
+      [
+        "Viimeistele paritus",
+        "Molemmat päätelaitteet vahvistavat paikallisesti, että valmistunut siirto kuuluu tarkoitettuun paritukseen; keskeytyneitä tai epävarmoja siirtoja ei aktivoida. Irrota yhteys ja poista paritusportti käytöstä normaalin toiminnan ajaksi."
+      ]
+    ],
+    "note": "Siirron eheys, molempien laitteiden yhdenmukainen tila ja jäljelle jäävien kopioiden hallinta ovat paritusprotokollan vaatimuksia.",
+    "visual": {
+      "title": "Avainten siirto RED-alueiden välillä",
+      "labels": [
+        "Luominen laitteessa",
+        "Vastaavat salaiset varannot",
+        "Kasvokkainen tapaaminen",
+        "Siirto vain RED-alueella",
+        "Erilliset verkkoalueet"
+      ],
+      "caption": "Molemmille suunnille valmistellaan vastaavat salaiset varannot. Ehdotettu fyysinen yhteys kuuluu vain RED-alueelle; BLACK ei osallistu avaintensiirtoon."
+    }
+  },
+  "visual": {
+    "caption": "RED- ja BLACK-laitteistoalueet",
+    "assembled": "Koottu",
+    "exploded": "Räjäytyskuva",
+    "slider": "Kokoonpanon erottelu",
+    "layers": [
+      [
+        "Etupaneeli",
+        "Kosketusnäyttö, mikrofoni ja luotetut ohjaimet kuuluvat RED-alueelle; kamera on tuleva vaihtoehto."
+      ],
+      [
+        "RED",
+        "Verkoton tietokone käsittelee puhetta, salaisia avaimia ja fyysistä satunnaisuutta; sillä on oma virtalähde."
+      ],
+      [
+        "Optinen raja",
+        "Kaksi erillistä valoon perustuvaa dataväylää yhdistää alueet ilman yhteistä sähköistä dataväylää."
+      ],
+      [
+        "BLACK",
+        "Verkkotietokone kuljettaa salattuja kehyksiä, ja sillä on oma virtalähde. Tänne ei ole tarkoitettu selväkielistä puhetta."
+      ]
+    ],
+    "note": "",
+    "scroll": "Tutustu tutkimukseen",
+    "touch": {
+      "inside": "Katso sisälle",
+      "outside": "Ulkopuoli",
+      "screen": "Yksityinen viestintä",
+      "ready": "Valmis yhdistämään",
+      "contacts": "Yhteystiedot",
+      "messages": "Viestit",
+      "keys": "Avainvaranto",
+      "power": "Virta",
+      "emergency": "Hätäsuojaus",
+      "ports": "Fyysiset liitännät",
+      "items": [
+        [
+          "Kosketuspinta",
+          "Kamera ja arkaluonteiset syötteet ja tulosteet kuuluvat vain RED-alueelle."
+        ],
+        [
+          "Hätäsuojauksen painike",
+          "Suojatulla hätäohjaimella pyritään pysäyttämään viestintä, poistamaan varannot käytöstä ja mahdollistamaan avainvälineiden todennettava tuhoaminen. Fyysinen tuhoaminen on yksi tutkittavista vaihtoehdoista; kaikkien paikallisten avainkopioiden palautumattomuus ja käyttäjäturvallisuus on validoitava."
+        ],
+        [
+          "microSD / SIM",
+          "RED-avainvälineet ja BLACK-SIM-paikat ovat fyysisesti erillisiä, käytettävissä ja suunniteltu estämään sekaannukset."
+        ],
+        [
+          "Paritusliitäntä",
+          "Erillinen vain RED-alueelle kuuluva fyysinen siirtoliitäntä; optinen ehdokas. Itsenäiset latausreitit."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fyysiset liitännät ja korttipaikat",
+      "intro": "Salaisten avainten alueen ja verkkoalueen kortti-, paritus- ja latausliitäntöjen on oltava fyysisesti erillään.",
+      "side": "Sivunäkymä · käsitteellinen asettelu",
+      "labels": [
+        "Kosketusnäyttö ja kamera",
+        "Suojattu hätäohjain",
+        "RED microSD",
+        "RED-paritus",
+        "BLACK SIM",
+        "Itsenäinen RED / BLACK -lataus"
+      ],
+      "detail": ""
+    },
+    "rotation": "Kierrä laitetta"
+  },
+  "library": {
+    "title": "Tutkimusasiakirjat ja tekniset tietueet",
+    "intro": "Valitse pääkertomuksen jälkeen aihe, johon haluat tutustua.",
+    "cards": [
+      [
+        "Matematiikka ja tutkimusraportti",
+        "Shannonin lause, todennus ja tekniset oletukset.",
+        "whitepaper/"
+      ],
+      [
+        "Turvallisuusmalli",
+        "Arkkitehtuuri, tutkimustavoitteet ja verifioinnin rajat.",
+        "research/en/"
+      ],
+      [
+        "Avainten jakelu ja tuleva laite",
+        "Fyysiset tapaamiset, luominen ilman verkkoyhteyttä ja älypuhelinvisio.",
+        "provisioning/en/"
+      ],
+      [
+        "Tekniset tietueet ja lähteet",
+        "Laitteisto, dokumentoidut tapaukset, lähteet ja verifiointivaatimukset.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Tutustu"
+  },
+  "learning": {
+    "endpointTitle": "Yksi viesti, kolme havaintopistettä",
+    "endpointIntro": "Alice salaa viestin, ja Bob palauttaa sen yhteisellä avaimella. Eve tarkkailee verkon kautta kulkevaa salattua dataa. Vertaa kolmea havaintopistettä.",
+    "locations": [
+      "Alicen päätelaite",
+      "Internet",
+      "Bobin päätelaite"
+    ],
+    "nodes": [
+      "Alice",
+      "Salattu siirto",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Vastustajan saatavilla oleva data",
+    "views": [
+      "GO ",
+      "Salattu data",
+      "GO "
+    ],
+    "outcomes": [
+      "Jos lähettäjän selvätekstiä käsittelevä ympäristö on täysin vaarantunut, viesti voidaan lukea ennen salausta.",
+      "Eve näkee salatekstin ja havaittavat liikennetiedot. Seuraava osio selittää, miten OTP suojaa sisältöä.",
+      "Jos vastaanottajan selvätekstiä käsittelevä ympäristö on täysin vaarantunut, viesti voidaan lukea salauksen purkamisen jälkeen."
+    ],
+    "endpointTake": "Ratkaisu: suunnittele salaus ja päätelaitteiden erottaminen yhdessä.",
+    "proofTitle": "Miksi rajaton laskentateho ei riitä?",
+    "proofIntro": "Tarkastellaan kiinteää neljän bitin salatekstiä. Eve kokeilee kaikkia 16 avainta. Jokainen mahdollinen neljän bitin viesti esiintyy täsmälleen kerran.",
+    "cipher": "Salateksti",
+    "message": "Mahdollinen viesti",
+    "key": "Vastaava avain",
+    "proofResult": "16 avainta, 16 eri viestiä. Salateksti ei tee mistään ehdokkaasta aiempaa todennäköisempää.",
+    "proofNote": "Viestien ennakkotodennäköisyydet eivät muutu; viestien itsensä ei tarvitse olla yhtä todennäköisiä. Esimerkki olettaa kiinteän pituisen, riippumattoman ja tasaisesti jakautuneen OTP-avaimen.",
+    "maskTitle": "Wegman–Carter-ajatus: peitä tiiviste maskilla",
+    "maskIntro": "Vain opetusmalli: valitsemme tarkoituksella pienen alkuluvun 17, jotta kaikki mahdollisuudet voidaan näyttää näytöllä. Arvot ovat 0–16; modulo 17 on jakojäännös luvulla 17 jaettaessa. hₐ(x)=a×x mod 17, tunniste t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Salainen tiivisteavain",
+      "Viesti / kehys",
+      "Tiivistetulos",
+      "Kertakäyttöinen salainen maski",
+      "Lähetetty tunniste"
+    ],
+    "maskFirst": "Ensimmäinen viesti",
+    "maskSecond": "Toinen viesti",
+    "maskModes": [
+      "Käytä tuoreita maskeja",
+      "Käytä samaa maskia uudelleen"
+    ],
+    "maskObserve": "Vastustaja tietää molemmat viestit ja tunnisteet.",
+    "maskPossible": "Havaintojen kanssa yhteensopivat salaiset tiivisteavaimet",
+    "maskConclusion": [
+      "Kaikki 17 ehdokasta säilyvät mahdollisina. Tässä pienessä opetusmallissa yksi muutetun viestin väärennetyn tunnisteen arvaus onnistuu todennäköisyydellä 1/17 (noin 5,88 %). Se ei ole salauksen purkamisen todennäköisyys eikä arvio otpphonen turvallisuudesta.",
+      "Maskin uudelleenkäyttö kumoaa sen tunnisteiden erotuksessa. Vain yksi 17 ehdokkaasta jää jäljelle; hyökkääjä saa tiivisteavaimen selville."
+    ],
+    "maskNote": "Modulo 17 -koe havainnollistaa kiinteän pituisia yhden merkin viestejä, ei todellisia tunnistekokoja. Tiivistefunktioperhe, riippumattomat maskit ja tarkistusyritysten kokonaismäärä määräävät todellisen väärentämisrajan.",
+    "advanced": "Matemaattinen yksityiskohta: väärennetyn tunnisteen arvaaminen",
+    "authPlain": "Bob käyttää salaista todennusmateriaalia odotetun tunnisteen laskemiseen ikään kuin viestin salaisena tarkistuskoodina. Jos Mallory muuttaa viestiä, väärennetyn tunnisteen on myös läpäistävä tarkistus. Alla olevien kokeiden luku 17 on tarkoituksella pieni opetusesimerkki, ei otpphonen turvallisuusparametri eikä mittaustulos.",
+    "authToy": "Vain opetusmalli",
+    "authIdeal": "Ihanteellisen 128-bittisen tunnisteen esimerkki",
+    "authScale": "Jos oikea 128-bittinen tunniste on tasaisesti jakautunut ja ennustamaton, mahdollisia tunnisteita on 2¹²⁸ ja yksi sokkoarvaus onnistuu todennäköisyydellä 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Jopa hypoteettinen biljoona riippumatonta arvausta sekunnissa 13,8 miljardin vuoden ajan antaisi onnistumistodennäköisyydeksi vain noin yhden 780 miljoonasta.",
+    "authCaveat": "128 bitin esimerkki ei ole valittu otpphonen parametri eikä yleinen Wegman–Carter-väärentämistakuu. Todellinen yläraja riippuu tiivistefunktioperheestä, viestien koodauksesta, riippumattomista salaisista maskeista, sallituista yrityksistä ja toteutuksesta. Nämä valinnat ja niiden validointi ovat edelleen tutkimustyötä."
+  },
+  "story": {
+    "boundary": "Kaksi eri turvallisuustavoitetta",
+    "goals": [
+      [
+        "Sisältö",
+        "Viestien täydellinen salaisuus rajatonta laskentatehoa vastaan."
+      ],
+      [
+        "Päätelaite",
+        "Selvätekstin ja avainten fyysinen erottaminen verkkotietokoneesta."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Avainten varaaminen ja keskeytysten käsittely",
+    "intro": "Jokaisella parituksella on erilliset lähetys- ja vastaanottovarannot. Tässä pienessä mallissa kummassakin suunnassa on 12 havainnollistavaa yksikköä. Ennen lähettämistä varaamme kolme yksikköä pysyvästi; epävarmuuden ilmetessä emme koskaan käytä niitä uudelleen.",
+    "direction": "Viestinnän suunta",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Valitse tapahtuma",
+    "scenarios": [
+      "Normaali lähetys",
+      "Virtakatkos",
+      "Vanha tila palautettu"
+    ],
+    "steps": [
+      "Valmis",
+      "Pysyvä varaus",
+      "Lähetys / tapahtuma",
+      "Uudelleenkäynnistys"
+    ],
+    "legend": [
+      "Saatavilla",
+      "Varattu",
+      "Kulutettu",
+      "Poistettu käytöstä"
+    ],
+    "remaining": "Saatavilla olevat yksiköt",
+    "cursor": "Pysyvä etenemismerkki",
+    "anchor": "Riippumattomasti varmistettu eteneminen",
+    "other": "Vastakkaisen suunnan varanto",
+    "prev": "Edellinen vaihe",
+    "next": "Seuraava vaihe",
+    "status": [
+      "Valmis uuteen lähetykseen.",
+      "Kolme yksikköä on varattu pysyvästi ennen lähetystä.",
+      "Lähetys valmis; näitä yksiköitä ei koskaan käytetä uudelleen.",
+      "Jatka uudelleenkäynnistyksen jälkeen seuraavasta turvallisesta välistä.",
+      "Lähetyksen tulos on epävarma virtakatkoksen jälkeen. Poista varatut yksiköt käytöstä.",
+      "Älä koskaan palaa käytöstä poistettuun väliin uudelleenkäynnistyksen jälkeen.",
+      "Vanha tietue palautettiin: se on jäljessä riippumattomasta etenemismerkistä.",
+      "Ristiriita havaittu. Viestintä tällä varannolla on pysäytetty."
+    ],
+    "stopped": "Käyttö keskeytetty",
+    "note": "Edellyttää pysyviä tietueita ja riippumatonta tilan palauttamisen havaitsemista. Varannon poistaminen käytöstä ei tarkoita fyysistä pyyhkimistä."
+  },
+  "detail": {
+    "xor": "Tutki bittisalausta ja matemaattista todistusta",
+    "reserve": "Avainten hallinta keskeytyksissä",
+    "budget": "Laske viestinnän ja avainten kapasiteetti",
+    "mask": "Tutki todennuksen matematiikkaa",
+    "summary": "Luottamuksellisuus, todennus ja fyysinen erottaminen toimivat yhdessä."
+  },
+  "generation": {
+    "title": "Avainten luominen laitteessa",
+    "intro": "Yksi kosketus käynnistää luomisen. Entropian kerääminen, satunnaisuuden erottaminen ja tallennus tapahtuvat RED-alueella.",
+    "stages": [
+      [
+        "Fyysinen lähde",
+        "Elektroninen kohina tai kvanttitapahtumat"
+      ],
+      [
+        "Toimintakuntotestit",
+        "Raakanäytteiden jatkuva valvonta"
+      ],
+      [
+        "Matemaattinen satunnaisuuden erottaminen",
+        "Rajattu tuloste riittävästä entropiasta"
+      ],
+      [
+        "RED microSD",
+        "Paikallinen, vielä jakamaton varanto"
+      ]
+    ],
+    "button": "Luo avaimet",
+    "fault": "Näytä lähdevika",
+    "reset": "Palauta alkuun",
+    "states": [
+      "Valmis aloittamaan",
+      "Paikallinen varanto valmis. Fyysinen paritus vaaditaan.",
+      "Lähdevirhe: luominen pysäytetty. Uutta materiaalia ei hyväksytty.",
+      "Tallennusvirhe: uutta varantoa ei hyväksytty. Epävarmaa materiaalia ei osoiteta uudelleen."
+    ],
+    "note": "Vian jälkeen lähde ja varanto on validoitava uudelleen.",
+    "calc": "Laske avainten luomisaika",
+    "capacity": "Luotava materiaali (GB)",
+    "rate": "Nettonopeus satunnaisuuden erottamisen jälkeen (Mbit/s, oletus)",
+    "write": "microSD-kirjoitusnopeus (MB/s, oletus)",
+    "link": "Fyysinen siirtonopeus (Mbit/s, oletus)",
+    "results": [
+      "Fyysinen luominen",
+      "Paikallinen kirjoitus microSD-kortille",
+      "Fyysinen kopiointi (ihanteellinen yhteys)",
+      "Peräkkäisten vaiheiden kokonaisaika"
+    ],
+    "hours": "tuntia",
+    "minutes": "min",
+    "days": "päivää",
+    "calcNote": "Desimaaliset GB. Luomisnopeus tarkoittaa nettotulostetta satunnaisuuden erottamisen jälkeen. Kohdelaitteen kirjoitusaikaa ja protokollan lisäkuluja ei lasketa.",
+    "deep": "Tutki satunnaisuuden matematiikkaa",
+    "principles": [
+      "Fyysinen entropia",
+      "Ei determinististä avainten laajentamista",
+      "Ei riippuvuutta verkosta",
+      "Pysäytys vikatilanteessa"
+    ],
+    "screenTitle": "Avainvaranto",
+    "screenSub": "Luominen laitteessa",
+    "screenStates": [
+      "Valmis",
+      "Paikallinen varanto valmis",
+      "Lähdevirhe",
+      "Tallennusvirhe"
+    ],
+    "screenNotes": [
+      "Aloita yhdellä kosketuksella.",
+      "Jakaminen edellyttää fyysistä paritusta.",
+      "Uusien avainten luominen keskeytetty.",
+      "Kirjoitettua materiaalia ei aktivoitu."
+    ],
+    "faultDetail": "Tutki vikatilanteita",
+    "storageFault": "Näytä tallennusvika",
+    "idle": "Odotetaan",
+    "done": "Valmis",
+    "blocked": "Pysäytetty"
+  },
+  "daily": {
+    "title": "Yhteystietokohtaiset avainvarannot",
+    "intro": "Alice voi valita Bobin, Carolin tai Daven lähettääkseen viestin tai aloittaakseen puhelun. Laite tarkistaa kyseisen parituksen kaksi suuntakohtaista avainvarantoa. Jokaisella parituksella on riippumaton varanto.",
+    "features": [
+      [
+        "Äänipuhelu",
+        "Ensimmäinen prototyyppitavoite"
+      ],
+      [
+        "Videopuhelu",
+        "Tuleva tavoite"
+      ],
+      [
+        "Viestit ja tallenteet",
+        "Tuleva tavoite"
+      ],
+      [
+        "Kuvat, videot ja tiedostot",
+        "Tuleva tavoite"
+      ]
+    ],
+    "open": "Tutustu viestintäliittymään",
+    "contacts": "Paritukset",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Lähetä",
+    "in": "Vastaanota",
+    "actions": [
+      "Lähetä yksi lyhyt viesti",
+      "10 min äänipuhelu",
+      "Lähetä 5 MB:n tiedosto",
+      "Vastaanota 5 MB:n tiedosto"
+    ],
+    "actionNames": [
+      "Lyhyt viesti",
+      "Äänipuhelu",
+      "Tiedoston lähetys",
+      "Tiedoston vastaanotto"
+    ],
+    "status": [
+      "Valitse yhteystieto ja toiminto.",
+      "Avainkulutus vähennetty varannosta.",
+      "Avainvaranto ei riitä. Toimintoa ei aloitettu."
+    ],
+    "reset": "Palauta alkuun",
+    "note": "Laskenta: 500 tavun viestit, puhe 16 kbit/s suuntaa kohti, 20 ms:n kehykset, 128-bittiset maskit ja 4096 tavun lohkot. Protokollan lisäkulut eivät sisälly.",
+    "detail": "Seuraa kehystä verkon kautta",
+    "low": "Varanto vähissä",
+    "ready": "Paritettu",
+    "used": "Viimeisen toiminnon kulutus",
+    "none": "Ei vielä toimintoa"
+  },
+  "glossary": {
+    "metadata": [
+      "metatiedot",
+      "Viestinnän aika, koko, osoitteet ja muut viestintää koskevat tiedot sisällön sijaan."
+    ],
+    "zero-day": [
+      "nollapäivähaavoittuvuus",
+      "Haavoittuvuus, jota puolustajilla ei ole vielä ollut todellista mahdollisuutta korjata."
+    ],
+    "zero-click": [
+      "napsautukseton hyökkäys",
+      "Hyökkäys, joka ei edellytä uhrilta toimintaa, kuten linkin napsauttamista."
+    ],
+    "endpoint": [
+      "päätelaitteiden turvallisuus",
+      "Luettavia viestejä tai ääntä käsittelevien laitteiden ja ympäristöjen suojaaminen."
+    ],
+    "e2ee": [
+      "päästä päähän -salaus",
+      "Salaus, jossa viestivät päätelaitteet salaavat ja purkavat sisällön. Selvätekstin turvallisuus riippuu näiden laitteiden eheydestä."
+    ],
+    "pqc": [
+      "kvantinkestävä kryptografia",
+      "Tunnettuja kvantti- ja klassisia hyökkäyksiä vastaan suunnitellut algoritmit, jotka perustuvat edelleen laskennallisiin oletuksiin."
+    ],
+    "pnp": [
+      "P vastaan NP",
+      "Avoin ongelma siitä, onko jokaisella tehokkaasti tarkistettavalla päätösongelmalla tehokas ratkaisu. P = NP sulkisi pois tavanomaiset laskennalliset yksisuuntaiset funktiot asymptoottisesti; P ≠ NP ei yksin osoita niiden olemassaoloa. Käytännön seuraukset riippuvat algoritmien kustannuksista."
+    ],
+    "asi": [
+      "keinotekoinen superäly",
+      "Hypoteettinen tekoälyn muoto, joka ylittää ihmisen kyvyt laajalla kognitiivisten tehtävien alueella."
+    ],
+    "airgap": [
+      "ilmaväli",
+      "Arkaluonteisen järjestelmän fyysinen irrottaminen verkoista. otpphone soveltaa periaatetta radiottoman RED-laitteiston, itsenäisen virransyötön ja todennettua salattua dataa kuljettavien optisten yhteyksien avulla. Optiset liitännät muodostavat hallitut dataväylät."
+    ],
+    "otp": [
+      "kertakäyttöavain",
+      "Tasaisesti jakautunut, riippumaton, salainen, vähintään viestin pituinen avainmateriaali, jota ei koskaan käytetä uudelleen."
+    ],
+    "its": [
+      "informaatioteoreettinen salaisuus",
+      "Luottamuksellisuus, joka perustuu matemaattisiin rajoihin vastustajan saatavilla olevasta tiedosta laskentatehosta riippumatta."
+    ],
+    "plaintext": [
+      "selväteksti",
+      "Luettava sisältö ennen salausta tai salauksen purkamisen jälkeen."
+    ]
+  },
+  "contextSources": {
+    "title": "Näyttö ja lähteet",
+    "more": "Tutustu dokumentoituihin tapahtumiin ja lähteisiin",
+    "items": [
+      [
+        "PCLOB · Yhdysvaltain valvonnan valvontaelin",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypt-ohjeistus (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kryptografiset heikkoudet (heinäkuu 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Kvantinkestävän kryptografian tutkimusarvio (1. joulukuuta 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P vastaan NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Tehtävien aikahorisontit",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Taukoa vaativa kirje (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Turvallisuustavoitteet",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Rajoitukset",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Turvallinen käyttö",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Täydellinen salaisuus (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Graphiten rikostekninen vahvistus (kesäkuu 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen ym. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Turvallisuusauditointi ja prosessi (21. marraskuuta 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27. syyskuuta 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo ym. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "YK · Turvallisuusneuvoston tekoälykeskustelu (19. joulukuuta 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Välitön siirtyminen kvantinkestävään kryptografiaan",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA ja CISA · Yhteinen kryptografista turvallisuutta koskeva lausunto",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Kahdeksan teknologiayritystä · Yhteinen lausunto PQC-siirtymästä",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
