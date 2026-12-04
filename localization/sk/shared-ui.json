@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Prečo?",
+      "Matematika",
+      "Zariadenie",
+      "Kľúče",
+      "Výskum"
+    ],
+    "menu": "Ponuka",
+    "language": "Jazyk webu",
+    "theme": "Zmeniť motív",
+    "system": "Použiť systémový motív",
+    "project": "Nezávislý výskum",
+    "description": "Výskum dokonalého utajenia a fyzicky oddeleného hardvéru.",
+    "resources": "Výskum",
+    "paper": "Odborná štúdia",
+    "security": "Bezpečnostný model",
+    "provision": "Distribúcia kľúčov",
+    "records": "Technický register",
+    "lab": "Výskumné laboratórium",
+    "source": "Zdrojový kód",
+    "home": "Hlavný príbeh",
+    "top": "Späť nahor",
+    "status": "Fáza výskumu a návrhu",
+    "search": "Hľadať technické záznamy",
+    "filter": "Kategória záznamu",
+    "all": "Všetky kategórie",
+    "count": "Zodpovedajúce záznamy",
+    "empty": "Žiadne zodpovedajúce záznamy.",
+    "fallback": "Tento dokument ešte nie je preložený do zvoleného jazyka. Zobrazuje sa angličtina."
+  },
+  "overview": {
+    "paper": [
+      "Dokonalé utajenie a hardvérový výskum",
+      "Veta o ideálnom OTP a validácia navrhovaného zariadenia sú odlišné otázky.",
+      "Dokonalé utajenie · ak je podmienená pravdepodobnosť definovaná",
+      [
+        [
+          "Dokázaný princíp",
+          "Nezávislý, tajný, rovnomerný jednorazový kľúč."
+        ],
+        [
+          "Výskum protokolu",
+          "Informačno-teoretická autentizácia, samostatný tajný materiál."
+        ],
+        [
+          "Hardvérový výskum",
+          "Fyzické hranice, entropia a životný cyklus kľúčov."
+        ]
+      ]
+    ],
+    "security": [
+      "Hrozba, návrhová reakcia a overenie",
+      "Zmenšenie útočnej plochy nedokazuje bezpečnosť celého zariadenia.",
+      "Navrhovaná reakcia",
+      "Požadované dôkazy",
+      [
+        [
+          "Pozorovanie siete",
+          "Dôvernosť obsahu pomocou OTP",
+          "Predpoklady o kľúčoch a distribúcia",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromitovaný sieťový počítač",
+          "Oddelenie RED / BLACK",
+          "Posúdenie rozhraní a izolácie",
+          "red-black"
+        ],
+        [
+          "Sfalšované alebo opakovane odoslané rámce",
+          "Autentizácia a kontroly počítadiel",
+          "Testy protokolu a porúch",
+          "auth"
+        ],
+        [
+          "Slabá fyzická entropia",
+          "Testy zdroja a bezpečné zastavenie generovania",
+          "Hranica entropie a posúdenie extraktora",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromitácia RED alebo fyzická kompromitácia",
+          "Zmenšiť dôveryhodnú doménu",
+          "Fyzické posúdenie a analýza postranných kanálov",
+          "limitations"
+        ]
+      ],
+      "Metadáta, dostupnosť a kompromitovaná doména RED nie sú touto architektúrou automaticky chránené."
+    ],
+    "provision": [
+      "Generovanie, párovanie a dopĺňanie kľúčov",
+      "Tajný materiál sa pripravuje vnútri zariadenia; zdieľaná rezerva vzniká až po dôveryhodnom fyzickom prenose.",
+      [
+        [
+          "Generovať",
+          "Fyzická entropia a miestna microSD v RED"
+        ],
+        [
+          "Prideliť",
+          "Nezávislé rezervy podľa kontaktu a smeru"
+        ],
+        [
+          "Stretnúť sa",
+          "Overenie identity a fyzický prenos iba cez RED"
+        ],
+        [
+          "Použiť / doplniť",
+          "Jednorazové použitie; pri vyčerpaní zastaviť a zdieľať nový materiál"
+        ]
+      ],
+      "Budúca vízia: bežné sieťové prostredie a samostatná dôveryhodná doména na súkromnú komunikáciu."
+    ],
+    "register": [
+      "Kategórie technických záznamov",
+      "Požiadavky, kandidátske súčiastky, rozhrania, dokumentované incidenty a zdroje. Počty záznamov nie sú výsledkami validácie.",
+      "Záznamy",
+      "Kategórie",
+      "Na stranu",
+      "Vymazať filtre"
+    ],
+    "related": "Pokračovať v skúmaní",
+    "contents": "Obsah"
+  },
+  "inline": {
+    "previous": "Predchádzajúce",
+    "next": "Ďalšie",
+    "whitepaper": "ODBORNÁ ŠTÚDIA",
+    "research": "BEZPEČNOSTNÝ MODEL",
+    "provisioning": "DISTRIBÚCIA KĽÚČOV",
+    "technical-register": "TECHNICKÝ REGISTER",
+    "back": "← Späť k výskumu",
+    "contents": "Obsah",
+    "sections": "Výskumné časti",
+    "expand": "Rozbaliť všetko",
+    "collapse": "Zbaliť všetko",
+    "navigation": "Navigácia"
+  }
+}
