@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "De ce?",
+      "Matematică",
+      "Dispozitiv",
+      "Chei",
+      "Cercetare"
+    ],
+    "menu": "Meniu",
+    "language": "Limba site-ului",
+    "theme": "Schimbă tema",
+    "system": "Folosește tema sistemului",
+    "project": "Cercetare independentă",
+    "description": "Explorarea secretului perfect și a hardware-ului separat fizic.",
+    "resources": "Cercetare",
+    "paper": "Lucrare științifică",
+    "security": "Model de securitate",
+    "provision": "Distribuirea cheilor",
+    "records": "Registru tehnic",
+    "lab": "Laborator de cercetare",
+    "source": "Cod sursă",
+    "home": "Prezentarea principală",
+    "top": "Înapoi sus",
+    "status": "Etapă de cercetare și proiectare",
+    "search": "Caută înregistrări tehnice",
+    "filter": "Categoria înregistrării",
+    "all": "Toate categoriile",
+    "count": "Înregistrări corespunzătoare",
+    "empty": "Nicio înregistrare corespunzătoare.",
+    "fallback": "Acest document nu este încă tradus în limba selectată. Este afișată versiunea în engleză."
+  },
+  "overview": {
+    "paper": [
+      "Secret perfect și cercetare hardware",
+      "Teorema OTP ideal și validarea dispozitivului propus sunt chestiuni distincte.",
+      "Secret perfect · când probabilitatea condiționată este definită",
+      [
+        [
+          "Principiu demonstrat",
+          "Cheie independentă, secretă, uniformă, de unică folosință."
+        ],
+        [
+          "Cercetarea protocolului",
+          "Autentificare informațional-teoretică, material secret separat."
+        ],
+        [
+          "Cercetare hardware",
+          "Granițe fizice, entropie și ciclul de viață al cheilor."
+        ]
+      ]
+    ],
+    "security": [
+      "Amenințare, răspuns propus și verificare",
+      "Reducerea suprafeței de atac nu demonstrează securitatea întregului dispozitiv.",
+      "Răspuns propus",
+      "Dovezi necesare",
+      [
+        [
+          "Observarea rețelei",
+          "Confidențialitatea conținutului prin OTP",
+          "Ipoteze și distribuirea cheilor",
+          "perfect-secrecy"
+        ],
+        [
+          "Calculator de rețea compromis",
+          "Separare RED / BLACK",
+          "Examinarea interfețelor și izolării",
+          "red-black"
+        ],
+        [
+          "Cadre falsificate sau retransmise",
+          "Autentificare și verificări ale contoarelor",
+          "Teste de protocol și defectare",
+          "auth"
+        ],
+        [
+          "Entropie fizică slabă",
+          "Teste ale sursei și oprirea generării la defect",
+          "Limită de entropie și examinarea extractorului",
+          "integrated-entropy"
+        ],
+        [
+          "Compromiterea RED sau compromitere fizică",
+          "Reducerea domeniului de încredere",
+          "Evaluare fizică și a canalelor laterale",
+          "limitations"
+        ]
+      ],
+      "Metadatele, disponibilitatea și un domeniu RED compromis nu sunt protejate automat de această arhitectură."
+    ],
+    "provision": [
+      "Generarea, asocierea și completarea cheilor",
+      "Materialul secret este pregătit în dispozitiv; rezerva partajată există numai după transfer fizic de încredere.",
+      [
+        [
+          "Generează",
+          "Entropie fizică și microSD local în RED"
+        ],
+        [
+          "Alocă",
+          "Rezerve independente per contact și direcție"
+        ],
+        [
+          "Întâlnire",
+          "Verificarea identității și transfer fizic numai prin RED"
+        ],
+        [
+          "Folosește / completează",
+          "Utilizare unică; oprire la epuizare și partajare de material nou"
+        ]
+      ],
+      "Viziune viitoare: un mediu de rețea obișnuit și un domeniu separat de încredere pentru comunicații private."
+    ],
+    "register": [
+      "Categorii de înregistrări tehnice",
+      "Cerințe, componente candidate, interfețe, incidente documentate și surse. Numărul înregistrărilor nu reprezintă rezultate de validare.",
+      "Înregistrări",
+      "Categorii",
+      "Pe pagină",
+      "Șterge filtrele"
+    ],
+    "related": "Continuă explorarea",
+    "contents": "Cuprins"
+  },
+  "inline": {
+    "previous": "Anterior",
+    "next": "Următor",
+    "whitepaper": "LUCRARE ȘTIINȚIFICĂ",
+    "research": "MODEL DE SECURITATE",
+    "provisioning": "DISTRIBUIREA CHEILOR",
+    "technical-register": "REGISTRU TEHNIC",
+    "back": "← Înapoi la cercetare",
+    "contents": "Cuprins",
+    "sections": "Secțiuni de cercetare",
+    "expand": "Extinde tot",
+    "collapse": "Restrânge tot",
+    "navigation": "Navigare"
+  }
+}

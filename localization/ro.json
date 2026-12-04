@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Viitorul comunicațiilor private",
+  "nav": [
+    "De ce?",
+    "Matematică",
+    "Hardware",
+    "Chei",
+    "Cercetare"
+  ],
+  "language": "Limba site-ului",
+  "theme": "Schimbă tema",
+  "skip": "Sari la conținut",
+  "fallback": "Această versiune lingvistică nu este încă pregătită. Citești ediția în engleză; alfabetul experimentului poate fi schimbat separat.",
+  "eyebrow": "PROIECT INGINERESC INDEPENDENT · ETAPĂ DE CERCETARE",
+  "hero": "Un telefon conceput pentru apeluri private",
+  "lead": "otpphone este un concept de telefon conceput să reziste interceptării. Cu chei de unică folosință utilizate corect, nici supercalculatoarele, nici calculatoarele cuantice nu pot descifra conversația criptată. Pentru a reduce riscurile programelor de spionaj, proiectul separă fizic vocea și cheile secrete de hardware-ul conectat la internet.",
+  "start": "Vezi cum funcționează",
+  "expert": "Explorează cercetarea",
+  "concept": "Concept de dispozitiv · încă neconstruit",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "DE CE",
+      "title": "Supravegherea digitală și inteligența artificială",
+      "paragraphs": [
+        "Romanul 1984 al lui George Orwell descrie o societate în care posibilitatea observării constante schimbă felul în care oamenii gândesc și vorbesc. Dezvăluirile lui Edward Snowden din 2013 au adus programele guvernamentale de supraveghere în dezbaterea publică. Consiliul american pentru supravegherea vieții private și a libertăților civile (PCLOB) a investigat colectarea în masă a înregistrărilor telefonice și alte atribuții de supraveghere. Chiar și [[metadata]] unui apel pot dezvălui relații și obiceiuri.",
+        "Cele mai avansate atacuri pot rămâne secrete ani întregi. EternalBlue a devenit cunoscut pe scară largă în 2017 și a fost folosit în WannaCry după ce Microsoft a publicat o remediere. În 2021, Citizen Lab a documentat FORCEDENTRY, un exploit [[zero-click]] pentru iMessage folosit la livrarea unui program de spionaj. O vulnerabilitate [[zero-day]] poate fi exploatată cu mult înainte de dezvăluirea sa publică. Cât timp depindem de dispozitive conectate, vulnerabilitățile nedescoperite rămân parte a modelului nostru de amenințări.",
+        "Inteligența artificială deschide noi posibilități în criptanaliză. În iulie 2026, Anthropic a raportat progrese împotriva schemei candidate de semnătură HAWK și a AES cu număr redus de runde. Cercetarea de la sfârșitul lunii noiembrie a abordat ipotezele bazate pe rețele matematice care stau la baza [[pqc]]. NCSC din Regatul Unit a evaluat rezultatul teoretic la 1 decembrie și și-a menținut încrederea în ML-KEM și ML-DSA aflate în uz. Descoperiri matematice viitoare ar putea schimba ipotezele de securitate de care depind sistemele financiare și comunicațiile private.",
+        "La 2 decembrie 2026, NSA a raportat că firmele de AI de frontieră au dezvăluit descoperiri care afectează unele sisteme criptografice în uz. A îndemnat operatorii sistemelor de securitate națională să accelereze tranziția la criptografia post-cuantică. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI și Oracle au răspuns printr-o susținere comună a migrării accelerate la standardele NIST. Ritmul descoperirilor matematice este acum o preocupare concretă pentru guverne și industria tehnologică. Cum pot comunicațiile private să rămână sigure de-a lungul generațiilor succesive de putere de calcul?",
+        "METR urmărește durata și complexitatea sarcinilor pe care agenții AI le pot finaliza. International AI Safety Report 2026 reunește dovezi privind creșterea capacităților cibernetice și evaluări științifice diferite ale unei posibile pierderi viitoare a controlului. Eseurile lui Dario Amodei și scrisoarea deschisă din 2023 a Future of Life Institute atrag, de asemenea, atenția asupra consecințelor acestor tehnologii. Cine va controla descoperirile accelerate de competiția dintre laboratoare, companii și state?",
+        "Imaginează-ți că o viitoare [[asi]], un stat sau un laborator de cercetare descoperă un algoritm matematic mult mai eficient. O asemenea descoperire ar putea fi păstrată secretă pentru un avantaj strategic. Problema nerezolvată [[pnp]] ilustrează întrebările mai profunde despre calcul; chiar fără rezolvarea ei, o descoperire poate invalida o anumită ipoteză criptografică. Comunicarea privată merită o bază care rămâne valabilă chiar dacă puterea de calcul a adversarului devine nelimitată."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SECURITATEA TERMINALELOR",
+      "title": "Securitatea terminalelor",
+      "paragraphs": [
+        "Când Alice îl sună pe Bob, telefonul ei captează vocea, o criptează și o trimite prin rețea. Telefonul lui Bob decriptează datele și redă sunetul. [[e2ee]] protejează conținutul în tranzit. Ambele dispozitive gestionează [[plaintext]], deci [[endpoint]] este la fel de importantă pentru amândouă. Eve este un observator pasiv al traficului de rețea; Mallory este un adversar activ care poate modifica, bloca sau retransmite mesajele.",
+        "Android, iOS, Windows, macOS și Linux oferă mecanisme de securitate valoroase. Signal, SimpleX și Session protejează mesajele, Qubes OS separă domeniile de securitate, iar Tails și Tor Browser îmbunătățesc confidențialitatea și anonimatul. Toate aceste abordări depind de integritatea componentelor care gestionează date lizibile. Un atacator care controlează acel mediu poate capta o conversație chiar la sursă.",
+        "Un microfon compromis, o componentă firmware sau un proces privilegiat poate capta o conversație înainte de criptare. Actualizările și compartimentarea reduc expunerea la atacurile cunoscute. Separarea fizică, inspirată de principiul [[airgap]], oferă o modalitate de a elimina accesul direct la rețea din hardware-ul sensibil însuși.",
+        "Contează și mediul fizic. Telefoanele, ceasurile, laptopurile și microfoanele din apropiere pot înregistra vorbirea. Un dispozitiv compromis și alimentat ar putea stoca înregistrări offline și le-ar putea transmite când se reconectează. Husele de ecranare radio vizează semnalele radio; confidențialitatea acustică necesită măsuri separate, inclusiv îndepărtarea dispozitivelor de înregistrare inutile.",
+        "otpphone aplică acest principiu printr-un domeniu RED izolat electric, cu propriul procesor, alimentare, interfețe audio și stocare secretă. BLACK gestionează rețeaua. Două legături optice direcționale dedicate transportă cadre criptate și autentificate între domenii. RED receptor validează structura cadrului, prospețimea și eticheta de autentificare Wegman–Carter înainte de eliberarea textului clar. Această combinație este concepută să restrângă drastic accesul calculatorului de rețea la operațiunile sensibile; analizorul, firmware-ul și granița fizică sunt obiective explicite de verificare inginerească."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Secretul perfect prin cheia de unică folosință",
+      "paragraphs": [
+        "În 1949, Claude Shannon a formalizat o proprietate cunoscută drept secret perfect. Un [[otp]] folosit corect realizează [[its]]: în condițiile precise privind cheia, textul cifrat al unui mesaj de lungime fixă nu oferă adversarului nicio informație suplimentară despre conținut, chiar cu putere de calcul nelimitată.",
+        "Încearcă fără calculator. Alege un alfabet și numerotează fiecare simbol de la zero. Adună fiecare număr al mesajului cu numărul corespunzător al cheii secrete, revenind la început când ajungi la capătul alfabetului. Receptorul scade aceleași numere ale cheii.",
+        "Pentru fiecare mesaj de aceeași lungime există exact o cheie corespunzătoare. Dacă cheia este uniformă, independentă de mesaj, secretă și nu este reutilizată niciodată, textul cifrat observat are aceeași probabilitate condiționată pentru fiecare mesaj posibil. Atacatorul nu află nimic în plus despre mesajul transmis.",
+        "Sarcina otpphone este de a transpune această proprietate matematică în hardware. Generarea offline a cheilor, asocierea sigură, autentificarea informațional-teoretică și separarea fizică formează baza inginerească a dispozitivului propus."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTIFICAREA MESAJELOR",
+      "title": "Autentificarea mesajelor",
+      "paragraphs": [
+        "Dacă Mallory modifică o parte din textul cifrat al lui Alice, mesajul decriptat de Bob se poate schimba și el. Bob trebuie să verifice că mesajul provine de la Alice și nu a fost modificat. Autentificarea mesajelor oferă această protecție suplimentară.",
+        "Abordarea Wegman–Carter folosește material secret de autentificare separat. Expeditorul generează o etichetă din mesaj și materialul secret. Receptorul efectuează verificarea corespunzătoare și respinge datele care nu o trec.",
+        "Autentificarea Wegman–Carter protejează o etichetă derivată din mesaj cu o mască secretă proaspătă. Un atacator care modifică un cadru trebuie să producă și o etichetă validă. Familia hash aleasă, lungimea etichetei și încercările de verificare permise determină limita probabilității de falsificare."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARHITECTURA HARDWARE",
+      "title": "Domeniile hardware RED și BLACK",
+      "paragraphs": [
+        "Domeniul RED propus nu are interfață de rețea sau hardware de comunicație fără fir. Conectivitatea la internet aparține BLACK. Datele care traversează granița sunt limitate la interfețele optice desemnate.",
+        "RED gestionează microfonul, ieșirea audio cu fir, ecranul și stocarea cheilor secrete. O cameră ar aparține RED dacă se urmărește comunicația video în viitor. RED și BLACK au procesoare, memorie și surse de alimentare independente.",
+        "Fiecare direcție folosește un emițător și un receptor optic dedicat, păstrând separarea electrică dintre cele două calculatoare. RED criptează sarcina utilă și adaugă o etichetă de autentificare. BLACK transportă cadrul opac rezultat. La celălalt capăt, RED impune dimensiunea și formatul cadrului, verifică prospețimea și autentificarea, apoi decodează sunetul. Aceste interfețe optice înguste sunt singurele căi de date prevăzute în timpul comunicației normale."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "CICLUL DE VIAȚĂ AL CHEILOR",
+      "title": "Generarea offline a cheilor și asocierea",
+      "paragraphs": [
+        "În fluxul de lucru prevăzut, Alice apasă un singur buton. Un modul fizic de aleatoriu din RED generează material secret offline și îl scrie pe propriul card microSD. Scopul este efectuarea acestei operațiuni fără un calculator separat.",
+        "Sursa fizică trebuie să furnizeze suficientă entropie secretă. Se aplică teste de sănătate ale sursei și extracție matematică adecvată; un seed scurt nu este extins niciodată într-o cheie lungă de unică folosință. Dacă sursa eșuează, generarea se oprește, fără o alternativă computațională.",
+        "Alice și Bob se întâlnesc personal și partajează rezerve direcționale specifice perechii și material de autentificare separat prin conexiunea RED. Biții secreți alocați fiecărei direcții sunt folosiți o singură dată."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "TRASEUL UNUI APEL",
+      "title": "Comunicare privată și consumul cheilor",
+      "paragraphs": [
+        "După asocierea sigură, Alice și Bob își continuă drumurile separat. Când Alice vorbește, domeniul ei RED codifică sunetul, îl criptează cu biți proaspeți de cheie și adaugă o etichetă de autentificare.",
+        "Calculatorul BLACK al lui Alice transportă cadrul prin rețea către calculatorul BLACK al lui Bob. Domeniul RED al lui Bob verifică acel cadru, îl decriptează cu cheia corespunzătoare și redă sunetul prin căști cu fir. Traficul de la Bob la Alice folosește o rezervă separată.",
+        "Scopul este o arhitectură de comunicație care nu necesită un operator de rețea de încredere. În practică, aceasta înseamnă gestionarea atentă a rezervelor secrete finite și protejarea hardware-ului de încredere.",
+        "Vocea este primul obiectiv hardware. Apelurile video, mesajele text, înregistrările vocale, fotografiile, videoclipurile și transferurile de fișiere pot utiliza același principiu OTP; ele sunt obiective ulterioare de interfață, stocare și performanță."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "CERCETARE",
+      "title": "Cercetare științifică și inginerească",
+      "paragraphs": [
+        "otpphone se află în etapa de cercetare și proiectare. Generarea cheilor, separarea fizică și autentificarea sunt dezvoltate împreună pentru a transpune rezultatele matematice într-un dispozitiv de comunicație.",
+        "Programul nostru de verificare se concentrează asupra hardware-ului de încredere, ciclului de viață al cheilor, firmware-ului, analizorului, provenienței componentelor, scurgerilor fizice și electromagnetice și metadatelor de trafic. Șase etape de verificare fizică definesc dovezile necesare înainte de calificarea arhitecturii propuse.",
+        "Biblioteca de cercetare reunește demonstrații matematice, componente candidate, proiectarea protocolului, contramăsuri inginerești și experimentele necesare evaluării lor."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Telefonul lui Alice",
+    "Rețea",
+    "Telefonul lui Bob",
+    "Text clar",
+    "Text cifrat",
+    "Text clar",
+    "Un telefon compromis poate dezvălui textul clar."
+  ],
+  "otp": {
+    "title": "Încearcă folosind creion și hârtie",
+    "intro": "Ordinea simbolurilor și dimensiunea alfabetului definesc calculul. Acesta este un set comun de simboluri, nu un aranjament fizic al tastaturii. Folosește propria tastatură sau alege alt set.",
+    "alphabet": "Alfabet de criptare",
+    "custom": "Setul meu de simboluri",
+    "follow": "Urmează limba site-ului",
+    "sample": "Set ilustrativ de simboluri pentru acest sistem de scriere, nu o scriere completă. Adaugă propriile simboluri dacă este necesar.",
+    "customLabel": "Introdu simbolurile în ordine (poate include spațiu)",
+    "apply": "Aplică alfabetul",
+    "size": "Număr de simboluri",
+    "msg": "Mesaj",
+    "key": "Cheie didactică",
+    "cipher": "Text cifrat",
+    "decoded": "Mesaj recuperat",
+    "example": "Reîncarcă exemplul",
+    "mode": "Operațiune",
+    "encrypt": "Criptează",
+    "decrypt": "Decriptează",
+    "alternative": "Dă aceluiași text cifrat un alt sens",
+    "alternativeInput": "Alt mesaj de aceeași lungime",
+    "alternateKey": "Cheia care produce acest mesaj",
+    "formula": "Adună sau scade în fiecare coloană, revenind la început la dimensiunea alfabetului.",
+    "invalid": "Folosește simboluri din alfabet; intrarea și cheia trebuie să aibă aceeași lungime (1–64 de simboluri).",
+    "invalidAlphabet": "Folosește 2–256 de simboluri distincte și valide.",
+    "privacy": "Calculul se face în browserul tău. Nu introduce chei secrete reale.",
+    "inputRow": "Intrare",
+    "keyRow": "Cheie",
+    "outputRow": "Rezultat",
+    "prior": "Vezi cum același text cifrat se potrivește cu două mesaje diferite. Cunoștințele anterioare despre mesajul mai probabil rămân neschimbate; textul cifrat nu adaugă informații noi.",
+    "bitTitle": "Aceeași idee într-un calculator: XOR",
+    "bitText": "În sistemul binar, alfabetul conține doar 0 și 1. Adunarea modulo 2 este XOR. Aplicarea aceleiași chei prin XOR a doua oară recuperează mesajul. Comunicarea reală necesită un bit secret proaspăt pentru fiecare bit al mesajului. De aceea dispozitivul real folosește biți digitali, nu un alfabet de litere.",
+    "cipherInput": "Text cifrat",
+    "lengthHelp": "Când lungimea mesajului se schimbă, cheia didactică și mesajul alternativ își schimbă și ele dimensiunea. Ambele rămân editabile."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Microfon, căști, ecran",
+    "Entropie fizică, chei secrete, procesor",
+    "Baterie independentă",
+    "Procesor de rețea",
+    "Wi-Fi / rețea celulară",
+    "Baterie independentă",
+    "Două direcții optice",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematică și lucrare științifică",
+      "whitepaper/"
+    ],
+    [
+      "Model tehnic de securitate",
+      "research/en/"
+    ],
+    [
+      "Distribuirea cheilor și arhitectura viitoare",
+      "provisioning/en/"
+    ],
+    [
+      "Registru tehnic de cercetare: 155 de înregistrări",
+      "technical-register/"
+    ],
+    [
+      "Toate experimentele tehnice și instrumentele inginerești",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Cercetare independentă, necomercială. Fără urmărire. Fără conturi.",
+  "bits": {
+    "title": "Schimbă un bit și urmărește rezultatul",
+    "msg": "Biții mesajului",
+    "key": "Biții cheii",
+    "cipher": "Biții textului cifrat",
+    "decoded": "Biți recuperați",
+    "click": "Atinge biții din primele două rânduri. XOR produce 1 pentru biți diferiți și 0 pentru biți identici."
+  },
+  "auth": {
+    "title": "Poate atacatorul ghici eticheta corectă?",
+    "intro": "Un model didactic intenționat mic, nu un MAC de producție: 17 valori, a și b secrete, eticheta t = (a × x + b) mod 17. Alege a și b independent și uniform. Atacatorul vede o pereche validă x = 5, t = 8 și încearcă să înlocuiască x cu 9.",
+    "guess": "Eticheta ghicită de atacator",
+    "pairs": "Perechi de chei secrete compatibile cu observația",
+    "match": "Perechi care acceptă presupunerea",
+    "prob": "O încercare în modelul didactic",
+    "explain": "Toate cele 17 perechi secrete posibile sunt la fel de probabile. Oricare ar fi eticheta ghicită, exact o pereche o acceptă. Calcularea tuturor perechilor nu îi spune atacatorului care a fost folosită.",
+    "detail": "Rezultatul 1/17 aparține doar acestui model afin cu o singură observație. O construcție Wegman–Carter reală necesită o familie hash adecvată, măști independente și o limită pentru ansamblul încercărilor de verificare.",
+    "table": [
+      "a secret",
+      "b secret",
+      "Etichetă nouă",
+      "Presupunere"
+    ],
+    "yes": "Acceptat",
+    "no": "Respins",
+    "tableToggle": "Examinează toate cele 17 perechi posibile de chei"
+  },
+  "method": {
+    "title": "Proiectarea securității ca un lanț",
+    "items": [
+      [
+        "Cheile ar putea fi furate prin rețea",
+        "Generare offline în RED și numai transfer fizic de încredere."
+      ],
+      [
+        "Aleatoriul ar putea fi predictibil",
+        "Model al sursei fizice, limită inferioară a entropiei, independență, extracție adecvată și teste de sănătate. Oprire la defect; fără extindere deterministă."
+      ],
+      [
+        "O cheie ar putea fi reutilizată",
+        "Rezerve direcționale și de autentificare separate; rezervare persistentă înainte de consum, retragerea intervalelor incerte și oprire la detectarea revenirii la o stare anterioară."
+      ],
+      [
+        "Un pachet este modificat sau retransmis",
+        "Material secret de autentificare separat, contoare autentificate și nicio eliberare a textului clar înainte de verificare."
+      ],
+      [
+        "Un dispozitiv sau o cheie este compromisă fizic",
+        "Custodie fizică, stocare de încredere, retragerea rezervelor afectate după incident și distribuirea personală a cheilor proaspete. Aceste controale necesită verificare."
+      ]
+    ],
+    "toggle": "Examinează riscurile și contramăsurile inginerești"
+  },
+  "entropy": {
+    "title": "De unde provine aleatoriul?",
+    "intro": "Imaginează-ți două zaruri independente, corecte, cu șase fețe. Împreună au 36 de rezultate echiprobabile. Numerotează-le de la 0 la 35; acceptă valorile 0–31 și scrie-le ca cinci biți, respinge celelalte patru și aruncă din nou.",
+    "dice1": "Primul zar",
+    "dice2": "Al doilea zar",
+    "value": "Numărul rezultatului",
+    "bits": "Cei cinci biți rezultați",
+    "discard": "Respinge acest rezultat și aruncă din nou.",
+    "accept": "Fiecare dintre cele 32 de rezultate acceptate reprezintă exact un șir distinct de cinci biți.",
+    "explain": "Zarurile independente și corecte au 36 de rezultate echiprobabile. Primele 32 produc cinci biți uniformi; celelalte patru sunt respinse.",
+    "tech": "Cum se aplică aceasta generării în dispozitiv?",
+    "steps": [
+      [
+        "Alege o sursă fizică",
+        "Zgomotul electronic de avalanșă sau evenimentele cuantice sunt surse candidate în RED. Utilizatorilor nu li se cere să colecteze sunet ambiental."
+      ],
+      [
+        "Caracterizează entropia",
+        "Evaluează eșantioanele brute, dependențele și predictibilitatea; stabilește o limită inferioară justificată. Un apel la o bibliotecă sau rezultate aparent aleatorii nu constituie dovezi suficiente."
+      ],
+      [
+        "Condiționează și monitorizează",
+        "Folosește extracție sau condiționare adecvată cu ipoteze declarate și teste continue de sănătate. Extinderea deterministă a unui seed scurt nu creează entropie secretă nouă."
+      ],
+      [
+        "Pregătește rezervele secrete",
+        "Justifică distribuția țintă folosind suficientă entropie a sursei; pregătește rezerve direcționale și de autentificare separate, distribuind copii corespunzătoare prin transfer fizic de încredere."
+      ]
+    ],
+    "note": "Rezultatul zarurilor corecte este exact; sursele fizice reale necesită măsurători, un model al sursei și analiză de securitate, nu o presupunere de uniformitate. Testele statistice singure nu demonstrează secretul perfect.",
+    "source": "NIST SP 800-90B: Surse de entropie"
+  },
+  "budget": {
+    "title": "Cât material de cheie consumă un apel?",
+    "intro": "OTP consumă material de cheie în funcție de volumul datelor. Acest exemplu folosește rezerva combinată a ambelor direcții per dispozitiv și presupune o mască de autentificare separată per cadru.",
+    "capacity": "Rezervă totală per dispozitiv",
+    "rate": "Rată de biți vocali per direcție",
+    "frame": "Durata cadrului",
+    "tag": "Mască secretă ilustrativă de autentificare per cadru",
+    "payload": "Consum vocal orar",
+    "auth": "Consum orar de măști de autentificare",
+    "hours": "Durata estimată a apelului bidirecțional",
+    "note": "GB/MB zecimali; voce bidirecțională continuă, sarcină utilă rotunjită la octeți. Exclude configurarea cheilor hash, umplerea, rezervele retrase și costurile suplimentare ale protocolului."
+  },
+  "journey": {
+    "title": "Urmărește un cadru între cele două dispozitive",
+    "intro": "Patru biți reprezentând vocea lui Alice sunt criptați în RED. Urmărește cadrul până la Bob, apoi vezi ce se întâmplă când Mallory îl modifică sau îl retransmite.",
+    "modes": [
+      "Transport normal",
+      "Cadru modificat",
+      "Cadru retransmis"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Eșantionul audio și biții secreți proaspeți se află în domeniul RED al lui Alice. Textul cifrat și eticheta sunt calculate aici.",
+      "Cadrul optic nu conține nici sunet în clar, nici cheile pe care BLACK să le poată citi.",
+      "Eve poate observa cadrul criptat. Mallory îl poate modifica, întârzia sau retransmite.",
+      "Calculatorul BLACK al lui Bob transmite cadrul către RED. Datele primite sunt tratate ca nefiind de încredere.",
+      "RED verifică formatul cadrului, eticheta și starea anti-retransmitere; numai în caz de succes recuperează eșantionul audio."
+    ],
+    "normal": "Rețeaua transportă cadrul original.",
+    "tamper": "Mallory inversează un bit al textului cifrat păstrând eticheta originală.",
+    "replay": "Mallory trimite din nou un cadru deja acceptat.",
+    "accepted": "Acceptat: sunetul în clar a fost recuperat în RED.",
+    "rejected": "Etichetă necorespunzătoare: niciun sunet în clar eliberat.",
+    "duplicate": "Contor deja acceptat: retransmitere respinsă.",
+    "plain": "Eșantion în clar",
+    "key": "Cheie OTP de exemplu",
+    "cipher": "Eșantion criptat",
+    "tag": "Etichetă",
+    "counter": "Contor",
+    "output": "Ieșirea în clar a RED receptor",
+    "none": "Niciuna",
+    "prev": "Pasul anterior",
+    "next": "Pasul următor",
+    "note": "Doar demonstrație didactică: XOR pe patru biți, etichetă modulo 257 și verificarea contorului. Nici 257, nici eticheta exemplului nu reprezintă un parametru de securitate de producție."
+  },
+  "chapterMenu": "Capitole",
+  "media": {
+    "title": "Ce putem face cu o rezervă de chei?",
+    "intro": "Voce, video, text sau fișiere: pentru OTP, toate sunt biți. Consumul de chei urmează volumul datelor criptate. Un apel folosește rezerva fiecărei direcții; un transfer de fișier folosește rezerva direcției de trimitere.",
+    "modes": [
+      "Apel vocal",
+      "Apel video",
+      "Mesaj text",
+      "Înregistrare vocală",
+      "Fotografie",
+      "Fișier video",
+      "PDF / alt fișier"
+    ],
+    "mode": "Tip de comunicație",
+    "gb": "Capacitate microSD per dispozitiv (GB)",
+    "peers": "Număr de contacte asociate",
+    "reserve": "Spațiu fără chei / rezervat (%)",
+    "audio": "Rată de biți audio (kbit/s / direcție)",
+    "video": "Rată video suplimentară (kbit/s / direcție)",
+    "minutes": "Durata unui apel / unei înregistrări (min)",
+    "mb": "Dimensiunea unui fișier (MB)",
+    "textBytes": "Dimensiunea UTF-8 a unui mesaj (octeți)",
+    "count": "Număr de apeluri / transferuri",
+    "frame": "Interval ilustrativ al cadrelor în timp real (ms)",
+    "tag": "Mască secretă per cadru / bloc (biți)",
+    "chunk": "Bloc de fișier / mesaj (octeți)",
+    "advanced": "Ajustează ipotezele de calcul",
+    "pair": "Rezervă bidirecțională alocată unui contact",
+    "dir": "Rezervă în fiecare direcție",
+    "used": "Consum total pentru operațiunile selectate",
+    "remaining": "Rezervă rămasă în direcția de trimitere",
+    "limit": "Număr maxim de operațiuni complete per asociere",
+    "hours": "Apel bidirecțional continuu maxim",
+    "fit": "Operațiunile selectate se încadrează în această rezervă.",
+    "over": "Operațiunile selectate depășesc rezerva direcțională; oprește-te înainte de a începe transferul.",
+    "payload": "Sarcină utilă unidirecțională per operațiune",
+    "auth": "Mască de autentificare unidirecțională per operațiune",
+    "copyRate": "Rată efectivă de transfer fizic (Mbit/s)",
+    "entropyRate": "Rată calificată de generare a biților secreți (Mbit/s)",
+    "replenish": "Pregătirea și completarea cheilor",
+    "copyTime": "Timp de copiere a rezervei bidirecționale a unui contact",
+    "generateTime": "Timp de generare a acelei rezerve de la zero",
+    "mesh": "Perechi distincte dacă fiecare se asociază cu fiecare",
+    "note": "Capacitatea este împărțită egal per contact și direcție; GB/MB sunt zecimali. Măștile de autentificare sunt incluse; configurarea cheilor hash, confirmările, umplerea și alte costuri suplimentare ale protocolului sunt excluse. O mască de zero biți arată doar costul criptării.",
+    "invalid": "Introdu un număr din intervalul valid.",
+    "powerTitle": "Capacitatea cheilor și autonomia bateriei sunt diferite",
+    "powerIntro": "Autonomia estimată a două baterii independente. Ajustează sarcinile medii pentru tipul de comunicație selectat; energia reală necesară procesării video trebuie măsurată.",
+    "redWh": "Energia bateriei RED (Wh)",
+    "blackWh": "Energia bateriei BLACK (Wh)",
+    "redW": "Sarcină medie RED (W)",
+    "blackW": "Sarcină medie BLACK (W)",
+    "eff": "Eficiența conversiei (%)",
+    "powerReserve": "Rezervă de energie a bateriei (%)",
+    "powerResult": "Autonomie estimată per încărcare",
+    "powerNote": "Doar model al sarcinii medii; nu reprezintă o estimare a duratei încărcării sau o recomandare de baterie. Completarea cheilor și încărcarea bateriilor sunt independente.",
+    "mixedTitle": "Utilizare mixtă cu un contact",
+    "mixedIntro": "Imaginează-ți o asociere: apelurile, mesajele și fișierele trimise și primite consumă din cele două rezerve direcționale independente ale acesteia. Ajustează dimensiunile și duratele ilustrative de mai jos.",
+    "item": "Tip de comunicație",
+    "amount": "Durată (min) / dimensiune (MB sau octeți)",
+    "quantity": "Număr",
+    "direction": "Direcție",
+    "directions": [
+      "Trimise",
+      "Primite",
+      "Ambele direcții"
+    ],
+    "outgoing": "Consum Alice → Bob",
+    "incoming": "Consum Bob → Alice",
+    "outRemaining": "Rămas Alice → Bob",
+    "inRemaining": "Rămas Bob → Alice",
+    "mixedNote": "Apelurile în timp real folosesc aceeași durată și rată de biți în ambele direcții. Pentru alte tipuri, numărul se aplică separat fiecărei direcții selectate. Fiecare dimensiune este per operațiune. Se aplică aceleași ipoteze privind rata de biți, cadrul și masca. Aceasta planifică rezerva unui singur contact; cheile altor contacte nu sunt folosite.",
+    "redCharge": "Putere de intrare la încărcarea RED (W)",
+    "blackCharge": "Putere de intrare la încărcarea BLACK (W)",
+    "chargeEff": "Eficiență ilustrativă a încărcării (%)",
+    "chargeResult": "Timp ideal dacă ambele baterii se încarcă în paralel",
+    "chargeNote": "Putere medie de intrare constantă, surse de încărcare separate, calcul ideal de la gol la plin; exclude curbele de încărcare, căldura, consumul dispozitivului activ și siguranța bateriei. Nu se presupune o conexiune comună de alimentare.",
+    "help": {
+      "mode": "Tipul de comunicație determină ce date și direcții consumă chei.",
+      "gb": "Capacitatea totală a cardului. 1 GB = un miliard de octeți.",
+      "peers": "Fiecare contact are chei separate. Capacitatea utilizabilă este împărțită egal.",
+      "reserve": "Procent păstrat pentru sistemul de fișiere și alte nevoi.",
+      "audio": "Biți într-o secundă de sunet comprimat. 16 kbit/s = 16 000 de biți sau 2 000 de octeți pe secundă. Ratele mai mari consumă în general mai multe date și chei. Apelurile în timp real numără fiecare direcție separat.",
+      "video": "Date video adăugate sunetului. 1 000 kbit/s = 125 000 de octeți pe secundă; calitatea depinde de codec și scenă.",
+      "minutes": "Durata unui apel sau a unei înregistrări în minute.",
+      "mb": "Dimensiunea unei fotografii, a unui videoclip sau a unui fișier. 1 MB = un milion de octeți.",
+      "textBytes": "Dimensiunea mesajului în octeți UTF-8. Un caracter poate ocupa mai mulți octeți.",
+      "count": "Numărul de operațiuni cu dimensiunea sau durata specificată.",
+      "frame": "Intervalul dintre cadrele în timp real. 20 ms = 50 de cadre pe secundă.",
+      "tag": "Mască secretă consumată per etichetă de autentificare. 128 de biți = 16 octeți. Zero arată doar costul criptării.",
+      "chunk": "Dimensiunea în octeți a fiecărui bloc de fișier sau mesaj autentificat. Blocurile mai mici necesită mai multe etichete.",
+      "linkMbps": "Milioane de biți transferați pe secundă. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Rata netă a biților secreți după extracție, nu rata brută de eșantionare.",
+      "redWh": "Energia bateriei RED. Ideal, 15 Wh alimentează 1 W timp de 15 ore.",
+      "blackWh": "Energia bateriei BLACK. Ideal, 15 Wh alimentează 1 W timp de 15 ore.",
+      "redW": "Consumul mediu de putere al RED.",
+      "blackW": "Consumul mediu de putere al BLACK.",
+      "eff": "Procentul convertit în energie utilizabilă.",
+      "powerReserve": "Procentul energiei bateriei păstrat neutilizat.",
+      "redCharge": "Puterea medie de intrare la încărcarea RED.",
+      "blackCharge": "Puterea medie de intrare la încărcarea BLACK.",
+      "chargeEff": "Procentul energiei de intrare stocat în baterie.",
+      "genGb": "Cantitatea de material secret local de generat, în GB zecimali.",
+      "genRate": "Milioane de biți secreți pe secundă după extracție, nu viteza brută a sursei.",
+      "genWrite": "Milioane de octeți scriși pe microSD pe secundă.",
+      "genLink": "Milioane de biți transferați pe secundă prin legătura fizică."
+    },
+    "info": "Explicație",
+    "close": "Închide"
+  },
+  "pairing": {
+    "title": "Asociere fizică pentru fiecare contact",
+    "intro": "Dacă ai cincisprezece prieteni, te poți întâlni și asocia separat cu fiecare. O rezervă atribuită unui prieten nu este niciodată folosită pentru a comunica cu altul. Fiecare asociere are propriile două rezerve secrete direcționale și material de autentificare separat.",
+    "you": "Tu",
+    "contact": "Contact",
+    "local": "Asocieri locale",
+    "independent": "Fiecare linie reprezintă o relație independentă de chei. Prietenii care doresc să comunice între ei au nevoie de propria asociere.",
+    "cableTitle": "RED → RED la întâlnirea fizică",
+    "cableIntro": "O opțiune este o conexiune fizică dedicată, conectată numai la domeniile RED ale ambelor dispozitive pentru transferul cheilor. Calculatoarele de rețea nu au acces la acea conexiune. Altă opțiune este predarea fizică a unor medii amovibile pregătite și corespunzătoare.",
+    "steps": [
+      [
+        "Verifică personal",
+        "Ambele persoane verifică identitatea și dispozitivul celeilalte. În RED se deschide un mod distinct de asociere, inițiat de utilizator."
+      ],
+      [
+        "Pregătește materialul secret",
+        "Rezervele direcționale specifice perechii și materialul de autentificare separat sunt alocate din material secret suficient, generat anterior în RED."
+      ],
+      [
+        "Transferă din RED în RED",
+        "Un conector dedicat candidat este conectat numai la RED. Fără conexiune BLACK; este preferată o legătură optică dedicată care păstrează izolarea electrică. Alternativa prin cablu de cupru necesită examinarea izolării, alimentării și condițiilor de defect."
+      ],
+      [
+        "Finalizează asocierea",
+        "Ambele terminale confirmă local că transferul finalizat este legat de asocierea dorită; transferurile întrerupte sau incerte nu sunt activate. Deconectează legătura și dezactivează portul de asociere în funcționarea normală."
+      ]
+    ],
+    "note": "Integritatea transferului, starea consecventă pe ambele dispozitive și gestionarea copiilor reziduale sunt cerințe ale protocolului de asociere.",
+    "visual": {
+      "title": "Transferul cheilor între domeniile RED",
+      "labels": [
+        "Generare în dispozitiv",
+        "Rezerve secrete corespunzătoare",
+        "Întâlnire personală",
+        "Transfer numai prin RED",
+        "Domenii de rețea separate"
+      ],
+      "caption": "Se pregătesc rezerve secrete corespunzătoare pentru ambele direcții. Legătura fizică propusă aparține numai RED; BLACK nu participă la transferul cheilor."
+    }
+  },
+  "visual": {
+    "caption": "Domeniile hardware RED și BLACK",
+    "assembled": "Asamblat",
+    "exploded": "Vedere explodată",
+    "slider": "Separarea ansamblului",
+    "layers": [
+      [
+        "Panou frontal",
+        "Ecranul tactil, microfonul și comenzile de încredere aparțin RED; camera este o opțiune viitoare."
+      ],
+      [
+        "RED",
+        "Calculatorul offline procesează vocea, cheile secrete și aleatoriul fizic; are propria alimentare."
+      ],
+      [
+        "Graniță optică",
+        "Două căi de date separate, bazate pe lumină, conectează domeniile fără o cale electrică de date comună."
+      ],
+      [
+        "BLACK",
+        "Calculatorul de rețea transportă cadre criptate și are propria alimentare. Aici nu este prevăzută voce în clar."
+      ]
+    ],
+    "note": "",
+    "scroll": "Explorează cercetarea",
+    "touch": {
+      "inside": "Vezi interiorul",
+      "outside": "Exterior",
+      "screen": "Comunicare privată",
+      "ready": "Pregătit pentru conectare",
+      "contacts": "Contacte",
+      "messages": "Mesaje",
+      "keys": "Rezervă de chei",
+      "power": "Alimentare",
+      "emergency": "Protecție de urgență",
+      "ports": "Interfețe fizice",
+      "items": [
+        [
+          "Suprafață tactilă",
+          "Camera și intrările/ieșirile sensibile aparțin numai RED."
+        ],
+        [
+          "Buton de protecție de urgență",
+          "O comandă de urgență protejată urmărește oprirea comunicației, retragerea rezervelor și distrugerea verificabilă a mediilor de chei. Distrugerea fizică se numără printre opțiunile de cercetat; imposibilitatea recuperării tuturor copiilor locale ale cheilor și siguranța utilizatorului trebuie validate."
+        ],
+        [
+          "microSD / SIM",
+          "Mediile de chei RED și sloturile SIM BLACK sunt separate fizic, accesibile și proiectate pentru a preveni confuzia."
+        ],
+        [
+          "Conexiune de asociere",
+          "Interfață fizică de transfer dedicată exclusiv RED; candidat optic. Căi de încărcare independente."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Conexiuni fizice și sloturi pentru carduri",
+      "intro": "Conexiunile pentru carduri, asociere și încărcare ale domeniului cheilor secrete și ale domeniului de rețea trebuie separate fizic.",
+      "side": "Vedere laterală · dispunere conceptuală",
+      "labels": [
+        "Ecran tactil și cameră",
+        "Comandă de urgență protejată",
+        "RED microSD",
+        "Asociere RED",
+        "BLACK SIM",
+        "Încărcare RED / BLACK independentă"
+      ],
+      "detail": ""
+    },
+    "rotation": "Rotește dispozitivul"
+  },
+  "library": {
+    "title": "Documente de cercetare și înregistrări tehnice",
+    "intro": "După prezentarea principală, alege subiectul pe care dorești să îl explorezi.",
+    "cards": [
+      [
+        "Matematică și lucrare științifică",
+        "Teorema lui Shannon, autentificarea și ipotezele inginerești.",
+        "whitepaper/"
+      ],
+      [
+        "Model de securitate",
+        "Arhitectură, obiective de cercetare și limite de verificare.",
+        "research/en/"
+      ],
+      [
+        "Distribuirea cheilor și dispozitivul viitor",
+        "Întâlniri fizice, generare offline și viziunea unui smartphone.",
+        "provisioning/en/"
+      ],
+      [
+        "Înregistrări tehnice și surse",
+        "Hardware, cazuri documentate, surse și cerințe de verificare.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Explorează"
+  },
+  "learning": {
+    "endpointTitle": "Un mesaj, trei puncte de observare",
+    "endpointIntro": "Alice criptează mesajul, iar Bob îl recuperează folosind cheia lor comună. Eve observă datele criptate care traversează rețeaua. Compară cele trei puncte de observare.",
+    "locations": [
+      "Terminalul lui Alice",
+      "Internet",
+      "Terminalul lui Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Transport criptat",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Date accesibile adversarului",
+    "views": [
+      "GO ",
+      "Date criptate",
+      "GO "
+    ],
+    "outcomes": [
+      "Dacă mediul expeditorului care procesează text clar este complet compromis, mesajul poate fi citit înainte de criptare.",
+      "Eve vede textul cifrat și informațiile de trafic observabile. Secțiunea următoare explică modul în care OTP protejează conținutul.",
+      "Dacă mediul receptorului care procesează text clar este complet compromis, mesajul poate fi citit după decriptare."
+    ],
+    "endpointTake": "Soluția: proiectează împreună criptarea și separarea terminalelor.",
+    "proofTitle": "De ce puterea de calcul nelimitată nu este suficientă?",
+    "proofIntro": "Consideră un text cifrat fix de patru biți. Las-o pe Eve să încerce toate cele 16 chei. Fiecare mesaj posibil de patru biți apare exact o dată.",
+    "cipher": "Text cifrat",
+    "message": "Mesaj posibil",
+    "key": "Cheie corespunzătoare",
+    "proofResult": "16 chei, 16 mesaje diferite. Textul cifrat nu face niciun candidat mai probabil decât înainte.",
+    "proofNote": "Probabilitățile anterioare ale mesajelor rămân neschimbate; mesajele în sine nu trebuie să fie echiprobabile. Exemplul presupune o cheie OTP de lungime fixă, independentă și uniformă.",
+    "maskTitle": "Ideea Wegman–Carter: maschează hashul",
+    "maskIntro": "Doar model didactic: alegem intenționat numărul prim mic 17 pentru a putea afișa toate posibilitățile. Valorile sunt între 0 și 16; modulo 17 este restul împărțirii la 17. hₐ(x)=a×x mod 17, eticheta t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Cheie hash secretă",
+      "Mesaj / cadru",
+      "Rezultat hash",
+      "Mască secretă de unică folosință",
+      "Etichetă transmisă"
+    ],
+    "maskFirst": "Primul mesaj",
+    "maskSecond": "Al doilea mesaj",
+    "maskModes": [
+      "Folosește măști proaspete",
+      "Reutilizează aceeași mască"
+    ],
+    "maskObserve": "Adversarul cunoaște ambele mesaje și ambele etichete.",
+    "maskPossible": "Chei hash secrete compatibile cu observațiile",
+    "maskConclusion": [
+      "Toți cei 17 candidați rămân posibili. În acest mic model didactic, o încercare de a ghici eticheta falsificată pentru un mesaj modificat reușește cu probabilitatea 1/17 (aproximativ 5,88%). Aceasta nu este nici probabilitate de decriptare, nici estimare a securității otpphone.",
+      "Reutilizarea unei măști o anulează în diferența etichetelor. Rămâne doar unul dintre cei 17 candidați; atacatorul află cheia hash."
+    ],
+    "maskNote": "Experimentul modulo 17 ilustrează mesaje de lungime fixă, cu un singur simbol, nu dimensiuni reale ale etichetelor. Familia hash, măștile independente și numărul total al încercărilor de verificare determină limita reală de falsificare.",
+    "advanced": "Detaliu matematic: ghicirea unei etichete falsificate",
+    "authPlain": "Bob folosește material secret de autentificare pentru a calcula eticheta așteptată, asemenea unui cod secret de verificare a mesajului. Dacă Mallory modifică un mesaj, eticheta falsificată trebuie să treacă și ea verificarea. Numărul 17 din experimentele de mai jos este un exemplu didactic intenționat mic, nu un parametru de securitate sau un rezultat măsurat pentru otpphone.",
+    "authToy": "Doar model didactic",
+    "authIdeal": "Exemplu ideal de etichetă de 128 de biți",
+    "authScale": "Dacă eticheta corectă de 128 de biți este uniform imprevizibilă, există 2¹²⁸ etichete posibile, iar o încercare oarbă reușește cu probabilitatea 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Chiar și un trilion ipotetic de încercări independente pe secundă timp de 13,8 miliarde de ani ar da o probabilitate de succes de doar aproximativ 1 la 780 de milioane.",
+    "authCaveat": "Exemplul de 128 de biți nu este un parametru adoptat pentru otpphone sau o garanție generală Wegman–Carter împotriva falsificării. Limita reală depinde de familia hash, codificarea mesajelor, măștile secrete independente, încercările permise și implementare. Aceste alegeri și validarea lor rămân activități de cercetare."
+  },
+  "story": {
+    "boundary": "Două obiective de securitate diferite",
+    "goals": [
+      [
+        "Conținut",
+        "Secretul perfect al mesajelor împotriva puterii de calcul nelimitate."
+      ],
+      [
+        "Terminal",
+        "Separarea fizică a textului clar și a cheilor de calculatorul de rețea."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Rezervarea cheilor și gestionarea întreruperilor",
+    "intro": "Fiecare asociere are rezerve separate de trimitere și primire. În acest mic model există 12 unități ilustrative în fiecare direcție. Înainte de trimitere, rezervăm durabil trei unități; dacă apare incertitudine, nu mai folosim niciodată acele unități.",
+    "direction": "Direcția comunicației",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Alege un eveniment",
+    "scenarios": [
+      "Transmisie normală",
+      "Întreruperea alimentării",
+      "Restaurarea unei stări vechi"
+    ],
+    "steps": [
+      "Pregătit",
+      "Rezervare durabilă",
+      "Transmisie / eveniment",
+      "Repornire"
+    ],
+    "legend": [
+      "Disponibil",
+      "Rezervat",
+      "Consumat",
+      "Retras"
+    ],
+    "remaining": "Unități disponibile",
+    "cursor": "Marcaj durabil de progres",
+    "anchor": "Progres verificat independent",
+    "other": "Rezerva celeilalte direcții",
+    "prev": "Pasul anterior",
+    "next": "Pasul următor",
+    "status": [
+      "Pregătit pentru o nouă transmisie.",
+      "Trei unități sunt rezervate durabil înaintea transmisiei.",
+      "Transmisie finalizată; aceste unități nu vor mai fi folosite niciodată.",
+      "După repornire, continuă la următorul interval sigur.",
+      "Rezultatul transmisiei este incert după pierderea alimentării. Retrage unitățile rezervate.",
+      "După repornire, nu reveni niciodată la intervalul retras.",
+      "O înregistrare veche a fost restaurată: este în urma marcajului independent de progres.",
+      "Nepotrivire detectată. Comunicarea cu această rezervă este oprită."
+    ],
+    "stopped": "Utilizare suspendată",
+    "note": "Necesită înregistrări durabile și detectarea independentă a revenirii la o stare anterioară. Retragerea unei rezerve nu implică ștergerea fizică."
+  },
+  "detail": {
+    "xor": "Explorează criptarea pe biți și demonstrația matematică",
+    "reserve": "Gestionarea cheilor în timpul întreruperilor",
+    "budget": "Calculează comunicația și capacitatea cheilor",
+    "mask": "Explorează matematica autentificării",
+    "summary": "Confidențialitatea, autentificarea și separarea fizică funcționează împreună."
+  },
+  "generation": {
+    "title": "Generarea cheilor în dispozitiv",
+    "intro": "O atingere pornește generarea. Colectarea entropiei, extracția și stocarea au loc în RED.",
+    "stages": [
+      [
+        "Sursă fizică",
+        "Zgomot electronic sau evenimente cuantice"
+      ],
+      [
+        "Teste de sănătate",
+        "Monitorizare continuă a eșantioanelor brute"
+      ],
+      [
+        "Extracție matematică",
+        "Ieșire limitată din entropie suficientă"
+      ],
+      [
+        "RED microSD",
+        "Rezervă locală, încă nepartajată"
+      ]
+    ],
+    "button": "Generează chei",
+    "fault": "Arată defectarea sursei",
+    "reset": "Resetează",
+    "states": [
+      "Pregătit pentru pornire",
+      "Rezervă locală pregătită. Este necesară asocierea fizică.",
+      "Eroare de sursă: generarea s-a oprit. Niciun material nou aprobat.",
+      "Eroare de stocare: nicio rezervă nouă aprobată. Materialul incert nu este realocat."
+    ],
+    "note": "După un defect, sursa și rezerva trebuie revalidate.",
+    "calc": "Calculează timpul de generare a cheilor",
+    "capacity": "Material de generat (GB)",
+    "rate": "Rată netă după extracție (Mbit/s, presupusă)",
+    "write": "Rată de scriere microSD (MB/s, presupusă)",
+    "link": "Rată de transfer fizic (Mbit/s, presupusă)",
+    "results": [
+      "Generare fizică",
+      "Scriere locală microSD",
+      "Copiere fizică (legătură ideală)",
+      "Timp secvențial total"
+    ],
+    "hours": "ore",
+    "minutes": "min",
+    "days": "zile",
+    "calcNote": "GB zecimali. Rata de generare înseamnă ieșirea netă după extracție. Timpul de scriere la destinație și costurile suplimentare ale protocolului sunt excluse.",
+    "deep": "Explorează matematica aleatoriului",
+    "principles": [
+      "Entropie fizică",
+      "Fără extindere deterministă a cheilor",
+      "Fără dependență de rețea",
+      "Oprire la defect"
+    ],
+    "screenTitle": "Rezervă de chei",
+    "screenSub": "Generare în dispozitiv",
+    "screenStates": [
+      "Pregătit",
+      "Rezervă locală pregătită",
+      "Eroare de sursă",
+      "Eroare de stocare"
+    ],
+    "screenNotes": [
+      "Pornește cu o atingere.",
+      "Partajarea necesită asociere fizică.",
+      "Generarea de chei noi este suspendată.",
+      "Materialul scris nu a fost activat."
+    ],
+    "faultDetail": "Explorează scenariile de defectare",
+    "storageFault": "Arată defectarea stocării",
+    "idle": "În așteptare",
+    "done": "Finalizat",
+    "blocked": "Oprit"
+  },
+  "daily": {
+    "title": "Rezerve de chei per contact",
+    "intro": "Alice îl poate selecta pe Bob, Carol sau Dave pentru a trimite un mesaj ori a iniția un apel. Dispozitivul verifică cele două rezerve direcționale de chei ale acelei asocieri. Fiecare asociere are o rezervă independentă.",
+    "features": [
+      [
+        "Apel vocal",
+        "Primul obiectiv al prototipului"
+      ],
+      [
+        "Apel video",
+        "Obiectiv viitor"
+      ],
+      [
+        "Mesaje și înregistrări",
+        "Obiectiv viitor"
+      ],
+      [
+        "Fotografii, video și fișiere",
+        "Obiectiv viitor"
+      ]
+    ],
+    "open": "Explorează interfața de comunicație",
+    "contacts": "Asocieri",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Trimite",
+    "in": "Primește",
+    "actions": [
+      "Trimite un mesaj scurt",
+      "Apel vocal de 10 min",
+      "Trimite un fișier de 5 MB",
+      "Primește un fișier de 5 MB"
+    ],
+    "actionNames": [
+      "Mesaj scurt",
+      "Apel vocal",
+      "Trimitere fișier",
+      "Primire fișier"
+    ],
+    "status": [
+      "Alege un contact și o operațiune.",
+      "Consumul de chei a fost scăzut din rezervă.",
+      "Rezervă de chei insuficientă. Operațiunea nu a început."
+    ],
+    "reset": "Resetează",
+    "note": "Calcul: mesaje de 500 de octeți, voce de 16 kbit/s per direcție, cadre de 20 ms, măști de 128 de biți și blocuri de 4096 de octeți. Costurile suplimentare ale protocolului sunt excluse.",
+    "detail": "Urmărește un cadru prin rețea",
+    "low": "Rezervă redusă",
+    "ready": "Asociat",
+    "used": "Costul ultimei operațiuni",
+    "none": "Nicio operațiune încă"
+  },
+  "glossary": {
+    "metadata": [
+      "metadate",
+      "Timpul, dimensiunea, adresele și alte informații despre comunicație, nu despre conținutul ei."
+    ],
+    "zero-day": [
+      "vulnerabilitate zero-day",
+      "O vulnerabilitate pentru care apărătorii nu au avut încă o posibilitate efectivă de remediere."
+    ],
+    "zero-click": [
+      "fără clic",
+      "Un atac care nu necesită nicio acțiune a victimei, cum ar fi apăsarea unui link."
+    ],
+    "endpoint": [
+      "securitatea terminalelor",
+      "Protejarea dispozitivelor și mediilor care gestionează mesaje lizibile sau sunet."
+    ],
+    "e2ee": [
+      "criptare de la un capăt la altul",
+      "Criptare în care terminalele comunicante criptează și decriptează conținutul. Securitatea textului clar depinde de integritatea acelor dispozitive."
+    ],
+    "pqc": [
+      "criptografie post-cuantică",
+      "Algoritmi concepuți împotriva atacurilor cuantice și clasice cunoscute, bazați în continuare pe ipoteze computaționale."
+    ],
+    "pnp": [
+      "P versus NP",
+      "O problemă deschisă care întreabă dacă fiecare problemă de decizie verificabilă eficient are o soluție eficientă. P = NP ar exclude asimptotic funcțiile unidirecționale computaționale standard; P ≠ NP singur nu stabilește existența lor. Consecințele practice depind de costurile algoritmilor."
+    ],
+    "asi": [
+      "superinteligență artificială",
+      "O formă ipotetică de AI care depășește capacitățile umane într-o gamă largă de sarcini cognitive."
+    ],
+    "airgap": [
+      "izolare fizică (air gap)",
+      "Deconectarea fizică a unui sistem sensibil de la rețele. otpphone aplică acest principiu prin hardware RED fără radio, alimentare independentă și legături optice care transportă date criptate și autentificate. Interfețele optice formează căi de date controlate."
+    ],
+    "otp": [
+      "cheie de unică folosință (one-time pad)",
+      "Material de cheie uniform, independent, secret, cel puțin la fel de lung ca mesajul, niciodată reutilizat."
+    ],
+    "its": [
+      "secret informațional-teoretic",
+      "Confidențialitate bazată pe limite matematice ale informației disponibile unui adversar, independent de puterea de calcul."
+    ],
+    "plaintext": [
+      "text clar",
+      "Conținut lizibil înainte de criptare sau după decriptare."
+    ]
+  },
+  "contextSources": {
+    "title": "Dovezi și surse",
+    "more": "Explorează evenimentele documentate și sursele",
+    "items": [
+      [
+        "PCLOB · Supravegherea programelor de monitorizare din SUA",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Recomandări WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Slăbiciuni criptografice (iulie 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Evaluarea cercetării post-cuantice (1 decembrie 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Orizonturi temporale ale sarcinilor",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Scrisoarea privind pauza (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Obiective de securitate",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Limitări",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Utilizare sigură",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Secret perfect (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Confirmarea criminalistică a Graphite (iunie 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen și colab. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Audit și proces de securitate (21 noiembrie 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 septembrie 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo și colab. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Organizația Națiunilor Unite · Dezbaterea Consiliului de Securitate privind AI (19 decembrie 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Tranziție imediată la criptografia post-cuantică",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA și CISA · Declarație comună privind securitatea criptografică",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Opt companii tehnologice · Declarație comună privind tranziția PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
