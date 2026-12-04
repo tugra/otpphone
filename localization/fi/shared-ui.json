@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Miksi?",
+      "Matematiikka",
+      "Laite",
+      "Avaimet",
+      "Tutkimus"
+    ],
+    "menu": "Valikko",
+    "language": "Sivuston kieli",
+    "theme": "Vaihda teemaa",
+    "system": "Käytä järjestelmän teemaa",
+    "project": "Riippumaton tutkimus",
+    "description": "Täydellisen salaisuuden ja fyysisesti erotetun laitteiston tutkimusta.",
+    "resources": "Tutkimus",
+    "paper": "Tutkimusraportti",
+    "security": "Turvallisuusmalli",
+    "provision": "Avainten jakelu",
+    "records": "Tekninen rekisteri",
+    "lab": "Tutkimuslaboratorio",
+    "source": "Lähdekoodi",
+    "home": "Pääkertomus",
+    "top": "Takaisin alkuun",
+    "status": "Tutkimus- ja suunnitteluvaihe",
+    "search": "Hae teknisiä tietueita",
+    "filter": "Tietueen luokka",
+    "all": "Kaikki luokat",
+    "count": "Vastaavat tietueet",
+    "empty": "Ei vastaavia tietueita.",
+    "fallback": "Tätä asiakirjaa ei ole vielä käännetty valitulle kielelle. Näytetään englanninkielinen versio."
+  },
+  "overview": {
+    "paper": [
+      "Täydellinen salaisuus ja laitteistotutkimus",
+      "Ihanteellisen OTP:n lause ja ehdotetun laitteen validointi ovat eri kysymyksiä.",
+      "Täydellinen salaisuus · kun ehdollinen todennäköisyys on määritelty",
+      [
+        [
+          "Todistettu periaate",
+          "Riippumaton, salainen, tasaisesti jakautunut kertakäyttöavain."
+        ],
+        [
+          "Protokollatutkimus",
+          "Informaatioteoreettinen todennus, erillinen salainen materiaali."
+        ],
+        [
+          "Laitteistotutkimus",
+          "Fyysiset rajat, entropia ja avainten elinkaari."
+        ]
+      ]
+    ],
+    "security": [
+      "Uhka, suunnitteluratkaisu ja verifiointi",
+      "Hyökkäyspinnan pienentäminen ei osoita koko laitteen turvallisuutta.",
+      "Ehdotettu ratkaisu",
+      "Vaadittava näyttö",
+      [
+        [
+          "Verkkoliikenteen tarkkailu",
+          "OTP:n sisällön luottamuksellisuus",
+          "Avainoletukset ja jakelu",
+          "perfect-secrecy"
+        ],
+        [
+          "Vaarantunut verkkotietokone",
+          "RED- ja BLACK-alueiden erottaminen",
+          "Liitäntöjen ja eristyksen arviointi",
+          "red-black"
+        ],
+        [
+          "Väärennetyt tai uudelleenlähetetyt kehykset",
+          "Todennus ja laskurien tarkistukset",
+          "Protokolla- ja vikatestit",
+          "auth"
+        ],
+        [
+          "Heikko fyysinen entropia",
+          "Lähdetestit ja luomisen turvallinen pysäyttäminen",
+          "Entropiaraja ja erottimen arviointi",
+          "integrated-entropy"
+        ],
+        [
+          "RED-alueen tai fyysisen ympäristön vaarantuminen",
+          "Pienennä luotettua aluetta",
+          "Fyysinen arviointi ja sivukanava-analyysi",
+          "limitations"
+        ]
+      ],
+      "Arkkitehtuuri ei automaattisesti suojaa metatietoja, saatavuutta eikä vaarantunutta RED-aluetta."
+    ],
+    "provision": [
+      "Avainten luominen, paritus ja täydentäminen",
+      "Salainen materiaali valmistellaan laitteessa; yhteinen varanto syntyy vasta luotetun fyysisen siirron jälkeen.",
+      [
+        [
+          "Luo",
+          "Fyysinen entropia ja paikallinen microSD RED-alueella"
+        ],
+        [
+          "Osoita",
+          "Riippumattomat varannot yhteystietoa ja suuntaa kohti"
+        ],
+        [
+          "Tapaa",
+          "Henkilöllisyyden varmistaminen ja fyysinen siirto vain RED-alueella"
+        ],
+        [
+          "Käytä / täydennä",
+          "Kertakäyttö; pysäytä varannon loppuessa ja jaa uutta materiaalia"
+        ]
+      ],
+      "Tulevaisuuden visio: tavallinen verkkoympäristö ja erillinen luotettu yksityisen viestinnän alue."
+    ],
+    "register": [
+      "Teknisten tietueiden luokat",
+      "Vaatimukset, komponenttiehdokkaat, liitännät, dokumentoidut tapahtumat ja lähteet. Tietueiden määrät eivät ole validointituloksia.",
+      "Tietueet",
+      "Luokat",
+      "Sivua kohti",
+      "Tyhjennä suodattimet"
+    ],
+    "related": "Jatka tutkimista",
+    "contents": "Sisällys"
+  },
+  "inline": {
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "whitepaper": "TUTKIMUSRAPORTTI",
+    "research": "TURVALLISUUSMALLI",
+    "provisioning": "AVAINTEN JAKELU",
+    "technical-register": "TEKNINEN REKISTERI",
+    "back": "← Takaisin tutkimukseen",
+    "contents": "Sisällys",
+    "sections": "Tutkimusosiot",
+    "expand": "Laajenna kaikki",
+    "collapse": "Supista kaikki",
+    "navigation": "Navigointi"
+  }
+}
