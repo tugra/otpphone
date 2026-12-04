@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | A privát kommunikáció jövője",
+  "nav": [
+    "Miért?",
+    "Matematika",
+    "Hardver",
+    "Kulcsok",
+    "Kutatás"
+  ],
+  "language": "Az oldal nyelve",
+  "theme": "Téma váltása",
+  "skip": "Ugrás a tartalomhoz",
+  "fallback": "Ez a nyelvi változat még nem készült el. Az angol kiadást olvasod; a kísérlet ábécéje külön módosítható.",
+  "eyebrow": "FÜGGETLEN MÉRNÖKI PROJEKT · KUTATÁSI SZAKASZ",
+  "hero": "Privát hívásokra tervezett telefon",
+  "lead": "Az otpphone a lehallgatásnak ellenálló telefon koncepciója. Helyesen használt egyszeri kulcsok mellett még a szuperszámítógépek és a kvantumszámítógépek sem képesek megfejteni a titkosított beszélgetést. A kémszoftverek kockázatának csökkentésére a terv fizikailag elkülöníti a hangot és a titkos kulcsokat az internethez kapcsolódó hardvertől.",
+  "start": "Nézd meg, hogyan működik",
+  "expert": "A kutatás megismerése",
+  "concept": "Eszközkoncepció · még nem épült meg",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "MIÉRT",
+      "title": "Digitális megfigyelés és mesterséges intelligencia",
+      "paragraphs": [
+        "George Orwell 1984 című regénye olyan társadalmat mutat be, amelyben az állandó megfigyelés lehetősége megváltoztatja az emberek gondolkodását és beszédét. Edward Snowden 2013-as leleplezései a nyilvános vita középpontjába helyezték az állami megfigyelési programokat. Az amerikai Privacy and Civil Liberties Oversight Board vizsgálta a telefonos adatok tömeges gyűjtését és más megfigyelési jogosítványokat. Még egy hívás [[metadata]] adatai is feltárhatják a kapcsolatokat és szokásokat.",
+        "A legfejlettebb támadások évekig titokban maradhatnak. Az EternalBlue 2017-ben vált széles körben ismertté, és a WannaCry a Microsoft javításának kiadása után használta fel. 2021-ben a Citizen Lab dokumentálta a FORCEDENTRY nevű, iMessage elleni [[zero-click]] támadást, amely kémszoftvert juttatott a készülékekre. Egy [[zero-day]] sebezhetőséget már jóval a nyilvános felfedezése előtt kihasználhatnak. Amíg hálózatra kapcsolt eszközöktől függünk, a fel nem fedezett sebezhetőségek fenyegetési modellünk részei maradnak.",
+        "A mesterséges intelligencia új lehetőségeket nyit a kriptoanalízisben. 2026 júliusában az Anthropic előrelépésről számolt be a HAWK aláírási jelölt és a csökkentett körszámú AES vizsgálatában. November végi kutatása a [[pqc]] alapját képező rácselméleti feltevéseket érintette. A brit NCSC december 1-jén értékelte az elméleti eredményt, és fenntartotta bizalmát a használatban lévő ML-KEM és ML-DSA iránt. Jövőbeli matematikai felfedezések megváltoztathatják a pénzügyi rendszerek és a privát kommunikáció biztonsági feltevéseit.",
+        "2026. december 2-án az NSA arról számolt be, hogy vezető AI-vállalatok egyes használatban lévő kriptográfiai rendszereket érintő felfedezéseket hoztak nyilvánosságra. A nemzetbiztonsági rendszerek üzemeltetőit a posztkvantum-kriptográfiára való áttérés felgyorsítására ösztönözte. Az Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI és Oracle közös nyilatkozatban támogatta a NIST-szabványokra történő gyorsabb átállást. A matematikai felfedezések üteme immár konkrét aggodalom a kormányok és a technológiai ipar számára. Hogyan maradhat biztonságos a privát kommunikáció a számítási teljesítmény egymást követő generációiban?",
+        "A METR azt követi, milyen hosszú és összetett feladatokat képesek elvégezni az AI-ügynökök. Az International AI Safety Report 2026 összegzi a növekvő kiberképességekre vonatkozó bizonyítékokat és a jövőbeli irányításvesztés eltérő tudományos értékeléseit. Dario Amodei esszéi és a Future of Life Institute 2023-as nyílt levele szintén felhívja a figyelmet e technológiák következményeire. Ki fogja ellenőrizni a laboratóriumok, vállalatok és államok közötti verseny által felgyorsított áttöréseket?",
+        "Képzeljük el, hogy egy jövőbeli [[asi]], egy állam vagy egy kutatólaboratórium sokkal hatékonyabb matematikai algoritmust fedez fel. Egy ilyen áttörést stratégiai előnyért titokban tarthatnak. A megoldatlan [[pnp]] probléma a számítás mélyebb kérdéseit szemlélteti; megoldása nélkül is megdőlhet egy konkrét kriptográfiai feltevés. A privát kommunikáció olyan alapot érdemel, amely akkor is érvényes, ha az ellenfél számítási teljesítménye korlátlanná válik."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "VÉGPONTBIZTONSÁG",
+      "title": "A végpontok biztonsága",
+      "paragraphs": [
+        "Amikor Alice felhívja Bobot, a telefonja rögzíti a hangját, titkosítja és elküldi a hálózaton. Bob telefonja visszafejti az adatokat és lejátssza a hangot. Az [[e2ee]] az átvitel során védi a tartalmat. Mindkét eszköz [[plaintext]] adatokat kezel, ezért a [[endpoint]] egyformán fontos. Eve a hálózati forgalom passzív megfigyelője; Mallory aktív ellenfél, aki módosíthatja, blokkolhatja vagy újrajátszhatja az üzeneteket.",
+        "Az Android, iOS, Windows, macOS és Linux értékes biztonsági mechanizmusokat kínál. A Signal, SimpleX és Session védi az üzeneteket, a Qubes OS elkülöníti a biztonsági tartományokat, a Tails és a Tor Browser pedig javítja a magánszférát és a névtelenséget. Mindegyik megközelítés az olvasható adatokat kezelő összetevők integritásától függ. Az ilyen környezetet irányító támadó a forrásnál rögzítheti a beszélgetést.",
+        "Egy kompromittált mikrofon, firmware-összetevő vagy privilegizált folyamat a titkosítás előtt rögzítheti a beszélgetést. A frissítések és az elkülönítés csökkentik az ismert támadásoknak való kitettséget. A [[airgap]] elve által inspirált fizikai elkülönítés lehetőséget kínál a közvetlen hálózati hozzáférés eltávolítására magából az érzékeny hardverből.",
+        "A fizikai környezet is számít. Közeli telefonok, órák, laptopok és mikrofonok rögzíthetik a beszédet. Egy kompromittált, áram alatt álló eszköz offline tárolhat felvételeket, majd újracsatlakozáskor továbbíthatja őket. A rádióárnyékoló tokok a rádiójelekre hatnak; az akusztikai magánszféra külön óvintézkedéseket igényel, például a szükségtelen rögzítőeszközök távoltartását.",
+        "Az otpphone ezt az elvet elektromosan elszigetelt RED tartománnyal alkalmazza, amely saját processzorral, tápellátással, hanginterfészekkel és titkos tárhellyel rendelkezik. A BLACK kezeli a hálózatot. Két dedikált egyirányú optikai kapcsolat hitelesített, titkosított kereteket továbbít a tartományok között. A fogadó RED ellenőrzi a keret szerkezetét, frissességét és Wegman–Carter hitelesítési címkéjét a nyílt szöveg kiadása előtt. E kombináció célja a hálózati számítógép érzékeny műveletekhez való hozzáférésének szigorú korlátozása; az értelmező, a firmware és a fizikai határ kifejezett mérnöki ellenőrzési célok."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "EGYSZERI KULCS",
+      "title": "Tökéletes titkosság egyszeri kulccsal",
+      "paragraphs": [
+        "1949-ben Claude Shannon formalizálta a tökéletes titkosságként ismert tulajdonságot. A helyesen alkalmazott [[otp]] megvalósítja a [[its]] elvét: a pontos kulcsfeltételek mellett egy rögzített hosszúságú üzenet titkosított szövege még korlátlan számítási kapacitással sem ad az ellenfélnek további információt a tartalomról.",
+        "Próbáld ki számítógép nélkül. Válassz egy ábécét, és számozd meg a jeleket nullától. Minden üzenetszámhoz add hozzá a megfelelő titkos kulcsszámot, az ábécé végén visszatérve az elejére. A fogadó ugyanazokat a kulcsszámokat vonja ki.",
+        "Minden azonos hosszúságú üzenethez pontosan egy megfelelő kulcs tartozik. Ha a kulcs egyenletes eloszlású, az üzenettől független, titkos és sosem használják újra, a megfigyelt titkosított szöveg minden lehetséges üzenet esetén azonos valószínűségű. A támadó nem tud meg semmi újat arról, melyik üzenetet küldték.",
+        "Az otpphone feladata e matematikai tulajdonság hardveres megvalósítása. Az offline kulcsgenerálás, a biztonságos párosítás, az információelméleti hitelesítés és a fizikai elkülönítés alkotja a javasolt eszköz mérnöki alapját."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "ÜZENETHITELESÍTÉS",
+      "title": "Üzenethitelesítés",
+      "paragraphs": [
+        "Ha Mallory módosítja Alice titkosított szövegének egy részét, a Bob által visszafejtett üzenet is megváltozhat. Bobnak ellenőriznie kell, hogy az üzenet Alice-től származik és nem módosult. Az üzenethitelesítés nyújtja ezt a további védelmet.",
+        "A Wegman–Carter megközelítés külön titkos hitelesítési anyagot használ. A küldő az üzenetből és a titkos anyagból címkét készít. A fogadó elvégzi a megfelelő ellenőrzést, és elutasítja az azon elbukó adatokat.",
+        "A Wegman–Carter hitelesítés friss titkos maszkkal védi az üzenetből származtatott címkét. A keretet módosító támadónak érvényes címkét is kell készítenie. A választott hashfüggvény-család, a címke hossza és a megengedett ellenőrzési kísérletek határozzák meg a hamisítás korlátját."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "HARDVERARCHITEKTÚRA",
+      "title": "RED és BLACK hardvertartományok",
+      "paragraphs": [
+        "A tervezett RED tartománynak nincs hálózati interfésze vagy vezeték nélküli kommunikációs hardvere. Az internetkapcsolat a BLACK tartományhoz tartozik. A határon áthaladó adatok a kijelölt optikai interfészekre korlátozódnak.",
+        "A RED kezeli a mikrofont, a vezetékes hangkimenetet, a kijelzőt és a titkos kulcsok tárolását. A kamera is a RED-hez tartozna, ha később videokommunikáció készül. A RED és a BLACK független processzorral, memóriával és tápellátással rendelkezik.",
+        "Mindkét irány dedikált optikai adót és vevőt használ, fenntartva a két számítógép elektromos elkülönítését. A RED titkosítja a hasznos adatot és hitelesítési címkét ad hozzá. A BLACK a kapott átlátszatlan keretet továbbítja. A másik oldalon a RED ellenőrzi a keret méretét, formátumát, frissességét és hitelességét, majd dekódolja a hangot. A normál kommunikáció során csak ezek a szűk optikai interfészek szolgálnak tervezett adatútként."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "KULCSÉLETCIKLUS",
+      "title": "Offline kulcsgenerálás és párosítás",
+      "paragraphs": [
+        "A tervezett folyamatban Alice egyetlen gombot nyom meg. A RED belsejében található fizikai véletlengeneráló modul offline titkos anyagot állít elő, és saját microSD-kártyájára írja. A cél, hogy ehhez ne kelljen külön számítógép.",
+        "A fizikai forrásnak elegendő titkos entrópiát kell biztosítania. A forrás működési tesztjeit és megfelelő matematikai kivonatolást kell alkalmazni; rövid seedből sosem szabad hosszú egyszeri kulcsot előállítani. Forráshiba esetén a generálás leáll, számítási alapú tartalékmegoldás nélkül.",
+        "Alice és Bob személyesen találkoznak, és a RED-kapcsolaton keresztül megosztják a páronként és irányonként külön kulcskészleteket és a külön hitelesítési anyagot. Az egyes irányokhoz rendelt titkos biteket csak egyszer használják."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "EGY HÍVÁS ÚTJA",
+      "title": "Privát kommunikáció és kulcsfogyasztás",
+      "paragraphs": [
+        "A biztonságos párosítás után Alice és Bob külön utakon járnak. Amikor Alice beszél, a RED tartománya kódolja a hangot, friss kulcsbitekkel titkosítja és hitelesítési címkét ad hozzá.",
+        "Alice BLACK számítógépe a hálózaton át Bob BLACK számítógépéhez továbbítja a keretet. Bob RED tartománya ellenőrzi, a megfelelő kulccsal visszafejti és vezetékes fejhallgatón lejátssza a hangot. A Bobtól Alice felé irányuló forgalom külön készletet használ.",
+        "A cél egy megbízható hálózati közvetítőt nem igénylő kommunikációs architektúra. A gyakorlatban ez a véges titkos készletek gondos kezelését és a megbízható hardver védelmét jelenti.",
+        "A hang az első hardveres cél. A videohívás, szöveges üzenet, hangfelvétel, fénykép, videó és fájlátvitel ugyanazt az OTP-elvet alkalmazhatja; ezek későbbi interfész-, tárolási és teljesítménycélok."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "KUTATÁS",
+      "title": "Tudományos és mérnöki kutatás",
+      "paragraphs": [
+        "Az otpphone kutatási és tervezési szakaszban van. A kulcsgenerálást, a fizikai elkülönítést és a hitelesítést együtt fejlesztjük a matematikai eredmények kommunikációs eszközbe ültetéséhez.",
+        "Ellenőrzési programunk a megbízható hardverre, a kulcséletciklusra, a firmware-re, az értelmezőre, az összetevők eredetére, a fizikai és elektromágneses szivárgásra, valamint a forgalmi metaadatokra összpontosít. Hat fizikai ellenőrzési kapu határozza meg a javasolt architektúra minősítéséhez szükséges bizonyítékokat.",
+        "A kutatási könyvtár matematikai bizonyításokat, jelölt alkatrészeket, protokollterveket, mérnöki ellenintézkedéseket és értékelésükhöz szükséges kísérleteket gyűjt össze."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alice telefonja",
+    "Hálózat",
+    "Bob telefonja",
+    "Nyílt szöveg",
+    "Titkosított szöveg",
+    "Nyílt szöveg",
+    "Egy kompromittált telefon felfedheti a nyílt szöveget."
+  ],
+  "otp": {
+    "title": "Próbáld ki ceruzával és papírral",
+    "intro": "A jelek sorrendje és az ábécé mérete határozza meg a számítást. Ez közös jelkészlet, nem fizikai billentyűzetkiosztás. Használd a saját billentyűzetedet, vagy válassz másik készletet.",
+    "alphabet": "Titkosítási ábécé",
+    "custom": "Saját jelkészlet",
+    "follow": "Az oldal nyelvének követése",
+    "sample": "Szemléltető jelkészlet ehhez az írásrendszerhez, nem teljes írásrendszer. Szükség esetén adj hozzá saját jeleket.",
+    "customLabel": "Add meg a jeleket sorrendben (szóköz is lehet)",
+    "apply": "Ábécé alkalmazása",
+    "size": "Jelek száma",
+    "msg": "Üzenet",
+    "key": "Oktatási kulcs",
+    "cipher": "Titkosított szöveg",
+    "decoded": "Visszaállított üzenet",
+    "example": "Példa újratöltése",
+    "mode": "Művelet",
+    "encrypt": "Titkosítás",
+    "decrypt": "Visszafejtés",
+    "alternative": "Adj más jelentést ugyanannak a titkosított szövegnek",
+    "alternativeInput": "Másik, azonos hosszúságú üzenet",
+    "alternateKey": "Az ezt az üzenetet előállító kulcs",
+    "formula": "Oszloponként adj össze vagy vonj ki, az ábécé méreténél körbefordulva.",
+    "invalid": "Az ábécé jeleit használd; a bemenet és a kulcs legyen azonos hosszúságú (1–64 jel).",
+    "invalidAlphabet": "Használj 2–256 különböző, érvényes jelet.",
+    "privacy": "A számítás a böngésződben történik. Ne adj meg valódi titkos kulcsot.",
+    "inputRow": "Bemenet",
+    "keyRow": "Kulcs",
+    "outputRow": "Eredmény",
+    "prior": "Nézd meg, hogyan illik egyetlen titkosított szöveg két különböző üzenethez. Az üzenetek előzetes valószínűségéről szóló ismeretek változatlanok; a titkosított szöveg nem ad új információt.",
+    "bitTitle": "Ugyanez számítógépen: XOR",
+    "bitText": "A bináris ábécé csak a 0 és 1 jelet tartalmazza. A modulo 2 összeadás az XOR. Ugyanazt a kulcsot másodszor alkalmazva XOR művelettel visszakapjuk az üzenetet. Valódi kommunikációhoz minden üzenetbithez friss titkos bit szükséges. Ezért a tényleges eszköz digitális biteket használ betűábécé helyett.",
+    "cipherInput": "Titkosított szöveg",
+    "lengthHelp": "Az üzenet hosszának módosításakor az oktatási kulcs és az alternatív üzenet is átméreteződik. Mindkettő szerkeszthető marad."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, fejhallgató, kijelző",
+    "Fizikai entrópia, titkos kulcsok, processzor",
+    "Független akkumulátor",
+    "Hálózati processzor",
+    "Wi-Fi / mobilhálózat",
+    "Független akkumulátor",
+    "Két optikai irány",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematika és tanulmány",
+      "whitepaper/"
+    ],
+    [
+      "Műszaki biztonsági modell",
+      "research/en/"
+    ],
+    [
+      "Kulcsellátás és jövőbeli architektúra",
+      "provisioning/en/"
+    ],
+    [
+      "Műszaki kutatási nyilvántartás: 155 bejegyzés",
+      "technical-register/"
+    ],
+    [
+      "Minden műszaki kísérlet és mérnöki eszköz",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Független, nem kereskedelmi kutatás. Nincs követés. Nincsenek fiókok.",
+  "bits": {
+    "title": "Módosíts egy bitet, és figyeld az eredményt",
+    "msg": "Üzenetbit",
+    "key": "Kulcsbit",
+    "cipher": "Titkosított bitek",
+    "decoded": "Visszaállított bitek",
+    "click": "Érintsd meg az első két sor bitjeit. Az XOR különböző biteknél 1-et, azonosaknál 0-t ad."
+  },
+  "auth": {
+    "title": "Kitalálhatja a támadó a helyes címkét?",
+    "intro": "Szándékosan kicsi oktatási modell, nem üzemi MAC: 17 érték, titkos a és b, t = (a × x + b) mod 17 címke. Válaszd a-t és b-t egymástól függetlenül, egyenletes eloszlással. A támadó lát egy érvényes x = 5, t = 8 párt, és x-et 9-re próbálja cserélni.",
+    "guess": "A támadó által tippelt címke",
+    "pairs": "A megfigyeléssel összeegyeztethető titkos kulcspárok",
+    "match": "A tippet elfogadó párok",
+    "prob": "Egyetlen tipp az oktatási modellben",
+    "explain": "Mind a 17 lehetséges titkos pár egyformán valószínű. Bármelyik címkét tippeljük, pontosan egy pár fogadja el. Az összes pár kiszámítása nem árulja el a támadónak, melyiket használták.",
+    "detail": "Az 1/17 eredmény csak ehhez az egyetlen megfigyeléses affin modellhez tartozik. Egy valódi Wegman–Carter konstrukció megfelelő hashfüggvény-családot, független maszkokat és az ellenőrzési kísérletekre vonatkozó korlátot igényel.",
+    "table": [
+      "Titkos a",
+      "Titkos b",
+      "Új címke",
+      "Tipp"
+    ],
+    "yes": "Elfogadás",
+    "no": "Elutasítás",
+    "tableToggle": "Mind a 17 lehetséges kulcspár megtekintése"
+  },
+  "method": {
+    "title": "A biztonság megtervezése láncként",
+    "items": [
+      [
+        "A kulcsokat ellophatják a hálózaton",
+        "Offline generálás a RED-en belül és kizárólag megbízható fizikai átvitel."
+      ],
+      [
+        "A véletlen kiszámítható lehet",
+        "Fizikai forrásmodell, entrópia-alsókorlát, függetlenség, megfelelő kivonatolás és működési tesztek. Hiba esetén leállás; nincs determinisztikus kiterjesztés."
+      ],
+      [
+        "Egy kulcsot újra felhasználhatnak",
+        "Külön irányonkénti és hitelesítési készletek; tartós foglalás fogyasztás előtt, bizonytalan tartományok selejtezése és visszagörgetés észlelésekor leállás."
+      ],
+      [
+        "Egy csomagot módosítanak vagy újrajátszanak",
+        "Külön titkos hitelesítési anyag, hitelesített számlálók, az ellenőrzés előtt nincs nyílt szöveg kiadása."
+      ],
+      [
+        "Egy eszköz vagy kulcs fizikailag kompromittálódik",
+        "Fizikai felügyelet, megbízható tárolás, az érintett készletek kivonása incidens után és friss kulcsok személyes átadása. Ezeket az intézkedéseket ellenőrizni kell."
+      ]
+    ],
+    "toggle": "Kockázatok és mérnöki ellenintézkedések megtekintése"
+  },
+  "entropy": {
+    "title": "Honnan származik a véletlenszerűség?",
+    "intro": "Képzelj el két független, szabályos hatoldalú dobókockát. Együtt 36 egyformán valószínű eredményük van. Számozd őket 0-tól 35-ig; fogadd el a 0–31 értékeket, írd le öt bitként, a maradék négyet vesd el, és dobj újra.",
+    "dice1": "Első kocka",
+    "dice2": "Második kocka",
+    "value": "Az eredmény száma",
+    "bits": "Az öt kapott bit",
+    "discard": "Vesd el ezt az eredményt, és dobj újra.",
+    "accept": "Mind a 32 elfogadott eredmény pontosan egy különböző ötbites sorozatot képvisel.",
+    "explain": "A független szabályos kockáknak 36 egyformán valószínű eredményük van. Az első 32 öt egyenletes eloszlású bitet ad; a maradék négyet elvetjük.",
+    "tech": "Hogyan alkalmazható ez az eszközön belüli generálásra?",
+    "steps": [
+      [
+        "Fizikai forrás választása",
+        "Az elektronikus lavinazaj vagy kvantumjelenségek a RED-en belüli jelölt források. Nem kérjük a felhasználókat környezeti hang gyűjtésére."
+      ],
+      [
+        "Az entrópia jellemzése",
+        "Értékeld a nyers mintákat, a függőségeket és a kiszámíthatóságot; határozz meg indokolt alsó korlátot. Egy könyvtárhívás vagy véletlennek látszó kimenet nem elegendő bizonyíték."
+      ],
+      [
+        "Feldolgozás és felügyelet",
+        "Alkalmazz megfelelő kivonatolást vagy kondicionálást a megadott feltevésekkel és folyamatos működési tesztekkel. Rövid seed determinisztikus kiterjesztése nem hoz létre új titkos entrópiát."
+      ],
+      [
+        "Titkos készletek előkészítése",
+        "Indokold a céleloszlást elegendő forrásentrópiával; készíts külön irányonkénti és hitelesítési készleteket, a megfelelő másolatokat megbízható fizikai átvitellel elosztva."
+      ]
+    ],
+    "note": "A szabályos kockák eredménye pontos; a valódi fizikai források egyenletességének feltételezése helyett mérések, forrásmodell és biztonsági elemzés szükséges. A statisztikai tesztek önmagukban nem bizonyítják a tökéletes titkosságot.",
+    "source": "NIST SP 800-90B: Entrópiaforrások"
+  },
+  "budget": {
+    "title": "Mennyi kulcsanyagot fogyaszt egy hívás?",
+    "intro": "Az OTP az adatmennyiségnek megfelelően fogyasztja a kulcsanyagot. Ez a példa a két irány összesített, eszközönkénti készletét használja, és keretenként külön hitelesítési maszkot feltételez.",
+    "capacity": "Teljes készlet eszközönként",
+    "rate": "Hang bitsebessége irányonként",
+    "frame": "Keret időtartama",
+    "tag": "Szemléltető titkos hitelesítési maszk keretenként",
+    "payload": "Óránkénti hangadat-fogyasztás",
+    "auth": "Hitelesítési maszkok óránkénti fogyasztása",
+    "hours": "Becsült kétirányú hívásidő",
+    "note": "Decimális GB/MB; folyamatos kétirányú hang, bájtra kerekített hasznos adatok. Nem tartalmazza a hashkulcsok előkészítését, a kitöltést, a selejtezett készleteket és a protokoll többletét."
+  },
+  "journey": {
+    "title": "Kövess egy keretet a két eszköz között",
+    "intro": "Alice hangját jelképező négy bitet a RED titkosítja. Kövesd a keretet Bobig, majd nézd meg, mi történik, ha Mallory módosítja vagy újrajátssza.",
+    "modes": [
+      "Normál átvitel",
+      "Módosított keret",
+      "Újrajátszott keret"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "A hangminta és a friss titkos bitek Alice RED tartományában vannak. Itt számítjuk ki a titkosított szöveget és a címkét.",
+      "Az optikai keret sem nyílt hangot, sem a BLACK által olvasható kulcsokat nem tartalmaz.",
+      "Eve megfigyelheti a titkosított keretet. Mallory módosíthatja, késleltetheti vagy újrajátszhatja.",
+      "Bob BLACK számítógépe továbbítja a keretet a RED-nek. A bejövő adatokat nem megbízhatóként kezeljük.",
+      "A RED ellenőrzi a keret formátumát, címkéjét és újrajátszási állapotát; csak siker esetén állítja vissza a hangmintát."
+    ],
+    "normal": "A hálózat az eredeti keretet továbbítja.",
+    "tamper": "Mallory megfordít egy titkosított bitet, az eredeti címkét megtartva.",
+    "replay": "Mallory újra elküld egy már elfogadott keretet.",
+    "accepted": "Elfogadva: a nyílt hang visszaállt a RED-en belül.",
+    "rejected": "A címke nem egyezik: nincs nyílt hangkimenet.",
+    "duplicate": "A számláló már elfogadva: újrajátszás elutasítva.",
+    "plain": "Nyílt minta",
+    "key": "Példa OTP-kulcs",
+    "cipher": "Titkosított minta",
+    "tag": "Címke",
+    "counter": "Számláló",
+    "output": "A fogadó RED nyílt kimenete",
+    "none": "Nincs",
+    "prev": "Előző lépés",
+    "next": "Következő lépés",
+    "note": "Csak oktatási bemutató: négybites XOR, modulo 257 címke és számlálóellenőrzés. Sem a 257, sem a példacímke nem üzemi biztonsági paraméter."
+  },
+  "chapterMenu": "Fejezetek",
+  "media": {
+    "title": "Mire használható egy kulcskészlet?",
+    "intro": "Hang, videó, szöveg vagy fájlok: az OTP számára mind bitek. A kulcsfogyasztás a titkosított adatmennyiséget követi. Egy hívás mindkét irány készletét használja; fájlátvitelkor a küldési irány készlete fogy.",
+    "modes": [
+      "Hanghívás",
+      "Videohívás",
+      "Szöveges üzenet",
+      "Hangfelvétel",
+      "Fénykép",
+      "Videófájl",
+      "PDF / egyéb fájl"
+    ],
+    "mode": "Kommunikáció típusa",
+    "gb": "microSD-kapacitás eszközönként (GB)",
+    "peers": "Párosított kapcsolatok száma",
+    "reserve": "Nem kulcsoknak szánt / tartalék hely (%)",
+    "audio": "Hang bitsebessége (kbit/s / irány)",
+    "video": "További videó-bitsebesség (kbit/s / irány)",
+    "minutes": "Egy hívás / felvétel időtartama (perc)",
+    "mb": "Egy fájl mérete (MB)",
+    "textBytes": "Egy üzenet UTF-8 mérete (bájt)",
+    "count": "Hívások / átvitelek száma",
+    "frame": "Szemléltető valós idejű keretintervallum (ms)",
+    "tag": "Titkos maszk keretenként / blokkonként (bit)",
+    "chunk": "Fájl- / üzenetblokk (bájt)",
+    "advanced": "Számítási feltevések módosítása",
+    "pair": "Egy kapcsolathoz rendelt kétirányú készlet",
+    "dir": "Készlet irányonként",
+    "used": "A választott műveletek teljes fogyasztása",
+    "remaining": "Maradék küldési irányú készlet",
+    "limit": "Teljes műveletek maximális száma párosításonként",
+    "hours": "Maximális folyamatos kétirányú hívás",
+    "fit": "A kiválasztott műveletek beleférnek a készletbe.",
+    "over": "A választott műveletek meghaladják az irányonkénti készletet; az átvitel előtt állj le.",
+    "payload": "Egyirányú hasznos adatok műveletenként",
+    "auth": "Egyirányú hitelesítési maszk műveletenként",
+    "copyRate": "Tényleges fizikai átviteli sebesség (Mbit/s)",
+    "entropyRate": "Minősített titkosbit-generálási sebesség (Mbit/s)",
+    "replenish": "Kulcsok előkészítése és pótlása",
+    "copyTime": "Egy kapcsolat kétirányú készletének másolási ideje",
+    "generateTime": "A készlet nulláról történő generálási ideje",
+    "mesh": "Különböző párok száma, ha mindenki mindenkivel párosít",
+    "note": "A kapacitás egyenlően oszlik meg kapcsolatonként és irányonként; a GB/MB decimális. A hitelesítési maszkok szerepelnek, a hashkulcsok előkészítése, nyugtázások, kitöltés és egyéb protokolltöbblet nem. A nullabites maszk csak a titkosítás költségét mutatja.",
+    "invalid": "Adj meg egy számot az érvényes tartományban.",
+    "powerTitle": "A kulcskapacitás és az akkumulátor-üzemidő különböző dolgok",
+    "powerIntro": "Két független akkumulátor becsült üzemideje. Módosítsd az átlagterhelést a választott kommunikációtípushoz; a tényleges videofeldolgozás energiaigényét mérni kell.",
+    "redWh": "RED akkumulátor energiája (Wh)",
+    "blackWh": "BLACK akkumulátor energiája (Wh)",
+    "redW": "RED átlagterhelés (W)",
+    "blackW": "BLACK átlagterhelés (W)",
+    "eff": "Átalakítási hatásfok (%)",
+    "powerReserve": "Akkumulátor-energiatartalék (%)",
+    "powerResult": "Becsült üzemidő töltésenként",
+    "powerNote": "Csak átlagterhelési modell; nem töltésiidő-becslés vagy akkumulátor-ajánlás. A kulcspótlás és az akkumulátortöltés független.",
+    "mixedTitle": "Vegyes használat egy kapcsolattal",
+    "mixedIntro": "Képzelj el egy párosítást: a hívások, küldött és fogadott üzenetek és fájlok mind a két független iránykészletből fogyasztanak. Módosítsd az alábbi szemléltető méreteket és időtartamokat.",
+    "item": "Kommunikáció típusa",
+    "amount": "Időtartam (perc) / méret (MB vagy bájt)",
+    "quantity": "Darabszám",
+    "direction": "Irány",
+    "directions": [
+      "Küldött",
+      "Fogadott",
+      "Mindkét irány"
+    ],
+    "outgoing": "Alice → Bob fogyasztása",
+    "incoming": "Bob → Alice fogyasztása",
+    "outRemaining": "Alice → Bob maradék",
+    "inRemaining": "Bob → Alice maradék",
+    "mixedNote": "Az élő hívások mindkét irányban azonos időtartamot és bitsebességet használnak. Más típusoknál a darabszám minden kiválasztott irányra külön érvényes. Minden méret egy műveletre vonatkozik. Azonos bitsebesség-, keret- és maszkfeltevések érvényesek. Ez egy kapcsolat készletének tervezése; más kapcsolatok kulcsait nem használjuk.",
+    "redCharge": "RED töltési bemeneti teljesítmény (W)",
+    "blackCharge": "BLACK töltési bemeneti teljesítmény (W)",
+    "chargeEff": "Szemléltető töltési hatásfok (%)",
+    "chargeResult": "Ideális idő, ha mindkét akkumulátor párhuzamosan töltődik",
+    "chargeNote": "Állandó átlagos bemeneti teljesítmény, külön töltőforrások, ideális ürestől tele állapotig tartó számítás; nem tartalmazza a töltési görbéket, a hőt, az aktív eszköz fogyasztását és az akkumulátor-biztonságot. Nem feltételez közös tápellátási kapcsolatot.",
+    "help": {
+      "mode": "A kommunikáció típusa meghatározza, mely adatok és irányok fogyasztanak kulcsokat.",
+      "gb": "Teljes kártyakapacitás. 1 GB = egymilliárd bájt.",
+      "peers": "Minden kapcsolatnak külön kulcsai vannak. A használható kapacitás egyenlően oszlik meg.",
+      "reserve": "A fájlrendszer és egyéb igények számára fenntartott százalék.",
+      "audio": "A tömörített hang egy másodpercében lévő bitek. 16 kbit/s = 16 000 bit vagy 2 000 bájt másodpercenként. A nagyobb sebességek általában több adatot és kulcsot fogyasztanak. Az élő hívások minden irányt külön számolnak.",
+      "video": "A hanghoz hozzáadott videóadatok. 1 000 kbit/s = 125 000 bájt másodpercenként; a minőség a kodektől és a jelenettől függ.",
+      "minutes": "Egy hívás vagy felvétel időtartama percben.",
+      "mb": "Egy fénykép, videó vagy fájl mérete. 1 MB = egymillió bájt.",
+      "textBytes": "Az üzenet mérete UTF-8 bájtokban. Egy karakter több bájtot is elfoglalhat.",
+      "count": "A megadott méretű vagy időtartamú műveletek száma.",
+      "frame": "Az élő keretek közötti idő. 20 ms = 50 keret másodpercenként.",
+      "tag": "Hitelesítési címkénként fogyasztott titkos maszk. 128 bit = 16 bájt. A nulla csak a titkosítás költségét mutatja.",
+      "chunk": "Minden hitelesített fájl- vagy üzenetblokk mérete bájtban. Kisebb blokkokhoz több címke kell.",
+      "linkMbps": "Másodpercenként továbbított millió bit. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Nettó titkosbit-sebesség kivonatolás után, nem a nyers mintavételi sebesség.",
+      "redWh": "RED akkumulátor energiája. Ideálisan 15 Wh 15 órán át táplál 1 W-ot.",
+      "blackWh": "BLACK akkumulátor energiája. Ideálisan 15 Wh 15 órán át táplál 1 W-ot.",
+      "redW": "A RED átlagos teljesítményfelvétele.",
+      "blackW": "A BLACK átlagos teljesítményfelvétele.",
+      "eff": "A hasznos energiává alakított százalék.",
+      "powerReserve": "Az akkumulátor energiájának fel nem használt százaléka.",
+      "redCharge": "RED átlagos töltési bemeneti teljesítménye.",
+      "blackCharge": "BLACK átlagos töltési bemeneti teljesítménye.",
+      "chargeEff": "Az akkumulátorban tárolt bemeneti energia százaléka.",
+      "genGb": "A generálandó helyi titkos anyag mennyisége decimális GB-ban.",
+      "genRate": "Másodpercenkénti millió titkos bit kivonatolás után, nem a nyers forrás sebessége.",
+      "genWrite": "Másodpercenként microSD-re írt millió bájt.",
+      "genLink": "Másodpercenként a fizikai kapcsolaton továbbított millió bit."
+    },
+    "info": "Magyarázat",
+    "close": "Bezárás"
+  },
+  "pairing": {
+    "title": "Fizikai párosítás kapcsolatonként",
+    "intro": "Ha tizenöt barátod van, mindegyikükkel külön találkozhatsz és párosíthatsz. Az egyik baráthoz rendelt készlet sosem használható egy másikkal való kommunikációhoz. Minden párosításhoz saját kétirányú titkos készlet és külön hitelesítési anyag tartozik.",
+    "you": "Te",
+    "contact": "Kapcsolat",
+    "local": "Helyi párosítások",
+    "independent": "Minden vonal független kulcskapcsolatot jelöl. Az egymással kommunikálni kívánó barátoknak saját párosításra van szükségük.",
+    "cableTitle": "RED → RED a személyes találkozón",
+    "cableIntro": "Az egyik lehetőség egy dedikált fizikai kapcsolat, amely a kulcsátvitelhez csak a két eszköz RED tartományához csatlakozik. A hálózati számítógépek nem férnek hozzá. Egy másik lehetőség a megfelelő, előkészített cserélhető adathordozók fizikai átadása.",
+    "steps": [
+      [
+        "Személyes ellenőrzés",
+        "Mindkét személy ellenőrzi a másik személyazonosságát és eszközét. A RED-en külön, felhasználó által kezdeményezett párosítási mód nyílik meg."
+      ],
+      [
+        "Titkos anyag előkészítése",
+        "A páronkénti iránykészleteket és a külön hitelesítési anyagot a RED-ben korábban generált elegendő titkos anyagból osztják ki."
+      ],
+      [
+        "Átvitel RED-ből RED-be",
+        "A jelölt dedikált csatlakozó csak a RED-hez kapcsolódik. Nincs BLACK-kapcsolat; az elektromos elszigetelést fenntartó dedikált optikai kapcsolat előnyben részesül. A rézkábeles alternatíva az izoláció, a tápellátás és a hibaállapotok felülvizsgálatát igényli."
+      ],
+      [
+        "A párosítás befejezése",
+        "Mindkét végpont helyben megerősíti, hogy a befejezett átvitel a megfelelő kapcsolathoz kötődik; megszakadt vagy bizonytalan átviteleket nem aktiválunk. Válaszd le a kapcsolatot, és normál működéskor tiltsd le a párosítási portot."
+      ]
+    ],
+    "note": "Az átvitel integritása, a két eszköz állapotának konzisztenciája és a maradék másolatok kezelése a párosítási protokoll követelményei.",
+    "visual": {
+      "title": "Kulcsátvitel RED tartományok között",
+      "labels": [
+        "Generálás az eszközön",
+        "Egyező titkos készletek",
+        "Személyes találkozó",
+        "Csak RED-es átvitel",
+        "Külön hálózati tartományok"
+      ],
+      "caption": "Mindkét irányhoz egyező titkos készleteket készítünk elő. A tervezett fizikai kapcsolat kizárólag a RED-hez tartozik; a BLACK nem vesz részt a kulcsátvitelben."
+    }
+  },
+  "visual": {
+    "caption": "RED és BLACK hardvertartományok",
+    "assembled": "Összeszerelve",
+    "exploded": "Robbantott nézet",
+    "slider": "Az összeállítás szétválasztása",
+    "layers": [
+      [
+        "Előlap",
+        "Az érintőképernyő, a mikrofon és a megbízható vezérlők a RED-hez tartoznak; a kamera jövőbeli lehetőség."
+      ],
+      [
+        "RED",
+        "Az offline számítógép kezeli a hangot, a titkos kulcsokat és a fizikai véletlent; saját tápellátással rendelkezik."
+      ],
+      [
+        "Optikai határ",
+        "Két külön fényalapú adatút köti össze a tartományokat közös elektromos adatút nélkül."
+      ],
+      [
+        "BLACK",
+        "A hálózati számítógép titkosított kereteket továbbít, saját tápellátással. Itt nem tervezünk nyílt hangot."
+      ]
+    ],
+    "note": "",
+    "scroll": "A kutatás megismerése",
+    "touch": {
+      "inside": "Belső nézet",
+      "outside": "Külső nézet",
+      "screen": "Privát kommunikáció",
+      "ready": "Csatlakozásra kész",
+      "contacts": "Kapcsolatok",
+      "messages": "Üzenetek",
+      "keys": "Kulcskészlet",
+      "power": "Tápellátás",
+      "emergency": "Vészvédelem",
+      "ports": "Fizikai interfészek",
+      "items": [
+        [
+          "Érintőfelület",
+          "A kamera és az érzékeny be- és kimenetek kizárólag a RED-hez tartoznak."
+        ],
+        [
+          "Vészvédelmi gomb",
+          "A védett vészvezérlő célja a kommunikáció leállítása, a készletek kivonása és a kulcsadathordozók ellenőrizhető megsemmisítésének lehetővé tétele. A fizikai megsemmisítés a vizsgálandó lehetőségek egyike; minden helyi kulcsmásolat visszaállíthatatlanságát és a felhasználó biztonságát validálni kell."
+        ],
+        [
+          "microSD / SIM",
+          "A RED kulcsadathordozói és a BLACK SIM-nyílásai fizikailag különállók, hozzáférhetők és az összetévesztés elkerülésére tervezettek."
+        ],
+        [
+          "Párosítási kapcsolat",
+          "Dedikált, kizárólag RED-es fizikai átviteli interfész; optikai jelölt. Független töltési utak."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fizikai csatlakozások és kártyanyílások",
+      "intro": "A titkos kulcsok tartományának és a hálózati tartománynak a kártya-, párosítási és töltőcsatlakozásait fizikailag el kell különíteni.",
+      "side": "Oldalnézet · koncepcionális elrendezés",
+      "labels": [
+        "Érintőképernyő és kamera",
+        "Védett vészvezérlő",
+        "RED microSD",
+        "RED párosítás",
+        "BLACK SIM",
+        "Független RED / BLACK töltés"
+      ],
+      "detail": ""
+    },
+    "rotation": "Az eszköz elforgatása"
+  },
+  "library": {
+    "title": "Kutatási dokumentumok és műszaki bejegyzések",
+    "intro": "A fő történet után válaszd ki a megismerni kívánt témát.",
+    "cards": [
+      [
+        "Matematika és tanulmány",
+        "Shannon tétele, hitelesítés és mérnöki feltevések.",
+        "whitepaper/"
+      ],
+      [
+        "Biztonsági modell",
+        "Architektúra, kutatási célok és ellenőrzési határok.",
+        "research/en/"
+      ],
+      [
+        "Kulcsellátás és a jövőbeli eszköz",
+        "Személyes találkozók, offline generálás és okostelefonos jövőkép.",
+        "provisioning/en/"
+      ],
+      [
+        "Műszaki bejegyzések és források",
+        "Hardver, dokumentált esetek, források és ellenőrzési követelmények.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Megismerés"
+  },
+  "learning": {
+    "endpointTitle": "Egy üzenet, három megfigyelési pont",
+    "endpointIntro": "Alice titkosítja az üzenetet, Bob pedig a közös kulccsal visszaállítja. Eve megfigyeli a hálózaton áthaladó titkosított adatokat. Hasonlítsd össze a három megfigyelési pontot.",
+    "locations": [
+      "Alice végpontja",
+      "Internet",
+      "Bob végpontja"
+    ],
+    "nodes": [
+      "Alice",
+      "Titkosított átvitel",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Az ellenfél számára hozzáférhető adatok",
+    "views": [
+      "GO ",
+      "Titkosított adatok",
+      "GO "
+    ],
+    "outcomes": [
+      "Ha a küldő nyílt szöveget feldolgozó környezete teljesen kompromittált, az üzenet a titkosítás előtt olvasható.",
+      "Eve a titkosított szöveget és a megfigyelhető forgalmi információt látja. A következő rész bemutatja, hogyan védi az OTP a tartalmat.",
+      "Ha a fogadó nyílt szöveget feldolgozó környezete teljesen kompromittált, az üzenet a visszafejtés után olvasható."
+    ],
+    "endpointTake": "A megoldás: a titkosítás és a végpontok elkülönítésének közös megtervezése.",
+    "proofTitle": "Miért nem elég a korlátlan számítási teljesítmény?",
+    "proofIntro": "Vegyünk egy rögzített négybites titkosított szöveget. Eve próbálja ki mind a 16 kulcsot. Minden lehetséges négybites üzenet pontosan egyszer jelenik meg.",
+    "cipher": "Titkosított szöveg",
+    "message": "Lehetséges üzenet",
+    "key": "Megfelelő kulcs",
+    "proofResult": "16 kulcs, 16 különböző üzenet. A titkosított szöveg egyetlen jelöltet sem tesz valószínűbbé, mint korábban.",
+    "proofNote": "Az üzenetek előzetes valószínűsége változatlan; maguknak az üzeneteknek nem kell egyformán valószínűnek lenniük. A példa rögzített hosszúságú, független, egyenletes OTP-kulcsot feltételez.",
+    "maskTitle": "A Wegman–Carter ötlet: a hash maszkolása",
+    "maskIntro": "Csak oktatási modell: szándékosan a kis 17-es prímszámot választjuk, hogy minden lehetőség megjeleníthető legyen. Az értékek 0-tól 16-ig terjednek; a modulo 17 a 17-tel való osztás maradéka. hₐ(x)=a×x mod 17, címke t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Titkos hashkulcs",
+      "Üzenet / keret",
+      "Hash eredménye",
+      "Egyszer használatos titkos maszk",
+      "Továbbított címke"
+    ],
+    "maskFirst": "Első üzenet",
+    "maskSecond": "Második üzenet",
+    "maskModes": [
+      "Friss maszkok használata",
+      "Ugyanazon maszk újrahasználata"
+    ],
+    "maskObserve": "Az ellenfél mindkét üzenetet és mindkét címkét ismeri.",
+    "maskPossible": "A megfigyelésekkel összeegyeztethető titkos hashkulcsok",
+    "maskConclusion": [
+      "Mind a 17 jelölt lehetséges marad. Ebben a kis oktatási modellben egy módosított üzenet hamis címkéjének egyetlen tippje 1/17 (körülbelül 5,88%) valószínűséggel sikeres. Ez nem visszafejtési valószínűség, és nem az otpphone biztonságának becslése.",
+      "A maszk újrahasználatakor kiesik a címkék különbségéből. A 17 jelöltből csak egy marad; a támadó megismeri a hashkulcsot."
+    ],
+    "maskNote": "A modulo 17 kísérlet rögzített hosszúságú, egyetlen jelből álló üzeneteket szemléltet, nem valódi címkeméreteket. A hashfüggvény-család, a független maszkok és az összes ellenőrzési kísérlet határozza meg a valódi hamisítási korlátot.",
+    "advanced": "Matematikai részlet: hamis címke megtippelése",
+    "authPlain": "Bob titkos hitelesítési anyagot használ a várt címke kiszámítására, amely az üzenet titkos ellenőrzőkódjához hasonlít. Ha Mallory módosítja az üzenetet, a hamis címkének is át kell mennie ezen az ellenőrzésen. Az alábbi kísérletekben a 17 szándékosan kis oktatási példa, nem az otpphone biztonsági paramétere vagy mért eredménye.",
+    "authToy": "Csak oktatási modell",
+    "authIdeal": "Ideális 128 bites címke példája",
+    "authScale": "Ha a helyes 128 bites címke egyenletesen megjósolhatatlan, 2¹²⁸ lehetséges címke van, és egy vak tipp 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹ valószínűséggel sikeres. Még másodpercenként egymillió millió független tipp 13,8 milliárd éven át is csak körülbelül 1 a 780 millióhoz sikerességi valószínűséget adna.",
+    "authCaveat": "A 128 bites példa nem elfogadott otpphone-paraméter, és nem általános Wegman–Carter hamisítási garancia. A valódi korlát a hashfüggvény-családtól, az üzenetkódolástól, a független titkos maszkoktól, a megengedett kísérletektől és a megvalósítástól függ. E döntések és validálásuk kutatási feladatok maradnak."
+  },
+  "story": {
+    "boundary": "Két különböző biztonsági cél",
+    "goals": [
+      [
+        "Tartalom",
+        "Az üzenetek tökéletes titkossága korlátlan számítási teljesítménnyel szemben."
+      ],
+      [
+        "Végpont",
+        "A nyílt szöveg és a kulcsok fizikai elkülönítése a hálózati számítógéptől."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Kulcsfoglalás és megszakítások kezelése",
+    "intro": "Minden párosítás külön küldési és fogadási készlettel rendelkezik. Ebben a kis modellben 12 szemléltető egység van irányonként. Küldés előtt tartósan lefoglalunk három egységet; bizonytalanság esetén ezeket sosem használjuk újra.",
+    "direction": "Kommunikáció iránya",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Válassz eseményt",
+    "scenarios": [
+      "Normál átvitel",
+      "Áramkimaradás",
+      "Régi állapot visszaállítása"
+    ],
+    "steps": [
+      "Kész",
+      "Tartós foglalás",
+      "Átvitel / esemény",
+      "Újraindítás"
+    ],
+    "legend": [
+      "Elérhető",
+      "Lefoglalt",
+      "Elfogyasztott",
+      "Kivont"
+    ],
+    "remaining": "Elérhető egységek",
+    "cursor": "Tartós előrehaladási jelző",
+    "anchor": "Függetlenül ellenőrzött előrehaladás",
+    "other": "A másik irány készlete",
+    "prev": "Előző lépés",
+    "next": "Következő lépés",
+    "status": [
+      "Új átvitelre kész.",
+      "Három egységet tartósan lefoglalunk az átvitel előtt.",
+      "Átvitel befejezve; ezeket az egységeket sosem használjuk újra.",
+      "Újraindítás után a következő biztonságos tartománynál folytasd.",
+      "Az átvitel eredménye áramkimaradás után bizonytalan. Vond ki a lefoglalt egységeket.",
+      "Újraindítás után sosem térünk vissza a kivont tartományhoz.",
+      "Régi bejegyzést állítottak vissza: elmarad a független előrehaladási jelzőtől.",
+      "Eltérés észlelve. Ezzel a készlettel leáll a kommunikáció."
+    ],
+    "stopped": "Használat felfüggesztve",
+    "note": "Tartós bejegyzéseket és független visszagörgetés-észlelést igényel. A készlet kivonása nem jelent fizikai törlést."
+  },
+  "detail": {
+    "xor": "A bites titkosítás és a matematikai bizonyítás megismerése",
+    "reserve": "Kulcskezelés megszakítások alatt",
+    "budget": "Kommunikáció és kulcskapacitás kiszámítása",
+    "mask": "A hitelesítés matematikájának megismerése",
+    "summary": "A titkosság, a hitelesítés és a fizikai elkülönítés együtt működik."
+  },
+  "generation": {
+    "title": "Kulcsgenerálás az eszközön",
+    "intro": "Egyetlen érintés elindítja a generálást. Az entrópia gyűjtése, kivonatolása és tárolása a RED-en belül történik.",
+    "stages": [
+      [
+        "Fizikai forrás",
+        "Elektronikus zaj vagy kvantumjelenségek"
+      ],
+      [
+        "Működési tesztek",
+        "Nyers minták folyamatos felügyelete"
+      ],
+      [
+        "Matematikai kivonatolás",
+        "Korlátozott kimenet elegendő entrópiából"
+      ],
+      [
+        "RED microSD",
+        "Helyi, még nem megosztott készlet"
+      ]
+    ],
+    "button": "Kulcsok generálása",
+    "fault": "Forráshiba megjelenítése",
+    "reset": "Visszaállítás",
+    "states": [
+      "Indításra kész",
+      "Helyi készlet kész. Fizikai párosítás szükséges.",
+      "Forráshiba: generálás leállt. Új anyag nincs jóváhagyva.",
+      "Tárolási hiba: új készlet nincs jóváhagyva. A bizonytalan anyagot nem osztjuk ki újra."
+    ],
+    "note": "Hiba után a forrást és a készletet újra kell validálni.",
+    "calc": "Kulcsgenerálás idejének kiszámítása",
+    "capacity": "Generálandó anyag (GB)",
+    "rate": "Nettó sebesség kivonatolás után (Mbit/s, feltételezett)",
+    "write": "microSD írási sebessége (MB/s, feltételezett)",
+    "link": "Fizikai átviteli sebesség (Mbit/s, feltételezett)",
+    "results": [
+      "Fizikai generálás",
+      "Helyi microSD-írás",
+      "Fizikai másolás (ideális kapcsolat)",
+      "Teljes egymást követő idő"
+    ],
+    "hours": "óra",
+    "minutes": "perc",
+    "days": "nap",
+    "calcNote": "Decimális GB. A generálási sebesség a kivonatolás utáni nettó kimenet. A céloldali írási idő és protokolltöbblet nincs benne.",
+    "deep": "A véletlenszerűség matematikájának megismerése",
+    "principles": [
+      "Fizikai entrópia",
+      "Nincs determinisztikus kulcskiterjesztés",
+      "Nincs hálózati függőség",
+      "Hiba esetén leállás"
+    ],
+    "screenTitle": "Kulcskészlet",
+    "screenSub": "Generálás az eszközön",
+    "screenStates": [
+      "Kész",
+      "Helyi készlet kész",
+      "Forráshiba",
+      "Tárolási hiba"
+    ],
+    "screenNotes": [
+      "Indítás egy érintéssel.",
+      "Megosztáshoz fizikai párosítás kell.",
+      "Új kulcsok generálása felfüggesztve.",
+      "A kiírt anyag nem lett aktiválva."
+    ],
+    "faultDetail": "Hibaforgatókönyvek megismerése",
+    "storageFault": "Tárolási hiba megjelenítése",
+    "idle": "Várakozik",
+    "done": "Kész",
+    "blocked": "Leállítva"
+  },
+  "daily": {
+    "title": "Kapcsolatonkénti kulcskészletek",
+    "intro": "Alice kiválaszthatja Bobot, Carolt vagy Dave-et egy üzenet küldéséhez vagy hívás indításához. Az eszköz ellenőrzi a párosítás két irányonkénti kulcskészletét. Minden párosítás független készlettel rendelkezik.",
+    "features": [
+      [
+        "Hanghívás",
+        "Első prototípuscél"
+      ],
+      [
+        "Videohívás",
+        "Jövőbeli cél"
+      ],
+      [
+        "Üzenetek és felvételek",
+        "Jövőbeli cél"
+      ],
+      [
+        "Fényképek, videók és fájlok",
+        "Jövőbeli cél"
+      ]
+    ],
+    "open": "A kommunikációs felület megismerése",
+    "contacts": "Párosítások",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Küldés",
+    "in": "Fogadás",
+    "actions": [
+      "Egy rövid üzenet küldése",
+      "10 perces hanghívás",
+      "5 MB-os fájl küldése",
+      "5 MB-os fájl fogadása"
+    ],
+    "actionNames": [
+      "Rövid üzenet",
+      "Hanghívás",
+      "Fájl küldése",
+      "Fájl fogadása"
+    ],
+    "status": [
+      "Válassz kapcsolatot és műveletet.",
+      "A kulcsfogyasztás levonva a készletből.",
+      "Elégtelen kulcskészlet. A művelet nem indult el."
+    ],
+    "reset": "Visszaállítás",
+    "note": "Számítás: 500 bájtos üzenetek, irányonként 16 kbit/s hang, 20 ms-os keretek, 128 bites maszkok és 4096 bájtos blokkok. Protokolltöbblet nélkül.",
+    "detail": "Egy keret követése a hálózaton át",
+    "low": "Alacsony készlet",
+    "ready": "Párosítva",
+    "used": "Utolsó művelet költsége",
+    "none": "Még nincs művelet"
+  },
+  "glossary": {
+    "metadata": [
+      "metaadatok",
+      "A kommunikáció ideje, mérete, címei és egyéb adatai, nem a tartalma."
+    ],
+    "zero-day": [
+      "nulladik napi sebezhetőség",
+      "Olyan sebezhetőség, amelynek javítására a védekezőknek még nem volt tényleges lehetőségük."
+    ],
+    "zero-click": [
+      "kattintás nélküli támadás",
+      "Az áldozat semmilyen műveletét, például hivatkozásra kattintását nem igénylő támadás."
+    ],
+    "endpoint": [
+      "végpontbiztonság",
+      "Az olvasható üzeneteket vagy hangot kezelő eszközök és környezetek védelme."
+    ],
+    "e2ee": [
+      "végpontok közötti titkosítás",
+      "Olyan titkosítás, amelyben a kommunikáló végpontok titkosítják és fejtik vissza a tartalmat. A nyílt szöveg biztonsága ezen eszközök integritásától függ."
+    ],
+    "pqc": [
+      "posztkvantum-kriptográfia",
+      "Az ismert kvantum- és klasszikus támadások ellen tervezett algoritmusok, amelyek továbbra is számítási feltevésekre épülnek."
+    ],
+    "pnp": [
+      "P kontra NP",
+      "Nyitott probléma: minden hatékonyan ellenőrizhető döntési problémának van-e hatékony megoldása. P = NP aszimptotikusan kizárná a szokásos számítási alapú egyirányú függvényeket; P ≠ NP önmagában nem bizonyítja létezésüket. A gyakorlati következmények az algoritmusok költségétől függenek."
+    ],
+    "asi": [
+      "mesterséges szuperintelligencia",
+      "Az AI hipotetikus formája, amely a kognitív feladatok széles körében meghaladja az emberi képességeket."
+    ],
+    "airgap": [
+      "légrés",
+      "Érzékeny rendszer fizikai leválasztása a hálózatokról. Az otpphone ezt rádiómentes RED hardverrel, független tápellátással és hitelesített titkosított adatokat továbbító optikai kapcsolatokkal alkalmazza. Az optikai interfészek ellenőrzött adatutakat képeznek."
+    ],
+    "otp": [
+      "egyszeri kulcs (one-time pad)",
+      "Egyenletes eloszlású, független, titkos, legalább az üzenet hosszúságú kulcsanyag, amelyet sosem használnak újra."
+    ],
+    "its": [
+      "információelméleti titkosság",
+      "Az ellenfél számára hozzáférhető információ matematikai korlátain alapuló titkosság, a számítási teljesítménytől függetlenül."
+    ],
+    "plaintext": [
+      "nyílt szöveg",
+      "Olvasható tartalom titkosítás előtt vagy visszafejtés után."
+    ]
+  },
+  "contextSources": {
+    "title": "Bizonyítékok és források",
+    "more": "Dokumentált események és források megismerése",
+    "items": [
+      [
+        "PCLOB · Amerikai megfigyelési felügyelet",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypt útmutató (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kriptográfiai gyengeségek (2026. július)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Posztkvantum-kutatás értékelése (2026. december 1.)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P kontra NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Feladatok időhorizontja",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Szünetet kérő levél (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Biztonsági célok",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Korlátok",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Biztonságos használat",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Tökéletes titkosság (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Graphite forenzikus megerősítése (2025. június)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen és mtsai · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Biztonsági audit és folyamat (2026. november 21.)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (2018. szeptember 27.)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo és mtsai · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "ENSZ · A Biztonsági Tanács AI-vitája (2024. december 19.)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Azonnali átállás a posztkvantum-kriptográfiára",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA és CISA · Közös kriptográfiai biztonsági nyilatkozat",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Nyolc technológiai vállalat · Közös PQC-átállási nyilatkozat",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}

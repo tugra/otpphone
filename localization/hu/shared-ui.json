@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Miért?",
+      "Matematika",
+      "Eszköz",
+      "Kulcsok",
+      "Kutatás"
+    ],
+    "menu": "Menü",
+    "language": "Az oldal nyelve",
+    "theme": "Téma váltása",
+    "system": "Rendszertéma használata",
+    "project": "Független kutatás",
+    "description": "A tökéletes titkosság és a fizikailag elkülönített hardver kutatása.",
+    "resources": "Kutatás",
+    "paper": "Tudományos tanulmány",
+    "security": "Biztonsági modell",
+    "provision": "Kulcsellátás",
+    "records": "Műszaki nyilvántartás",
+    "lab": "Kutatólaboratórium",
+    "source": "Forráskód",
+    "home": "Fő történet",
+    "top": "Vissza a tetejére",
+    "status": "Kutatási és tervezési szakasz",
+    "search": "Műszaki bejegyzések keresése",
+    "filter": "Bejegyzés kategóriája",
+    "all": "Minden kategória",
+    "count": "Egyező bejegyzések",
+    "empty": "Nincs egyező bejegyzés.",
+    "fallback": "Ez a dokumentum még nincs lefordítva a kiválasztott nyelvre. Az angol változat jelenik meg."
+  },
+  "overview": {
+    "paper": [
+      "Tökéletes titkosság és hardverkutatás",
+      "Az ideális OTP tétele és a tervezett eszköz validálása külön kérdések.",
+      "Tökéletes titkosság · ha a feltételes valószínűség definiált",
+      [
+        [
+          "Bizonyított elv",
+          "Független, titkos, egyenletes eloszlású, egyszer használatos kulcs."
+        ],
+        [
+          "Protokollkutatás",
+          "Információelméleti hitelesítés, külön titkos anyag."
+        ],
+        [
+          "Hardverkutatás",
+          "Fizikai határok, entrópia és kulcséletciklus."
+        ]
+      ]
+    ],
+    "security": [
+      "Fenyegetés, tervezett válasz és ellenőrzés",
+      "A támadási felület csökkentése nem bizonyítja a teljes eszköz biztonságát.",
+      "Tervezett válasz",
+      "Szükséges bizonyítékok",
+      [
+        [
+          "Hálózati megfigyelés",
+          "Tartalom titkossága OTP-vel",
+          "Kulcsfeltételek és elosztás",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromittált hálózati számítógép",
+          "RED / BLACK elkülönítés",
+          "Interfész- és izolációs felülvizsgálat",
+          "red-black"
+        ],
+        [
+          "Hamisított vagy újrajátszott keretek",
+          "Hitelesítés és számlálóellenőrzés",
+          "Protokoll- és hibatesztek",
+          "auth"
+        ],
+        [
+          "Gyenge fizikai entrópia",
+          "Forrástesztek és hiba esetén leálló generálás",
+          "Entrópiakorlát és kivonatoló felülvizsgálata",
+          "integrated-entropy"
+        ],
+        [
+          "RED vagy fizikai kompromittálás",
+          "A megbízható tartomány csökkentése",
+          "Fizikai és oldalsávos vizsgálat",
+          "limitations"
+        ]
+      ],
+      "A metaadatokat, a rendelkezésre állást és a kompromittált RED tartományt ez az architektúra nem védi automatikusan."
+    ],
+    "provision": [
+      "Kulcsgenerálás, párosítás és pótlás",
+      "A titkos anyagot az eszközön belül készítik elő; közös készlet csak megbízható fizikai átvitel után létezik.",
+      [
+        [
+          "Generálás",
+          "Fizikai entrópia és helyi microSD a RED-en belül"
+        ],
+        [
+          "Kiosztás",
+          "Független készletek kapcsolatonként és irányonként"
+        ],
+        [
+          "Találkozás",
+          "Személyazonosság ellenőrzése és kizárólag RED-es fizikai átvitel"
+        ],
+        [
+          "Használat / pótlás",
+          "Egyszeri használat; kimerüléskor leállás és friss anyag megosztása"
+        ]
+      ],
+      "Jövőkép: hétköznapi hálózati környezet és külön megbízható privát kommunikációs tartomány."
+    ],
+    "register": [
+      "Műszaki bejegyzések kategóriái",
+      "Követelmények, jelölt alkatrészek, interfészek, dokumentált incidensek és források. A bejegyzések száma nem validálási eredmény.",
+      "Bejegyzések",
+      "Kategóriák",
+      "Oldalanként",
+      "Szűrők törlése"
+    ],
+    "related": "További felfedezés",
+    "contents": "Tartalomjegyzék"
+  },
+  "inline": {
+    "previous": "Előző",
+    "next": "Következő",
+    "whitepaper": "TUDOMÁNYOS TANULMÁNY",
+    "research": "BIZTONSÁGI MODELL",
+    "provisioning": "KULCSELLÁTÁS",
+    "technical-register": "MŰSZAKI NYILVÁNTARTÁS",
+    "back": "← Vissza a kutatáshoz",
+    "contents": "Tartalomjegyzék",
+    "sections": "Kutatási szakaszok",
+    "expand": "Összes kibontása",
+    "collapse": "Összes összecsukása",
+    "navigation": "Navigáció"
+  }
+}
