@@ -66,3 +66,25 @@ export function injectLocaleRuntime(html,root,review){
  if(review&&!out.includes('name="robots"'))out=out.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>');
  return out;
 }
+
+// Build only first-screen copy, not full dictionaries. The same manifest drives the app.
+export function firstPaintRuntime(read,review=false){
+ const w={};new Function('window',read('narrative.js'))(w);new Function('window',read('otp-model.js'))(w);
+ const labels=Object.fromEntries(w.OTPLearning.locales.map(x=>[x.code,x.label]));
+ const catalog={};
+ for(const code of releaseCodes(read,review)){
+  const x=w.OTPNarrative[code]||parse(read,'localization/'+code+'.json');
+  const navigation=code==='en'?'Navigation':code==='tr'?'Gezinme':parse(read,'localization/'+code+'/shared-ui.json').inline.navigation;
+  const entry={label:labels[code],navigation};
+  for(const key of ['title','hero','lead','concept','skip','language','chapterMenu','theme']){
+   if(typeof x[key]!=='string'||!x[key])throw Error('Missing first-screen '+code+'/'+key);
+   entry[key]=x[key];
+  }
+  if(!entry.label||!navigation||x.links.length<4)throw Error('Invalid first-screen '+code);
+  entry.links=['whitepaper','research','provisioning','technical-register'].map((kind,i)=>[x.links[i][0],route(kind,code)]);
+  catalog[code]=entry;
+ }
+ const source=read('first-paint.js'),marker='/*OTP_FIRST_PAINT_CATALOG*/{}';
+ if(source.split(marker).length!==2)throw Error('Missing first-paint catalog marker');
+ return source.replace(marker,()=>json(catalog));
+}
