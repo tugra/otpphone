@@ -69,12 +69,12 @@ export function injectLocaleRuntime(html,root,review){
 
 // Build only first-screen copy, not full dictionaries. The same manifest drives the app.
 export function firstPaintRuntime(read,review=false){
- const w={};new Function('window',read('narrative.js'))(w);new Function('window',read('otp-model.js'))(w);
+ const w={};new Function('window',read('narrative.js'))(w);new Function('window',read('otp-model.js'))(w);new Function('window',read('shared-ui.js'))(w);
  const labels=Object.fromEntries(w.OTPLearning.locales.map(x=>[x.code,x.label]));
  const catalog={};
  for(const code of releaseCodes(read,review)){
   const x=w.OTPNarrative[code]||parse(read,'localization/'+code+'.json');
-  const navigation=code==='en'?'Navigation':code==='tr'?'Gezinme':parse(read,'localization/'+code+'/shared-ui.json').inline.navigation;
+  const navigation=['en','tr'].includes(code)?w.OTPShared.inline(code).navigation:parse(read,'localization/'+code+'/shared-ui.json').inline.navigation;
   const entry={label:labels[code],navigation};
   for(const key of ['title','hero','lead','concept','skip','language','chapterMenu','theme']){
    if(typeof x[key]!=='string'||!x[key])throw Error('Missing first-screen '+code+'/'+key);
