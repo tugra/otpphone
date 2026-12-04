@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Framtiden för privat kommunikation",
+  "nav": [
+    "Varför?",
+    "Matematik",
+    "Hårdvara",
+    "Nycklar",
+    "Forskning"
+  ],
+  "language": "Webbplatsens språk",
+  "theme": "Byt tema",
+  "skip": "Hoppa till innehållet",
+  "fallback": "Det här språket är inte klart ännu. Du läser den engelska utgåvan; experimentets alfabet kan ändras separat.",
+  "eyebrow": "OBEROENDE INGENJÖRSPROJEKT · FORSKNINGSSTADIUM",
+  "hero": "En telefon utformad för privata samtal",
+  "lead": "otpphone är ett telefonkoncept utformat för att motstå avlyssning. Med korrekt använda engångsnycklar kan inte ens superdatorer och kvantdatorer dekryptera det krypterade samtalet. För att minska riskerna med spionprogram skiljer konstruktionen fysiskt röst och hemliga nycklar från den internetanslutna hårdvaran.",
+  "start": "Se hur det fungerar",
+  "expert": "Utforska forskningen",
+  "concept": "Enhetskoncept · ännu inte byggt",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "VARFÖR",
+      "title": "Digital övervakning och artificiell intelligens",
+      "paragraphs": [
+        "George Orwells Nitton åttiofyra skildrar ett samhälle där möjligheten till ständig övervakning förändrar hur människor tänker och talar. Edward Snowdens avslöjanden 2013 förde statliga övervakningsprogram in i den offentliga debatten. USA:s Privacy and Civil Liberties Oversight Board granskade storskalig insamling av telefonuppgifter och andra övervakningsbefogenheter. Även ett samtals [[metadata]] kan avslöja relationer och vanor.",
+        "De mest avancerade angreppen kan förbli hemliga i åratal. EternalBlue blev allmänt känt 2017 och användes i WannaCry efter att Microsoft släppt en säkerhetsuppdatering. År 2021 dokumenterade Citizen Lab FORCEDENTRY, ett [[zero-click]]-angrepp mot iMessage som användes för att leverera spionprogram. En [[zero-day]] kan utnyttjas långt innan den blir offentligt känd. Så länge vi är beroende av uppkopplade enheter förblir oupptäckta sårbarheter en del av vår hotmodell.",
+        "Artificiell intelligens öppnar nya möjligheter inom kryptoanalys. I juli 2026 rapporterade Anthropic framsteg mot den föreslagna signaturalgoritmen HAWK och AES med färre rundor. Forskningen i slutet av november behandlade gitterantagandena bakom [[pqc]]. Brittiska NCSC bedömde det teoretiska resultatet den 1 december och behöll sitt förtroende för driftsatta ML-KEM och ML-DSA. Framtida matematiska upptäckter kan förändra de säkerhetsantaganden som finansiella system och privat kommunikation bygger på.",
+        "Den 2 december 2026 rapporterade NSA att ledande AI-företag hade avslöjat upptäckter som påverkar vissa kryptografiska system i bruk. Myndigheten uppmanade operatörer av nationella säkerhetssystem att påskynda övergången till postkvantkryptografi. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI och Oracle svarade med ett gemensamt stöd för snabbare övergång till NIST-standarder. Takten i matematiska upptäckter är nu en konkret angelägenhet för regeringar och teknikbranschen. Hur kan privat kommunikation förbli säker genom kommande generationer av beräkningskraft?",
+        "METR följer hur långa och komplexa uppgifter AI-agenter kan slutföra. International AI Safety Report 2026 sammanför belägg för ökande cyberförmågor och skilda vetenskapliga bedömningar av en möjlig framtida kontrollförlust. Dario Amodeis essäer och Future of Life Institutes öppna brev från 2023 uppmärksammar också konsekvenserna av dessa tekniker. Vem kommer att kontrollera genombrotten som påskyndas av konkurrens mellan laboratorier, företag och stater?",
+        "Föreställ dig att en framtida [[asi]], en stat eller ett forskningslaboratorium upptäcker en mycket effektivare matematisk algoritm. Ett sådant genombrott skulle kunna hållas hemligt för strategiska fördelar. Det olösta [[pnp]]-problemet illustrerar djupare frågor om beräkning; även utan en lösning på det kan en upptäckt ogiltigförklara ett visst kryptografiskt antagande. Privat kommunikation förtjänar en grund som förblir giltig även om en angripares beräkningskraft blir obegränsad."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "ÄNDPUNKTSSÄKERHET",
+      "title": "Ändpunktssäkerhet",
+      "paragraphs": [
+        "När Alice ringer Bob fångar hennes telefon upp rösten, krypterar den och skickar den över nätverket. Bobs telefon dekrypterar data och spelar upp ljudet. [[e2ee]] skyddar innehållet under överföringen. Båda enheterna hanterar [[plaintext]], så deras [[endpoint]] är lika viktig. Eve är en passiv observatör av nätverkstrafik; Mallory är en aktiv angripare som kan ändra, blockera eller återuppspela meddelanden.",
+        "Android, iOS, Windows, macOS och Linux erbjuder värdefulla säkerhetsmekanismer. Signal, SimpleX och Session skyddar meddelanden, Qubes OS separerar säkerhetsdomäner och Tails och Tor Browser förbättrar integritet och anonymitet. Alla dessa metoder är beroende av integriteten hos komponenterna som hanterar läsbara data. En angripare som kontrollerar den miljön kan fånga ett samtal vid källan.",
+        "En komprometterad mikrofon, komponent i den fasta programvaran eller privilegierad process kan fånga ett samtal före kryptering. Uppdateringar och uppdelning i isolerade domäner minskar exponeringen för kända angrepp. Fysisk separation, inspirerad av principen om [[airgap]], erbjuder ett sätt att avlägsna direkt nätverksåtkomst från själva den känsliga hårdvaran.",
+        "Den fysiska omgivningen spelar också roll. Närliggande telefoner, klockor, datorer och mikrofoner kan spela in tal. En komprometterad strömsatt enhet kan lagra inspelningar utan nätverk och sända dem när den återansluts. Radioavskärmande påsar hanterar radiosignaler; akustisk integritet kräver separata försiktighetsåtgärder, bland annat att hålla onödiga inspelningsenheter borta.",
+        "otpphone tillämpar principen genom en elektriskt isolerad RED-domän med egen processor, strömförsörjning, ljudgränssnitt och lagring av hemligheter. BLACK hanterar nätverket. Två dedikerade riktade optiska länkar överför autentiserade krypterade ramar mellan domänerna. Mottagarens RED kontrollerar ramstruktur, aktualitet och Wegman–Carter-autentiseringstaggen innan klartext lämnas ut. Kombinationen är avsedd att kraftigt begränsa nätverksdatorns åtkomst till känsliga operationer; parsern, den fasta programvaran och den fysiska gränsen är uttryckliga mål för teknisk verifiering."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ENGÅNGSCHIFFER",
+      "title": "Perfekt sekretess med engångschiffer",
+      "paragraphs": [
+        "År 1949 formaliserade Claude Shannon en egenskap som kallas perfekt sekretess. Ett korrekt använt [[otp]] uppnår [[its]]: under de exakta nyckelantagandena ger kryptotexten för ett meddelande av fast längd en angripare noll ytterligare information om innehållet, även med obegränsad beräkningskraft.",
+        "Prova utan dator. Välj ett alfabet och numrera varje symbol från noll. Addera varje meddelandetal till motsvarande hemliga nyckeltal, med återgång till alfabetets början vid slutet. Mottagaren subtraherar samma nyckeltal.",
+        "För varje meddelande av samma längd finns exakt en motsvarande nyckel. Om nyckelmaterialet är likformigt slumpmässigt, oberoende av meddelandet, hemligt och aldrig återanvänds har den observerade kryptotexten samma sannolikhet att observeras för varje möjligt meddelande. Angriparen lär sig ingenting ytterligare om vilket meddelande som skickades.",
+        "otpphones uppgift är att förverkliga denna matematiska egenskap i hårdvara. Nyckelgenerering utan nätverk, säker parkoppling, informationsteoretisk autentisering och fysisk separation utgör den tekniska grunden för den föreslagna enheten."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "MEDDELANDEAUTENTISERING",
+      "title": "Meddelandeautentisering",
+      "paragraphs": [
+        "Om Mallory ändrar en del av Alices kryptotext kan meddelandet som Bob dekrypterar också ändras. Bob behöver kontrollera att meddelandet kom från Alice och inte har ändrats. Meddelandeautentisering ger detta ytterligare skydd.",
+        "Wegman–Carter-metoden använder separat hemligt autentiseringsmaterial. Avsändaren genererar en tagg från meddelandet och det hemliga materialet. Mottagaren utför motsvarande kontroll och avvisar data som inte klarar den.",
+        "Wegman–Carter-autentisering skyddar en meddelandehärledd tagg med en ny hemlig mask. En angripare som ändrar en ram måste också skapa en giltig tagg. Den valda hashfamiljen, tagglängden och tillåtna verifieringsförsök bestämmer förfalskningsgränsen."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "HÅRDVARUARKITEKTUR",
+      "title": "Hårdvarudomänerna RED och BLACK",
+      "paragraphs": [
+        "Den föreslagna RED-domänen saknar nätverksgränssnitt och hårdvara för trådlös kommunikation. Internetanslutningen tillhör BLACK. Data som passerar gränsen begränsas till särskilda optiska gränssnitt.",
+        "RED hanterar mikrofonen, den trådbundna ljudutgången, skärmen och lagringen av hemliga nycklar. En kamera skulle tillhöra RED om framtida videokommunikation utvecklas. RED och BLACK har oberoende processorer, minnen och strömförsörjningar.",
+        "Varje riktning använder en dedikerad optisk sändare och mottagare, vilket bevarar den elektriska separationen mellan datorerna. RED krypterar nyttolasten och lägger till en autentiseringstagg. BLACK transporterar den resulterande ogenomskinliga ramen. I andra änden begränsar RED ramstorlek och format, verifierar aktualitet och autentisering och avkodar sedan ljudet. Dessa smala optiska gränssnitt är de enda avsedda datavägarna under normal kommunikation."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "NYCKLARNAS LIVSCYKEL",
+      "title": "Nyckelgenerering utan nätverk och parkoppling",
+      "paragraphs": [
+        "I det avsedda arbetsflödet trycker Alice på en knapp. En fysisk slumpmodul i RED genererar hemligt material utan nätverk och skriver det till sitt eget microSD-kort. Målet är att göra detta utan en separat dator.",
+        "Den fysiska källan måste tillhandahålla tillräcklig hemlig entropi. Hälsotester av källan och lämplig matematisk extraktion tillämpas; ett kort seedvärde expanderas aldrig till långt engångsmaterial. Vid källfel stoppas genereringen, utan reservlösning baserad på beräkningsmässig kryptografi.",
+        "Alice och Bob träffas personligen och delar parspecifika riktningsreserver och separat autentiseringsmaterial över RED-anslutningen. Hemliga bitar som tilldelats varje riktning används bara en gång."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "ETT SAMTALS VÄG",
+      "title": "Privat kommunikation och nyckelförbrukning",
+      "paragraphs": [
+        "Efter säker parkoppling går Alice och Bob åt olika håll. När Alice talar kodar hennes RED-domän ljudet, krypterar det med nya nyckelbitar och lägger till en autentiseringstagg.",
+        "Alices BLACK-dator transporterar ramen över nätverket till Bobs BLACK-dator. Bobs RED-domän kontrollerar ramen, dekrypterar den med motsvarande nyckel och spelar upp ljudet i trådbundna hörlurar. Trafik från Bob till Alice använder en separat reserv.",
+        "Målet är en kommunikationsarkitektur som inte kräver en betrodd nätverksoperatör. I praktiken innebär det noggrann hantering av ändliga hemliga reserver och skydd av den betrodda hårdvaran.",
+        "Röst är det första hårdvarumålet. Videosamtal, textmeddelanden, röstinspelningar, foton, videor och filöverföringar kan använda samma OTP-princip; de är senare mål för gränssnitt, lagring och prestanda."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "FORSKNING",
+      "title": "Vetenskaplig och teknisk forskning",
+      "paragraphs": [
+        "otpphone befinner sig i forsknings- och konstruktionsstadiet. Nyckelgenerering, fysisk separation och autentisering utvecklas tillsammans för att föra de matematiska resultaten till en kommunikationsenhet.",
+        "Vårt verifieringsprogram fokuserar på den betrodda hårdvaran, nycklarnas livscykel, fast programvara, parser, komponenternas ursprung, fysiskt och elektromagnetiskt läckage samt trafikmetadata. Sex fysiska verifieringsgrindar anger de belägg som krävs innan den föreslagna arkitekturen kan kvalificeras.",
+        "Forskningsbiblioteket sammanför matematiska bevis, komponentkandidater, protokollutformning, tekniska motåtgärder och de experiment som behövs för att bedöma dem."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alices telefon",
+    "Nätverk",
+    "Bobs telefon",
+    "Klartext",
+    "Kryptotext",
+    "Klartext",
+    "En komprometterad telefon kan exponera klartext."
+  ],
+  "otp": {
+    "title": "Prova med penna och papper",
+    "intro": "Symbolernas ordning och alfabetets storlek bestämmer beräkningen. Detta är en gemensam symboluppsättning, inte en fysisk tangentbordslayout. Använd ditt eget tangentbord eller välj en annan uppsättning.",
+    "alphabet": "Krypteringsalfabet",
+    "custom": "Min egen symboluppsättning",
+    "follow": "Följ webbplatsens språk",
+    "sample": "Illustrativ symboluppsättning för detta skriftsystem, inte en fullständig skrift. Lägg till egna symboler vid behov.",
+    "customLabel": "Ange symboler i ordning (blanksteg kan ingå)",
+    "apply": "Tillämpa alfabet",
+    "size": "Antal symboler",
+    "msg": "Meddelande",
+    "key": "Övningsnyckel",
+    "cipher": "Kryptotext",
+    "decoded": "Återställt meddelande",
+    "example": "Läs in exemplet på nytt",
+    "mode": "Operation",
+    "encrypt": "Kryptera",
+    "decrypt": "Dekryptera",
+    "alternative": "Ge samma kryptotext en annan betydelse",
+    "alternativeInput": "Ett annat meddelande av samma längd",
+    "alternateKey": "Nyckel som ger detta meddelande",
+    "formula": "Addera eller subtrahera i varje kolumn modulo alfabetets storlek.",
+    "invalid": "Använd symboler i alfabetet; indata och nyckel måste vara lika långa (1–64 symboler).",
+    "invalidAlphabet": "Använd 2–256 olika giltiga symboler.",
+    "privacy": "Beräknas i din webbläsare. Ange inte riktiga hemliga nycklar.",
+    "inputRow": "Indata",
+    "keyRow": "Nyckel",
+    "outputRow": "Resultat",
+    "prior": "Se hur en kryptotext passar två olika meddelanden. Förhandskunskapen om vilket meddelande som var mer sannolikt förblir oförändrad; kryptotexten tillför ingen ny information.",
+    "bitTitle": "Samma idé i en dator: XOR",
+    "bitText": "I binär form innehåller alfabetet bara 0 och 1. Addition modulo 2 är XOR. Om samma nyckel tillämpas en andra gång med XOR återställs meddelandet. Verklig kommunikation kräver en ny hemlig bit för varje meddelandebit. Därför använder den faktiska enheten digitala bitar i stället för ett bokstavsalfabet.",
+    "cipherInput": "Kryptotext",
+    "lengthHelp": "När meddelandets längd ändras anpassas även övningsnyckelns och det alternativa meddelandets längd. Båda kan fortfarande redigeras."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, hörlurar, skärm",
+    "Fysisk entropi, hemliga nycklar, processor",
+    "Oberoende batteri",
+    "Nätverksprocessor",
+    "Wi-Fi / mobilnät",
+    "Oberoende batteri",
+    "Två optiska riktningar",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematik och forskningsrapport",
+      "whitepaper/"
+    ],
+    [
+      "Teknisk säkerhetsmodell",
+      "research/en/"
+    ],
+    [
+      "Nyckeldistribution och framtida arkitektur",
+      "provisioning/en/"
+    ],
+    [
+      "Tekniskt forskningsregister: 155 poster",
+      "technical-register/"
+    ],
+    [
+      "Alla tekniska experiment och konstruktionsverktyg",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Oberoende, icke-kommersiell forskning. Ingen spårning. Inga konton.",
+  "bits": {
+    "title": "Ändra en bit och se resultatet",
+    "msg": "Meddelandebitar",
+    "key": "Nyckelbitar",
+    "cipher": "Kryptotextbitar",
+    "decoded": "Återställda bitar",
+    "click": "Tryck på bitarna i de två första raderna. XOR ger 1 för olika bitar och 0 för identiska bitar."
+  },
+  "auth": {
+    "title": "Kan angriparen gissa rätt tagg?",
+    "intro": "En avsiktligt liten undervisningsmodell, inte en produktions-MAC: 17 värden, hemliga a och b, tagg t = (a × x + b) mod 17. Välj a och b oberoende och likformigt. Angriparen ser ett giltigt par x = 5, t = 8 och försöker ersätta x med 9.",
+    "guess": "Angriparens gissade tagg",
+    "pairs": "Hemliga nyckelpar som stämmer med observationen",
+    "match": "Par som accepterar gissningen",
+    "prob": "En gissning i undervisningsmodellen",
+    "explain": "Alla 17 möjliga hemliga par är lika sannolika. Oavsett vilken tagg som gissas accepterar exakt ett par den. Att beräkna alla par avslöjar inte vilket som användes.",
+    "detail": "Resultatet 1/17 gäller bara denna affina modell med en observation. En verklig Wegman–Carter-konstruktion behöver en lämplig hashfamilj, oberoende masker och en gräns för samtliga verifieringsförsök.",
+    "table": [
+      "Hemligt a",
+      "Hemligt b",
+      "Ny tagg",
+      "Gissning"
+    ],
+    "yes": "Acceptera",
+    "no": "Avvisa",
+    "tableToggle": "Granska alla 17 möjliga nyckelpar"
+  },
+  "method": {
+    "title": "Utforma säkerhet som en kedja",
+    "items": [
+      [
+        "Nycklar skulle kunna stjälas över nätverket",
+        "Generering utan nätverk i RED och endast betrodd fysisk överföring."
+      ],
+      [
+        "Slumpen skulle kunna vara förutsägbar",
+        "Fysisk källmodell, undre entropigräns, oberoende, lämplig extraktion och hälsotester. Stopp vid fel; ingen deterministisk expansion."
+      ],
+      [
+        "En nyckel skulle kunna återanvändas",
+        "Separata riktnings- och autentiseringsreserver; beständig reservation före förbrukning, kassera osäkra intervall och stoppa vid upptäckt återställning till äldre tillstånd."
+      ],
+      [
+        "Ett paket ändras eller återuppspelas",
+        "Separat hemligt autentiseringsmaterial, autentiserade räknare och ingen klartext innan verifiering."
+      ],
+      [
+        "En enhet eller nyckel komprometteras fysiskt",
+        "Fysisk kontroll, betrodd lagring, ta berörda reserver ur bruk efter incidenten och distribuera nya nycklar personligen. Dessa åtgärder kräver verifiering."
+      ]
+    ],
+    "toggle": "Granska risker och tekniska motåtgärder"
+  },
+  "entropy": {
+    "title": "Varifrån kommer slumpen?",
+    "intro": "Föreställ dig två oberoende, rättvisa sexsidiga tärningar. Tillsammans har de 36 lika sannolika utfall. Numrera dem från 0 till 35; acceptera värden 0–31 och skriv dem som fem bitar, kassera de återstående fyra och kasta igen.",
+    "dice1": "Första tärningen",
+    "dice2": "Andra tärningen",
+    "value": "Utfallets nummer",
+    "bits": "Fem resulterande bitar",
+    "discard": "Kassera utfallet och kasta igen.",
+    "accept": "Vart och ett av de 32 accepterade utfallen motsvarar exakt en unik fembitarssträng.",
+    "explain": "Oberoende rättvisa tärningar har 36 lika sannolika utfall. De första 32 ger fem likformigt slumpmässiga bitar; de återstående fyra kasseras.",
+    "tech": "Hur tillämpas detta på generering i enheten?",
+    "steps": [
+      [
+        "Välj en fysisk källa",
+        "Elektroniskt lavinbrus eller kvantfenomen är tänkbara källor i RED. Användare ombeds inte att samla in omgivningsljud."
+      ],
+      [
+        "Karakterisera entropin",
+        "Utvärdera råa sampel, beroenden och förutsägbarhet; fastställ en motiverad undre gräns. Ett biblioteksanrop eller slumpmässigt utseende räcker inte som belägg."
+      ],
+      [
+        "Bearbeta och övervaka",
+        "Använd lämplig extraktion eller konditionering under angivna antaganden och kontinuerliga hälsotester. Deterministisk expansion av ett kort seedvärde skapar inte ny hemlig entropi."
+      ],
+      [
+        "Förbered hemliga reserver",
+        "Motivera målfördelningen med tillräcklig källentropi; förbered separata riktnings- och autentiseringsreserver och distribuera matchande kopior genom betrodd fysisk överföring."
+      ]
+    ],
+    "note": "Resultatet för rättvisa tärningar är exakt; verkliga fysiska källor kräver mätningar, en källmodell och säkerhetsanalys i stället för ett antagande om likformighet. Enbart statistiska tester bevisar inte perfekt sekretess.",
+    "source": "NIST SP 800-90B: Entropikällor"
+  },
+  "budget": {
+    "title": "Hur mycket nyckelmaterial förbrukar ett samtal?",
+    "intro": "OTP förbrukar nyckelmaterial i förhållande till datamängden. Detta exempel använder den sammanlagda reserven för båda riktningarna per enhet och förutsätter en separat autentiseringsmask per ram.",
+    "capacity": "Total reserv per enhet",
+    "rate": "Röstens bithastighet per riktning",
+    "frame": "Ramens varaktighet",
+    "tag": "Illustrativ hemlig autentiseringsmask per ram",
+    "payload": "Röstförbrukning per timme",
+    "auth": "Förbrukning av autentiseringsmasker per timme",
+    "hours": "Uppskattad längd för tvåvägssamtal",
+    "note": "Decimala GB/MB; kontinuerlig tvåvägsröst, nyttolast avrundad till byte. Exkluderar etablering av hashnycklar, utfyllnad, kasserade reserver och protokollöverhuvud."
+  },
+  "journey": {
+    "title": "Följ en ram mellan de två enheterna",
+    "intro": "Fyra bitar som representerar Alices röst krypteras i RED. Följ ramen till Bob och se sedan vad som händer när Mallory ändrar eller återuppspelar den.",
+    "modes": [
+      "Normal överföring",
+      "Ändrad ram",
+      "Återuppspelad ram"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Ljudsamplet och de nya hemliga bitarna finns i Alices RED-domän. Kryptotext och tagg beräknas här.",
+      "Den optiska ramen innehåller varken klartextljud eller nycklar som BLACK kan läsa.",
+      "Eve kan observera den krypterade ramen. Mallory kan ändra, fördröja eller återuppspela den.",
+      "Bobs BLACK-dator vidarebefordrar ramen till RED. Inkommande data betraktas som obetrodda.",
+      "RED kontrollerar ramens format, tagg och återuppspelningstillstånd; först vid framgång återställs ljudsamplet."
+    ],
+    "normal": "Nätverket transporterar originalramen.",
+    "tamper": "Mallory vänder en kryptotextbit men behåller originaltaggen.",
+    "replay": "Mallory skickar en redan accepterad ram igen.",
+    "accepted": "Accepterad: klartextljud återställt inuti RED.",
+    "rejected": "Taggen stämmer inte: inget klartextljud lämnas ut.",
+    "duplicate": "Räknaren har redan accepterats: återuppspelning avvisad.",
+    "plain": "Klartextsample",
+    "key": "Exempel på OTP-nyckel",
+    "cipher": "Krypterat sample",
+    "tag": "Tagg",
+    "counter": "Räknare",
+    "output": "Klartextutdata från mottagarens RED",
+    "none": "Inga",
+    "prev": "Föregående steg",
+    "next": "Nästa steg",
+    "note": "Endast undervisningsdemonstration: fyrabitars XOR, tagg modulo 257 och räknarkontroll. Varken 257 eller exempeltaggen är en säkerhetsparameter för produktion."
+  },
+  "chapterMenu": "Kapitel",
+  "media": {
+    "title": "Vad kan vi göra med en nyckelreserv?",
+    "intro": "Röst, video, text eller filer: för OTP är allt bitar. Nyckelförbrukningen följer mängden krypterade data. Ett samtal använder respektive riktnings reserv; en filöverföring använder sändningsriktningens reserv.",
+    "modes": [
+      "Röstsamtal",
+      "Videosamtal",
+      "Textmeddelande",
+      "Röstinspelning",
+      "Foto",
+      "Videofil",
+      "PDF / annan fil"
+    ],
+    "mode": "Kommunikationstyp",
+    "gb": "microSD-kapacitet per enhet (GB)",
+    "peers": "Antal parkopplade kontakter",
+    "reserve": "Utrymme utan nycklar / reserv (%)",
+    "audio": "Ljudets bithastighet (kbit/s per riktning)",
+    "video": "Ytterligare videobithastighet (kbit/s per riktning)",
+    "minutes": "Längd för ett samtal / en inspelning (min)",
+    "mb": "Storlek på en fil (MB)",
+    "textBytes": "UTF-8-storlek för ett meddelande (byte)",
+    "count": "Antal samtal / överföringar",
+    "frame": "Illustrativt intervall mellan realtidsramar (ms)",
+    "tag": "Hemlig mask per ram / block (bitar)",
+    "chunk": "Fil- / meddelandeblock (byte)",
+    "advanced": "Justera beräkningsantaganden",
+    "pair": "Tvåvägsreserv tilldelad en kontakt",
+    "dir": "Reserv i varje riktning",
+    "used": "Total förbrukning för valda operationer",
+    "remaining": "Återstående reserv i sändningsriktningen",
+    "limit": "Maximalt antal fullständiga operationer per parkoppling",
+    "hours": "Maximal kontinuerlig tvåvägssamtalstid",
+    "fit": "De valda operationerna ryms i reserven.",
+    "over": "Valda operationer överstiger riktningsreserven; stoppa före överföring.",
+    "payload": "Nyttolast i en riktning per operation",
+    "auth": "Autentiseringsmask i en riktning per operation",
+    "copyRate": "Effektiv fysisk överföringshastighet (Mbit/s)",
+    "entropyRate": "Kvalificerad genereringshastighet för hemliga bitar (Mbit/s)",
+    "replenish": "Förbereda och fylla på nycklar",
+    "copyTime": "Tid att kopiera en kontakts tvåvägsreserv",
+    "generateTime": "Tid att generera reserven från grunden",
+    "mesh": "Distinkta par om alla parkopplar med alla",
+    "note": "Kapaciteten delas lika per kontakt och riktning; GB/MB är decimala. Autentiseringsmasker ingår; etablering av hashnycklar, kvittenser, utfyllnad och andra protokollkostnader ingår inte. En mask på noll bitar visar endast krypteringskostnaden.",
+    "invalid": "Ange ett tal inom det giltiga intervallet.",
+    "powerTitle": "Nyckelkapacitet och batteritid är olika saker",
+    "powerIntro": "Uppskattad drifttid för två oberoende batterier. Justera genomsnittliga laster för vald kommunikationstyp; verklig energiförbrukning för videobearbetning måste mätas.",
+    "redWh": "RED:s batterienergi (Wh)",
+    "blackWh": "BLACK:s batterienergi (Wh)",
+    "redW": "RED:s genomsnittliga belastning (W)",
+    "blackW": "BLACK:s genomsnittliga belastning (W)",
+    "eff": "Omvandlingsverkningsgrad (%)",
+    "powerReserve": "Batteriets energireserv (%)",
+    "powerResult": "Uppskattad drifttid per laddning",
+    "powerNote": "Endast en modell för genomsnittlig belastning; inte en uppskattning av laddningstid eller batterirekommendation. Nyckelpåfyllning och batteriladdning är oberoende.",
+    "mixedTitle": "Blandad användning med en kontakt",
+    "mixedIntro": "Föreställ dig en parkoppling: samtal, skickade och mottagna meddelanden och filer förbrukar de två oberoende riktningsreserverna. Justera illustrativa storlekar och varaktigheter nedan.",
+    "item": "Kommunikationstyp",
+    "amount": "Varaktighet (min) / storlek (MB eller byte)",
+    "quantity": "Antal",
+    "direction": "Riktning",
+    "directions": [
+      "Skickat",
+      "Mottaget",
+      "Båda riktningarna"
+    ],
+    "outgoing": "Förbrukning Alice → Bob",
+    "incoming": "Förbrukning Bob → Alice",
+    "outRemaining": "Återstår Alice → Bob",
+    "inRemaining": "Återstår Bob → Alice",
+    "mixedNote": "Realtidssamtal använder samma varaktighet och bithastighet i båda riktningarna. För övriga typer gäller antalet separat i varje vald riktning. Varje storlek avser en operation. Samma antaganden om bithastighet, ramar och masker gäller. Detta planerar en kontakts reserv; andra kontakters nycklar används inte.",
+    "redCharge": "Inmatad laddningseffekt för RED (W)",
+    "blackCharge": "Inmatad laddningseffekt för BLACK (W)",
+    "chargeEff": "Illustrativ laddningsverkningsgrad (%)",
+    "chargeResult": "Ideal tid om båda batterierna laddas parallellt",
+    "chargeNote": "Konstant genomsnittlig inmatad effekt, separata laddningskällor, ideal beräkning från tomt till fullt; laddningskurvor, värme, aktiv enhetsförbrukning och batterisäkerhet ingår inte. Ingen gemensam strömanslutning förutsätts.",
+    "help": {
+      "mode": "Kommunikationstypen avgör vilka data och riktningar som förbrukar nycklar.",
+      "gb": "Kortets totala kapacitet. 1 GB = en miljard byte.",
+      "peers": "Varje kontakt har separata nycklar. Användbar kapacitet delas lika.",
+      "reserve": "Andel som sparas för filsystem och andra behov.",
+      "audio": "Bitar i en sekund komprimerat ljud. 16 kbit/s = 16 000 bitar eller 2 000 byte per sekund. Högre hastighet förbrukar i regel mer data och nycklar. Realtidssamtal räknar varje riktning separat.",
+      "video": "Videodata som läggs till ljudet. 1 000 kbit/s = 125 000 byte per sekund; kvaliteten beror på kodek och scen.",
+      "minutes": "Varaktigheten för ett samtal eller en inspelning i minuter.",
+      "mb": "Storlek på ett foto, en video eller en fil. 1 MB = en miljon byte.",
+      "textBytes": "Meddelandets storlek i UTF-8-byte. Ett tecken kan uppta flera byte.",
+      "count": "Antal operationer av angiven storlek eller varaktighet.",
+      "frame": "Intervall mellan realtidsramar. 20 ms = 50 ramar per sekund.",
+      "tag": "Hemlig mask som förbrukas per autentiseringstagg. 128 bitar = 16 byte. Noll visar enbart krypteringskostnaden.",
+      "chunk": "Storlek i byte för varje autentiserat fil- eller meddelandeblock. Mindre block kräver fler taggar.",
+      "linkMbps": "Miljoner bitar överförda per sekund. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Nettohastighet för hemliga bitar efter extraktion, inte rå samplingshastighet.",
+      "redWh": "RED:s batterienergi. Idealt driver 15 Wh en last på 1 W i 15 timmar.",
+      "blackWh": "BLACK:s batterienergi. Idealt driver 15 Wh en last på 1 W i 15 timmar.",
+      "redW": "RED:s genomsnittliga effektförbrukning.",
+      "blackW": "BLACK:s genomsnittliga effektförbrukning.",
+      "eff": "Andel som omvandlas till användbar energi.",
+      "powerReserve": "Andel av batteriets energi som inte används.",
+      "redCharge": "Genomsnittlig inmatad laddningseffekt för RED.",
+      "blackCharge": "Genomsnittlig inmatad laddningseffekt för BLACK.",
+      "chargeEff": "Andel av inmatad energi som lagras i batteriet.",
+      "genGb": "Mängd lokalt hemligt material att generera, i decimala GB.",
+      "genRate": "Miljoner hemliga bitar per sekund efter extraktion, inte rå källhastighet.",
+      "genWrite": "Miljoner byte skrivna till microSD per sekund.",
+      "genLink": "Miljoner bitar överförda per sekund via den fysiska länken."
+    },
+    "info": "Förklaring",
+    "close": "Stäng"
+  },
+  "pairing": {
+    "title": "Fysisk parkoppling per kontakt",
+    "intro": "Om du har femton vänner kan du träffa och parkoppla med var och en separat. En reserv som tilldelats en vän används aldrig för kommunikation med en annan. Varje par har två egna riktade hemliga reserver och separat autentiseringsmaterial.",
+    "you": "Du",
+    "contact": "Kontakt",
+    "local": "Lokala parkopplingar",
+    "independent": "Varje linje är en oberoende nyckelrelation. Vänner som vill kommunicera med varandra behöver en egen parkoppling.",
+    "cableTitle": "RED → RED vid det fysiska mötet",
+    "cableIntro": "Ett alternativ är en dedikerad fysisk anslutning som endast kopplas till RED-domänerna i båda enheterna för nyckelöverföring. Nätverksdatorerna har ingen tillgång till den. Ett annat alternativ är fysisk leverans av matchande förberedda flyttbara medier.",
+    "steps": [
+      [
+        "Verifiera personligen",
+        "Båda personerna verifierar den andras identitet och enhet. Ett separat användarinitierat parkopplingsläge öppnas i RED."
+      ],
+      [
+        "Förbered hemligt material",
+        "Parspecifika riktningsreserver och separat autentiseringsmaterial tilldelas från tillräckligt hemligt material som tidigare genererats i RED."
+      ],
+      [
+        "Överför RED till RED",
+        "En föreslagen dedikerad kontakt ansluts endast till RED. Ingen BLACK-anslutning; en dedikerad optisk länk som bevarar elektrisk isolation föredras. Ett kopparkabelalternativ kräver granskning av isolation, strömförsörjning och feltillstånd."
+      ],
+      [
+        "Slutför parkopplingen",
+        "Båda ändpunkterna bekräftar lokalt att den slutförda överföringen är knuten till avsedd relation; avbrutna eller osäkra överföringar aktiveras inte. Koppla bort länken och inaktivera parkopplingsporten under normal drift."
+      ]
+    ],
+    "note": "Överföringsintegritet, konsekvent tillstånd i båda enheterna och hantering av restkopior är krav på parkopplingsprotokollet.",
+    "visual": {
+      "title": "Nyckelöverföring mellan RED-domäner",
+      "labels": [
+        "Generering i enheten",
+        "Matchande hemliga reserver",
+        "Personligt möte",
+        "Överföring endast i RED",
+        "Separata nätverksdomäner"
+      ],
+      "caption": "Matchande hemliga reserver förbereds för båda riktningarna. Den föreslagna fysiska länken tillhör bara RED; BLACK deltar inte i nyckelöverföringen."
+    }
+  },
+  "visual": {
+    "caption": "Hårdvarudomänerna RED och BLACK",
+    "assembled": "Monterad",
+    "exploded": "Sprängskiss",
+    "slider": "Separation av lager",
+    "layers": [
+      [
+        "Frontpanel",
+        "Pekskärmen, mikrofonen och betrodda reglage tillhör RED; en kamera är ett framtida alternativ."
+      ],
+      [
+        "RED",
+        "Den frånkopplade datorn bearbetar röst, hemliga nycklar och fysisk slump; den har egen strömförsörjning."
+      ],
+      [
+        "Optisk gräns",
+        "Två separata ljusbaserade datavägar ansluter domänerna utan gemensam elektrisk dataväg."
+      ],
+      [
+        "BLACK",
+        "Nätverksdatorn transporterar krypterade ramar och har egen strömförsörjning. Ingen klartextröst är avsedd att finnas här."
+      ]
+    ],
+    "note": "",
+    "scroll": "Utforska forskningen",
+    "touch": {
+      "inside": "Se insidan",
+      "outside": "Utsida",
+      "screen": "Privat kommunikation",
+      "ready": "Redo att ansluta",
+      "contacts": "Kontakter",
+      "messages": "Meddelanden",
+      "keys": "Nyckelreserv",
+      "power": "Ström",
+      "emergency": "Nödskydd",
+      "ports": "Fysiska gränssnitt",
+      "items": [
+        [
+          "Pekyta",
+          "Kamera och känslig in- och utmatning tillhör endast RED."
+        ],
+        [
+          "Nödskyddsknapp",
+          "Ett skyddat nödreglage syftar till att stoppa kommunikationen, ta reserver ur bruk och möjliggöra verifierbar förstöring av nyckelmedier. Fysisk förstöring är ett alternativ att undersöka; oåterställbarhet för alla lokala nyckelkopior och användarsäkerhet måste valideras."
+        ],
+        [
+          "microSD / SIM",
+          "RED:s nyckelmedier och BLACK:s SIM-platser är fysiskt separata, åtkomliga och utformade för att förebygga sammanblandning."
+        ],
+        [
+          "Parkopplingsanslutning",
+          "Dedikerat fysiskt överföringsgränssnitt endast för RED; optisk kandidat. Oberoende laddningsvägar."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fysiska anslutningar och kortplatser",
+      "intro": "Kort-, parkopplings- och laddningsanslutningar för den hemliga nyckeldomänen och nätverksdomänen måste vara fysiskt separerade.",
+      "side": "Sidovy · konceptuell layout",
+      "labels": [
+        "Pekskärm och kamera",
+        "Skyddat nödreglage",
+        "RED microSD",
+        "RED-parkoppling",
+        "BLACK SIM",
+        "Oberoende laddning för RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Rotera enheten"
+  },
+  "library": {
+    "title": "Forskningsdokument och tekniska poster",
+    "intro": "Välj ett ämne du vill utforska efter huvudberättelsen.",
+    "cards": [
+      [
+        "Matematik och forskningsrapport",
+        "Shannons sats, autentisering och tekniska antaganden.",
+        "whitepaper/"
+      ],
+      [
+        "Säkerhetsmodell",
+        "Arkitektur, forskningsmål och verifieringsgränser.",
+        "research/en/"
+      ],
+      [
+        "Nyckeldistribution och framtida enhet",
+        "Fysiska möten, generering utan nätverk och visionen för en smarttelefon.",
+        "provisioning/en/"
+      ],
+      [
+        "Tekniska poster och källor",
+        "Hårdvara, dokumenterade fall, källor och verifieringskrav.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Utforska"
+  },
+  "learning": {
+    "endpointTitle": "Ett meddelande, tre observationspunkter",
+    "endpointIntro": "Alice krypterar meddelandet och Bob återställer det med deras gemensamma nyckel. Eve observerar krypterade data som passerar nätverket. Jämför de tre observationspunkterna.",
+    "locations": [
+      "Alices ändpunkt",
+      "Internet",
+      "Bobs ändpunkt"
+    ],
+    "nodes": [
+      "Alice",
+      "Krypterad transport",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Data som angriparen har tillgång till",
+    "views": [
+      "GO ",
+      "Krypterade data",
+      "GO "
+    ],
+    "outcomes": [
+      "Om avsändarens klartextbearbetande miljö är helt komprometterad kan meddelandet läsas före kryptering.",
+      "Eve ser kryptotexten och observerbara trafikuppgifter. Nästa avsnitt förklarar hur OTP skyddar innehållet.",
+      "Om mottagarens klartextbearbetande miljö är helt komprometterad kan meddelandet läsas efter dekryptering."
+    ],
+    "endpointTake": "Lösningen: utforma kryptering och ändpunktsseparation tillsammans.",
+    "proofTitle": "Varför räcker inte obegränsad beräkningskraft?",
+    "proofIntro": "Betrakta en fast fyrabitars kryptotext. Låt Eve prova alla 16 nycklar. Varje möjligt fyrabitarsmeddelande förekommer exakt en gång.",
+    "cipher": "Kryptotext",
+    "message": "Möjligt meddelande",
+    "key": "Matchande nyckel",
+    "proofResult": "16 nycklar, 16 olika meddelanden. Kryptotexten gör ingen kandidat mer sannolik än tidigare.",
+    "proofNote": "Meddelandenas a priori-sannolikheter förblir oförändrade; meddelandena behöver inte i sig vara lika sannolika. Exemplet förutsätter en oberoende likformigt slumpmässig OTP-nyckel av fast längd.",
+    "maskTitle": "Wegman–Carter-idén: maskera hashvärdet",
+    "maskIntro": "Endast undervisningsmodell: vi väljer avsiktligt det lilla primtalet 17 för att kunna visa alla möjligheter på skärmen. Värdena sträcker sig från 0 till 16; modulo 17 är resten vid division med 17. hₐ(x)=a×x mod 17, tagg t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Hemlig hashnyckel",
+      "Meddelande / ram",
+      "Hashresultat",
+      "Hemlig engångsmask",
+      "Överförd tagg"
+    ],
+    "maskFirst": "Första meddelandet",
+    "maskSecond": "Andra meddelandet",
+    "maskModes": [
+      "Använd nya masker",
+      "Återanvänd samma mask"
+    ],
+    "maskObserve": "Angriparen känner båda meddelandena och båda taggarna.",
+    "maskPossible": "Hemliga hashnycklar som stämmer med observationerna",
+    "maskConclusion": [
+      "Alla 17 kandidater förblir möjliga. I denna lilla undervisningsmodell lyckas en gissning på en förfalskad tagg för ett ändrat meddelande med sannolikheten 1/17 (cirka 5,88 %). Det är varken en dekrypteringssannolikhet eller en uppskattning av otpphones säkerhet.",
+      "Återanvändning av masken gör att den försvinner ur taggdifferensen. Endast en av 17 kandidater återstår; angriparen lär sig hashnyckeln."
+    ],
+    "maskNote": "Experimentet modulo 17 illustrerar ensymbolsmeddelanden av fast längd, inte verkliga taggstorlekar. Hashfamiljen, oberoende masker och det totala antalet verifieringsförsök bestämmer den verkliga förfalskningsgränsen.",
+    "advanced": "Matematisk detalj: gissa en förfalskad tagg",
+    "authPlain": "Bob använder hemligt autentiseringsmaterial för att beräkna en förväntad tagg, som en hemlig kontrollkod för meddelandet. Om Mallory ändrar ett meddelande måste den förfalskade taggen också klara kontrollen. Talet 17 i experimenten nedan är ett avsiktligt litet undervisningsexempel, inte en säkerhetsparameter eller ett mätresultat för otpphone.",
+    "authToy": "Endast undervisningsmodell",
+    "authIdeal": "Exempel med en ideal 128-bitars tagg",
+    "authScale": "Om rätt 128-bitars tagg är likformigt oförutsägbar finns 2¹²⁸ möjliga taggar och en blind gissning lyckas med sannolikheten 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Även hypotetiskt en biljon oberoende gissningar per sekund i 13,8 miljarder år skulle ge en sannolikhet för minst en framgång på bara omkring 1 på 780 miljoner.",
+    "authCaveat": "128-bitarsexemplet är inte en vald otpphone-parameter eller en allmän Wegman–Carter-garanti mot förfalskning. Den verkliga gränsen beror på hashfamilj, meddelandekodning, oberoende hemliga masker, tillåtna försök och implementation. Dessa val och deras validering återstår som forskningsarbete."
+  },
+  "story": {
+    "boundary": "Två olika säkerhetsmål",
+    "goals": [
+      [
+        "Innehåll",
+        "Perfekt meddelandesekretess mot obegränsad beräkningskraft."
+      ],
+      [
+        "Ändpunkt",
+        "Separera klartext och nycklar fysiskt från nätverksdatorn."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Nyckelreservation och hantering av avbrott",
+    "intro": "Varje parkoppling har separata reserver för sändning och mottagning. I den här lilla modellen finns 12 illustrativa enheter i varje riktning. Innan vi skickar reserverar vi tre enheter beständigt; om osäkerhet uppstår använder vi aldrig dessa enheter igen.",
+    "direction": "Kommunikationsriktning",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Välj en händelse",
+    "scenarios": [
+      "Normal överföring",
+      "Strömavbrott",
+      "Återställt äldre tillstånd"
+    ],
+    "steps": [
+      "Redo",
+      "Beständig reservation",
+      "Överföring / händelse",
+      "Omstart"
+    ],
+    "legend": [
+      "Tillgängliga",
+      "Reserverade",
+      "Förbrukade",
+      "Tagna ur bruk"
+    ],
+    "remaining": "Tillgängliga enheter",
+    "cursor": "Beständig förloppsmarkör",
+    "anchor": "Oberoende verifierat förlopp",
+    "other": "Reserv i andra riktningen",
+    "prev": "Föregående steg",
+    "next": "Nästa steg",
+    "status": [
+      "Redo för en ny överföring.",
+      "Tre enheter har reserverats beständigt före överföringen.",
+      "Överföringen är slutförd; dessa enheter används aldrig igen.",
+      "Fortsätt vid nästa säkra intervall efter omstart.",
+      "Överföringens utfall är osäkert efter strömavbrott. Ta de reserverade enheterna ur bruk.",
+      "Återgå aldrig till det avvecklade intervallet efter omstart.",
+      "En äldre post återställdes: posten ligger efter den oberoende förloppsmarkören.",
+      "Avvikelse upptäckt. Kommunikationen med denna reserv stoppas."
+    ],
+    "stopped": "Användningen pausad",
+    "note": "Kräver beständiga poster och oberoende upptäckt av återställning till äldre tillstånd. Att ta en reserv ur bruk innebär inte att den raderas fysiskt."
+  },
+  "detail": {
+    "xor": "Utforska bitkryptering och det matematiska beviset",
+    "reserve": "Nyckelhantering vid avbrott",
+    "budget": "Beräkna kommunikation och nyckelkapacitet",
+    "mask": "Utforska autentiseringens matematik",
+    "summary": "Sekretess, autentisering och fysisk separation samverkar."
+  },
+  "generation": {
+    "title": "Nyckelgenerering i enheten",
+    "intro": "En tryckning startar genereringen. Entropiinsamling, extraktion och lagring sker inuti RED.",
+    "stages": [
+      [
+        "Fysisk källa",
+        "Elektroniskt brus eller kvantfenomen"
+      ],
+      [
+        "Hälsotester",
+        "Kontinuerlig övervakning av råa sampel"
+      ],
+      [
+        "Matematisk extraktion",
+        "Begränsad utdata från tillräcklig entropi"
+      ],
+      [
+        "RED microSD",
+        "Lokal, ännu inte delad reserv"
+      ]
+    ],
+    "button": "Generera nycklar",
+    "fault": "Visa källfel",
+    "reset": "Återställ",
+    "states": [
+      "Redo att starta",
+      "Lokal reserv redo. Fysisk parkoppling krävs.",
+      "Källfel: genereringen stoppad. Inget nytt material godkänt.",
+      "Lagringsfel: ingen ny reserv godkänd. Osäkert material tilldelas inte igen."
+    ],
+    "note": "Efter ett fel måste källan och reserven valideras på nytt.",
+    "calc": "Beräkna tiden för nyckelgenerering",
+    "capacity": "Material att generera (GB)",
+    "rate": "Nettohastighet efter extraktion (Mbit/s, antagen)",
+    "write": "Skrivhastighet till microSD (MB/s, antagen)",
+    "link": "Fysisk överföringshastighet (Mbit/s, antagen)",
+    "results": [
+      "Fysisk generering",
+      "Lokal skrivning till microSD",
+      "Fysisk kopiering (ideal länk)",
+      "Total sekventiell tid"
+    ],
+    "hours": "timmar",
+    "minutes": "min",
+    "days": "dagar",
+    "calcNote": "Decimala GB. Genereringshastigheten avser nettoutdata efter extraktion. Skrivtid på målenheten och protokollkostnader ingår inte.",
+    "deep": "Utforska slumpens matematik",
+    "principles": [
+      "Fysisk entropi",
+      "Ingen deterministisk nyckelexpansion",
+      "Inget nätverksberoende",
+      "Stopp vid fel"
+    ],
+    "screenTitle": "Nyckelreserv",
+    "screenSub": "Generering i enheten",
+    "screenStates": [
+      "Redo",
+      "Lokal reserv redo",
+      "Källfel",
+      "Lagringsfel"
+    ],
+    "screenNotes": [
+      "Starta med en tryckning.",
+      "Fysisk parkoppling krävs för delning.",
+      "Ny nyckelgenerering pausad.",
+      "Det skrivna materialet aktiverades inte."
+    ],
+    "faultDetail": "Utforska felscenarier",
+    "storageFault": "Visa lagringsfel",
+    "idle": "Väntar",
+    "done": "Klart",
+    "blocked": "Stoppad"
+  },
+  "daily": {
+    "title": "Nyckelreserver per kontakt",
+    "intro": "Alice kan välja Bob, Carol eller Dave för att skicka ett meddelande eller starta ett samtal. Enheten kontrollerar parkopplingens två riktningsreserver. Varje parkoppling har en oberoende reserv.",
+    "features": [
+      [
+        "Röstsamtal",
+        "Första prototypmålet"
+      ],
+      [
+        "Videosamtal",
+        "Framtida mål"
+      ],
+      [
+        "Meddelanden och inspelningar",
+        "Framtida mål"
+      ],
+      [
+        "Foton, video och filer",
+        "Framtida mål"
+      ]
+    ],
+    "open": "Utforska kommunikationsgränssnittet",
+    "contacts": "Parkopplingar",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Skicka",
+    "in": "Ta emot",
+    "actions": [
+      "Skicka ett kort meddelande",
+      "10 min röstsamtal",
+      "Skicka en fil på 5 MB",
+      "Ta emot en fil på 5 MB"
+    ],
+    "actionNames": [
+      "Kort meddelande",
+      "Röstsamtal",
+      "Filöverföring",
+      "Filmottagning"
+    ],
+    "status": [
+      "Välj en kontakt och operation.",
+      "Nyckelförbrukningen har dragits från reserven.",
+      "Otillräcklig nyckelreserv. Operationen startades inte."
+    ],
+    "reset": "Återställ",
+    "note": "Beräkning: 500 byte per meddelande, röst 16 kbit/s per riktning, 20 ms ramar, 128-bitars masker och 4096 byte stora block. Protokollkostnader ingår inte.",
+    "detail": "Följ en ram över nätverket",
+    "low": "Liten reserv",
+    "ready": "Parkopplad",
+    "used": "Senaste operationens förbrukning",
+    "none": "Ingen operation ännu"
+  },
+  "glossary": {
+    "metadata": [
+      "metadata",
+      "Tid, storlek, adresser och annan information om kommunikationen snarare än dess innehåll."
+    ],
+    "zero-day": [
+      "noll-dagssårbarhet",
+      "En sårbarhet som försvarare ännu inte har haft effektiv möjlighet att åtgärda."
+    ],
+    "zero-click": [
+      "nollklicksangrepp",
+      "Ett angrepp som inte kräver någon åtgärd från offret, som att klicka på en länk."
+    ],
+    "endpoint": [
+      "ändpunktssäkerhet",
+      "Skydd av enheter och miljöer som hanterar läsbara meddelanden eller ljud."
+    ],
+    "e2ee": [
+      "End-to-end-kryptering",
+      "Kryptering där kommunicerande ändpunkter krypterar och dekrypterar innehållet. Klartextens säkerhet beror på dessa enheters integritet."
+    ],
+    "pqc": [
+      "postkvantkryptografi",
+      "Algoritmer utformade mot kända kvant- och klassiska angrepp, fortfarande baserade på beräkningsmässiga antaganden."
+    ],
+    "pnp": [
+      "P kontra NP",
+      "Ett öppet problem om huruvida varje effektivt verifierbart beslutsproblem har en effektiv lösning. P = NP skulle asymptotiskt utesluta standardmässiga beräkningsbaserade envägsfunktioner; P ≠ NP räcker inte för att fastställa deras existens. Praktiska följder beror på algoritmernas kostnader."
+    ],
+    "asi": [
+      "artificiell superintelligens",
+      "En hypotetisk form av AI som överträffar mänsklig förmåga inom många kognitiva uppgifter."
+    ],
+    "airgap": [
+      "luftgap",
+      "Fysisk frånkoppling av ett känsligt system från nätverk. otpphone tillämpar principen med radiofri RED-hårdvara, oberoende strömförsörjning och optiska länkar som bär autentiserade krypterade data. De optiska gränssnitten bildar kontrollerade datavägar."
+    ],
+    "otp": [
+      "engångschiffer",
+      "Likformigt slumpmässigt, oberoende, hemligt nyckelmaterial minst lika långt som meddelandet och som aldrig återanvänds."
+    ],
+    "its": [
+      "informationsteoretisk sekretess",
+      "Konfidentialitet grundad i matematiska gränser för den information som är tillgänglig för en angripare, oberoende av beräkningskraft."
+    ],
+    "plaintext": [
+      "klartext",
+      "Läsbart innehåll före kryptering eller efter dekryptering."
+    ]
+  },
+  "contextSources": {
+    "title": "Belägg och källor",
+    "more": "Utforska dokumenterade händelser och källor",
+    "items": [
+      [
+        "PCLOB · USA:s tillsyn över övervakning",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Vägledning om WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kryptografiska svagheter (juli 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Bedömning av postkvantforskning (1 december 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P kontra NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Tidshorisonter för uppgifter",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Brev om paus (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Säkerhetsmål",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Begränsningar",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Säker användning",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Perfekt sekretess (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Forensisk bekräftelse av Graphite (juni 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen m.fl. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Säkerhetsrevision och process (21 november 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 september 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo m.fl. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "FN · Säkerhetsrådets debatt om AI (19 december 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Omedelbar övergång till postkvantkryptografi",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA och CISA · Gemensamt uttalande om kryptografisk säkerhet",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Åtta teknikföretag · Gemensamt uttalande om PQC-övergång",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
