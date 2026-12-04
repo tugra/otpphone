@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Budoucnost soukromé komunikace",
+  "nav": [
+    "Proč?",
+    "Matematika",
+    "Hardware",
+    "Klíče",
+    "Výzkum"
+  ],
+  "language": "Jazyk webu",
+  "theme": "Změnit motiv",
+  "skip": "Přejít k obsahu",
+  "fallback": "Tato jazyková verze ještě není připravena. Čtete anglickou verzi; abecedu experimentu lze změnit samostatně.",
+  "eyebrow": "NEZÁVISLÝ INŽENÝRSKÝ PROJEKT · FÁZE VÝZKUMU",
+  "hero": "Telefon navržený pro soukromé hovory",
+  "lead": "otpphone je koncept telefonu navrženého tak, aby odolával odposlechu. Při správném použití jednorázových klíčů nedokážou šifrovaný rozhovor rozluštit ani superpočítače a kvantové počítače. Pro omezení rizik špionážního softwaru návrh fyzicky odděluje hlas a tajné klíče od hardwaru připojeného k internetu.",
+  "start": "Podívejte se, jak funguje",
+  "expert": "Prozkoumat výzkum",
+  "concept": "Koncept zařízení · dosud nesestaveno",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "PROČ",
+      "title": "Digitální sledování a umělá inteligence",
+      "paragraphs": [
+        "Román 1984 George Orwella popisuje společnost, v níž možnost neustálého pozorování mění způsob, jakým lidé přemýšlejí a mluví. Odhalení Edwarda Snowdena v roce 2013 vnesla do veřejné debaty vládní sledovací programy. Americký Privacy and Civil Liberties Oversight Board zkoumal hromadný sběr telefonních záznamů a další sledovací pravomoci. I samotná [[metadata]] hovoru mohou odhalit vztahy a návyky.",
+        "Nejpokročilejší útoky mohou zůstat roky utajeny. EternalBlue se stal všeobecně známým v roce 2017 a byl využit v útoku WannaCry poté, co Microsoft vydal opravu. V roce 2021 Citizen Lab zdokumentoval FORCEDENTRY, útok na iMessage typu [[zero-click]] používaný k doručení špionážního softwaru. Zranitelnost [[zero-day]] může být zneužívána dlouho před zveřejněním. Dokud jsme závislí na připojených zařízeních, neobjevené zranitelnosti zůstávají součástí našeho modelu hrozeb.",
+        "Umělá inteligence otevírá nové možnosti v kryptoanalýze. V červenci 2026 společnost Anthropic oznámila pokrok proti kandidátnímu podpisovému schématu HAWK a variantě AES s redukovaným počtem kol. Výzkum z konce listopadu se zabýval mřížkovými předpoklady, na nichž stojí [[pqc]]. Britské NCSC posoudilo teoretický výsledek 1. prosince a zachovalo důvěru v nasazené ML-KEM a ML-DSA. Budoucí matematické objevy mohou změnit bezpečnostní předpoklady, na nichž závisejí finanční systémy a soukromá komunikace.",
+        "Dne 2. prosince 2026 NSA oznámila, že přední společnosti v oblasti AI zveřejnily objevy ovlivňující některé používané kryptografické systémy. Vyzvala provozovatele systémů národní bezpečnosti, aby urychlili přechod na postkvantovou kryptografii. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI a Oracle společně podpořily rychlejší přechod na standardy NIST. Tempo matematických objevů je nyní konkrétní starostí vlád a technologického průmyslu. Jak může soukromá komunikace zůstat bezpečná i s dalšími generacemi výpočetního výkonu?",
+        "METR sleduje délku a složitost úloh, které agenti AI dokážou dokončit. International AI Safety Report 2026 shrnuje důkazy o rostoucích kybernetických schopnostech a rozdílná vědecká hodnocení možné budoucí ztráty kontroly. Na důsledky těchto technologií upozorňují také eseje Daria Amodeie a otevřený dopis Future of Life Institute z roku 2023. Kdo bude ovládat průlomové objevy urychlované soutěží mezi laboratořemi, společnostmi a státy?",
+        "Představte si, že budoucí [[asi]], stát nebo výzkumná laboratoř objeví mnohem efektivnější matematický algoritmus. Takový průlom může zůstat utajen kvůli strategické výhodě. Nevyřešený problém [[pnp]] ukazuje hlubší otázky výpočtů; i bez jeho vyřešení může objev vyvrátit konkrétní kryptografický předpoklad. Soukromá komunikace si zaslouží základ, který zůstane platný i při neomezeném výpočetním výkonu protivníka."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "BEZPEČNOST KONCOVÝCH BODŮ",
+      "title": "Bezpečnost koncových bodů",
+      "paragraphs": [
+        "Když Alice volá Bobovi, její telefon zachytí hlas, zašifruje jej a odešle po síti. Bobův telefon data dešifruje a přehraje zvuk. [[e2ee]] chrání obsah při přenosu. Obě zařízení zpracovávají [[plaintext]], takže jejich [[endpoint]] je stejně důležitá. Eve pasivně sleduje síťový provoz; Mallory je aktivní protivník, který může zprávy měnit, blokovat nebo opakovaně odesílat.",
+        "Android, iOS, Windows, macOS a Linux nabízejí cenné bezpečnostní mechanismy. Signal, SimpleX a Session chrání zprávy, Qubes OS odděluje bezpečnostní domény a Tails a Tor Browser zlepšují soukromí a anonymitu. Všechny tyto přístupy závisejí na integritě komponent zpracovávajících čitelná data. Útočník ovládající toto prostředí může zachytit rozhovor u zdroje.",
+        "Kompromitovaný mikrofon, součást firmwaru nebo privilegovaný proces může zachytit rozhovor před šifrováním. Aktualizace a izolace domén omezují vystavení známým útokům. Fyzické oddělení inspirované principem [[airgap]] umožňuje odstranit přímý síťový přístup ze samotného citlivého hardwaru.",
+        "Důležité je také fyzické prostředí. Blízké telefony, hodinky, notebooky a mikrofony mohou nahrávat řeč. Kompromitované napájené zařízení může uchovat nahrávky bez připojení a odeslat je po opětovném připojení. Stínicí pouzdra řeší rádiové signály; akustické soukromí vyžaduje samostatná opatření včetně odstranění nepotřebných nahrávacích zařízení z okolí.",
+        "otpphone tento princip uplatňuje prostřednictvím elektricky izolované domény RED s vlastním procesorem, napájením, zvukovými rozhraními a úložištěm tajných dat. BLACK zajišťuje síťovou komunikaci. Dvě vyhrazená jednosměrná optická spojení přenášejí autentizované šifrované rámce mezi doménami. Přijímající RED ověřuje strukturu rámce, čerstvost a autentizační značku Wegman–Carter před zpřístupněním otevřeného textu. Tato kombinace má výrazně omezit přístup síťového počítače k citlivým operacím; parser, firmware a fyzická hranice jsou výslovnými cíli technického ověřování."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "JEDNORÁZOVÝ KLÍČ",
+      "title": "Dokonalé utajení pomocí jednorázového klíče",
+      "paragraphs": [
+        "V roce 1949 Claude Shannon formalizoval vlastnost známou jako dokonalé utajení. Správně použitý [[otp]] dosahuje [[its]]: za přesných předpokladů o klíči neposkytuje šifrový text zprávy pevné délky protivníkovi žádnou dodatečnou informaci o jejím obsahu ani při neomezeném výpočetním výkonu.",
+        "Vyzkoušejte si to bez počítače. Zvolte abecedu a očíslujte každý symbol od nuly. Ke každému číslu zprávy přičtěte odpovídající číslo tajného klíče, po dosažení konce abecedy začněte znovu od začátku. Příjemce odečte stejná čísla klíče.",
+        "Pro každou zprávu stejné délky existuje právě jeden odpovídající klíč. Je-li klíčový materiál rovnoměrně náhodný, nezávislý na zprávě, tajný a nikdy znovu nepoužitý, pozorovaný šifrový text má stejnou pravděpodobnost pro každou možnou zprávu. Útočník se nedozví nic dalšího o tom, která zpráva byla odeslána.",
+        "Úkolem otpphone je ztělesnit tuto matematickou vlastnost v hardwaru. Generování klíčů bez připojení, bezpečné párování, informačně-teoretická autentizace a fyzické oddělení tvoří technický základ navrhovaného zařízení."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTIZACE ZPRÁV",
+      "title": "Autentizace zpráv",
+      "paragraphs": [
+        "Pokud Mallory změní část Alicina šifrového textu, může se změnit i zpráva, kterou Bob dešifruje. Bob musí ověřit, že zpráva pochází od Alice a nebyla změněna. Autentizace zpráv poskytuje tuto dodatečnou ochranu.",
+        "Přístup Wegman–Carter používá samostatný tajný autentizační materiál. Odesílatel vytvoří značku ze zprávy a tajného materiálu. Příjemce provede odpovídající kontrolu a odmítne data, která jí neprojdou.",
+        "Autentizace Wegman–Carter chrání značku odvozenou ze zprávy čerstvou tajnou maskou. Útočník měnící rámec musí vytvořit i platnou značku. Zvolená rodina hašovacích funkcí, délka značky a povolené ověřovací pokusy určují mez pravděpodobnosti padělání."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "HARDWAROVÁ ARCHITEKTURA",
+      "title": "Hardwarové domény RED a BLACK",
+      "paragraphs": [
+        "Navrhovaná doména RED nemá síťové rozhraní ani hardware pro bezdrátovou komunikaci. Připojení k internetu patří doméně BLACK. Data překračující hranici jsou omezena na určená optická rozhraní.",
+        "RED zajišťuje mikrofon, kabelový zvukový výstup, displej a ukládání tajných klíčů. Kamera by patřila doméně RED, pokud se bude rozvíjet budoucí videokomunikace. RED a BLACK mají nezávislé procesory, paměť a zdroje napájení.",
+        "Každý směr používá vyhrazený optický vysílač a přijímač, čímž je zachováno elektrické oddělení obou počítačů. RED šifruje užitečná data a přidává autentizační značku. BLACK přenáší výsledný neprůhledný rámec. Na druhém konci RED vynucuje velikost a formát rámce, ověřuje čerstvost a autentizaci a poté dekóduje zvuk. Tato omezená optická rozhraní jsou jedinými zamýšlenými datovými cestami během běžné komunikace."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "ŽIVOTNÍ CYKLUS KLÍČŮ",
+      "title": "Generování klíčů bez připojení a párování",
+      "paragraphs": [
+        "V zamýšleném postupu Alice stiskne jediné tlačítko. Fyzický modul náhodnosti uvnitř RED vytvoří tajný materiál bez připojení k síti a zapíše jej na vlastní kartu microSD. Cílem je provést tuto operaci bez samostatného počítače.",
+        "Fyzický zdroj musí poskytnout dostatečnou tajnou entropii. Použijí se testy funkčnosti zdroje a vhodná matematická extrakce; krátký seed se nikdy nerozšiřuje na dlouhý jednorázový klíč. Při selhání zdroje se generování zastaví bez výpočetní náhradní metody.",
+        "Alice a Bob se osobně setkají a přes spojení RED sdílejí rezervy pro jednotlivé směry a pár spolu se samostatným autentizačním materiálem. Tajné bity přidělené každému směru se použijí pouze jednou."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "CESTA HOVORU",
+      "title": "Soukromá komunikace a spotřeba klíčů",
+      "paragraphs": [
+        "Po bezpečném spárování se Alice a Bob rozejdou. Když Alice mluví, její doména RED kóduje zvuk, šifruje jej čerstvými klíčovými bity a přidává autentizační značku.",
+        "Alicin počítač BLACK přenese rámec po síti do Bobova počítače BLACK. Bobova doména RED rámec zkontroluje, dešifruje odpovídajícím klíčem a přehraje zvuk v kabelových sluchátkách. Provoz od Boba k Alici používá samostatnou rezervu.",
+        "Cílem je komunikační architektura, která nepotřebuje důvěryhodného síťového zprostředkovatele. V praxi to znamená pečlivou správu konečných tajných rezerv a ochranu důvěryhodného hardwaru.",
+        "Hlas je prvním hardwarovým cílem. Videohovory, textové zprávy, hlasové záznamy, fotografie, videa a přenosy souborů mohou využívat stejný princip OTP; jsou následnými cíli v oblasti rozhraní, ukládání a výkonu."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "VÝZKUM",
+      "title": "Vědecký a inženýrský výzkum",
+      "paragraphs": [
+        "otpphone je ve fázi výzkumu a návrhu. Generování klíčů, fyzické oddělení a autentizace se vyvíjejí společně, aby se matematické výsledky promítly do komunikačního zařízení.",
+        "Náš ověřovací program se zaměřuje na důvěryhodný hardware, životní cyklus klíčů, firmware, parser, původ komponent, fyzické a elektromagnetické úniky a metadata provozu. Šest fyzických ověřovacích etap určuje důkazy potřebné před kvalifikací navrhované architektury.",
+        "Výzkumná knihovna spojuje matematické důkazy, kandidátní komponenty, návrh protokolu, technická protiopatření a experimenty potřebné k jejich vyhodnocení."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alicin telefon",
+    "Síť",
+    "Bobův telefon",
+    "Otevřený text",
+    "Šifrový text",
+    "Otevřený text",
+    "Kompromitovaný telefon může odhalit otevřený text."
+  ],
+  "otp": {
+    "title": "Vyzkoušejte si to s tužkou a papírem",
+    "intro": "Pořadí symbolů a velikost abecedy určují výpočet. Jde o sdílenou sadu symbolů, nikoli o fyzické rozložení klávesnice. Použijte vlastní klávesnici nebo zvolte jinou sadu.",
+    "alphabet": "Šifrovací abeceda",
+    "custom": "Vlastní sada symbolů",
+    "follow": "Podle jazyka webu",
+    "sample": "Ilustrační sada symbolů pro tento systém písma, nikoli úplné písmo. Podle potřeby přidejte vlastní symboly.",
+    "customLabel": "Zadejte symboly v pořadí (lze zahrnout mezery)",
+    "apply": "Použít abecedu",
+    "size": "Počet symbolů",
+    "msg": "Zpráva",
+    "key": "Výukový klíč",
+    "cipher": "Šifrový text",
+    "decoded": "Obnovená zpráva",
+    "example": "Načíst příklad znovu",
+    "mode": "Operace",
+    "encrypt": "Zašifrovat",
+    "decrypt": "Dešifrovat",
+    "alternative": "Přiřaďte stejnému šifrovému textu jiný význam",
+    "alternativeInput": "Jiná zpráva stejné délky",
+    "alternateKey": "Klíč vytvářející tuto zprávu",
+    "formula": "V každém sloupci přičítejte nebo odečítejte modulo velikost abecedy.",
+    "invalid": "Použijte symboly z abecedy; vstup a klíč musí být stejně dlouhé (1–64 symbolů).",
+    "invalidAlphabet": "Použijte 2–256 různých platných symbolů.",
+    "privacy": "Výpočet probíhá ve vašem prohlížeči. Nezadávejte skutečné tajné klíče.",
+    "inputRow": "Vstup",
+    "keyRow": "Klíč",
+    "outputRow": "Výsledek",
+    "prior": "Podívejte se, jak jeden šifrový text odpovídá dvěma různým zprávám. Předchozí znalost o tom, která zpráva byla pravděpodobnější, zůstává nezměněna; šifrový text nepřidává žádnou novou informaci.",
+    "bitTitle": "Stejná myšlenka v počítači: XOR",
+    "bitText": "V binární soustavě má abeceda pouze 0 a 1. Sčítání modulo 2 je XOR. Druhé použití stejného klíče operací XOR obnoví zprávu. Skutečná komunikace vyžaduje čerstvý tajný bit pro každý bit zprávy. Proto skutečné zařízení používá digitální bity místo abecedy písmen.",
+    "cipherInput": "Šifrový text",
+    "lengthHelp": "Při změně délky zprávy se přizpůsobí i délka výukového klíče a alternativní zprávy. Obojí lze nadále upravovat."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, sluchátka, displej",
+    "Fyzická entropie, tajné klíče, procesor",
+    "Nezávislá baterie",
+    "Síťový procesor",
+    "Wi-Fi / mobilní síť",
+    "Nezávislá baterie",
+    "Dva optické směry",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematika a odborná studie",
+      "whitepaper/"
+    ],
+    [
+      "Technický bezpečnostní model",
+      "research/en/"
+    ],
+    [
+      "Distribuce klíčů a budoucí architektura",
+      "provisioning/en/"
+    ],
+    [
+      "Technický výzkumný registr: 155 záznamů",
+      "technical-register/"
+    ],
+    [
+      "Všechny technické experimenty a inženýrské nástroje",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Nezávislý nekomerční výzkum. Žádné sledování. Žádné účty.",
+  "bits": {
+    "title": "Změňte bit a sledujte výsledek",
+    "msg": "Bity zprávy",
+    "key": "Bity klíče",
+    "cipher": "Bity šifrového textu",
+    "decoded": "Obnovené bity",
+    "click": "Klepněte na bity v prvních dvou řádcích. XOR dává 1 pro různé bity a 0 pro shodné bity."
+  },
+  "auth": {
+    "title": "Dokáže útočník uhodnout správnou značku?",
+    "intro": "Záměrně malý výukový model, nikoli produkční MAC: 17 hodnot, tajná a a b, značka t = (a × x + b) mod 17. Zvolte a a b nezávisle a rovnoměrně náhodně. Útočník vidí platnou dvojici x = 5, t = 8 a pokouší se nahradit x hodnotou 9.",
+    "guess": "Značka odhadnutá útočníkem",
+    "pairs": "Tajné dvojice klíčů slučitelné s pozorováním",
+    "match": "Dvojice přijímající odhad",
+    "prob": "Jeden odhad ve výukovém modelu",
+    "explain": "Všech 17 možných tajných dvojic je stejně pravděpodobných. Ať už je odhadnuta jakákoli značka, právě jedna dvojice ji přijme. Výpočet všech dvojic útočníkovi neprozradí, která byla použita.",
+    "detail": "Výsledek 1/17 platí pouze pro tento afinní model s jediným pozorováním. Skutečná konstrukce Wegman–Carter potřebuje vhodnou rodinu hašovacích funkcí, nezávislé masky a mez zahrnující ověřovací pokusy.",
+    "table": [
+      "Tajné a",
+      "Tajné b",
+      "Nová značka",
+      "Odhad"
+    ],
+    "yes": "Přijmout",
+    "no": "Odmítnout",
+    "tableToggle": "Prohlédnout všech 17 možných dvojic klíčů"
+  },
+  "method": {
+    "title": "Navrhovat bezpečnost jako řetězec",
+    "items": [
+      [
+        "Klíče by mohly být odcizeny po síti",
+        "Generování bez připojení uvnitř RED a pouze důvěryhodný fyzický přenos."
+      ],
+      [
+        "Náhodnost by mohla být předvídatelná",
+        "Model fyzického zdroje, dolní mez entropie, nezávislost, vhodná extrakce a testy funkčnosti. Při selhání zastavit; žádná deterministická expanze."
+      ],
+      [
+        "Klíč by mohl být použit opakovaně",
+        "Samostatné rezervy podle směru a autentizace; trvalá rezervace před spotřebou, vyřazení nejistých rozsahů a zastavení při zjištění návratu ke staršímu stavu."
+      ],
+      [
+        "Paket je změněn nebo odeslán znovu",
+        "Samostatný tajný autentizační materiál, autentizovaná počítadla a žádné zpřístupnění otevřeného textu před ověřením."
+      ],
+      [
+        "Zařízení nebo klíč je fyzicky kompromitován",
+        "Fyzická kontrola, důvěryhodné úložiště, vyřazení dotčených rezerv po incidentu a osobní distribuce čerstvých klíčů. Tato opatření vyžadují ověření."
+      ]
+    ],
+    "toggle": "Prozkoumat rizika a technická protiopatření"
+  },
+  "entropy": {
+    "title": "Odkud pochází náhodnost?",
+    "intro": "Představte si dvě nezávislé spravedlivé šestistěnné kostky. Dohromady mají 36 stejně pravděpodobných výsledků. Očíslujte je od 0 do 35; přijměte hodnoty 0–31 a zapište je jako pět bitů, zbývající čtyři vyřaďte a hoďte znovu.",
+    "dice1": "První kostka",
+    "dice2": "Druhá kostka",
+    "value": "Číslo výsledku",
+    "bits": "Pět výsledných bitů",
+    "discard": "Vyřaďte tento výsledek a hoďte znovu.",
+    "accept": "Každý z 32 přijatých výsledků představuje právě jeden odlišný pětibitový řetězec.",
+    "explain": "Nezávislé spravedlivé kostky mají 36 stejně pravděpodobných výsledků. Prvních 32 poskytne pět rovnoměrně rozdělených bitů; zbývající čtyři se vyřadí.",
+    "tech": "Jak se to vztahuje ke generování v zařízení?",
+    "steps": [
+      [
+        "Zvolit fyzický zdroj",
+        "Elektronický lavinový šum nebo kvantové jevy jsou kandidátní zdroje uvnitř RED. Uživatelé nejsou žádáni o sběr okolního zvuku."
+      ],
+      [
+        "Charakterizovat entropii",
+        "Vyhodnotit surové vzorky, závislosti a předvídatelnost; stanovit odůvodněnou dolní mez. Volání knihovny ani zdánlivě náhodný výstup nejsou dostatečným důkazem."
+      ],
+      [
+        "Zpracovávat a monitorovat",
+        "Použít vhodnou extrakci či úpravu se stanovenými předpoklady a průběžnými testy funkčnosti. Deterministické rozšíření krátkého seedu nevytváří novou tajnou entropii."
+      ],
+      [
+        "Připravit tajné rezervy",
+        "Zdůvodnit cílové rozdělení dostatečnou entropií zdroje; připravit samostatné směrové a autentizační rezervy a distribuovat odpovídající kopie důvěryhodným fyzickým přenosem."
+      ]
+    ],
+    "note": "Výsledek pro spravedlivé kostky je přesný; skutečné fyzické zdroje vyžadují měření, model zdroje a bezpečnostní analýzu namísto předpokladu rovnoměrnosti. Samotné statistické testy nedokazují dokonalé utajení.",
+    "source": "NIST SP 800-90B: Zdroje entropie"
+  },
+  "budget": {
+    "title": "Kolik klíčového materiálu spotřebuje hovor?",
+    "intro": "OTP spotřebovává klíčový materiál podle objemu dat. Příklad používá celkovou rezervu pro oba směry na zařízení a předpokládá samostatnou autentizační masku na rámec.",
+    "capacity": "Celková rezerva na zařízení",
+    "rate": "Datový tok hlasu v jednom směru",
+    "frame": "Délka rámce",
+    "tag": "Ilustrační tajná autentizační maska na rámec",
+    "payload": "Spotřeba hlasových dat za hodinu",
+    "auth": "Spotřeba autentizačních masek za hodinu",
+    "hours": "Odhad délky obousměrného hovoru",
+    "note": "Desítkové GB/MB; nepřetržitý obousměrný hlas, užitečná data zaokrouhlená na bajty. Nezahrnuje inicializaci hašovacích klíčů, výplň, vyřazené rezervy a režii protokolu."
+  },
+  "journey": {
+    "title": "Sledujte jeden rámec mezi dvěma zařízeními",
+    "intro": "Čtyři bity představující Alicin hlas jsou zašifrovány v RED. Sledujte rámec k Bobovi a poté zjistěte, co se stane, když jej Mallory změní nebo pošle znovu.",
+    "modes": [
+      "Normální přenos",
+      "Změněný rámec",
+      "Opakovaně odeslaný rámec"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Zvukový vzorek a čerstvé tajné bity jsou v Alicině doméně RED. Zde se vypočítává šifrový text a značka.",
+      "Optický rámec neobsahuje otevřený zvuk ani klíče, které by BLACK mohl přečíst.",
+      "Eve může pozorovat zašifrovaný rámec. Mallory jej může změnit, zpozdit nebo poslat znovu.",
+      "Bobův počítač BLACK předává rámec do RED. Příchozí data jsou považována za nedůvěryhodná.",
+      "RED kontroluje formát rámce, značku a stav opakování; teprve při úspěchu obnoví zvukový vzorek."
+    ],
+    "normal": "Síť přenáší původní rámec.",
+    "tamper": "Mallory změní jeden bit šifrového textu, ale ponechá původní značku.",
+    "replay": "Mallory odešle již přijatý rámec znovu.",
+    "accepted": "Přijato: otevřený zvuk obnoven uvnitř RED.",
+    "rejected": "Značka nesouhlasí: otevřený zvuk nebyl zpřístupněn.",
+    "duplicate": "Počítadlo již přijato: opakování odmítnuto.",
+    "plain": "Otevřený vzorek",
+    "key": "Příklad klíče OTP",
+    "cipher": "Zašifrovaný vzorek",
+    "tag": "Značka",
+    "counter": "Počítadlo",
+    "output": "Otevřený výstup přijímající domény RED",
+    "none": "Žádný",
+    "prev": "Předchozí krok",
+    "next": "Další krok",
+    "note": "Pouze výuková demonstrace: čtyřbitový XOR, značka modulo 257 a kontrola počítadla. Ani 257, ani příklad značky nejsou produkčním bezpečnostním parametrem."
+  },
+  "chapterMenu": "Kapitoly",
+  "media": {
+    "title": "Co můžeme dělat s rezervou klíčů?",
+    "intro": "Hlas, video, text nebo soubory: pro OTP jsou to všechno bity. Spotřeba klíčů odpovídá objemu zašifrovaných dat. Hovor využívá rezervu každého směru; přenos souboru rezervu směru odesílání.",
+    "modes": [
+      "Hlasový hovor",
+      "Videohovor",
+      "Textová zpráva",
+      "Hlasový záznam",
+      "Fotografie",
+      "Videosoubor",
+      "PDF / jiný soubor"
+    ],
+    "mode": "Typ komunikace",
+    "gb": "Kapacita microSD na zařízení (GB)",
+    "peers": "Počet spárovaných kontaktů",
+    "reserve": "Prostor mimo klíče / rezerva (%)",
+    "audio": "Datový tok zvuku (kbit/s / směr)",
+    "video": "Dodatečný datový tok videa (kbit/s / směr)",
+    "minutes": "Délka jednoho hovoru / záznamu (min)",
+    "mb": "Velikost jednoho souboru (MB)",
+    "textBytes": "Velikost jedné zprávy v UTF-8 (bajty)",
+    "count": "Počet hovorů / přenosů",
+    "frame": "Ilustrační interval rámců v reálném čase (ms)",
+    "tag": "Tajná maska na rámec / blok (bity)",
+    "chunk": "Blok souboru / zprávy (bajty)",
+    "advanced": "Upravit předpoklady výpočtu",
+    "pair": "Obousměrná rezerva přidělená jednomu kontaktu",
+    "dir": "Rezerva v každém směru",
+    "used": "Celková spotřeba zvolených operací",
+    "remaining": "Zbývající rezerva ve směru odesílání",
+    "limit": "Maximální počet úplných operací na párování",
+    "hours": "Maximální nepřetržitý obousměrný hovor",
+    "fit": "Zvolené operace se do této rezervy vejdou.",
+    "over": "Zvolené operace přesahují směrovou rezervu; zastavte před zahájením přenosu.",
+    "payload": "Užitečná data v jednom směru na operaci",
+    "auth": "Autentizační maska v jednom směru na operaci",
+    "copyRate": "Efektivní rychlost fyzického přenosu (Mbit/s)",
+    "entropyRate": "Kvalifikovaná rychlost generování tajných bitů (Mbit/s)",
+    "replenish": "Příprava a doplňování klíčů",
+    "copyTime": "Doba kopírování obousměrné rezervy jednoho kontaktu",
+    "generateTime": "Doba generování této rezervy od začátku",
+    "mesh": "Počet různých párů, pokud se každý spáruje s každým",
+    "note": "Kapacita je rozdělena rovnoměrně podle kontaktů a směrů; GB/MB jsou desítkové. Autentizační masky jsou zahrnuty; inicializace hašovacích klíčů, potvrzení, výplň a další režie protokolu nikoli. Nulová maska ukazuje pouze náklady na šifrování.",
+    "invalid": "Zadejte číslo v platném rozsahu.",
+    "powerTitle": "Kapacita klíčů a výdrž baterie jsou rozdílné věci",
+    "powerIntro": "Odhad doby provozu dvou nezávislých baterií. Upravte průměrnou zátěž pro zvolený typ komunikace; skutečná energie zpracování videa musí být změřena.",
+    "redWh": "Energie baterie RED (Wh)",
+    "blackWh": "Energie baterie BLACK (Wh)",
+    "redW": "Průměrná zátěž RED (W)",
+    "blackW": "Průměrná zátěž BLACK (W)",
+    "eff": "Účinnost přeměny (%)",
+    "powerReserve": "Energetická rezerva baterie (%)",
+    "powerResult": "Odhad doby provozu na jedno nabití",
+    "powerNote": "Pouze model průměrné zátěže; nikoli odhad doby nabíjení ani doporučení baterie. Doplňování klíčů a nabíjení baterií jsou nezávislé.",
+    "mixedTitle": "Smíšené používání s jedním kontaktem",
+    "mixedIntro": "Představte si jedno párování: hovory, odeslané a přijaté zprávy a soubory čerpají ze dvou nezávislých směrových rezerv. Upravte níže uvedené ilustrační velikosti a délky.",
+    "item": "Typ komunikace",
+    "amount": "Délka (min) / velikost (MB nebo bajty)",
+    "quantity": "Počet",
+    "direction": "Směr",
+    "directions": [
+      "Odeslané",
+      "Přijaté",
+      "Oba směry"
+    ],
+    "outgoing": "Spotřeba Alice → Bob",
+    "incoming": "Spotřeba Bob → Alice",
+    "outRemaining": "Zbývá Alice → Bob",
+    "inRemaining": "Zbývá Bob → Alice",
+    "mixedNote": "Živé hovory používají stejnou délku a datový tok v obou směrech. U ostatních typů platí počet samostatně pro každý zvolený směr. Každá velikost je na jednu operaci. Platí stejné předpoklady toku, rámců a masek. Jde o plánování rezervy jednoho kontaktu; klíče ostatních kontaktů se nepoužívají.",
+    "redCharge": "Příkon nabíjení RED (W)",
+    "blackCharge": "Příkon nabíjení BLACK (W)",
+    "chargeEff": "Ilustrační účinnost nabíjení (%)",
+    "chargeResult": "Ideální doba při souběžném nabíjení obou baterií",
+    "chargeNote": "Konstantní průměrný příkon, samostatné nabíjecí zdroje, ideální výpočet od vybití do plného nabití; nezahrnuje nabíjecí křivky, teplo, aktivní spotřebu zařízení a bezpečnost baterií. Nepředpokládá společné napájecí spojení.",
+    "help": {
+      "mode": "Typ komunikace určuje, která data a směry spotřebovávají klíče.",
+      "gb": "Celková kapacita karty. 1 GB = jedna miliarda bajtů.",
+      "peers": "Každý kontakt má samostatné klíče. Využitelná kapacita se dělí rovnoměrně.",
+      "reserve": "Procento vyhrazené pro souborový systém a další potřeby.",
+      "audio": "Bity v jedné sekundě komprimovaného zvuku. 16 kbit/s = 16 000 bitů neboli 2 000 bajtů za sekundu. Vyšší toky obvykle spotřebují více dat a klíčů. Živé hovory počítají každý směr zvlášť.",
+      "video": "Videodata přidaná ke zvuku. 1 000 kbit/s = 125 000 bajtů za sekundu; kvalita závisí na kodeku a scéně.",
+      "minutes": "Délka jednoho hovoru nebo záznamu v minutách.",
+      "mb": "Velikost jedné fotografie, videa nebo souboru. 1 MB = jeden milion bajtů.",
+      "textBytes": "Velikost zprávy v bajtech UTF-8. Jeden znak může zabírat více bajtů.",
+      "count": "Počet operací uvedené velikosti nebo délky.",
+      "frame": "Interval mezi živými rámci. 20 ms = 50 rámců za sekundu.",
+      "tag": "Tajná maska spotřebovaná na autentizační značku. 128 bitů = 16 bajtů. Nula ukazuje pouze náklady na šifrování.",
+      "chunk": "Velikost každého autentizovaného bloku souboru či zprávy v bajtech. Menší bloky potřebují více značek.",
+      "linkMbps": "Miliony bitů přenesené za sekundu. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Čistá rychlost tajných bitů po extrakci, nikoli rychlost surového vzorkování.",
+      "redWh": "Energie baterie RED. Ideálně 15 Wh napájí 1 W po dobu 15 hodin.",
+      "blackWh": "Energie baterie BLACK. Ideálně 15 Wh napájí 1 W po dobu 15 hodin.",
+      "redW": "Průměrný příkon RED.",
+      "blackW": "Průměrný příkon BLACK.",
+      "eff": "Podíl přeměněný na využitelnou energii.",
+      "powerReserve": "Podíl energie baterie ponechaný nevyužitý.",
+      "redCharge": "Průměrný příkon nabíjení RED.",
+      "blackCharge": "Průměrný příkon nabíjení BLACK.",
+      "chargeEff": "Podíl vstupní energie uložený v baterii.",
+      "genGb": "Množství místního tajného materiálu ke generování v desítkových GB.",
+      "genRate": "Miliony tajných bitů za sekundu po extrakci, nikoli rychlost surového zdroje.",
+      "genWrite": "Miliony bajtů zapsaných na microSD za sekundu.",
+      "genLink": "Miliony bitů přenesené fyzickým spojením za sekundu."
+    },
+    "info": "Vysvětlení",
+    "close": "Zavřít"
+  },
+  "pairing": {
+    "title": "Fyzické párování pro každý kontakt",
+    "intro": "Pokud máte patnáct přátel, můžete se setkat a spárovat s každým zvlášť. Rezerva přidělená jednomu příteli se nikdy nepoužije ke komunikaci s jiným. Každé párování má dvě vlastní směrové tajné rezervy a samostatný autentizační materiál.",
+    "you": "Vy",
+    "contact": "Kontakt",
+    "local": "Místní párování",
+    "independent": "Každá čára představuje nezávislý klíčový vztah. Přátelé, kteří spolu chtějí komunikovat, potřebují vlastní párování.",
+    "cableTitle": "RED → RED při osobním setkání",
+    "cableIntro": "Jednou z možností je vyhrazené fyzické spojení připojené pro přenos klíčů pouze k doménám RED obou zařízení. Síťové počítače k němu nemají přístup. Další možností je fyzické předání odpovídajících připravených vyměnitelných médií.",
+    "steps": [
+      [
+        "Osobně ověřit",
+        "Obě osoby ověří identitu a zařízení druhé strany. V RED se otevře samostatný režim párování spuštěný uživatelem."
+      ],
+      [
+        "Připravit tajný materiál",
+        "Směrové rezervy pro konkrétní pár a samostatný autentizační materiál se přidělí z dostatečného tajného materiálu dříve vytvořeného v RED."
+      ],
+      [
+        "Přenést z RED do RED",
+        "Kandidátní vyhrazený konektor je připojen pouze k RED. Žádné připojení BLACK; upřednostňuje se vyhrazené optické spojení zachovávající elektrickou izolaci. Alternativa s měděným kabelem vyžaduje posouzení izolace, napájení a poruchových stavů."
+      ],
+      [
+        "Dokončit párování",
+        "Oba koncové body místně potvrdí, že dokončený přenos patří k zamýšlenému vztahu; přerušené nebo nejisté přenosy se neaktivují. Odpojte spojení a při běžném provozu deaktivujte párovací port."
+      ]
+    ],
+    "note": "Integrita přenosu, konzistentní stav obou zařízení a správa zbytkových kopií jsou požadavky párovacího protokolu.",
+    "visual": {
+      "title": "Přenos klíčů mezi doménami RED",
+      "labels": [
+        "Generování v zařízení",
+        "Odpovídající tajné rezervy",
+        "Osobní setkání",
+        "Přenos pouze přes RED",
+        "Oddělené síťové domény"
+      ],
+      "caption": "Pro oba směry se připravují odpovídající tajné rezervy. Navrhované fyzické spojení patří pouze RED; BLACK se přenosu klíčů neúčastní."
+    }
+  },
+  "visual": {
+    "caption": "Hardwarové domény RED a BLACK",
+    "assembled": "Sestaveno",
+    "exploded": "Rozložený pohled",
+    "slider": "Oddělení sestavy",
+    "layers": [
+      [
+        "Přední panel",
+        "Dotykový displej, mikrofon a důvěryhodné ovládací prvky patří RED; kamera je budoucí možností."
+      ],
+      [
+        "RED",
+        "Počítač bez připojení zpracovává hlas, tajné klíče a fyzickou náhodnost; má vlastní napájení."
+      ],
+      [
+        "Optická hranice",
+        "Dvě samostatné světelné datové cesty spojují domény bez společné elektrické datové cesty."
+      ],
+      [
+        "BLACK",
+        "Síťový počítač přenáší zašifrované rámce a má vlastní napájení. Otevřený hlas zde není zamýšlen."
+      ]
+    ],
+    "note": "",
+    "scroll": "Prozkoumat výzkum",
+    "touch": {
+      "inside": "Podívat se dovnitř",
+      "outside": "Vnější pohled",
+      "screen": "Soukromá komunikace",
+      "ready": "Připraveno k připojení",
+      "contacts": "Kontakty",
+      "messages": "Zprávy",
+      "keys": "Rezerva klíčů",
+      "power": "Napájení",
+      "emergency": "Nouzová ochrana",
+      "ports": "Fyzická rozhraní",
+      "items": [
+        [
+          "Dotyková plocha",
+          "Kamera a citlivé vstupy a výstupy patří pouze RED."
+        ],
+        [
+          "Tlačítko nouzové ochrany",
+          "Chráněný nouzový ovládací prvek má zastavit komunikaci, vyřadit rezervy a umožnit ověřitelné zničení klíčových médií. Fyzické zničení patří mezi zkoumané možnosti; je nutné ověřit neobnovitelnost všech místních kopií klíčů a bezpečnost uživatele."
+        ],
+        [
+          "microSD / SIM",
+          "Klíčová média RED a sloty SIM domény BLACK jsou fyzicky oddělené, přístupné a navržené tak, aby nedošlo k záměně."
+        ],
+        [
+          "Párovací spojení",
+          "Vyhrazené fyzické přenosové rozhraní pouze pro RED; optický kandidát. Nezávislé nabíjecí cesty."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fyzická spojení a sloty karet",
+      "intro": "Připojení karet, párování a nabíjení domény tajných klíčů a síťové domény musí být fyzicky oddělena.",
+      "side": "Boční pohled · koncepční uspořádání",
+      "labels": [
+        "Dotykový displej a kamera",
+        "Chráněný nouzový ovládací prvek",
+        "RED microSD",
+        "Párování RED",
+        "BLACK SIM",
+        "Nezávislé nabíjení RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Otočit zařízení"
+  },
+  "library": {
+    "title": "Výzkumné dokumenty a technické záznamy",
+    "intro": "Po hlavním příběhu zvolte téma, které chcete prozkoumat.",
+    "cards": [
+      [
+        "Matematika a odborná studie",
+        "Shannonova věta, autentizace a technické předpoklady.",
+        "whitepaper/"
+      ],
+      [
+        "Bezpečnostní model",
+        "Architektura, cíle výzkumu a meze ověřování.",
+        "research/en/"
+      ],
+      [
+        "Distribuce klíčů a budoucí zařízení",
+        "Osobní setkání, generování bez připojení a vize chytrého telefonu.",
+        "provisioning/en/"
+      ],
+      [
+        "Technické záznamy a zdroje",
+        "Hardware, dokumentované případy, zdroje a požadavky na ověření.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Prozkoumat"
+  },
+  "learning": {
+    "endpointTitle": "Jedna zpráva, tři body pozorování",
+    "endpointIntro": "Alice zašifruje zprávu a Bob ji obnoví pomocí jejich sdíleného klíče. Eve sleduje zašifrovaná data procházející sítí. Porovnejte tři body pozorování.",
+    "locations": [
+      "Alicin koncový bod",
+      "Internet",
+      "Bobův koncový bod"
+    ],
+    "nodes": [
+      "Alice",
+      "Šifrovaný přenos",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Data dostupná protivníkovi",
+    "views": [
+      "GO ",
+      "Zašifrovaná data",
+      "GO "
+    ],
+    "outcomes": [
+      "Pokud je prostředí odesílatele zpracovávající otevřený text zcela kompromitováno, lze zprávu číst před šifrováním.",
+      "Eve vidí šifrový text a pozorovatelné informace o provozu. Další část vysvětluje, jak OTP chrání obsah.",
+      "Pokud je prostředí příjemce zpracovávající otevřený text zcela kompromitováno, lze zprávu číst po dešifrování."
+    ],
+    "endpointTake": "Řešení: navrhovat šifrování a oddělení koncových bodů společně.",
+    "proofTitle": "Proč nestačí neomezený výpočetní výkon?",
+    "proofIntro": "Uvažujme pevný čtyřbitový šifrový text. Nechme Eve vyzkoušet všech 16 klíčů. Každá možná čtyřbitová zpráva se objeví právě jednou.",
+    "cipher": "Šifrový text",
+    "message": "Možná zpráva",
+    "key": "Odpovídající klíč",
+    "proofResult": "16 klíčů, 16 různých zpráv. Šifrový text nečiní žádného kandidáta pravděpodobnějším než dříve.",
+    "proofNote": "Apriorní pravděpodobnosti zpráv zůstávají nezměněné; samotné zprávy nemusejí být stejně pravděpodobné. Příklad předpokládá nezávislý rovnoměrný klíč OTP pevné délky.",
+    "maskTitle": "Myšlenka Wegman–Carter: maskování haše",
+    "maskIntro": "Pouze výukový model: záměrně volíme malé prvočíslo 17, aby bylo možné všechny možnosti zobrazit na obrazovce. Hodnoty jsou od 0 do 16; modulo 17 je zbytek po dělení 17. hₐ(x)=a×x mod 17, značka t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Tajný hašovací klíč",
+      "Zpráva / rámec",
+      "Výsledek hašování",
+      "Jednorázová tajná maska",
+      "Přenášená značka"
+    ],
+    "maskFirst": "První zpráva",
+    "maskSecond": "Druhá zpráva",
+    "maskModes": [
+      "Použít čerstvé masky",
+      "Znovu použít stejnou masku"
+    ],
+    "maskObserve": "Protivník zná obě zprávy a obě značky.",
+    "maskPossible": "Tajné hašovací klíče slučitelné s pozorováním",
+    "maskConclusion": [
+      "Všech 17 kandidátů zůstává možných. V tomto malém výukovém modelu uspěje jeden odhad padělané značky pro změněnou zprávu s pravděpodobností 1/17 (přibližně 5,88 %). Nejde o pravděpodobnost dešifrování ani odhad bezpečnosti otpphone.",
+      "Při opakovaném použití se maska vyruší v rozdílu značek. Zbývá jediný ze 17 kandidátů; útočník zjistí hašovací klíč."
+    ],
+    "maskNote": "Experiment modulo 17 ukazuje zprávy pevné délky s jediným symbolem, nikoli skutečné velikosti značek. Rodina hašovacích funkcí, nezávislé masky a celkový počet ověřovacích pokusů určují skutečnou mez padělání.",
+    "advanced": "Matematický detail: odhad padělané značky",
+    "authPlain": "Bob používá tajný autentizační materiál k výpočtu očekávané značky, podobně jako tajného kontrolního kódu zprávy. Pokud Mallory změní zprávu, musí i padělaná značka projít kontrolou. Číslo 17 v níže uvedených experimentech je záměrně malý výukový příklad, nikoli bezpečnostní parametr či naměřený výsledek otpphone.",
+    "authToy": "Pouze výukový model",
+    "authIdeal": "Příklad ideální 128bitové značky",
+    "authScale": "Je-li správná 128bitová značka rovnoměrně nepředvídatelná, existuje 2¹²⁸ možných značek a jeden slepý odhad uspěje s pravděpodobností 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Dokonce hypotetický bilion nezávislých odhadů za sekundu po dobu 13,8 miliardy let by znamenal pravděpodobnost úspěchu pouze přibližně 1 ku 780 milionům.",
+    "authCaveat": "128bitový příklad není přijatým parametrem otpphone ani obecnou zárukou proti padělání Wegman–Carter. Skutečná mez závisí na rodině hašovacích funkcí, kódování zpráv, nezávislých tajných maskách, povolených pokusech a implementaci. Tyto volby a jejich validace zůstávají předmětem výzkumu."
+  },
+  "story": {
+    "boundary": "Dva různé bezpečnostní cíle",
+    "goals": [
+      [
+        "Obsah",
+        "Dokonalé utajení zpráv proti neomezenému výpočetnímu výkonu."
+      ],
+      [
+        "Koncový bod",
+        "Fyzicky oddělit otevřený text a klíče od síťového počítače."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Rezervace klíčů a zpracování přerušení",
+    "intro": "Každé párování má samostatné rezervy pro odesílání a příjem. V tomto malém modelu je v každém směru 12 ilustračních jednotek. Před odesláním trvale rezervujeme tři jednotky; vznikne-li nejistota, nikdy je nepoužijeme znovu.",
+    "direction": "Směr komunikace",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Zvolte událost",
+    "scenarios": [
+      "Normální přenos",
+      "Výpadek napájení",
+      "Obnovený starý stav"
+    ],
+    "steps": [
+      "Připraveno",
+      "Trvalá rezervace",
+      "Přenos / událost",
+      "Restart"
+    ],
+    "legend": [
+      "Dostupné",
+      "Rezervované",
+      "Spotřebované",
+      "Vyřazené"
+    ],
+    "remaining": "Dostupné jednotky",
+    "cursor": "Trvalý ukazatel postupu",
+    "anchor": "Nezávisle ověřený postup",
+    "other": "Rezerva opačného směru",
+    "prev": "Předchozí krok",
+    "next": "Další krok",
+    "status": [
+      "Připraveno k novému přenosu.",
+      "Před přenosem jsou trvale rezervovány tři jednotky.",
+      "Přenos dokončen; tyto jednotky se již nikdy nepoužijí.",
+      "Po restartu pokračujte od dalšího bezpečného rozsahu.",
+      "Výsledek přenosu je po výpadku napájení nejistý. Vyřaďte rezervované jednotky.",
+      "Po restartu se nikdy nevracejte k vyřazenému rozsahu.",
+      "Byl obnoven starý záznam: zaostává za nezávislým ukazatelem postupu.",
+      "Zjištěn nesoulad. Komunikace s touto rezervou je zastavena."
+    ],
+    "stopped": "Používání pozastaveno",
+    "note": "Vyžaduje trvalé záznamy a nezávislou detekci návratu ke staršímu stavu. Vyřazení rezervy neznamená fyzické vymazání."
+  },
+  "detail": {
+    "xor": "Prozkoumat bitové šifrování a matematický důkaz",
+    "reserve": "Správa klíčů při přerušení",
+    "budget": "Vypočítat komunikaci a kapacitu klíčů",
+    "mask": "Prozkoumat matematiku autentizace",
+    "summary": "Důvěrnost, autentizace a fyzické oddělení působí společně."
+  },
+  "generation": {
+    "title": "Generování klíčů v zařízení",
+    "intro": "Jediný dotyk spustí generování. Sběr entropie, extrakce a ukládání probíhají uvnitř RED.",
+    "stages": [
+      [
+        "Fyzický zdroj",
+        "Elektronický šum nebo kvantové jevy"
+      ],
+      [
+        "Testy funkčnosti",
+        "Průběžné sledování surových vzorků"
+      ],
+      [
+        "Matematická extrakce",
+        "Omezený výstup z dostatečné entropie"
+      ],
+      [
+        "RED microSD",
+        "Místní, dosud nesdílená rezerva"
+      ]
+    ],
+    "button": "Vygenerovat klíče",
+    "fault": "Zobrazit selhání zdroje",
+    "reset": "Obnovit",
+    "states": [
+      "Připraveno ke spuštění",
+      "Místní rezerva připravena. Vyžaduje fyzické párování.",
+      "Chyba zdroje: generování zastaveno. Žádný nový materiál nebyl schválen.",
+      "Chyba úložiště: žádná nová rezerva nebyla schválena. Nejistý materiál se znovu nepřiděluje."
+    ],
+    "note": "Po poruše se musí zdroj a rezerva znovu validovat.",
+    "calc": "Vypočítat dobu generování klíčů",
+    "capacity": "Materiál ke generování (GB)",
+    "rate": "Čistá rychlost po extrakci (Mbit/s, předpoklad)",
+    "write": "Rychlost zápisu microSD (MB/s, předpoklad)",
+    "link": "Rychlost fyzického přenosu (Mbit/s, předpoklad)",
+    "results": [
+      "Fyzické generování",
+      "Místní zápis na microSD",
+      "Fyzické kopírování (ideální spojení)",
+      "Celková doba postupných kroků"
+    ],
+    "hours": "hodin",
+    "minutes": "min",
+    "days": "dní",
+    "calcNote": "Desítkové GB. Rychlost generování znamená čistý výstup po extrakci. Doba zápisu v cíli a režie protokolu nejsou zahrnuty.",
+    "deep": "Prozkoumat matematiku náhodnosti",
+    "principles": [
+      "Fyzická entropie",
+      "Žádná deterministická expanze klíčů",
+      "Bez závislosti na síti",
+      "Zastavení při selhání"
+    ],
+    "screenTitle": "Rezerva klíčů",
+    "screenSub": "Generování v zařízení",
+    "screenStates": [
+      "Připraveno",
+      "Místní rezerva připravena",
+      "Chyba zdroje",
+      "Chyba úložiště"
+    ],
+    "screenNotes": [
+      "Spustit jediným dotykem.",
+      "Pro sdílení je vyžadováno fyzické párování.",
+      "Generování nových klíčů pozastaveno.",
+      "Zapsaný materiál nebyl aktivován."
+    ],
+    "faultDetail": "Prozkoumat scénáře selhání",
+    "storageFault": "Zobrazit selhání úložiště",
+    "idle": "Čeká",
+    "done": "Dokončeno",
+    "blocked": "Zastaveno"
+  },
+  "daily": {
+    "title": "Rezervy klíčů pro jednotlivé kontakty",
+    "intro": "Alice může zvolit Boba, Carol nebo Davea a odeslat zprávu či zahájit hovor. Zařízení zkontroluje dvě směrové rezervy klíčů daného párování. Každé párování má nezávislou rezervu.",
+    "features": [
+      [
+        "Hlasový hovor",
+        "První cíl prototypu"
+      ],
+      [
+        "Videohovor",
+        "Budoucí cíl"
+      ],
+      [
+        "Zprávy a nahrávky",
+        "Budoucí cíl"
+      ],
+      [
+        "Fotografie, video a soubory",
+        "Budoucí cíl"
+      ]
+    ],
+    "open": "Prozkoumat komunikační rozhraní",
+    "contacts": "Párování",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Odeslat",
+    "in": "Přijmout",
+    "actions": [
+      "Odeslat jednu krátkou zprávu",
+      "10minutový hlasový hovor",
+      "Odeslat soubor 5 MB",
+      "Přijmout soubor 5 MB"
+    ],
+    "actionNames": [
+      "Krátká zpráva",
+      "Hlasový hovor",
+      "Přenos souboru",
+      "Příjem souboru"
+    ],
+    "status": [
+      "Zvolte kontakt a operaci.",
+      "Spotřeba klíčů odečtena z rezervy.",
+      "Nedostatečná rezerva klíčů. Operace nebyla zahájena."
+    ],
+    "reset": "Obnovit",
+    "note": "Výpočet: zprávy o 500 bajtech, hlas 16 kbit/s v každém směru, rámce 20 ms, 128bitové masky a bloky 4096 bajtů. Bez režie protokolu.",
+    "detail": "Sledovat rámec po síti",
+    "low": "Nízká rezerva",
+    "ready": "Spárováno",
+    "used": "Spotřeba poslední operace",
+    "none": "Zatím žádná operace"
+  },
+  "glossary": {
+    "metadata": [
+      "metadata",
+      "Čas, velikost, adresy a další informace o komunikaci, nikoli o jejím obsahu."
+    ],
+    "zero-day": [
+      "zranitelnost nultého dne",
+      "Zranitelnost, kterou obránci dosud neměli účinnou možnost opravit."
+    ],
+    "zero-click": [
+      "útok bez kliknutí",
+      "Útok, který nevyžaduje žádnou akci oběti, například kliknutí na odkaz."
+    ],
+    "endpoint": [
+      "bezpečnost koncových bodů",
+      "Ochrana zařízení a prostředí zpracovávajících čitelné zprávy nebo zvuk."
+    ],
+    "e2ee": [
+      "koncové šifrování",
+      "Šifrování, při němž komunikující koncové body šifrují a dešifrují obsah. Bezpečnost otevřeného textu závisí na integritě těchto zařízení."
+    ],
+    "pqc": [
+      "postkvantová kryptografie",
+      "Algoritmy navržené proti známým kvantovým a klasickým útokům, stále založené na výpočetních předpokladech."
+    ],
+    "pnp": [
+      "P versus NP",
+      "Otevřený problém, zda má každý efektivně ověřitelný rozhodovací problém efektivní řešení. P = NP by asymptoticky vyloučilo standardní výpočetní jednosměrné funkce; samotné P ≠ NP jejich existenci nedokazuje. Praktické důsledky závisejí na nákladech algoritmů."
+    ],
+    "asi": [
+      "umělá superinteligence",
+      "Hypotetická forma AI překonávající lidské schopnosti v širokém spektru kognitivních úloh."
+    ],
+    "airgap": [
+      "vzduchová mezera",
+      "Fyzické odpojení citlivého systému od sítí. otpphone tento princip uplatňuje prostřednictvím hardwaru RED bez rádiových rozhraní, nezávislého napájení a optických spojení přenášejících autentizovaná šifrovaná data. Optická rozhraní tvoří řízené datové cesty."
+    ],
+    "otp": [
+      "jednorázový klíč",
+      "Rovnoměrně rozdělený, nezávislý, tajný klíčový materiál alespoň stejně dlouhý jako zpráva, nikdy znovu nepoužitý."
+    ],
+    "its": [
+      "informačně-teoretické utajení",
+      "Důvěrnost založená na matematických mezích množství informací dostupných protivníkovi, nezávisle na jeho výpočetním výkonu."
+    ],
+    "plaintext": [
+      "otevřený text",
+      "Čitelný obsah před šifrováním nebo po dešifrování."
+    ]
+  },
+  "contextSources": {
+    "title": "Důkazy a zdroje",
+    "more": "Prozkoumat dokumentované události a zdroje",
+    "items": [
+      [
+        "PCLOB · Americký dohled nad sledováním",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Pokyny k WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kryptografické slabiny (červenec 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Hodnocení postkvantového výzkumu (1. prosince 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Časové horizonty úloh",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Dopis požadující přestávku (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Bezpečnostní cíle",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Omezení",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Bezpečné používání",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Dokonalé utajení (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Forenzní potvrzení Graphite (červen 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen a kol. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Bezpečnostní audit a proces (21. listopadu 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27. září 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo a kol. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "OSN · Debata Rady bezpečnosti o AI (19. prosince 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Okamžitý přechod na postkvantovou kryptografii",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA a CISA · Společné prohlášení o kryptografické bezpečnosti",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Osm technologických společností · Společné prohlášení k přechodu na PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
