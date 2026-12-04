@@ -28,18 +28,18 @@ async def check(browser,locale,expected,query='',stored=None,blocked_storage=Fal
         await page.add_init_script(f"localStorage.setItem('otp-next-lang',{json.dumps(stored)});")
     if blocked_storage:
         await page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('blocked storage')}});")
-    await page.add_init_script("""() => {
+    await page.add_init_script("""(() => {
       window.otpFirstFrames=[];
       function frame(){
         const h=document.querySelector('main .hero h1');
         if(h && h.getClientRects().length && getComputedStyle(h).visibility==='visible' &&
             getComputedStyle(h).display!=='none'){
-          window.otpFirstFrames.push({lang:document.documentElement.lang,hero:h.textContent});
+          if(window.otpFirstFrames.length<600)window.otpFirstFrames.push({lang:document.documentElement.lang,hero:h.textContent});
         }
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
-    }""")
+    })();""")
     release=asyncio.Event()
     intercepted=asyncio.Event()
     async def hold(route):
@@ -65,7 +65,7 @@ async def check(browser,locale,expected,query='',stored=None,blocked_storage=Fal
         assert await page.locator('main .hero p a').count()==4
         assert await page.locator('#theme').is_disabled()
         assert await page.locator('html').get_attribute('data-theme')=='dark'
-        await page.wait_for_function('window.otpFirstFrames.length>=2')
+        await page.wait_for_function('window.otpFirstFrames?.length>=2')
         assert all(x=={'lang':expected,'hero':heading} for x in await page.evaluate('window.otpFirstFrames'))
         release.set()
         await page.wait_for_load_state('domcontentloaded')
@@ -80,6 +80,7 @@ async def check(browser,locale,expected,query='',stored=None,blocked_storage=Fal
             assert await page.locator('main .hero h1').inner_text()==heading
         assert all(x=={'lang':expected,'hero':heading} for x in await page.evaluate('window.otpFirstFrames'))
         if not fail: assert not errors,errors
+        print(f'first paint: {locale} -> {expected}, query={query!r}, stored={stored!r}, fail={fail!r}',flush=True)
     finally:
         release.set()
         await context.close()
