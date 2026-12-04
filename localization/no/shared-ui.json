@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Hvorfor?",
+      "Matematikk",
+      "Enheten",
+      "Nøkler",
+      "Forskning"
+    ],
+    "menu": "Meny",
+    "language": "Nettstedets språk",
+    "theme": "Bytt tema",
+    "system": "Bruk systemets tema",
+    "project": "Uavhengig forskning",
+    "description": "Forskning på perfekt hemmelighold og fysisk atskilt maskinvare.",
+    "resources": "Forskning",
+    "paper": "Forskningsrapport",
+    "security": "Sikkerhetsmodell",
+    "provision": "Nøkkeldistribusjon",
+    "records": "Teknisk register",
+    "lab": "Forskningslaboratorium",
+    "source": "Kildekode",
+    "home": "Hovedfortellingen",
+    "top": "Tilbake til toppen",
+    "status": "Forsknings- og designstadium",
+    "search": "Søk i tekniske poster",
+    "filter": "Postkategori",
+    "all": "Alle kategorier",
+    "count": "Samsvarende poster",
+    "empty": "Ingen samsvarende poster.",
+    "fallback": "Dokumentet er ennå ikke oversatt til det valgte språket. Den engelske versjonen vises."
+  },
+  "overview": {
+    "paper": [
+      "Perfekt hemmelighold og maskinvareforskning",
+      "Teoremet om ideell OTP og valideringen av den foreslåtte enheten er ulike spørsmål.",
+      "Perfekt hemmelighold · når den betingede sannsynligheten er definert",
+      [
+        [
+          "Bevist prinsipp",
+          "Uavhengig, hemmelig, uniform engangsnøkkel."
+        ],
+        [
+          "Protokollforskning",
+          "Informasjonsteoretisk autentisering, separat hemmelig materiale."
+        ],
+        [
+          "Maskinvareforskning",
+          "Fysiske grenser, entropi og nøklenes livssyklus."
+        ]
+      ]
+    ],
+    "security": [
+      "Trussel, designtiltak og verifisering",
+      "Redusert angrepsflate beviser ikke sikkerheten til hele enheten.",
+      "Foreslått tiltak",
+      "Nødvendig dokumentasjon",
+      [
+        [
+          "Nettverksobservasjon",
+          "Innholdskonfidensialitet med OTP",
+          "Nøkkelantakelser og distribusjon",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromittert nettverksdatamaskin",
+          "Separasjon av RED / BLACK",
+          "Gjennomgang av grensesnitt og isolasjon",
+          "red-black"
+        ],
+        [
+          "Forfalskede eller gjentatte rammer",
+          "Autentisering og tellerkontroll",
+          "Protokoll- og feiltester",
+          "auth"
+        ],
+        [
+          "Svak fysisk entropi",
+          "Kildetester og sikker stans av generering",
+          "Entropigrense og gjennomgang av ekstraktor",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromittert RED eller fysisk manipulering",
+          "Reduser det betrodde domenet",
+          "Fysisk vurdering og sidekanalanalyse",
+          "limitations"
+        ]
+      ],
+      "Metadata, tilgjengelighet og et kompromittert RED-domene beskyttes ikke automatisk av arkitekturen."
+    ],
+    "provision": [
+      "Nøkkelgenerering, sammenkobling og påfylling",
+      "Hemmelig materiale forberedes i enheten; en delt reserve finnes først etter betrodd fysisk overføring.",
+      [
+        [
+          "Generer",
+          "Fysisk entropi og lokal microSD i RED"
+        ],
+        [
+          "Tildel",
+          "Uavhengige reserver per kontakt og retning"
+        ],
+        [
+          "Møtes",
+          "Identitetsverifisering og fysisk overføring bare via RED"
+        ],
+        [
+          "Bruk / fyll på",
+          "Engangsbruk; stopp ved uttømming og distribuer nytt materiale"
+        ]
+      ],
+      "Fremtidsvisjon: et vanlig nettverksmiljø og et separat betrodd domene for privat kommunikasjon."
+    ],
+    "register": [
+      "Kategorier i det tekniske registeret",
+      "Krav, komponentkandidater, grensesnitt, dokumenterte hendelser og kilder. Antallet poster er ikke et valideringsresultat.",
+      "Poster",
+      "Kategorier",
+      "Per side",
+      "Tøm filtre"
+    ],
+    "related": "Utforsk videre",
+    "contents": "Innhold"
+  },
+  "inline": {
+    "previous": "Forrige",
+    "next": "Neste",
+    "whitepaper": "FORSKNINGSRAPPORT",
+    "research": "SIKKERHETSMODELL",
+    "provisioning": "NØKKELDISTRIBUSJON",
+    "technical-register": "TEKNISK REGISTER",
+    "back": "← Tilbake til forskningen",
+    "contents": "Innhold",
+    "sections": "Forskningsavsnitt",
+    "expand": "Utvid alle",
+    "collapse": "Skjul alle",
+    "navigation": "Navigasjon"
+  }
+}
