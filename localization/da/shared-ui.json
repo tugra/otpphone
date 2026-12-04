@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Hvorfor?",
+      "Matematik",
+      "Enheden",
+      "Nøgler",
+      "Forskning"
+    ],
+    "menu": "Menu",
+    "language": "Webstedets sprog",
+    "theme": "Skift tema",
+    "system": "Brug systemets tema",
+    "project": "Uafhængig forskning",
+    "description": "Forskning i perfekt hemmeligholdelse og fysisk adskilt hardware.",
+    "resources": "Forskning",
+    "paper": "Whitepaper",
+    "security": "Sikkerhedsmodel",
+    "provision": "Nøgledistribution",
+    "records": "Teknisk register",
+    "lab": "Forskningslaboratorium",
+    "source": "Kildekode",
+    "home": "Hovedfortællingen",
+    "top": "Tilbage til toppen",
+    "status": "Forsknings- og designstadie",
+    "search": "Søg i tekniske poster",
+    "filter": "Postkategori",
+    "all": "Alle kategorier",
+    "count": "Matchende poster",
+    "empty": "Ingen matchende poster.",
+    "fallback": "Dette dokument er endnu ikke oversat til det valgte sprog. Den engelske version vises."
+  },
+  "overview": {
+    "paper": [
+      "Perfekt hemmeligholdelse og hardwareforskning",
+      "Sætningen om ideal OTP og validering af den foreslåede enhed er forskellige spørgsmål.",
+      "Perfekt hemmeligholdelse · når den betingede sandsynlighed er defineret",
+      [
+        [
+          "Bevist princip",
+          "Uafhængig, hemmelig, uniform engangsnøgle."
+        ],
+        [
+          "Protokolforskning",
+          "Informationsteoretisk autentificering, separat hemmeligt materiale."
+        ],
+        [
+          "Hardwareforskning",
+          "Fysiske grænser, entropi og nøglernes livscyklus."
+        ]
+      ]
+    ],
+    "security": [
+      "Trussel, designrespons og verifikation",
+      "En reduceret angrebsflade beviser ikke hele enhedens sikkerhed.",
+      "Foreslået respons",
+      "Nødvendig evidens",
+      [
+        [
+          "Netværksobservation",
+          "Indholdsfortrolighed med OTP",
+          "Nøgleantagelser og distribution",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromitteret netværkscomputer",
+          "Adskillelse af RED / BLACK",
+          "Gennemgang af grænseflader og isolation",
+          "red-black"
+        ],
+        [
+          "Forfalskede eller genafspillede rammer",
+          "Autentificering og tællerkontrol",
+          "Protokol- og fejltest",
+          "auth"
+        ],
+        [
+          "Svag fysisk entropi",
+          "Kildetest og sikkert stop af generering",
+          "Entropigrænse og gennemgang af ekstraktor",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromitteret RED eller fysisk manipulation",
+          "Reducér det betroede domæne",
+          "Fysisk vurdering og sidekanalanalyse",
+          "limitations"
+        ]
+      ],
+      "Metadata, tilgængelighed og et kompromitteret RED-domæne beskyttes ikke automatisk af arkitekturen."
+    ],
+    "provision": [
+      "Nøglegenerering, parring og genopfyldning",
+      "Hemmeligt materiale forberedes i enheden; en delt reserve findes først efter betroet fysisk overførsel.",
+      [
+        [
+          "Generér",
+          "Fysisk entropi og lokal microSD i RED"
+        ],
+        [
+          "Tildel",
+          "Uafhængige reserver pr. kontakt og retning"
+        ],
+        [
+          "Mød hinanden",
+          "Identitetsverifikation og fysisk overførsel kun via RED"
+        ],
+        [
+          "Brug / genopfyld",
+          "Engangsbrug; stop ved udtømning og distribuér nyt materiale"
+        ]
+      ],
+      "Fremtidsvision: et dagligt netværksmiljø og et separat betroet domæne til privat kommunikation."
+    ],
+    "register": [
+      "Kategorier i det tekniske register",
+      "Krav, komponentkandidater, grænseflader, dokumenterede hændelser og kilder. Antallet af poster er ikke et valideringsresultat.",
+      "Poster",
+      "Kategorier",
+      "Pr. side",
+      "Ryd filtre"
+    ],
+    "related": "Udforsk videre",
+    "contents": "Indholdsfortegnelse"
+  },
+  "inline": {
+    "previous": "Forrige",
+    "next": "Næste",
+    "whitepaper": "WHITEPAPER",
+    "research": "SIKKERHEDSMODEL",
+    "provisioning": "NØGLEDISTRIBUTION",
+    "technical-register": "TEKNISK REGISTER",
+    "back": "← Tilbage til forskningen",
+    "contents": "Indholdsfortegnelse",
+    "sections": "Forskningsafsnit",
+    "expand": "Udvid alle",
+    "collapse": "Fold alle sammen",
+    "navigation": "Navigation"
+  }
+}
