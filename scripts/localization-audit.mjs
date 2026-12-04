@@ -6,7 +6,10 @@ const root=new URL('../',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const w={};vm.runInNewContext(read('narrative.js'),{window:w});
 const catalog=w.OTPNarrative.en;
-const codes='en tr de fr es it pt nl pl ru uk sv da no fi cs sk hu ro bg hr sl el et lv ga mt is sr bs sq ca ar zh ja ko hi id he fa'.split(' ');
+// The language catalog is defined once, by the learning model.
+vm.runInNewContext(read('otp-model.js'),{window:w});
+const codes=w.OTPLearning.locales.map(l=>l.code);
+if(new Set(codes).size!==codes.length||codes.some(c=>!/^[a-z]{2}$/.test(c))||!codes.includes('en')||!codes.includes('tr'))throw Error('Invalid learning locale catalog');
 const shape=x=>Array.isArray(x)?x.map(shape):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,shape(x[k])])):typeof x;
 const count=x=>typeof x==='string'?1:Array.isArray(x)?x.reduce((a,b)=>a+count(b),0):x&&typeof x==='object'?Object.values(x).reduce((a,b)=>a+count(b),0):0;
 const check=(source,draft,path)=>{if(JSON.stringify(shape(source))!==JSON.stringify(shape(draft)))throw Error('Shape mismatch '+path);if(typeof source==='string'){if(source.trim()&&!draft.trim())throw Error('Empty '+path);const tokens=x=>[...x.matchAll(/\[\[([^\]]+)\]\]/g)].map(m=>m[1]).sort().join(',');if(tokens(source)!==tokens(draft))throw Error('Glossary token mismatch '+path);if(/^(?:https?:\/\/|\?lang=|(?:whitepaper|research|provisioning|technical-register)\/)/.test(source)&&source!==draft)throw Error('Changed route '+path);if(/\.(?:id|n)$/.test(path)&&source!==draft)throw Error('Changed identity '+path);}else if(source&&typeof source==='object')for(const k of Object.keys(source))check(source[k],draft[k],path+'.'+k);};
