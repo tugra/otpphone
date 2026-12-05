@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Il-futur tal-komunikazzjoni privata",
+  "nav": [
+    "Għaliex?",
+    "Matematika",
+    "Ħardwer",
+    "Ċwievet",
+    "Riċerka"
+  ],
+  "language": "Lingwa tas-sit",
+  "theme": "Ibdel it-tema",
+  "skip": "Aqbeż għall-kontenut",
+  "fallback": "Din il-lingwa għadha mhix lesta. Qed taqra l-verżjoni bl-Ingliż; l-alfabet tal-esperiment jista' jinbidel separatament.",
+  "eyebrow": "PROĠETT INDIPENDENTI TAL-INĠINERIJA · STADJU TA' RIĊERKA",
+  "hero": "Telefon iddisinjat għal telefonati privati",
+  "lead": "otpphone huwa kunċett ta' telefon iddisinjat biex jirreżisti s-smigħ klandestin. Biċ-ċwievet ta' użu wieħed użati b'mod korrett, lanqas superkompjuters u kompjuters kwantistiċi ma jistgħu jiddeċifraw il-konverżazzjoni kkriptata. Biex jitnaqqsu r-riskji tal-ispyware, id-disinn jissepara fiżikament il-vuċi u ċ-ċwievet sigrieti mill-ħardwer konness mal-internet.",
+  "start": "Ara kif jaħdem",
+  "expert": "Esplora r-riċerka",
+  "concept": "Kunċett ta' apparat · għadu mhux mibni",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "GĦALIEX",
+      "title": "Sorveljanza diġitali u intelliġenza artifiċjali",
+      "paragraphs": [
+        "Ir-rumanz Nineteen Eighty-Four ta' George Orwell jiddeskrivi soċjetà li fiha l-possibbiltà ta' osservazzjoni kontinwa tbiddel kif in-nies jaħsbu u jitkellmu. Ir-rivelazzjonijiet ta' Edward Snowden fl-2013 ġabu l-programmi ta' sorveljanza governattiva fid-dibattitu pubbliku. Il-Bord Amerikan ta' Sorveljanza tal-Privatezza u l-Libertajiet Ċivili investiga l-ġbir massiv ta' rekords telefoniċi u setgħat oħra ta' sorveljanza. Anki l-[[metadata]] ta' telefonata jistgħu jiżvelaw relazzjonijiet u drawwiet.",
+        "L-aktar attakki sofistikati jistgħu jibqgħu sigrieti għal snin. EternalBlue sar magħruf sew fl-2017 u ntuża f'WannaCry wara li Microsoft ħarġet garża. Fl-2021, Citizen Lab iddokumenta FORCEDENTRY, sfruttament [[zero-click]] ta' iMessage użat biex jitwassal spyware. [[zero-day]] jista' jiġi sfruttat ferm qabel ma l-iskoperta tiegħu ssir pubblika. Sakemm niddependu fuq apparati konnessi, il-vulnerabbiltajiet mhux skoperti jibqgħu parti mill-mudell tat-theddid tagħna.",
+        "L-intelliġenza artifiċjali qed tiftaħ possibbiltajiet ġodda fil-kriptoanaliżi. F'Lulju 2026, Anthropic irrapportat avvanzi kontra l-iskema kandidata ta' firem HAWK u AES b'numru mnaqqas ta' rawnds. Ir-riċerka tagħha fi tmiem Novembru indirizzat is-suppożizzjonijiet dwar il-lattices li fuqhom hija bbażata l-[[pqc]]. L-NCSC tar-Renju Unit evalwa r-riżultat teoretiku fl-1 ta' Diċembru u żamm il-fiduċja tiegħu f'ML-KEM u ML-DSA li qed jintużaw. Skoperti matematiċi futuri jistgħu jbiddlu s-suppożizzjonijiet tas-sigurtà li fuqhom jiddependu s-sistemi finanzjarji u l-komunikazzjonijiet privati.",
+        "Fit-2 ta' Diċembru 2026, l-NSA rrapportat li kumpaniji fuq quddiem nett tal-IA kienu żvelaw skoperti li jaffettwaw xi sistemi kriptografiċi li qed jintużaw. Ħeġġet lill-operaturi ta' sistemi tas-sigurtà nazzjonali biex iħaffu t-tranżizzjoni għall-kriptografija postkwantistika. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI u Oracle wieġbu b'appoġġ konġunt għal migrazzjoni aktar mgħaġġla lejn l-istandards tan-NIST. Il-pass tal-iskoperti matematiċi issa huwa tħassib konkret għall-gvernijiet u l-industrija tat-teknoloġija. Kif tista' l-komunikazzjoni privata tibqa' sigura tul ġenerazzjonijiet suċċessivi ta' qawwa komputazzjonali?",
+        "METR isegwi t-tul u l-kumplessità tal-kompiti li l-aġenti tal-IA jistgħu jwettqu. L-International AI Safety Report 2026 jiġbor evidenza dwar kapaċitajiet ċibernetiċi li qed jikbru u valutazzjonijiet xjentifiċi differenti dwar telf possibbli ta' kontroll fil-futur. L-esejs ta' Dario Amodei u l-ittra miftuħa tal-Future of Life Institute tal-2023 jiġbdu wkoll l-attenzjoni lejn il-konsegwenzi ta' dawn it-teknoloġiji. Min se jikkontrolla l-iskoperti aċċellerati mill-kompetizzjoni bejn laboratorji, kumpaniji u stati?",
+        "Immaġina [[asi]] futura, stat jew laboratorju tar-riċerka li jiskopri algoritmu matematiku ferm aktar effiċjenti. Skoperta bħal din tista' tinżamm sigrieta għal vantaġġ strateġiku. Il-problema mhux solvuta [[pnp]] turi l-mistoqsijiet aktar profondi dwar il-komputazzjoni; anki mingħajr ma tiġi solvuta, skoperta tista' tinvalida suppożizzjoni kriptografika partikolari. Il-komunikazzjoni privata jistħoqqilha bażi li tibqa' valida anki jekk il-qawwa komputazzjonali tal-avversarju ssir illimitata."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SIGURTÀ TAL-PUNTI FINALI",
+      "title": "Sigurtà tal-punti finali",
+      "paragraphs": [
+        "Meta Alice ċċempel lil Bob, it-telefon tagħha jaqbad il-vuċi, jikkriptaha u jibgħatha fuq in-netwerk. It-telefon ta' Bob jiddekripta d-data u jdoqq il-ħoss. L-[[e2ee]] jipproteġi l-kontenut waqt it-trażmissjoni. Iż-żewġ apparati jipproċessaw [[plaintext]], għalhekk is-[[endpoint]] tagħhom hija importanti bl-istess mod. Eve tosserva t-traffiku tan-netwerk b'mod passiv; Mallory huwa avversarju attiv li jista' jbiddel, jimblokka jew jerġa' jibgħat messaġġi.",
+        "Android, iOS, Windows, macOS u Linux joffru mekkaniżmi siewja ta' sigurtà. Signal, SimpleX u Session jipproteġu l-messaġġi, Qubes OS jissepara l-oqsma tas-sigurtà, u Tails u Tor Browser itejbu l-privatezza u l-anonimità. Dawn l-approċċi kollha jiddependu fuq l-integrità tal-komponenti li jipproċessaw data li tinqara. Attakkant li jikkontrolla dak l-ambjent jista' jaqbad konverżazzjoni mis-sors tagħha.",
+        "Mikrofonu, komponent tal-firmware jew proċess privileġġat kompromess jista' jaqbad konverżazzjoni qabel il-kriptar. L-aġġornamenti u s-separazzjoni f'kompartimenti jnaqqsu l-esponiment għal attakki magħrufa. Is-separazzjoni fiżika, ispirata mill-prinċipju [[airgap]], toffri mod kif jitneħħa l-aċċess dirett għan-netwerk mill-ħardwer sensittiv innifsu.",
+        "L-ambjent fiżiku huwa importanti wkoll. Telefowns, arloġġi, laptops u mikrofoni fil-qrib jistgħu jirreġistraw id-diskors. Apparat kompromess u mixgħul jista' jaħżen reġistrazzjonijiet offline u jittrażmettihom meta jerġa' jikkonnettja. Boroż li jimblukkaw sinjali tar-radju jindirizzaw is-sinjali tar-radju; il-privatezza akustika teħtieġ prekawzjonijiet separati, inkluż li apparati ta' reġistrazzjoni mhux meħtieġa jinżammu 'l bogħod.",
+        "otpphone japplika dan il-prinċipju permezz ta' qasam RED iżolat elettrikament, bil-proċessur, il-provvista tal-enerġija, l-interfaċċi tal-awdjo u l-ħażna sigrieta tiegħu stess. BLACK jieħu ħsieb in-netwerk. Żewġ konnessjonijiet ottiċi direzzjonali ddedikati jġorru frejms ikkriptati u awtentikati bejn l-oqsma. Ir-RED riċeventi jivvalida l-istruttura tal-frejm, il-freskezza u t-tikketta ta' awtentikazzjoni Wegman–Carter qabel jirrilaxxa t-test mhux ikkriptat. Din il-kombinazzjoni hija mfassla biex tillimita sew l-aċċess tal-kompjuter tan-netwerk għal operazzjonijiet sensittivi; il-parser, il-firmware u l-konfini fiżiċi huma miri espliċiti ta' verifika tal-inġinerija."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Segretezza perfetta bil-one-time pad",
+      "paragraphs": [
+        "Fl-1949, Claude Shannon ifformalizza proprjetà magħrufa bħala segretezza perfetta. [[otp]] użat b'mod korrett jikseb [[its]]: taħt is-suppożizzjonijiet preċiżi dwar iċ-ċavetta, it-test ikkriptat ta' messaġġ ta' tul fiss ma jagħti lill-avversarju ebda informazzjoni addizzjonali dwar il-kontenut tiegħu, anki b'komputazzjoni illimitata.",
+        "Ipprovah mingħajr kompjuter. Agħżel alfabet u nnumerja kull simbolu minn żero. Żid in-numru ta' kull simbolu tal-messaġġ man-numru korrispondenti taċ-ċavetta sigrieta, u erġa' ibda mill-bidu meta tasal fit-tmiem tal-alfabet. Ir-riċevitur inaqqas l-istess numri taċ-ċavetta.",
+        "Għal kull messaġġ tal-istess tul hemm eżattament ċavetta waħda korrispondenti. Jekk il-pad ikun uniformi, indipendenti mill-messaġġ, sigriet u qatt ma jerġa' jintuża, it-test ikkriptat osservat għandu l-istess probabbiltà għal kull messaġġ possibbli. L-attakkant ma jitgħallem xejn addizzjonali dwar liema messaġġ intbagħat.",
+        "Il-kompitu ta' otpphone huwa li jinkorpora din il-proprjetà matematika fil-ħardwer. Il-ġenerazzjoni taċ-ċwievet offline, it-tqabbil sigur, l-awtentikazzjoni skont it-teorija tal-informazzjoni u s-separazzjoni fiżika jiffurmaw il-bażi tal-inġinerija tal-apparat propost."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AWTENTIKAZZJONI TAL-MESSAĠĠI",
+      "title": "Awtentikazzjoni tal-messaġġi",
+      "paragraphs": [
+        "Jekk Mallory ibiddel parti mit-test ikkriptat ta' Alice, il-messaġġ li Bob jiddekripta jista' jinbidel ukoll. Bob jeħtieġ jiċċekkja li l-messaġġ ġie mingħand Alice u ma nbidilx. L-awtentikazzjoni tal-messaġġi tipprovdi din il-protezzjoni addizzjonali.",
+        "L-approċċ Wegman–Carter juża materjal sigriet separat għall-awtentikazzjoni. Il-mittent jiġġenera tikketta mill-messaġġ u l-materjal sigriet. Ir-riċevitur jagħmel il-verifika korrispondenti u jirrifjuta data li ma tgħaddix minnha.",
+        "L-awtentikazzjoni Wegman–Carter tipproteġi tikketta derivata mill-messaġġ b'maskra sigrieta ġdida. Attakkant li jbiddel frejm irid jipproduċi wkoll tikketta valida. Il-familja ta' funzjonijiet hash magħżula, it-tul tat-tikketta u t-tentattivi ta' verifika permessi jiddeterminaw il-limitu tal-falsifikazzjoni."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARKITETTURA TAL-ĦARDWER",
+      "title": "L-oqsma tal-ħardwer RED u BLACK",
+      "paragraphs": [
+        "Il-qasam RED propost m'għandux interfaċċa tan-netwerk jew ħardwer ta' komunikazzjoni mingħajr fili. Il-konnettività tal-internet tappartjeni lil BLACK. Id-data li taqsam il-konfini hija ristretta għall-interfaċċi ottiċi magħżula.",
+        "RED jieħu ħsieb il-mikrofonu, l-output tal-awdjo bil-fili, l-iskrin u l-ħażna taċ-ċwievet sigrieti. Kamera tkun parti minn RED jekk fil-futur tiġi żviluppata komunikazzjoni bil-vidjo. RED u BLACK għandhom proċessuri, memorja u provvisti tal-enerġija indipendenti.",
+        "Kull direzzjoni tuża trasmettitur u riċevitur ottiċi ddedikati, filwaqt li tinżamm is-separazzjoni elettrika bejn iż-żewġ kompjuters. RED jikkripta d-data utli u jżid tikketta ta' awtentikazzjoni. BLACK jittrasporta l-frejm opak li jirriżulta. Fit-tarf l-ieħor, RED jinforza d-daqs u l-format tal-frejm, jivverifika l-freskezza u l-awtentikazzjoni, u mbagħad jiddekodifika l-awdjo. Dawn l-interfaċċi ottiċi ristretti huma l-uniċi mogħdijiet tad-data maħsuba għall-komunikazzjoni normali."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "IĊ-ĊIKLU TAL-ĦAJJA TAĊ-ĊWIEVET",
+      "title": "Ġenerazzjoni offline u tqabbil taċ-ċwievet",
+      "paragraphs": [
+        "Fil-fluss tax-xogħol maħsub, Alice tagħfas buttuna waħda. Modulu ta' każwalità fiżika ġewwa RED jiġġenera materjal sigriet offline u jiktbu fuq il-kard microSD tiegħu stess. L-għan huwa li din l-operazzjoni titwettaq mingħajr kompjuter separat.",
+        "Is-sors fiżiku għandu jipprovdi biżżejjed entropija sigrieta. Jiġu applikati testijiet tas-saħħa tas-sors u estrazzjoni matematika xierqa; żerriegħa qasira qatt ma titwessa' f'pad twil. Jekk is-sors ifalli, il-ġenerazzjoni tieqaf mingħajr alternattiva komputazzjonali.",
+        "Alice u Bob jiltaqgħu personalment u jaqsmu riżervi direzzjonali speċifiċi għall-par u materjal separat ta' awtentikazzjoni permezz tal-konnessjoni RED. Il-bits sigrieti allokati għal kull direzzjoni jintużaw darba biss."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "IL-VJAĠĠ TA' TELEFONATA",
+      "title": "Komunikazzjoni privata u konsum taċ-ċwievet",
+      "paragraphs": [
+        "Wara tqabbil sigur, Alice u Bob imorru għal rashom. Meta Alice titkellem, il-qasam RED tagħha jikkodifika l-awdjo, jikkriptah b'bits ġodda taċ-ċavetta u jżid tikketta ta' awtentikazzjoni.",
+        "Il-kompjuter BLACK ta' Alice jittrasporta l-frejm fuq in-netwerk lejn il-kompjuter BLACK ta' Bob. Il-qasam RED ta' Bob jiċċekkja l-frejm, jiddekriptah biċ-ċavetta korrispondenti u jdoqq l-awdjo permezz ta' headphones bil-fili. It-traffiku minn Bob lejn Alice juża riżerva separata.",
+        "L-għan huwa arkitettura ta' komunikazzjoni li ma teħtieġx operatur tan-netwerk fdat. Fil-prattika, dan ifisser ġestjoni bir-reqqa ta' riżervi sigrieti finiti u protezzjoni tal-ħardwer fdat.",
+        "Il-vuċi hija l-ewwel mira tal-ħardwer. Telefonati bil-vidjo, messaġġi bit-test, reġistrazzjonijiet tal-vuċi, ritratti, vidjows u trasferimenti ta' fajls jistgħu jużaw l-istess prinċipju OTP; huma miri sussegwenti tal-interfaċċa, il-ħażna u l-prestazzjoni."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "RIĊERKA",
+      "title": "Riċerka xjentifika u tal-inġinerija",
+      "paragraphs": [
+        "otpphone jinsab fl-istadju tar-riċerka u d-disinn. Il-ġenerazzjoni taċ-ċwievet, is-separazzjoni fiżika u l-awtentikazzjoni jiġu żviluppati flimkien biex ir-riżultati matematiċi jiġu applikati f'apparat ta' komunikazzjoni.",
+        "Il-programm ta' verifika tagħna jiffoka fuq il-ħardwer fdat, iċ-ċiklu tal-ħajja taċ-ċwievet, il-firmware, il-parser, il-provenjenza tal-komponenti, it-tnixxija fiżika u elettromanjetika u l-metadata tat-traffiku. Sitt stadji ta' verifika fiżika jiddefinixxu l-evidenza meħtieġa qabel ma l-arkitettura proposta tkun tista' tiġi kkwalifikata.",
+        "Il-librerija tar-riċerka tiġbor flimkien provi matematiċi, komponenti kandidati, disinn ta' protokolli, kontromiżuri tal-inġinerija u l-esperimenti meħtieġa biex jiġu evalwati."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "It-telefon ta' Alice",
+    "Netwerk",
+    "It-telefon ta' Bob",
+    "Test mhux ikkriptat",
+    "Test ikkriptat",
+    "Test mhux ikkriptat",
+    "Telefon kompromess jista' jiżvela test mhux ikkriptat."
+  ],
+  "otp": {
+    "title": "Ipprovah bil-lapes u l-karta",
+    "intro": "L-ordni tas-simboli u d-daqs tal-alfabet jiddefinixxu l-kalkolu. Dan huwa sett kondiviż ta' simboli, mhux tqassim fiżiku tat-tastiera. Uża t-tastiera tiegħek jew agħżel sett differenti.",
+    "alphabet": "Alfabet tal-kriptar",
+    "custom": "Is-sett tiegħi ta' simboli",
+    "follow": "Segwi l-lingwa tas-sit",
+    "sample": "Sett illustrattiv ta' simboli għal din is-sistema tal-kitba, mhux l-iskrittura kollha. Żid is-simboli tiegħek jekk meħtieġ.",
+    "customLabel": "Daħħal is-simboli fl-ordni (jista' jkun inkluż spazju)",
+    "apply": "Applika l-alfabet",
+    "size": "Numru ta' simboli",
+    "msg": "Messaġġ",
+    "key": "Ċavetta didattika",
+    "cipher": "Test ikkriptat",
+    "decoded": "Messaġġ irkuprat",
+    "example": "Erġa' tella' l-eżempju",
+    "mode": "Operazzjoni",
+    "encrypt": "Ikkrypta",
+    "decrypt": "Iddekripta",
+    "alternative": "Agħti tifsira oħra lill-istess test ikkriptat",
+    "alternativeInput": "Messaġġ ieħor tal-istess tul",
+    "alternateKey": "Ċavetta li tipproduċi dan il-messaġġ",
+    "formula": "Żid jew naqqas kull kolonna, billi terġa' tibda mill-bidu fid-daqs tal-alfabet.",
+    "invalid": "Uża simboli mill-alfabet; l-input u ċ-ċavetta jridu jkunu tal-istess tul (1–64 simbolu).",
+    "invalidAlphabet": "Uża 2–256 simbolu distint u validu.",
+    "privacy": "Ikkalkulat fil-browser tiegħek. Idaħħalx ċwievet sigrieti reali.",
+    "inputRow": "Input",
+    "keyRow": "Ċavetta",
+    "outputRow": "Riżultat",
+    "prior": "Ara kif test ikkriptat wieħed jaqbel ma' żewġ messaġġi differenti. L-għarfien minn qabel dwar liema messaġġ kien aktar probabbli jibqa' l-istess; it-test ikkriptat ma jżid ebda informazzjoni ġdida.",
+    "bitTitle": "L-istess idea f'kompjuter: XOR",
+    "bitText": "Fis-sistema binarja l-alfabet fih biss 0 u 1. Iż-żieda modulo 2 hija XOR. L-applikazzjoni tat-tieni darba tal-istess ċavetta b'XOR tirkupra l-messaġġ. Komunikazzjoni reali teħtieġ bit sigriet ġdid għal kull bit tal-messaġġ. Għalhekk l-apparat reali juża bits diġitali minflok alfabet ta' ittri.",
+    "cipherInput": "Test ikkriptat",
+    "lengthHelp": "Meta jinbidel it-tul tal-messaġġ, jinbidel ukoll it-tul taċ-ċavetta didattika u tal-messaġġ alternattiv. It-tnejn jibqgħu editabbli."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofonu, headphones, skrin",
+    "Entropija fiżika, ċwievet sigrieti, proċessur",
+    "Batterija indipendenti",
+    "Proċessur tan-netwerk",
+    "Wi-Fi / ċellulari",
+    "Batterija indipendenti",
+    "Żewġ direzzjonijiet ottiċi",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematika u dokument tekniku",
+      "whitepaper/"
+    ],
+    [
+      "Mudell tekniku tas-sigurtà",
+      "research/en/"
+    ],
+    [
+      "Forniment taċ-ċwievet u arkitettura futura",
+      "provisioning/en/"
+    ],
+    [
+      "Reġistru tekniku tar-riċerka: 155 rekord",
+      "technical-register/"
+    ],
+    [
+      "L-esperimenti tekniċi u l-għodod kollha tal-inġinerija",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Riċerka indipendenti u mhux kummerċjali. Ebda traċċar. Ebda kontijiet.",
+  "bits": {
+    "title": "Ibdel bit u osserva r-riżultat",
+    "msg": "Bits tal-messaġġ",
+    "key": "Bits taċ-ċavetta",
+    "cipher": "Bits tat-test ikkriptat",
+    "decoded": "Bits irkuprati",
+    "click": "Agħfas il-bits fl-ewwel żewġ ringieli. XOR jipproduċi 1 għal bits differenti u 0 għal bits identiċi."
+  },
+  "auth": {
+    "title": "L-attakkant jista' jaqta' t-tikketta korretta?",
+    "intro": "Mudell didattiku żgħir apposta, mhux MAC għall-produzzjoni: 17-il valur, a u b sigrieti, tikketta t = (a × x + b) mod 17. Agħżel a u b b'mod indipendenti u uniformi. L-attakkant jara par validu x = 5, t = 8 u jipprova jibdel x b'9.",
+    "guess": "Tikketta maqtugħa mill-attakkant",
+    "pairs": "Pari ta' ċwievet sigrieti konsistenti mal-osservazzjoni",
+    "match": "Pari li jaċċettaw it-tentattiv",
+    "prob": "Tentattiv wieħed fil-mudell didattiku",
+    "explain": "Is-17-il par sigriet possibbli huma kollha ugwalment probabbli. Tkun xi tkun it-tikketta maqtugħa, eżattament par wieħed jaċċettaha. Il-kalkolu tal-pari kollha ma jgħidx lill-attakkant liema ntuża.",
+    "detail": "Ir-riżultat 1/17 japplika biss għal dan il-mudell affin b'osservazzjoni waħda. Kostruzzjoni reali Wegman–Carter teħtieġ familja xierqa ta' funzjonijiet hash, maskri indipendenti u limitu fuq it-tentattivi kollha ta' verifika.",
+    "table": [
+      "a sigriet",
+      "b sigriet",
+      "Tikketta ġdida",
+      "Tentattiv"
+    ],
+    "yes": "Aċċetta",
+    "no": "Irrifjuta",
+    "tableToggle": "Eżamina s-17-il par ta' ċwievet possibbli"
+  },
+  "method": {
+    "title": "Iddisinja s-sigurtà bħala katina",
+    "items": [
+      [
+        "Iċ-ċwievet jistgħu jinsterqu fuq netwerk",
+        "Ġenerazzjoni offline ġewwa RED u trasferiment fiżiku fdat biss."
+      ],
+      [
+        "Il-każwalità tista' tkun prevedibbli",
+        "Mudell tas-sors fiżiku, limitu inferjuri tal-entropija, indipendenza, estrazzjoni xierqa u testijiet tas-saħħa. Waqfien f'każ ta' ħsara; ebda espansjoni deterministika."
+      ],
+      [
+        "Ċavetta tista' terġa' tintuża",
+        "Riżervi direzzjonali u ta' awtentikazzjoni separati; riżervazzjoni persistenti qabel il-konsum, irtirar ta' meded inċerti u waqfien jekk jinstab rollback."
+      ],
+      [
+        "Pakkett jiġi modifikat jew mibgħut mill-ġdid",
+        "Materjal sigriet separat għall-awtentikazzjoni, counters awtentikati u ebda rilaxx ta' test mhux ikkriptat qabel il-verifika."
+      ],
+      [
+        "Apparat jew ċavetta jiġu kompromessi fiżikament",
+        "Kustodja fiżika, ħażna fdata, irtirar tar-riżervi affettwati wara inċident u forniment ta' ċwievet ġodda personalment. Dawn il-kontrolli jeħtieġu verifika."
+      ]
+    ],
+    "toggle": "Eżamina r-riskji u l-kontromiżuri tal-inġinerija"
+  },
+  "entropy": {
+    "title": "Minn fejn tiġi l-każwalità?",
+    "intro": "Immaġina żewġ dadi ġusti u indipendenti b'sitt uċuħ. Flimkien għandhom 36 riżultat ugwalment probabbli. Innumerahom minn 0 sa 35; aċċetta l-valuri 0–31 u iktibhom bħala ħames bits, armi l-erbgħa l-oħra u erġa' itfa' d-dadi.",
+    "dice1": "L-ewwel dada",
+    "dice2": "It-tieni dada",
+    "value": "Numru tar-riżultat",
+    "bits": "Il-ħames bits miksuba",
+    "discard": "Armi dan ir-riżultat u erġa' itfa' d-dadi.",
+    "accept": "Kull wieħed mit-32 riżultat aċċettat jirrappreżenta eżattament sekwenza distinta ta' ħames bits.",
+    "explain": "Dadi ġusti u indipendenti għandhom 36 riżultat ugwalment probabbli. L-ewwel 32 jagħtu ħames bits uniformi; l-erbgħa l-oħra jintremew.",
+    "tech": "Kif japplika dan għall-ġenerazzjoni fl-apparat?",
+    "steps": [
+      [
+        "Agħżel sors fiżiku",
+        "Il-ħoss elettroniku tal-avalanche jew avvenimenti kwantistiċi huma sorsi kandidati ġewwa RED. L-utenti ma jintalbux jiġbru awdjo ambjentali."
+      ],
+      [
+        "Ikkaratterizza l-entropija",
+        "Evalwa l-kampjuni mhux ipproċessati, id-dipendenzi u l-prevedibbiltà; stabbilixxi limitu inferjuri ġġustifikat. Sejħa għal funzjoni ta' librerija jew output li jidher każwali mhijiex evidenza biżżejjed."
+      ],
+      [
+        "Ipproċessa u mmonitorja",
+        "Uża estrazzjoni jew kundizzjonament xieraq b'suppożizzjonijiet iddikjarati u testijiet kontinwi tas-saħħa. L-espansjoni deterministika ta' żerriegħa qasira ma toħloqx entropija sigrieta ġdida."
+      ],
+      [
+        "Ipprepara riżervi sigrieti",
+        "Iġġustifika d-distribuzzjoni mixtieqa b'entropija suffiċjenti mis-sors; ipprepara riżervi direzzjonali u ta' awtentikazzjoni separati, billi tqassam kopji korrispondenti permezz ta' trasferiment fiżiku fdat."
+      ]
+    ],
+    "note": "Ir-riżultat tad-dadi ġusti huwa eżatt; sorsi fiżiċi reali jeħtieġu kejl, mudell tas-sors u analiżi tas-sigurtà, mhux suppożizzjoni ta' uniformità. It-testijiet statistiċi waħedhom ma jipprovawx segretezza perfetta.",
+    "source": "NIST SP 800-90B: Sorsi tal-entropija"
+  },
+  "budget": {
+    "title": "Kemm materjal taċ-ċwievet tikkonsma telefonata?",
+    "intro": "OTP jikkonsma materjal taċ-ċwievet skont il-volum tad-data. Dan l-eżempju juża r-riżerva magħquda għaż-żewġ direzzjonijiet għal kull apparat u jassumi maskra separata ta' awtentikazzjoni għal kull frejm.",
+    "capacity": "Riżerva totali għal kull apparat",
+    "rate": "Rata tal-bits tal-vuċi għal kull direzzjoni",
+    "frame": "Tul tal-frejm",
+    "tag": "Maskra sigrieta illustrattiva ta' awtentikazzjoni għal kull frejm",
+    "payload": "Konsum tal-vuċi fis-siegħa",
+    "auth": "Konsum tal-maskri ta' awtentikazzjoni fis-siegħa",
+    "hours": "Tul stmat ta' telefonata bidirezzjonali",
+    "note": "GB/MB deċimali; vuċi bidirezzjonali kontinwa, data utli mqarrba għal bytes sħaħ. Ma jinkludix it-tħejjija taċ-ċwievet hash, padding, riżervi rtirati jew spejjeż addizzjonali tal-protokoll."
+  },
+  "journey": {
+    "title": "Segwi frejm wieħed bejn iż-żewġ apparati",
+    "intro": "Erba' bits li jirrappreżentaw il-vuċi ta' Alice jiġu kkriptati f'RED. Segwi l-frejm sa Bob, imbagħad ara x'jiġri meta Mallory ibiddlu jew jerġa' jibagħtu.",
+    "modes": [
+      "Trasport normali",
+      "Frejm modifikat",
+      "Frejm mibgħut mill-ġdid"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Il-kampjun tal-ħoss u l-bits sigrieti ġodda jinsabu fil-qasam RED ta' Alice. It-test ikkriptat u t-tikketta jiġu kkalkulati hawn.",
+      "Il-frejm ottiku ma fihx awdjo mhux ikkriptat jew ċwievet li BLACK jista' jaqra.",
+      "Eve tista' tosserva l-frejm ikkriptat. Mallory jista' jbiddlu, idewwmu jew jerġa' jibagħtu.",
+      "Il-kompjuter BLACK ta' Bob jgħaddi l-frejm lil RED. Id-data li tidħol titqies bħala mhux fdata.",
+      "RED jiċċekkja l-format, it-tikketta u l-istat kontra r-ripetizzjoni tal-frejm; jirkupra l-kampjun tal-awdjo biss jekk il-verifika tirnexxi."
+    ],
+    "normal": "In-netwerk iġorr il-frejm oriġinali.",
+    "tamper": "Mallory jaqleb bit wieħed tat-test ikkriptat filwaqt li jżomm it-tikketta oriġinali.",
+    "replay": "Mallory jerġa' jibgħat frejm li diġà ġie aċċettat.",
+    "accepted": "Aċċettat: awdjo mhux ikkriptat irkuprat ġewwa RED.",
+    "rejected": "It-tikketta ma taqbilx: ebda awdjo mhux ikkriptat ma jinħareġ.",
+    "duplicate": "Il-counter diġà ġie aċċettat: ripetizzjoni miċħuda.",
+    "plain": "Kampjun mhux ikkriptat",
+    "key": "Ċavetta OTP ta' eżempju",
+    "cipher": "Kampjun ikkriptat",
+    "tag": "Tikketta",
+    "counter": "Counter",
+    "output": "Output mhux ikkriptat tar-RED riċeventi",
+    "none": "Xejn",
+    "prev": "Pass preċedenti",
+    "next": "Pass li jmiss",
+    "note": "Dimostrazzjoni didattika biss: XOR ta' erba' bits, tikketta modulo 257 u verifika tal-counter. La 257 u lanqas it-tikketta tal-eżempju ma huma parametri ta' sigurtà għall-produzzjoni."
+  },
+  "chapterMenu": "Kapitli",
+  "media": {
+    "title": "X'nistgħu nagħmlu b'riżerva ta' ċwievet?",
+    "intro": "Vuċi, vidjo, test jew fajls: għal OTP, kollha huma bits. Il-konsum taċ-ċwievet isegwi l-volum tad-data kkriptata. Telefonata tuża r-riżerva ta' kull direzzjoni; trasferiment ta' fajl juża r-riżerva tad-direzzjoni li tibgħat.",
+    "modes": [
+      "Telefonata bil-vuċi",
+      "Telefonata bil-vidjo",
+      "Messaġġ bit-test",
+      "Reġistrazzjoni tal-vuċi",
+      "Ritratt",
+      "Fajl tal-vidjo",
+      "PDF / fajl ieħor"
+    ],
+    "mode": "Tip ta' komunikazzjoni",
+    "gb": "Kapaċità tal-microSD għal kull apparat (GB)",
+    "peers": "Numru ta' kuntatti mqabbla",
+    "reserve": "Spazju mhux għaċ-ċwievet / żejjed (%)",
+    "audio": "Rata tal-bits tal-awdjo (kbps / direzzjoni)",
+    "video": "Rata addizzjonali tal-bits tal-vidjo (kbps / direzzjoni)",
+    "minutes": "Tul ta' telefonata / reġistrazzjoni waħda (min)",
+    "mb": "Daqs ta' fajl wieħed (MB)",
+    "textBytes": "Daqs UTF-8 ta' messaġġ wieħed (bytes)",
+    "count": "Numru ta' telefonati / trasferimenti",
+    "frame": "Intervall illustrattiv bejn frejms f'ħin reali (ms)",
+    "tag": "Maskra sigrieta għal kull frejm / blokka (bits)",
+    "chunk": "Blokka ta' fajl / messaġġ (bytes)",
+    "advanced": "Aġġusta s-suppożizzjonijiet tal-kalkolu",
+    "pair": "Riżerva bidirezzjonali allokata lil kuntatt wieħed",
+    "dir": "Riżerva f'kull direzzjoni",
+    "used": "Konsum totali għall-operazzjonijiet magħżula",
+    "remaining": "Riżerva li fadal fid-direzzjoni tat-trażmissjoni",
+    "limit": "Massimu ta' operazzjonijiet kompluti għal kull tqabbil",
+    "hours": "Tul massimu ta' telefonata bidirezzjonali kontinwa",
+    "fit": "L-operazzjonijiet magħżula jidħlu f'din ir-riżerva.",
+    "over": "L-operazzjonijiet magħżula jaqbżu r-riżerva direzzjonali; waqqaf qabel tibda t-trasferiment.",
+    "payload": "Data utli f'direzzjoni waħda għal kull operazzjoni",
+    "auth": "Maskra ta' awtentikazzjoni f'direzzjoni waħda għal kull operazzjoni",
+    "copyRate": "Rata effettiva ta' trasferiment fiżiku (Mbps)",
+    "entropyRate": "Rata ta' ġenerazzjoni ta' bits sigrieti kkwalifikati (Mbps)",
+    "replenish": "Tħejjija u riforniment taċ-ċwievet",
+    "copyTime": "Ħin biex tiġi kkupjata r-riżerva bidirezzjonali ta' kuntatt wieħed",
+    "generateTime": "Ħin biex tiġi ġġenerata dik ir-riżerva mill-bidu",
+    "mesh": "Pari distinti jekk kulħadd jitqabbel ma' kulħadd",
+    "note": "Il-kapaċità tinqasam indaqs skont il-kuntatt u d-direzzjoni; GB/MB huma deċimali. Il-maskri ta' awtentikazzjoni huma inklużi; it-tħejjija taċ-ċwievet hash, il-konfermi, il-padding u spejjeż addizzjonali oħra tal-protokoll huma esklużi. Maskra ta' żero bits turi l-ispiża tal-kriptar biss.",
+    "invalid": "Daħħal numru fil-medda valida.",
+    "powerTitle": "Il-kapaċità taċ-ċwievet u l-ħajja tal-batterija huma differenti",
+    "powerIntro": "Ħin ta' tħaddim stmat ta' żewġ batteriji indipendenti. Aġġusta t-tagħbijiet medji għat-tip ta' komunikazzjoni magħżul; il-konsum reali tal-enerġija għall-ipproċessar tal-vidjo jrid jitkejjel.",
+    "redWh": "Enerġija tal-batterija RED (Wh)",
+    "blackWh": "Enerġija tal-batterija BLACK (Wh)",
+    "redW": "Tagħbija medja RED (W)",
+    "blackW": "Tagħbija medja BLACK (W)",
+    "eff": "Effiċjenza tal-konverżjoni (%)",
+    "powerReserve": "Riżerva ta' enerġija tal-batterija (%)",
+    "powerResult": "Ħin ta' tħaddim stmat għal kull ċarġ",
+    "powerNote": "Mudell ta' tagħbija medja biss; mhux stima tal-ħin tal-iċċarġjar jew rakkomandazzjoni ta' batterija. Ir-riforniment taċ-ċwievet u l-iċċarġjar tal-batteriji huma indipendenti.",
+    "mixedTitle": "Użu mħallat ma' kuntatt wieħed",
+    "mixedIntro": "Immaġina tqabbil wieħed: telefonati, messaġġi u fajls mibgħuta u riċevuti kollha jużaw iż-żewġ riżervi direzzjonali indipendenti tiegħu. Aġġusta d-daqsijiet u t-tulijiet illustrattivi hawn taħt.",
+    "item": "Tip ta' komunikazzjoni",
+    "amount": "Tul (min) / daqs (MB jew bytes)",
+    "quantity": "Għadd",
+    "direction": "Direzzjoni",
+    "directions": [
+      "Mibgħut",
+      "Riċevut",
+      "Iż-żewġ direzzjonijiet"
+    ],
+    "outgoing": "Konsum Alice → Bob",
+    "incoming": "Konsum Bob → Alice",
+    "outRemaining": "Fadal Alice → Bob",
+    "inRemaining": "Fadal Bob → Alice",
+    "mixedNote": "Telefonati f'ħin reali jużaw l-istess tul u rata tal-bits fiż-żewġ direzzjonijiet. Għal tipi oħra, l-għadd japplika separatament għal kull direzzjoni magħżula. Kull daqs huwa għal operazzjoni waħda. Japplikaw l-istess suppożizzjonijiet dwar ir-rata tal-bits, il-frejm u l-maskra. Dan jippjana r-riżerva ta' kuntatt wieħed; iċ-ċwievet ta' kuntatti oħra ma jintużawx.",
+    "redCharge": "Qawwa tad-dħul għall-iċċarġjar ta' RED (W)",
+    "blackCharge": "Qawwa tad-dħul għall-iċċarġjar ta' BLACK (W)",
+    "chargeEff": "Effiċjenza illustrattiva tal-iċċarġjar (%)",
+    "chargeResult": "Ħin ideali jekk iż-żewġ batteriji jiċċarġjaw b'mod parallel",
+    "chargeNote": "Qawwa medja tad-dħul kostanti, sorsi separati tal-iċċarġjar, kalkolu ideali minn vojta għal mimlija; jeskludi l-kurvi tal-iċċarġjar, is-sħana, il-konsum tal-apparat attiv u s-sigurtà tal-batterija. Ma tiġi assunta ebda konnessjoni kondiviża tal-enerġija.",
+    "help": {
+      "mode": "It-tip ta' komunikazzjoni jiddetermina liema data u direzzjonijiet jikkonsmaw iċ-ċwievet.",
+      "gb": "Kapaċità totali tal-kard. 1 GB = biljun byte.",
+      "peers": "Kull kuntatt għandu ċwievet separati. Il-kapaċità utilizzabbli tinqasam indaqs.",
+      "reserve": "Perċentwal miżmum għas-sistema tal-fajls u ħtiġijiet oħra.",
+      "audio": "Bits f'sekonda waħda ta' awdjo kompressat. 16 kbps = 16,000 bit jew 2,000 byte fis-sekonda. Rati ogħla ġeneralment jikkonsmaw aktar data u ċwievet. Telefonati f'ħin reali jgħoddu kull direzzjoni separatament.",
+      "video": "Data tal-vidjo miżjuda mal-awdjo. 1,000 kbps = 125,000 byte fis-sekonda; il-kwalità tiddependi mill-codec u x-xena.",
+      "minutes": "Tul ta' telefonata jew reġistrazzjoni waħda f'minuti.",
+      "mb": "Daqs ta' ritratt, vidjo jew fajl wieħed. 1 MB = miljun byte.",
+      "textBytes": "Daqs tal-messaġġ f'bytes UTF-8. Karattru jista' jieħu aktar minn byte wieħed.",
+      "count": "Numru ta' operazzjonijiet tad-daqs jew tat-tul speċifikat.",
+      "frame": "Intervall bejn frejms f'ħin reali. 20 ms = 50 frejm fis-sekonda.",
+      "tag": "Maskra sigrieta kkonsmata għal kull tikketta ta' awtentikazzjoni. 128 bit = 16-il byte. Żero juri l-ispiża tal-kriptar biss.",
+      "chunk": "Daqs f'bytes ta' kull blokka awtentikata ta' fajl jew messaġġ. Blokki iżgħar jeħtieġu aktar tikketti.",
+      "linkMbps": "Miljuni ta' bits trasferiti fis-sekonda. 10 Mbps = 1.25 MB/s.",
+      "entropyMbps": "Rata netta ta' bits sigrieti wara l-estrazzjoni, mhux ir-rata ta' kampjunar mhux ipproċessat.",
+      "redWh": "Enerġija tal-batterija RED. Idealment 15 Wh jipprovdu 1 W għal 15-il siegħa.",
+      "blackWh": "Enerġija tal-batterija BLACK. Idealment 15 Wh jipprovdu 1 W għal 15-il siegħa.",
+      "redW": "Konsum medju tal-enerġija ta' RED.",
+      "blackW": "Konsum medju tal-enerġija ta' BLACK.",
+      "eff": "Perċentwal ikkonvertit f'enerġija utilizzabbli.",
+      "powerReserve": "Perċentwal tal-enerġija tal-batterija miżmum mhux użat.",
+      "redCharge": "Qawwa medja tad-dħul għall-iċċarġjar ta' RED.",
+      "blackCharge": "Qawwa medja tad-dħul għall-iċċarġjar ta' BLACK.",
+      "chargeEff": "Perċentwal tal-enerġija tad-dħul maħżun fil-batterija.",
+      "genGb": "Ammont ta' materjal sigriet lokali li għandu jiġi ġġenerat, f'GB deċimali.",
+      "genRate": "Miljuni ta' bits sigrieti fis-sekonda wara l-estrazzjoni, mhux il-veloċità tas-sors mhux ipproċessat.",
+      "genWrite": "Miljuni ta' bytes miktuba fuq microSD fis-sekonda.",
+      "genLink": "Miljuni ta' bits trasferiti fis-sekonda permezz tal-konnessjoni fiżika."
+    },
+    "info": "Spjegazzjoni",
+    "close": "Agħlaq"
+  },
+  "pairing": {
+    "title": "Tqabbil fiżiku għal kull kuntatt",
+    "intro": "Jekk għandek ħmistax-il ħabib, tista' tiltaqa' u titqabbel ma' kull wieħed separatament. Riżerva assenjata lil ħabib wieħed qatt ma tintuża biex tikkomunika ma' ieħor. Kull tqabbil għandu ż-żewġ riżervi direzzjonali sigrieti tiegħu u materjal separat ta' awtentikazzjoni.",
+    "you": "Int",
+    "contact": "Kuntatt",
+    "local": "Tqabbil lokali",
+    "independent": "Kull linja hija relazzjoni indipendenti ta' ċwievet. Ħbieb li jridu jikkomunikaw bejniethom jeħtieġu t-tqabbil tagħhom stess.",
+    "cableTitle": "RED → RED waqt il-laqgħa fiżika",
+    "cableIntro": "Għażla waħda hija konnessjoni fiżika ddedikata mqabbda biss mal-oqsma RED taż-żewġ apparati għat-trasferiment taċ-ċwievet. Il-kompjuters tan-netwerk m'għandhomx aċċess għal dik il-konnessjoni. Għażla oħra hija l-konsenja fiżika ta' mezzi ta' ħażna rimovibbli korrispondenti u ppreparati.",
+    "steps": [
+      [
+        "Ivverifika personalment",
+        "Iż-żewġ persuni jivverifikaw l-identità u l-apparat ta' xulxin. Modalità distinta ta' tqabbil mibdija mill-utent tinfetaħ f'RED."
+      ],
+      [
+        "Ipprepara materjal sigriet",
+        "Riżervi direzzjonali speċifiċi għall-par u materjal separat ta' awtentikazzjoni jiġu allokati minn materjal sigriet suffiċjenti ġġenerat qabel ġewwa RED."
+      ],
+      [
+        "Ittrasferixxi minn RED għal RED",
+        "Konnettur kandidat iddedikat jitqabbad biss ma' RED. Ebda konnessjoni BLACK; hija ppreferuta konnessjoni ottika ddedikata li żżomm l-iżolament elettriku. Alternattiva b'kejbil tar-ram teħtieġ rieżami tal-iżolament, l-enerġija u l-kundizzjonijiet ta' ħsara."
+      ],
+      [
+        "Imla t-tqabbil",
+        "Iż-żewġ punti finali jikkonfermaw lokalment li t-trasferiment komplut huwa marbut mal-par maħsub; trasferimenti interrotti jew inċerti ma jiġux attivati. Skonnettja l-konnessjoni u ddiżattiva l-port tat-tqabbil waqt l-operazzjoni normali."
+      ]
+    ],
+    "note": "L-integrità tat-trasferiment, l-istat konsistenti fuq iż-żewġ apparati u l-ġestjoni tal-kopji residwi huma rekwiżiti tal-protokoll tat-tqabbil.",
+    "visual": {
+      "title": "Trasferiment taċ-ċwievet bejn oqsma RED",
+      "labels": [
+        "Ġenerazzjoni fl-apparat",
+        "Riżervi sigrieti korrispondenti",
+        "Laqgħa personali",
+        "Trasferiment RED biss",
+        "Oqsma tan-netwerk separati"
+      ],
+      "caption": "Riżervi sigrieti korrispondenti jiġu ppreparati għaż-żewġ direzzjonijiet. Il-konnessjoni fiżika proposta tappartjeni biss lil RED; BLACK ma jipparteċipax fit-trasferiment taċ-ċwievet."
+    }
+  },
+  "visual": {
+    "caption": "Oqsma tal-ħardwer RED u BLACK",
+    "assembled": "Immuntat",
+    "exploded": "Dehra tal-partijiet separati",
+    "slider": "Separazzjoni tal-assemblaġġ",
+    "layers": [
+      [
+        "Pannell ta' quddiem",
+        "It-touchscreen, il-mikrofonu u l-kontrolli fdati jappartjenu lil RED; kamera hija għażla futura."
+      ],
+      [
+        "RED",
+        "Il-kompjuter offline jipproċessa l-vuċi, iċ-ċwievet sigrieti u l-każwalità fiżika; għandu l-provvista tal-enerġija tiegħu stess."
+      ],
+      [
+        "Konfini ottiċi",
+        "Żewġ mogħdijiet separati tad-data bbażati fuq id-dawl jgħaqqdu l-oqsma mingħajr mogħdija elettrika kondiviża tad-data."
+      ],
+      [
+        "BLACK",
+        "Il-kompjuter tan-netwerk jittrasporta frejms ikkriptati u għandu l-provvista tal-enerġija tiegħu stess. Hawn ma hija maħsuba ebda vuċi mhux ikkriptata."
+      ]
+    ],
+    "note": "",
+    "scroll": "Esplora r-riċerka",
+    "touch": {
+      "inside": "Ara ġewwa",
+      "outside": "Barra",
+      "screen": "Komunikazzjoni privata",
+      "ready": "Lest biex tikkonnettja",
+      "contacts": "Kuntatti",
+      "messages": "Messaġġi",
+      "keys": "Riżerva ta' ċwievet",
+      "power": "Enerġija",
+      "emergency": "Protezzjoni ta' emerġenza",
+      "ports": "Interfaċċi fiżiċi",
+      "items": [
+        [
+          "Wiċċ sensittiv għall-mess",
+          "Il-kamera u l-input/output sensittivi jappartjenu biss lil RED."
+        ],
+        [
+          "Buttuna ta' protezzjoni ta' emerġenza",
+          "Kontroll ta' emerġenza protett għandu l-għan li jwaqqaf il-komunikazzjoni, jirtira r-riżervi u jippermetti qerda verifikabbli tal-mezzi taċ-ċwievet. Il-qerda fiżika hija fost l-għażliet li għandhom jiġu investigati; l-impossibbiltà li jiġu rkuprati l-kopji lokali kollha taċ-ċwievet u s-sigurtà tal-utent iridu jiġu vvalidati."
+        ],
+        [
+          "microSD / SIM",
+          "Il-mezzi taċ-ċwievet RED u s-slots SIM BLACK huma fiżikament separati, aċċessibbli u ddisinjati biex jevitaw konfużjoni."
+        ],
+        [
+          "Konnessjoni tat-tqabbil",
+          "Interfaċċa ddedikata ta' trasferiment fiżiku għal RED biss; kandidat ottiku. Mogħdijiet indipendenti tal-iċċarġjar."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Konnessjonijiet fiżiċi u slots tal-kards",
+      "intro": "Il-konnessjonijiet tal-kards, tat-tqabbil u tal-iċċarġjar tal-qasam taċ-ċwievet sigrieti u tal-qasam tan-netwerk iridu jkunu fiżikament separati.",
+      "side": "Dehra mill-ġenb · tqassim kunċettwali",
+      "labels": [
+        "Touchscreen u kamera",
+        "Kontroll ta' emerġenza protett",
+        "RED microSD",
+        "Tqabbil RED",
+        "BLACK SIM",
+        "Iċċarġjar indipendenti RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Dawwar l-apparat"
+  },
+  "library": {
+    "title": "Dokumenti tar-riċerka u rekords tekniċi",
+    "intro": "Wara n-narrattiva ewlenija, agħżel is-suġġett li trid tesplora.",
+    "cards": [
+      [
+        "Matematika u dokument tekniku",
+        "It-teorema ta' Shannon, l-awtentikazzjoni u s-suppożizzjonijiet tal-inġinerija.",
+        "whitepaper/"
+      ],
+      [
+        "Mudell tas-sigurtà",
+        "Arkitettura, miri tar-riċerka u limiti tal-verifika.",
+        "research/en/"
+      ],
+      [
+        "Forniment taċ-ċwievet u l-apparat futur",
+        "Laqgħat fiżiċi, ġenerazzjoni offline u viżjoni tal-ismartphone.",
+        "provisioning/en/"
+      ],
+      [
+        "Rekords tekniċi u sorsi",
+        "Ħardwer, każijiet iddokumentati, sorsi u rekwiżiti ta' verifika.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Esplora"
+  },
+  "learning": {
+    "endpointTitle": "Messaġġ wieħed, tliet punti ta' osservazzjoni",
+    "endpointIntro": "Alice tikkripta l-messaġġ u Bob jirkuprah biċ-ċavetta kondiviża tagħhom. Eve tosserva d-data kkriptata li taqsam in-netwerk. Qabbel it-tliet punti ta' osservazzjoni.",
+    "locations": [
+      "Il-punt finali ta' Alice",
+      "Internet",
+      "Il-punt finali ta' Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Trasport ikkriptat",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Data aċċessibbli għall-avversarju",
+    "views": [
+      "GO ",
+      "Data kkriptata",
+      "GO "
+    ],
+    "outcomes": [
+      "Jekk l-ambjent tal-mittent li jipproċessa t-test mhux ikkriptat ikun kompletament kompromess, il-messaġġ jista' jinqara qabel il-kriptar.",
+      "Eve tara t-test ikkriptat u l-informazzjoni osservabbli dwar it-traffiku. It-taqsima li jmiss tispjega kif OTP jipproteġi l-kontenut.",
+      "Jekk l-ambjent tar-riċevitur li jipproċessa t-test mhux ikkriptat ikun kompletament kompromess, il-messaġġ jista' jinqara wara d-dekriptar."
+    ],
+    "endpointTake": "Is-soluzzjoni: iddisinja l-kriptar u s-separazzjoni tal-punti finali flimkien.",
+    "proofTitle": "Għaliex komputazzjoni illimitata mhijiex biżżejjed?",
+    "proofIntro": "Ikkunsidra test ikkriptat fiss ta' erba' bits. Ħalli lil Eve tipprova s-16-il ċavetta kollha. Kull messaġġ possibbli ta' erba' bits jidher eżattament darba.",
+    "cipher": "Test ikkriptat",
+    "message": "Messaġġ possibbli",
+    "key": "Ċavetta korrispondenti",
+    "proofResult": "16-il ċavetta, 16-il messaġġ differenti. It-test ikkriptat ma jagħmel l-ebda kandidat aktar probabbli minn qabel.",
+    "proofNote": "Il-probabbiltajiet minn qabel tal-messaġġi jibqgħu l-istess; il-messaġġi nfushom m'għandhomx għalfejn ikunu ugwalment probabbli. Dan l-eżempju jassumi ċavetta OTP ta' tul fiss, indipendenti u uniformi.",
+    "maskTitle": "L-idea Wegman–Carter: immaskra l-hash",
+    "maskIntro": "Mudell didattiku biss: nagħżlu apposta n-numru prim żgħir 17 sabiex kull possibbiltà tkun tista' tintwera fuq l-iskrin. Il-valuri jvarjaw minn 0 sa 16; modulo 17 huwa l-fdal wara diviżjoni b'17. hₐ(x)=a×x mod 17, tikketta t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Ċavetta sigrieta tal-hash",
+      "Messaġġ / frejm",
+      "Riżultat tal-hash",
+      "Maskra sigrieta ta' użu wieħed",
+      "Tikketta trażmessa"
+    ],
+    "maskFirst": "L-ewwel messaġġ",
+    "maskSecond": "It-tieni messaġġ",
+    "maskModes": [
+      "Uża maskri ġodda",
+      "Erġa' uża l-istess maskra"
+    ],
+    "maskObserve": "L-avversarju jaf iż-żewġ messaġġi u ż-żewġ tikketti.",
+    "maskPossible": "Ċwievet sigrieti tal-hash konsistenti mal-osservazzjonijiet",
+    "maskConclusion": [
+      "Is-17-il kandidat kollha jibqgħu possibbli. F'dan il-mudell didattiku żgħir, tentattiv wieħed biex tinqata' tikketta falza għal messaġġ mibdul jirnexxi bi probabbiltà ta' 1/17 (madwar 5.88%). Din la hija probabbiltà ta' dekriptar u lanqas stima tas-sigurtà ta' otpphone.",
+      "L-użu mill-ġdid ta' maskra jikkanċellaha fid-differenza bejn it-tikketti. Jibqa' kandidat wieħed biss minn 17; l-attakkant jitgħallem iċ-ċavetta tal-hash."
+    ],
+    "maskNote": "L-esperiment modulo 17 juri messaġġi ta' simbolu wieħed u tul fiss, mhux daqsijiet reali ta' tikketti. Il-familja ta' funzjonijiet hash, il-maskri indipendenti u n-numru totali ta' tentattivi ta' verifika jiddeterminaw il-limitu reali tal-falsifikazzjoni.",
+    "advanced": "Dettall matematiku: tentattiv biex tinqata' tikketta falza",
+    "authPlain": "Bob juża materjal sigriet ta' awtentikazzjoni biex jikkalkula tikketta mistennija, bħal kodiċi sigriet ta' verifika għall-messaġġ. Jekk Mallory ibiddel messaġġ, it-tikketta falza trid tgħaddi wkoll minn din il-verifika. In-numru 17 fl-esperimenti hawn taħt huwa eżempju didattiku żgħir apposta, mhux parametru tas-sigurtà jew riżultat imkejjel għal otpphone.",
+    "authToy": "Mudell didattiku biss",
+    "authIdeal": "Eżempju ideali ta' tikketta ta' 128 bit",
+    "authScale": "Jekk it-tikketta korretta ta' 128 bit tkun imprevedibbli b'mod uniformi, hemm 2¹²⁸ tikketta possibbli u tentattiv wieħed bl-addoċċ jirnexxi bi probabbiltà ta' 1/2¹²⁸ ≈ 2.94 × 10⁻³⁹. Anki triljun tentattiv indipendenti ipotetiku fis-sekonda għal 13.8 biljun sena jagħti probabbiltà ta' suċċess ta' madwar 1 minn 780 miljun biss.",
+    "authCaveat": "L-eżempju ta' 128 bit mhuwiex parametru adottat minn otpphone jew garanzija ġenerali kontra l-falsifikazzjoni ta' Wegman–Carter. Il-limitu reali jiddependi fuq il-familja ta' funzjonijiet hash, il-kodifikazzjoni tal-messaġġi, il-maskri sigrieti indipendenti, it-tentattivi permessi u l-implimentazzjoni. Dawn l-għażliet u l-validazzjoni tagħhom jibqgħu xogħol ta' riċerka."
+  },
+  "story": {
+    "boundary": "Żewġ għanijiet differenti tas-sigurtà",
+    "goals": [
+      [
+        "Kontenut",
+        "Segretezza perfetta tal-messaġġ kontra komputazzjoni illimitata."
+      ],
+      [
+        "Punt finali",
+        "Issepara fiżikament it-test mhux ikkriptat u ċ-ċwievet mill-kompjuter tan-netwerk."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Riżervazzjoni taċ-ċwievet u ġestjoni tal-interruzzjonijiet",
+    "intro": "Kull tqabbil għandu riżervi separati għat-trażmissjoni u r-riċeviment. F'dan il-mudell żgħir hemm 12-il unità illustrattiva f'kull direzzjoni. Qabel nibagħtu, nirriżervaw tliet unitajiet b'mod persistenti; jekk tinqala' inċertezza, qatt ma nerġgħu nużaw dawk l-unitajiet.",
+    "direction": "Direzzjoni tal-komunikazzjoni",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Agħżel avveniment",
+    "scenarios": [
+      "Trażmissjoni normali",
+      "Interruzzjoni tal-enerġija",
+      "Stat antik irrestawrat"
+    ],
+    "steps": [
+      "Lest",
+      "Riżervazzjoni persistenti",
+      "Trażmissjoni / avveniment",
+      "Bidu mill-ġdid"
+    ],
+    "legend": [
+      "Disponibbli",
+      "Riżervat",
+      "Ikkunsmat",
+      "Irtirat"
+    ],
+    "remaining": "Unitajiet disponibbli",
+    "cursor": "Indikatur persistenti tal-progress",
+    "anchor": "Progress ivverifikat b'mod indipendenti",
+    "other": "Riżerva tad-direzzjoni l-oħra",
+    "prev": "Pass preċedenti",
+    "next": "Pass li jmiss",
+    "status": [
+      "Lest għal trażmissjoni ġdida.",
+      "Tliet unitajiet jiġu riżervati b'mod persistenti qabel it-trażmissjoni.",
+      "Trażmissjoni kompluta; dawn l-unitajiet qatt mhu se jerġgħu jintużaw.",
+      "Wara l-bidu mill-ġdid, kompli mill-medda sikura li jmiss.",
+      "Ir-riżultat tat-trażmissjoni huwa inċert wara t-telf tal-enerġija. Irtira l-unitajiet riżervati.",
+      "Wara l-bidu mill-ġdid, qatt terġa' lura għall-medda rtirata.",
+      "Rekord antik ġie rrestawrat: ir-rekord jinsab lura mill-indikatur indipendenti tal-progress.",
+      "Instabet diskrepanza. Il-komunikazzjoni b'din ir-riżerva titwaqqaf."
+    ],
+    "stopped": "Użu sospiż",
+    "note": "Jeħtieġ rekords persistenti u identifikazzjoni indipendenti tar-rollback. L-irtirar ta' riżerva ma jimplikax tħassir fiżiku."
+  },
+  "detail": {
+    "xor": "Esplora l-kriptar tal-bits u l-prova matematika",
+    "reserve": "Ġestjoni taċ-ċwievet waqt interruzzjonijiet",
+    "budget": "Ikkalkula l-kapaċità tal-komunikazzjoni u taċ-ċwievet",
+    "mask": "Esplora l-matematika tal-awtentikazzjoni",
+    "summary": "Il-kunfidenzjalità, l-awtentikazzjoni u s-separazzjoni fiżika jaħdmu flimkien."
+  },
+  "generation": {
+    "title": "Ġenerazzjoni taċ-ċwievet fl-apparat",
+    "intro": "Mess wieħed jibda l-ġenerazzjoni. Il-ġbir tal-entropija, l-estrazzjoni u l-ħażna jsiru ġewwa RED.",
+    "stages": [
+      [
+        "Sors fiżiku",
+        "Ħoss elettroniku jew avvenimenti kwantistiċi"
+      ],
+      [
+        "Testijiet tas-saħħa",
+        "Monitoraġġ kontinwu ta' kampjuni mhux ipproċessati"
+      ],
+      [
+        "Estrazzjoni matematika",
+        "Output limitat minn entropija suffiċjenti"
+      ],
+      [
+        "RED microSD",
+        "Riżerva lokali, għadha mhux kondiviża"
+      ]
+    ],
+    "button": "Iġġenera ċ-ċwievet",
+    "fault": "Uri ħsara fis-sors",
+    "reset": "Irrisettja",
+    "states": [
+      "Lest biex jibda",
+      "Riżerva lokali lesta. Meħtieġ tqabbil fiżiku.",
+      "Żball fis-sors: il-ġenerazzjoni twaqqfet. Ebda materjal ġdid ma ġie approvat.",
+      "Żball fil-ħażna: ebda riżerva ġdida ma ġiet approvata. Materjal inċert ma jerġax jiġi allokat."
+    ],
+    "note": "Wara ħsara, is-sors u r-riżerva jridu jiġu vvalidati mill-ġdid.",
+    "calc": "Ikkalkula l-ħin tal-ġenerazzjoni taċ-ċwievet",
+    "capacity": "Materjal li għandu jiġi ġġenerat (GB)",
+    "rate": "Rata netta wara l-estrazzjoni (Mbit/s, assunta)",
+    "write": "Rata tal-kitba fuq microSD (MB/s, assunta)",
+    "link": "Rata tat-trasferiment fiżiku (Mbit/s, assunta)",
+    "results": [
+      "Ġenerazzjoni fiżika",
+      "Kitba lokali fuq microSD",
+      "Kopja fiżika (konnessjoni ideali)",
+      "Ħin sekwenzjali totali"
+    ],
+    "hours": "sigħat",
+    "minutes": "min",
+    "days": "jiem",
+    "calcNote": "GB deċimali. Ir-rata tal-ġenerazzjoni tfisser l-output nett wara l-estrazzjoni. Il-ħin tal-kitba fid-destinazzjoni u l-ispejjeż addizzjonali tal-protokoll huma esklużi.",
+    "deep": "Esplora l-matematika tal-każwalità",
+    "principles": [
+      "Entropija fiżika",
+      "Ebda espansjoni deterministika taċ-ċwievet",
+      "Ebda dipendenza fuq in-netwerk",
+      "Waqfien f'każ ta' ħsara"
+    ],
+    "screenTitle": "Riżerva ta' ċwievet",
+    "screenSub": "Ġenerazzjoni fl-apparat",
+    "screenStates": [
+      "Lest",
+      "Riżerva lokali lesta",
+      "Żball fis-sors",
+      "Żball fil-ħażna"
+    ],
+    "screenNotes": [
+      "Ibda b'mess wieħed.",
+      "Jeħtieġ tqabbil fiżiku biex tikkondividi.",
+      "Il-ġenerazzjoni ta' ċwievet ġodda ġiet sospiża.",
+      "Il-materjal miktub ma ġiex attivat."
+    ],
+    "faultDetail": "Esplora xenarji ta' ħsara",
+    "storageFault": "Uri ħsara fil-ħażna",
+    "idle": "Qed jistenna",
+    "done": "Komplut",
+    "blocked": "Imwaqqaf"
+  },
+  "daily": {
+    "title": "Riżervi ta' ċwievet għal kull kuntatt",
+    "intro": "Alice tista' tagħżel lil Bob, Carol jew Dave biex tibgħat messaġġ jew tibda telefonata. L-apparat jiċċekkja ż-żewġ riżervi direzzjonali taċ-ċwievet ta' dak it-tqabbil. Kull tqabbil għandu riżerva indipendenti.",
+    "features": [
+      [
+        "Telefonata bil-vuċi",
+        "Mira tal-ewwel prototip"
+      ],
+      [
+        "Telefonata bil-vidjo",
+        "Mira futura"
+      ],
+      [
+        "Messaġġi u reġistrazzjonijiet",
+        "Mira futura"
+      ],
+      [
+        "Ritratti, vidjo u fajls",
+        "Mira futura"
+      ]
+    ],
+    "open": "Esplora l-interfaċċa tal-komunikazzjoni",
+    "contacts": "Tqabbil",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Ibgħat",
+    "in": "Irċievi",
+    "actions": [
+      "Ibgħat messaġġ qasir wieħed",
+      "Telefonata bil-vuċi ta' 10 min",
+      "Ibgħat fajl ta' 5 MB",
+      "Irċievi fajl ta' 5 MB"
+    ],
+    "actionNames": [
+      "Messaġġ qasir",
+      "Telefonata bil-vuċi",
+      "Trażmissjoni ta' fajl",
+      "Riċeviment ta' fajl"
+    ],
+    "status": [
+      "Agħżel kuntatt u operazzjoni.",
+      "Il-konsum taċ-ċwievet tnaqqas mir-riżerva.",
+      "Riżerva ta' ċwievet insuffiċjenti. L-operazzjoni ma bdietx."
+    ],
+    "reset": "Irrisettja",
+    "note": "Kalkolu: messaġġi ta' 500 byte, vuċi ta' 16 kbps għal kull direzzjoni, frejms ta' 20 ms, maskri ta' 128 bit u blokki ta' 4096 byte. Spejjeż addizzjonali tal-protokoll esklużi.",
+    "detail": "Segwi frejm fuq in-netwerk",
+    "low": "Riżerva baxxa",
+    "ready": "Imqabbel",
+    "used": "Spiża tal-aħħar operazzjoni",
+    "none": "Għad m'hemm ebda operazzjoni"
+  },
+  "glossary": {
+    "metadata": [
+      "metadata",
+      "Ħin, daqs, indirizzi u informazzjoni oħra dwar il-komunikazzjoni aktar milli l-kontenut tagħha."
+    ],
+    "zero-day": [
+      "zero-day",
+      "Vulnerabbiltà li għaliha d-difensuri għadhom ma kellhomx opportunità effettiva biex japplikaw garża."
+    ],
+    "zero-click": [
+      "zero-click",
+      "Attakk li ma jeħtieġ ebda azzjoni mill-vittma, bħal li tikklikkja fuq link."
+    ],
+    "endpoint": [
+      "sigurtà tal-punti finali",
+      "Protezzjoni tal-apparati u l-ambjenti li jipproċessaw messaġġi jew awdjo li jistgħu jinqraw."
+    ],
+    "e2ee": [
+      "kriptar minn tarf sa tarf",
+      "Kriptar li fih il-punti finali li jikkomunikaw jikkriptaw u jiddekriptaw il-kontenut. Is-sigurtà tat-test mhux ikkriptat tiddependi mill-integrità ta' dawk l-apparati."
+    ],
+    "pqc": [
+      "kriptografija postkwantistika",
+      "Algoritmi ddisinjati kontra attakki kwantistiċi u klassiċi magħrufa, li għadhom ibbażati fuq suppożizzjonijiet komputazzjonali."
+    ],
+    "pnp": [
+      "P kontra NP",
+      "Problema miftuħa li tistaqsi jekk kull problema ta' deċiżjoni li tista' tiġi vverifikata b'mod effiċjenti għandhiex soluzzjoni effiċjenti. P = NP jeskludi asintotikament funzjonijiet komputazzjonali standard f'direzzjoni waħda; P ≠ NP waħdu ma jistabbilixxix l-eżistenza tagħhom. Il-konsegwenzi prattiċi jiddependu mill-ispejjeż tal-algoritmi."
+    ],
+    "asi": [
+      "superintelliġenza artifiċjali",
+      "Forma ipotetika ta' IA li taqbeż il-kapaċità umana f'firxa wiesgħa ta' kompiti konjittivi."
+    ],
+    "airgap": [
+      "iżolament fiżiku min-netwerk (air gap)",
+      "Skonnessjoni fiżika ta' sistema sensittiva min-netwerks. otpphone japplika dan il-prinċipju permezz ta' ħardwer RED mingħajr radju, enerġija indipendenti u konnessjonijiet ottiċi li jġorru data kkriptata u awtentikata. L-interfaċċi ottiċi jiffurmaw mogħdijiet ikkontrollati tad-data."
+    ],
+    "otp": [
+      "one-time pad",
+      "Pad uniformi, indipendenti u sigriet mill-inqas twil daqs il-messaġġ, li qatt ma jerġa' jintuża."
+    ],
+    "its": [
+      "segretezza skont it-teorija tal-informazzjoni",
+      "Kunfidenzjalità bbażata fuq limiti matematiċi għall-informazzjoni disponibbli għal avversarju, indipendentement mill-qawwa komputazzjonali."
+    ],
+    "plaintext": [
+      "test mhux ikkriptat",
+      "Kontenut li jista' jinqara qabel il-kriptar jew wara d-dekriptar."
+    ]
+  },
+  "contextSources": {
+    "title": "Evidenza u sorsi",
+    "more": "Esplora avvenimenti ddokumentati u sorsi",
+    "items": [
+      [
+        "PCLOB · Sorveljanza tal-programmi ta' sorveljanza tal-Istati Uniti",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Gwida dwar WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Dgħufijiet kriptografiċi (Lulju 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Valutazzjoni tar-riċerka postkwantistika (1 ta' Diċembru 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P kontra NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Orizzonti taż-żmien tal-kompiti",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Ittra għal pawża (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Għanijiet tas-sigurtà",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Limitazzjonijiet",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Użu sigur",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Segretezza perfetta (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Konferma forensika ta' Graphite (Ġunju 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Awditu u proċess tas-sigurtà (21 ta' Novembru 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 ta' Settembru 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Nazzjonijiet Uniti · Dibattitu tal-Kunsill tas-Sigurtà dwar l-IA (19 ta' Diċembru 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Tranżizzjoni immedjata għall-kriptografija postkwantistika",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA u CISA · Dikjarazzjoni konġunta dwar is-sigurtà kriptografika",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Tmien kumpaniji tat-teknoloġija · Dikjarazzjoni konġunta dwar it-tranżizzjoni għall-PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}

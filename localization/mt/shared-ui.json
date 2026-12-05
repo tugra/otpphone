@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Għaliex?",
+      "Matematika",
+      "Apparat",
+      "Ċwievet",
+      "Riċerka"
+    ],
+    "menu": "Menu",
+    "language": "Lingwa tas-sit",
+    "theme": "Ibdel it-tema",
+    "system": "Uża t-tema tas-sistema",
+    "project": "Riċerka indipendenti",
+    "description": "Nesploraw is-segretezza perfetta u ħardwer fiżikament separat.",
+    "resources": "Riċerka",
+    "paper": "Dokument xjentifiku",
+    "security": "Mudell tas-sigurtà",
+    "provision": "Forniment taċ-ċwievet",
+    "records": "Reġistru tekniku",
+    "lab": "Laboratorju tar-riċerka",
+    "source": "Kodiċi sors",
+    "home": "Narrattiva ewlenija",
+    "top": "Lura fil-quċċata",
+    "status": "Stadju tar-riċerka u d-disinn",
+    "search": "Fittex rekords tekniċi",
+    "filter": "Kategorija tar-rekords",
+    "all": "Il-kategoriji kollha",
+    "count": "Rekords li jaqblu",
+    "empty": "Ebda rekord li jaqbel.",
+    "fallback": "Dan id-dokument għadu mhux tradott fil-lingwa magħżula. Qed tintwera l-verżjoni bl-Ingliż."
+  },
+  "overview": {
+    "paper": [
+      "Segretezza perfetta u riċerka tal-ħardwer",
+      "It-teorema OTP ideali u l-validazzjoni tal-apparat propost huma kwistjonijiet distinti.",
+      "Segretezza perfetta · meta l-probabbiltà kundizzjonali tkun definita",
+      [
+        [
+          "Prinċipju ppruvat",
+          "Ċavetta indipendenti, sigrieta, uniformi u ta' użu wieħed."
+        ],
+        [
+          "Riċerka dwar il-protokoll",
+          "Awtentikazzjoni skont it-teorija tal-informazzjoni, materjal sigriet separat."
+        ],
+        [
+          "Riċerka tal-ħardwer",
+          "Konfini fiżiċi, entropija u ċiklu tal-ħajja taċ-ċwievet."
+        ]
+      ]
+    ],
+    "security": [
+      "Theddida, rispons tad-disinn u verifika",
+      "It-tnaqqis tal-wiċċ ta' attakk ma jistabbilixxix is-sigurtà tal-apparat kollu.",
+      "Rispons propost",
+      "Evidenza meħtieġa",
+      [
+        [
+          "Osservazzjoni tan-netwerk",
+          "Kunfidenzjalità tal-kontenut OTP",
+          "Suppożizzjonijiet u distribuzzjoni taċ-ċwievet",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompjuter tan-netwerk kompromess",
+          "Separazzjoni RED / BLACK",
+          "Rieżami tal-interfaċċi u tal-iżolament",
+          "red-black"
+        ],
+        [
+          "Frejms iffalsifikati jew mibgħuta mill-ġdid",
+          "Awtentikazzjoni u verifika tal-counters",
+          "Testijiet tal-protokoll u tal-ħsarat",
+          "auth"
+        ],
+        [
+          "Entropija fiżika dgħajfa",
+          "Testijiet tas-sors u waqfien sigur f'każ ta' ħsara",
+          "Limitu tal-entropija u rieżami tal-estrattur",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromess ta' RED jew fiżiku",
+          "Naqqas il-qasam fdat",
+          "Valutazzjoni fiżika u tal-kanali laterali",
+          "limitations"
+        ]
+      ],
+      "Il-metadata, id-disponibbiltà u qasam RED kompromess mhumiex awtomatikament protetti minn din l-arkitettura."
+    ],
+    "provision": [
+      "Ġenerazzjoni, tqabbil u riforniment taċ-ċwievet",
+      "Il-materjal sigriet jitħejja ġewwa l-apparat; riżerva kondiviża teżisti biss wara trasferiment fiżiku fdat.",
+      [
+        [
+          "Iġġenera",
+          "Entropija fiżika u microSD lokali ġewwa RED"
+        ],
+        [
+          "Alloka",
+          "Riżervi indipendenti għal kull kuntatt u direzzjoni"
+        ],
+        [
+          "Iltaqa'",
+          "Verifika tal-identità u trasferiment fiżiku RED biss"
+        ],
+        [
+          "Uża / erġa' imla",
+          "Użu wieħed; waqqaf meta tispiċċa r-riżerva u aqsam materjal ġdid"
+        ]
+      ],
+      "Viżjoni futura: ambjent tan-netwerk ta' kuljum u qasam fdat separat għall-komunikazzjoni privata."
+    ],
+    "register": [
+      "Kategoriji ta' rekords tekniċi",
+      "Rekwiżiti, komponenti kandidati, interfaċċi, inċidenti ddokumentati u sorsi. L-għadd tar-rekords mhuwiex riżultat ta' validazzjoni.",
+      "Rekords",
+      "Kategoriji",
+      "Għal kull paġna",
+      "Neħħi l-filtri"
+    ],
+    "related": "Kompli esplora",
+    "contents": "Werrej"
+  },
+  "inline": {
+    "previous": "Preċedenti",
+    "next": "Li jmiss",
+    "whitepaper": "Dokument tekniku",
+    "research": "Riċerka",
+    "provisioning": "Forniment taċ-ċwievet",
+    "technical-register": "Reġistru tekniku",
+    "back": "Lura",
+    "contents": "Werrej",
+    "sections": "Taqsimiet",
+    "expand": "Espandi",
+    "collapse": "Iċċekken",
+    "navigation": "Navigazzjoni"
+  }
+}

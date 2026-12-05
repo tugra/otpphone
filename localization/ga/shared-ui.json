@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Cén fáth?",
+      "Matamaitic",
+      "Gléas",
+      "Eochracha",
+      "Taighde"
+    ],
+    "menu": "Roghchlár",
+    "language": "Teanga an tsuímh",
+    "theme": "Athraigh an téama",
+    "system": "Úsáid téama an chórais",
+    "project": "Taighde neamhspleách",
+    "description": "Rúndacht fhoirfe agus crua-earraí scartha go fisiciúil a fhiosrú.",
+    "resources": "Taighde",
+    "paper": "Páipéar eolaíoch",
+    "security": "Samhail slándála",
+    "provision": "Soláthar eochracha",
+    "records": "Clár teicniúil",
+    "lab": "Saotharlann taighde",
+    "source": "Cód foinse",
+    "home": "Príomhscéal",
+    "top": "Ar ais go barr",
+    "status": "Céim taighde agus dearaidh",
+    "search": "Cuardaigh taifid theicniúla",
+    "filter": "Catagóir taifid",
+    "all": "Gach catagóir",
+    "count": "Taifid mheaitseála",
+    "empty": "Níl aon taifead meaitseála ann.",
+    "fallback": "Níl an doiciméad seo aistrithe go dtí an teanga roghnaithe fós. Taispeántar an Béarla."
+  },
+  "overview": {
+    "paper": [
+      "Rúndacht fhoirfe agus taighde crua-earraí",
+      "Is ceisteanna ar leith iad teoirim idéalach OTP agus bailíochtú an ghléis atá beartaithe.",
+      "Rúndacht fhoirfe · nuair atá an dóchúlacht choinníollach sainithe",
+      [
+        [
+          "Prionsabal cruthaithe",
+          "Eochair neamhspleách, rúnda, aonfhoirmeach, aonúsáide."
+        ],
+        [
+          "Taighde prótacail",
+          "Fíordheimhniú faisnéis-theoiriciúil, ábhar rúnda ar leith."
+        ],
+        [
+          "Taighde crua-earraí",
+          "Teorainneacha fisiciúla, eantrópacht agus saolré eochracha."
+        ]
+      ]
+    ],
+    "security": [
+      "Bagairt, freagairt dearaidh agus fíorú",
+      "Ní bhunaíonn laghdú dromchla ionsaithe slándáil an ghléis iomláin.",
+      "Freagairt bheartaithe",
+      "Fianaise riachtanach",
+      [
+        [
+          "Breathnóireacht líonra",
+          "Rúndacht ábhair OTP",
+          "Toimhdí agus dáileadh eochracha",
+          "perfect-secrecy"
+        ],
+        [
+          "Ríomhaire líonra curtha i mbaol",
+          "Scaradh RED / BLACK",
+          "Athbhreithniú comhéadain agus aonraithe",
+          "red-black"
+        ],
+        [
+          "Frámaí brionnaithe nó athsheolta",
+          "Fíordheimhniú agus seiceálacha cuntair",
+          "Tástálacha prótacail agus lochtanna",
+          "auth"
+        ],
+        [
+          "Eantrópacht fhisiciúil lag",
+          "Tástálacha foinse agus giniúint a stopadh ar theip",
+          "Teorainn eantrópachta agus athbhreithniú eastóscthóra",
+          "integrated-entropy"
+        ],
+        [
+          "RED nó sárú fisiciúil",
+          "Laghdaigh an fearann iontaofa",
+          "Measúnú fisiciúil agus taobh-chainéal",
+          "limitations"
+        ]
+      ],
+      "Ní chosnaíonn an ailtireacht seo meiteashonraí, infhaighteacht ná fearann RED atá curtha i mbaol go huathoibríoch."
+    ],
+    "provision": [
+      "Giniúint, péireáil agus athlíonadh eochracha",
+      "Ullmhaítear ábhar rúnda laistigh den ghléas; ní bhíonn cúlchiste comhroinnte ann go dtí tar éis aistrithe fhisiciúil iontaofa.",
+      [
+        [
+          "Gin",
+          "Eantrópacht fhisiciúil agus microSD áitiúil laistigh de RED"
+        ],
+        [
+          "Leithdháil",
+          "Cúlchistí neamhspleácha in aghaidh teagmhálaí agus treo"
+        ],
+        [
+          "Buail le chéile",
+          "Fíorú aitheantais agus aistriú fisiciúil RED amháin"
+        ],
+        [
+          "Úsáid / athlíon",
+          "Úsáid aonuaire; stop nuair a ídítear é agus roinn ábhar úr"
+        ]
+      ],
+      "Fís amach anseo: timpeallacht líonra laethúil agus fearann cumarsáide príobháidí iontaofa ar leith."
+    ],
+    "register": [
+      "Catagóirí taifead teicniúil",
+      "Riachtanais, páirteanna iarrthacha, comhéadain, teagmhais dhoiciméadaithe agus foinsí. Ní torthaí bailíochtaithe iad líonta taifead.",
+      "Taifid",
+      "Catagóirí",
+      "In aghaidh an leathanaigh",
+      "Glan na scagairí"
+    ],
+    "related": "Lean leis an bhfiosrú",
+    "contents": "Clár ábhair"
+  },
+  "inline": {
+    "previous": "Roimhe seo",
+    "next": "Ar aghaidh",
+    "whitepaper": "Páipéar bán",
+    "research": "Taighde",
+    "provisioning": "Soláthar eochracha",
+    "technical-register": "Clár teicniúil",
+    "back": "Ar ais",
+    "contents": "Clár ábhair",
+    "sections": "Rannóga",
+    "expand": "Leathnaigh",
+    "collapse": "Laghdaigh",
+    "navigation": "Nascleanúint"
+  }
+}

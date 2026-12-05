@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Todhchaí na cumarsáide príobháidí",
+  "nav": [
+    "Cén fáth?",
+    "Matamaitic",
+    "Crua-earraí",
+    "Eochracha",
+    "Taighde"
+  ],
+  "language": "Teanga an tsuímh",
+  "theme": "Athraigh an téama",
+  "skip": "Léim chuig an ábhar",
+  "fallback": "Níl an teanga seo réidh fós. Tá an leagan Béarla á léamh agat; is féidir aibítir an turgnaimh a athrú ar leithligh.",
+  "eyebrow": "TIONSCADAL INNEALTÓIREACHTA NEAMHSPLEÁCH · CÉIM TAIGHDE",
+  "hero": "Fón deartha le haghaidh glaonna príobháideacha",
+  "lead": "Is coincheap fóin é otpphone atá deartha chun cur i gcoinne cúléisteachta. Le heochracha aonúsáide a úsáidtear i gceart, ní féidir fiú le sárríomhairí ná le ríomhairí candamacha an comhrá criptithe a dhíchriptiú. Chun rioscaí spiairearraí a laghdú, scarann an dearadh an guth agus na heochracha rúnda go fisiciúil ó na crua-earraí atá nasctha leis an idirlíon.",
+  "start": "Féach conas a oibríonn sé",
+  "expert": "Fiosraigh an taighde",
+  "concept": "Coincheap gléis · níl sé tógtha fós",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "CÉN FÁTH",
+      "title": "Faireachas digiteach agus intleacht shaorga",
+      "paragraphs": [
+        "Déantar cur síos in úrscéal George Orwell, Nineteen Eighty-Four, ar shochaí ina n-athraíonn an fhéidearthacht go mbeifí faoi bhreathnóireacht leanúnach an tslí a smaoiníonn agus a labhraíonn daoine. Chuir nochtadh Edward Snowden in 2013 cláir faireachais rialtais faoi chaibidil go poiblí. Rinne Bord Maoirseachta Príobháideachais agus Saoirsí Sibhialta na Stát Aontaithe imscrúdú ar bhailiúchán mórscála taifead teileafóin agus ar chumhachtaí faireachais eile. Is féidir fiú le [[metadata]] glao caidrimh agus nósanna a nochtadh.",
+        "Féadfaidh na hionsaithe is cumasaí fanacht faoi rún ar feadh blianta. Tháinig EternalBlue chun solais go forleathan in 2017 agus úsáideadh é in WannaCry tar éis do Microsoft paiste a eisiúint. In 2021, rinne Citizen Lab doiciméadú ar FORCEDENTRY, saothrú iMessage den chineál [[zero-click]] a úsáideadh chun spiairearraí a sheachadadh. Féadfar [[zero-day]] a shaothrú i bhfad sula bhfoilsítear a fhionnachtain. Chomh fada agus a bhímid ag brath ar ghléasanna nasctha, is cuid dár samhail bagartha iad leochaileachtaí nár aimsíodh.",
+        "Tá féidearthachtaí nua á n-oscailt ag an intleacht shaorga sa chripteanailís. I mí Iúil 2026, thuairiscigh Anthropic dul chun cinn maidir le scéim sínithe iarrthach HAWK agus AES le líon laghdaithe babhtaí. Bhain a taighde ag deireadh mhí na Samhna leis na toimhdí laitíse atá mar bhunús le [[pqc]]. Rinne NCSC na Ríochta Aontaithe measúnú ar an toradh teoiriciúil an 1 Nollaig agus choinnigh sé a mhuinín in ML-KEM agus ML-DSA atá in úsáid. D'fhéadfadh fionnachtana matamaiticiúla amach anseo na toimhdí slándála ar a mbraitheann córais airgeadais agus cumarsáid phríobháideach a athrú.",
+        "An 2 Nollaig 2026, thuairiscigh NSA gur nocht cuideachtaí ceannródaíocha IS fionnachtana a théann i bhfeidhm ar roinnt córas cripteagrafach atá in úsáid. D'áitigh sé ar oibreoirí córas slándála náisiúnta an t-aistriú chuig cripteagrafaíocht iar-chandamach a bhrostú. Thacaigh Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI agus Oracle i gcomhpháirt le haistriú níos gasta chuig caighdeáin NIST. Is cúis imní nithiúil do rialtais agus do thionscal na teicneolaíochta anois é luas na bhfionnachtana matamaiticiúla. Conas a fhanfaidh cumarsáid phríobháideach slán trí ghlúnta éagsúla de chumhacht ríomhaireachta?",
+        "Déanann METR monatóireacht ar fhad agus ar chastacht na dtascanna is féidir le gníomhairí IS a chur i gcrích. Tugann International AI Safety Report 2026 fianaise le chéile maidir le cumais chibearshlándála atá ag méadú agus measúnuithe eolaíocha éagsúla ar chailliúint smachta a d'fhéadfadh tarlú amach anseo. Tarraingíonn aistí Dario Amodei agus litir oscailte Future of Life Institute in 2023 aird freisin ar iarmhairtí na dteicneolaíochtaí seo. Cé a bheidh i gceannas ar na fionnachtana a bhrostaítear de bharr iomaíochta idir saotharlanna, cuideachtaí agus stáit?",
+        "Samhlaigh go n-aimseodh [[asi]] amach anseo, stát nó saotharlann taighde algartam matamaiticiúil i bhfad níos éifeachtaí. D'fhéadfaí a leithéid d'fhionnachtain a choinneáil faoi rún ar mhaithe le buntáiste straitéiseach. Léiríonn an fhadhb neamhréitithe [[pnp]] ceisteanna níos doimhne faoin ríomhaireacht; fiú gan í a réiteach, d'fhéadfadh fionnachtain toimhde chripteagrafach áirithe a bhréagnú. Tá bunús tuillte ag cumarsáid phríobháideach a fhanann bailí fiú má éiríonn cumhacht ríomhaireachta an fhreasúra gan teorainn."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SLÁNDÁIL NA gCRÍOCHPHOINTÍ",
+      "title": "Slándáil na gcríochphointí",
+      "paragraphs": [
+        "Nuair a ghlaonn Alice ar Bob, gabhann a fón a guth, criptíonn sé é agus seolann sé thar an líonra é. Díchriptíonn fón Bob na sonraí agus seinneann sé an fhuaim. Cosnaíonn [[e2ee]] an t-ábhar le linn tarchurtha. Láimhseálann an dá ghléas [[plaintext]], mar sin tá a [[endpoint]] chomh tábhachtach céanna. Breathnóir éighníomhach ar thrácht líonra is ea Eve; is freasúra gníomhach é Mallory atá in ann teachtaireachtaí a athrú, a bhac nó a athsheoladh.",
+        "Cuireann Android, iOS, Windows, macOS agus Linux meicníochtaí luachmhara slándála ar fáil. Cosnaíonn Signal, SimpleX agus Session teachtaireachtaí, scarann Qubes OS fearainn slándála, agus feabhsaíonn Tails agus Tor Browser príobháideachas agus anaithnideacht. Braitheann na modhanna seo ar fad ar shláine na gcomhpháirteanna a láimhseálann sonraí inléite. Is féidir le hionsaitheoir a rialaíonn an timpeallacht sin comhrá a ghabháil ag a fhoinse.",
+        "D'fhéadfadh micreafón, comhpháirt dochtearraí nó próiseas pribhléideach atá curtha i mbaol comhrá a ghabháil roimh an gcriptiú. Laghdaíonn nuashonruithe agus deighilt ina urranna an nochtadh d'ionsaithe aitheanta. Cuireann scaradh fisiciúil, spreagtha ag prionsabal [[airgap]], bealach ar fáil chun rochtain dhíreach líonra a bhaint den chrua-earra íogair féin.",
+        "Tá an timpeallacht fhisiciúil tábhachtach freisin. Is féidir le fóin, uaireadóirí, ríomhairí glúine agus micreafóin in aice láimhe caint a thaifeadadh. D'fhéadfadh gléas cumhachtaithe atá curtha i mbaol taifeadtaí a stóráil as líne agus iad a tharchur nuair a athnascann sé. Tugann málaí sciathaithe raidió aghaidh ar chomharthaí raidió; teastaíonn réamhchúraimí ar leith don phríobháideachas fuaimiúil, lena n-áirítear gléasanna taifeadta nach bhfuil gá leo a choinneáil ar shiúl.",
+        "Cuireann otpphone an prionsabal seo i bhfeidhm trí fhearann RED atá aonraithe go leictreach, lena phróiseálaí, soláthar cumhachta, comhéadain fuaime agus stóras rúnda féin. Láimhseálann BLACK an líonrú. Iompraíonn dhá nasc optúla tiomnaithe aontreo frámaí criptithe fíordheimhnithe idir na fearainn. Fíoraíonn RED an ghlacadóra struchtúr an fhráma, úire agus clib fhíordheimhnithe Wegman–Carter sula scaoiltear gnáth-théacs. Ceaptar an teaglaim seo chun rochtain an ríomhaire líonra ar oibríochtaí íogaire a theorannú go géar; is spriocanna soiléire fíoraithe innealtóireachta iad an parsálaí, na dochtearraí agus an teorainn fhisiciúil."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "CEAP AONÚSÁIDE",
+      "title": "Rúndacht fhoirfe le ceap aonúsáide",
+      "paragraphs": [
+        "In 1949, chuir Claude Shannon airí ar a dtugtar rúndacht fhoirfe ar bhonn foirmiúil. Baineann [[otp]] a úsáidtear i gceart [[its]] amach: faoi na toimhdí beachta maidir leis an eochair, ní thugann an téacs criptithe de theachtaireacht ar fad socraithe aon fhaisnéis bhreise dá hábhar don fhreasúra, fiú le ríomhaireacht gan teorainn.",
+        "Bain triail as gan ríomhaire. Roghnaigh aibítir agus uimhrigh gach siombail ó nialas. Cuir uimhir gach siombaile sa teachtaireacht leis an uimhir chomhfhreagrach san eochair rúnda, ag filleadh ar an tús nuair a shroichtear deireadh na haibítre. Dealaíonn an glacadóir na huimhreacha eochrach céanna.",
+        "I gcás gach teachtaireachta den fhad céanna tá eochair chomhfhreagrach amháin go beacht. Má tá an ceap randamach go haonfhoirmeach, neamhspleách ar an teachtaireacht, rúnda agus gan athúsáid riamh, tá an dóchúlacht chéanna ag an téacs criptithe breathnaithe do gach teachtaireacht fhéideartha. Ní fhoghlaimíonn an t-ionsaitheoir aon rud breise faoin teachtaireacht a seoladh.",
+        "Is é cúram otpphone an t-airí matamaiticiúil seo a chur i bhfeidhm i gcrua-earraí. Is iad giniúint eochracha as líne, péireáil shlán, fíordheimhniú faisnéis-theoiriciúil agus scaradh fisiciúil bunús innealtóireachta an ghléis atá beartaithe."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "FÍORDHEIMHNIÚ TEACHTAIREACHTAÍ",
+      "title": "Fíordheimhniú teachtaireachtaí",
+      "paragraphs": [
+        "Má athraíonn Mallory cuid de théacs criptithe Alice, d'fhéadfadh an teachtaireacht a dhíchriptíonn Bob athrú freisin. Ní mór do Bob a sheiceáil gur ó Alice a tháinig an teachtaireacht agus nár athraíodh í. Soláthraíonn fíordheimhniú teachtaireachtaí an chosaint bhreise sin.",
+        "Úsáideann modh Wegman–Carter ábhar rúnda fíordheimhnithe ar leith. Gineann an seoltóir clib ón teachtaireacht agus ón ábhar rúnda. Déanann an glacadóir an tseiceáil chomhfhreagrach agus diúltaíonn sé do shonraí nach n-éiríonn leo.",
+        "Cosnaíonn fíordheimhniú Wegman–Carter clib a dhíorthaítear ón teachtaireacht le masc rúnda úr. Caithfidh ionsaitheoir a athraíonn fráma clib bhailí a tháirgeadh freisin. Cinneann an teaghlach feidhmeanna hais roghnaithe, fad na clibe agus líon na n-iarrachtaí fíoraithe ceadaithe an teorainn ar bhrionnú."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "AILTIREACHT CRUA-EARRAÍ",
+      "title": "Fearainn chrua-earraí RED agus BLACK",
+      "paragraphs": [
+        "Níl comhéadan líonra ná crua-earraí cumarsáide gan sreang san fhearann RED atá beartaithe. Is le BLACK an nasc idirlín. Tá sonraí a thrasnaíonn an teorainn teoranta do chomhéadain optúla ainmnithe.",
+        "Láimhseálann RED an micreafón, an t-aschur fuaime sreangaithe, an scáileán agus stóráil na n-eochracha rúnda. Bheadh ceamara mar chuid de RED dá bhforbrófaí cumarsáid físe amach anseo. Tá próiseálaithe, cuimhne agus soláthairtí cumhachta neamhspleácha ag RED agus BLACK.",
+        "Úsáidtear tarchuradóir agus glacadóir optúil tiomnaithe i ngach treo, ag caomhnú an scartha leictrigh idir an dá ríomhaire. Criptíonn RED an pálasta agus cuireann sé clib fhíordheimhnithe leis. Iompraíonn BLACK an fráma teimhneach dá thoradh. Ag an gceann eile, forfheidhmíonn RED méid agus formáid an fhráma, fíoraíonn sé úire agus fíordheimhniú, agus ansin díchódaíonn sé an fhuaim. Is iad na comhéadain optúla chúnga sin na bealaí sonraí amháin atá beartaithe le linn gnáthchumarsáide."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "SAOLRÉ NA nEOCHRACHA",
+      "title": "Giniúint eochracha as líne agus péireáil",
+      "paragraphs": [
+        "Sa sreabhadh oibre atá beartaithe, brúann Alice cnaipe amháin. Gineann modúl randamachta fisiciúla laistigh de RED ábhar rúnda as líne agus scríobhann sé ar a chárta microSD féin é. Is é an aidhm an oibríocht seo a dhéanamh gan ríomhaire ar leith.",
+        "Ní mór don fhoinse fhisiciúil dóthain eantrópachta rúnda a sholáthar. Cuirtear tástálacha sláinte foinse agus eastóscadh matamaiticiúil cuí i bhfeidhm; ní dhéantar síol gearr a leathnú go cinntitheach ina cheap fada riamh. Má theipeann ar an bhfoinse, stoptar an ghiniúint, gan aistriú chuig modh ríomhaireachtúil.",
+        "Casann Alice agus Bob ar a chéile go pearsanta agus roinneann siad cúlchistí treocha a bhaineann go sonrach leis an bpéire agus ábhar fíordheimhnithe ar leith thar an nasc RED. Ní úsáidtear na giotáin rúnda a leithdháiltear ar gach treo ach uair amháin."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "TURAS GLAO",
+      "title": "Cumarsáid phríobháideach agus ídiú eochracha",
+      "paragraphs": [
+        "Tar éis péireáil shlán, imíonn Alice agus Bob ar a mbealaí féin. Nuair a labhraíonn Alice, ionchódaíonn a fearann RED an fhuaim, criptíonn sé í le giotáin úra eochrach agus cuireann sé clib fhíordheimhnithe leis.",
+        "Iompraíonn ríomhaire BLACK Alice an fráma thar an líonra go ríomhaire BLACK Bob. Seiceálann fearann RED Bob an fráma, díchriptíonn sé leis an eochair chomhfhreagrach é agus seinneann sé an fhuaim trí chluasáin shreangaithe. Úsáideann trácht ó Bob go Alice cúlchiste ar leith.",
+        "Is é an aidhm ailtireacht chumarsáide nach n-éilíonn iompróir líonra iontaofa. Go praiticiúil, ciallaíonn sé sin cúlchistí rúnda críochta a bhainistiú go cúramach agus na crua-earraí iontaofa a chosaint.",
+        "Is é an guth an chéad sprioc chrua-earraí. Is féidir le glaonna físe, teachtaireachtaí téacs, taifeadtaí gutha, grianghraif, físeáin agus aistrithe comhad an prionsabal OTP céanna a úsáid; is spriocanna comhéadain, stórála agus feidhmíochta níos déanaí iad."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "TAIGHDE",
+      "title": "Taighde eolaíoch agus innealtóireachta",
+      "paragraphs": [
+        "Tá otpphone ag céim an taighde agus an dearaidh. Forbraítear giniúint eochracha, scaradh fisiciúil agus fíordheimhniú le chéile chun na torthaí matamaiticiúla a chur i bhfeidhm i ngléas cumarsáide.",
+        "Díríonn ár gclár fíoraithe ar na crua-earraí iontaofa, saolré na n-eochracha, na dochtearraí, an parsálaí, bunús na gcomhpháirteanna, sceitheadh fisiciúil agus leictreamaighnéadach agus meiteashonraí tráchta. Sainíonn sé gheata fíoraithe fhisiciúil an fhianaise is gá sular féidir an ailtireacht atá beartaithe a cháiliú.",
+        "Tugann an leabharlann taighde cruthúnais mhatamaiticiúla, comhpháirteanna iarrthacha, dearadh prótacal, frithbhearta innealtóireachta agus na turgnaimh is gá chun iad a mheas le chéile."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Fón Alice",
+    "Líonra",
+    "Fón Bob",
+    "Gnáth-théacs",
+    "Téacs criptithe",
+    "Gnáth-théacs",
+    "D'fhéadfadh fón atá curtha i mbaol gnáth-théacs a nochtadh."
+  ],
+  "otp": {
+    "title": "Bain triail as le peann luaidhe agus páipéar",
+    "intro": "Sainíonn ord na siombailí agus méid na haibítre an ríomh. Is tacar comhroinnte siombailí é seo, ní leagan amach méarchláir fhisiciúil. Úsáid do mhéarchlár féin nó roghnaigh tacar eile.",
+    "alphabet": "Aibítir chriptithe",
+    "custom": "Mo thacar siombailí féin",
+    "follow": "Lean teanga an tsuímh",
+    "sample": "Tacar léiritheach siombailí don chóras scríbhneoireachta seo, ní script iomlán. Cuir do shiombailí féin leis más gá.",
+    "customLabel": "Cuir isteach siombailí in ord (ceadaítear spás)",
+    "apply": "Cuir an aibítir i bhfeidhm",
+    "size": "Líon na siombailí",
+    "msg": "Teachtaireacht",
+    "key": "Eochair teagaisc",
+    "cipher": "Téacs criptithe",
+    "decoded": "Teachtaireacht aisghafa",
+    "example": "Athlódáil an sampla",
+    "mode": "Oibríocht",
+    "encrypt": "Criptigh",
+    "decrypt": "Díchriptigh",
+    "alternative": "Tabhair brí eile don téacs criptithe céanna",
+    "alternativeInput": "Teachtaireacht eile den fhad céanna",
+    "alternateKey": "Eochair a tháirgeann an teachtaireacht seo",
+    "formula": "Suimigh nó dealaigh i ngach colún, ag filleadh ar an tús ag méid na haibítre.",
+    "invalid": "Úsáid siombailí na haibítre; caithfidh an t-ionchur agus an eochair a bheith ar comhfhad (1–64 siombail).",
+    "invalidAlphabet": "Úsáid 2–256 siombail bhailí ar leith.",
+    "privacy": "Ríomhtar é i do bhrabhsálaí. Ná cuir isteach fíoreochracha rúnda.",
+    "inputRow": "Ionchur",
+    "keyRow": "Eochair",
+    "outputRow": "Toradh",
+    "prior": "Féach mar a oireann téacs criptithe amháin do dhá theachtaireacht éagsúla. Ní athraíonn an réamheolas maidir leis an teachtaireacht ba dhóchúla; ní chuireann an téacs criptithe aon fhaisnéis nua leis.",
+    "bitTitle": "An smaoineamh céanna i ríomhaire: XOR",
+    "bitText": "Sa chóras dénártha níl san aibítir ach 0 agus 1. Is é XOR an suimiú de réir modal 2. Má chuirtear an eochair chéanna i bhfeidhm le XOR an dara huair, aisghabhtar an teachtaireacht. Teastaíonn giotán rúnda úr do gach giotán teachtaireachta i bhfíorchumarsáid. Sin é an fáth a n-úsáideann an fíorghléas giotáin dhigiteacha in áit aibítir litreacha.",
+    "cipherInput": "Téacs criptithe",
+    "lengthHelp": "Nuair a athraíonn fad na teachtaireachta, athraíonn fad na heochrach teagaisc agus na teachtaireachta malartaí freisin. Is féidir an dá cheann a chur in eagar fós."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Micreafón, cluasáin, scáileán",
+    "Eantrópacht fhisiciúil, eochracha rúnda, próiseálaí",
+    "Ceallra neamhspleách",
+    "Próiseálaí líonra",
+    "Wi-Fi / ceallach",
+    "Ceallra neamhspleách",
+    "Dhá threo optúla",
+    "Idirlíon"
+  ],
+  "links": [
+    [
+      "Matamaitic agus páipéar bán",
+      "whitepaper/"
+    ],
+    [
+      "Samhail theicniúil slándála",
+      "research/en/"
+    ],
+    [
+      "Soláthar eochracha agus ailtireacht amach anseo",
+      "provisioning/en/"
+    ],
+    [
+      "Clár taighde teicniúil: 155 taifead",
+      "technical-register/"
+    ],
+    [
+      "Gach turgnamh teicniúil agus uirlis innealtóireachta",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Taighde neamhspleách, neamhthráchtála. Gan rianú. Gan cuntais.",
+  "bits": {
+    "title": "Athraigh giotán agus féach ar an toradh",
+    "msg": "Giotáin teachtaireachta",
+    "key": "Giotáin eochrach",
+    "cipher": "Giotáin téacs chriptithe",
+    "decoded": "Giotáin aisghafa",
+    "click": "Tapáil na giotáin sa chéad dá ró. Tugann XOR 1 do ghiotáin éagsúla agus 0 do ghiotáin chomhionanna."
+  },
+  "auth": {
+    "title": "An féidir leis an ionsaitheoir an chlib cheart a thomhas?",
+    "intro": "Samhail teagaisc bheag d'aon ghnó, ní MAC táirgthe: 17 luach, a agus b rúnda, clib t = (a × x + b) mod 17. Roghnaigh a agus b go neamhspleách agus go haonfhoirmeach. Feiceann an t-ionsaitheoir péire bailí x = 5, t = 8 agus déanann sé iarracht 9 a chur in ionad x.",
+    "guess": "Clib thomhaiste an ionsaitheora",
+    "pairs": "Péirí eochracha rúnda atá comhsheasmhach leis an mbreathnóireacht",
+    "match": "Péirí a ghlacann leis an tomhas",
+    "prob": "Tomhas amháin sa tsamhail teagaisc",
+    "explain": "Tá an dóchúlacht chéanna ag gach ceann de na 17 bpéire rúnda féideartha. Cibé clib a thomhaistear, glacann péire amháin go beacht léi. Ní insíonn ríomh na bpéirí go léir don ionsaitheoir cén ceann a úsáideadh.",
+    "detail": "Ní bhaineann an toradh 1/17 ach leis an tsamhail aifíneach seo ina bhfuil breathnóireacht amháin. Teastaíonn teaghlach cuí feidhmeanna hais, maisc neamhspleácha agus teorainn thar na hiarrachtaí fíoraithe ó fhíorscéim Wegman–Carter.",
+    "table": [
+      "a rúnda",
+      "b rúnda",
+      "Clib nua",
+      "Tomhas"
+    ],
+    "yes": "Glac leis",
+    "no": "Diúltaigh",
+    "tableToggle": "Scrúdaigh na 17 bpéire eochracha féideartha"
+  },
+  "method": {
+    "title": "Slándáil a dhearadh mar shlabhra",
+    "items": [
+      [
+        "D'fhéadfaí eochracha a ghoid thar líonra",
+        "Giniúint as líne laistigh de RED agus aistriú fisiciúil iontaofa amháin."
+      ],
+      [
+        "D'fhéadfadh an randamacht a bheith intuartha",
+        "Samhail foinse fisiciúla, íosteorainn eantrópachta, neamhspleáchas, eastóscadh oiriúnach agus tástálacha sláinte. Stopadh ar theip; gan leathnú cinntitheach."
+      ],
+      [
+        "D'fhéadfaí eochair a athúsáid",
+        "Cúlchistí treocha agus fíordheimhnithe ar leith; cur in áirithe marthanach roimh ídiú, raonta éiginnte a chur as úsáid agus stopadh má bhraitear cúlrolladh."
+      ],
+      [
+        "Athraítear nó athsheoltar paicéad",
+        "Ábhar fíordheimhnithe rúnda ar leith, cuntair fhíordheimhnithe agus gan gnáth-théacs a scaoileadh roimh fhíorú."
+      ],
+      [
+        "Cuirtear gléas nó eochair i mbaol go fisiciúil",
+        "Coimeád fisiciúil, stóras iontaofa, cúlchistí lena mbaineann a chur as úsáid tar éis teagmhais agus eochracha úra a sholáthar go pearsanta. Ní mór na rialuithe seo a fhíorú."
+      ]
+    ],
+    "toggle": "Scrúdaigh rioscaí agus frithbhearta innealtóireachta"
+  },
+  "entropy": {
+    "title": "Cá as a dtagann an randamacht?",
+    "intro": "Samhlaigh dhá dhísle neamhspleácha chothroma sé thaobh. Tá 36 thoradh chomh dóchúil céanna acu le chéile. Uimhrigh ó 0 go 35 iad; glac le luachanna 0–31 agus scríobh mar chúig ghiotán iad, caith na ceithre cinn eile i leataobh agus caith na dísle arís.",
+    "dice1": "An chéad dísle",
+    "dice2": "An dara dísle",
+    "value": "Uimhir an toraidh",
+    "bits": "Na cúig ghiotán a fhaightear",
+    "discard": "Caith an toradh seo i leataobh agus caith arís.",
+    "accept": "Seasann gach ceann de na 32 thoradh inghlactha do shraith chúig ghiotán ar leith amháin go beacht.",
+    "explain": "Tá 36 thoradh chomh dóchúil céanna ag dísle cothroma neamhspleácha. Tugann an chéad 32 toradh cúig ghiotán aonfhoirmeacha; caitear na ceithre cinn eile i leataobh.",
+    "tech": "Conas a bhaineann sé seo le giniúint sa ghléas?",
+    "steps": [
+      [
+        "Roghnaigh foinse fhisiciúil",
+        "Is foinsí iarrthacha laistigh de RED iad torann leictreonach maidhme agus teagmhais chandamacha. Ní iarrtar ar úsáideoirí fuaim chomhthimpeallach a bhailiú."
+      ],
+      [
+        "Saintréithigh an eantrópacht",
+        "Measúnaigh samplaí amha, spleáchais agus intuarthacht; bunaigh íosteorainn a bhfuil údar léi. Ní leor glao ar leabharlann ná aschur a bhfuil cuma randamach air mar fhianaise."
+      ],
+      [
+        "Riochtaigh agus déan monatóireacht",
+        "Úsáid eastóscadh nó riochtú oiriúnach le toimhdí sonraithe agus tástálacha leanúnacha sláinte. Ní chruthaíonn leathnú cinntitheach síl ghairid eantrópacht rúnda nua."
+      ],
+      [
+        "Ullmhaigh cúlchistí rúnda",
+        "Tabhair údar leis an spriocdháileadh le dóthain eantrópachta ón bhfoinse; ullmhaigh cúlchistí treocha agus fíordheimhnithe ar leith, agus dáil cóipeanna comhoiriúnacha trí aistriú fisiciúil iontaofa."
+      ]
+    ],
+    "note": "Tá toradh na ndísle cothroma beacht; teastaíonn tomhais, samhail foinse agus anailís slándála ó fhíorfhoinsí fisiciúla seachas toimhde aonfhoirmeachta. Ní chruthaíonn tástálacha staidrimh astu féin rúndacht fhoirfe.",
+    "source": "NIST SP 800-90B: Foinsí eantrópachta"
+  },
+  "budget": {
+    "title": "Cé mhéad ábhar eochrach a ídíonn glao?",
+    "intro": "Ídíonn OTP ábhar eochrach de réir mhéid na sonraí. Úsáideann an sampla seo an cúlchiste comhcheangailte don dá threo in aghaidh an ghléis agus glactar le masc fíordheimhnithe ar leith in aghaidh an fhráma.",
+    "capacity": "Cúlchiste iomlán in aghaidh an ghléis",
+    "rate": "Ráta giotán gutha in aghaidh an treo",
+    "frame": "Fad an fhráma",
+    "tag": "Masc rúnda fíordheimhnithe léiritheach in aghaidh an fhráma",
+    "payload": "Ídiú gutha in aghaidh na huaire",
+    "auth": "Ídiú maisc fíordheimhnithe in aghaidh na huaire",
+    "hours": "Fad measta glao déthreo",
+    "note": "GB/MB deachúlacha; guth déthreo leanúnach, pálasta slánaithe go bearta. Ní áirítear ullmhú eochracha hais, stuáil, cúlchistí a cuireadh as úsáid ná forchostas prótacail."
+  },
+  "journey": {
+    "title": "Lean fráma amháin idir an dá ghléas",
+    "intro": "Criptítear ceithre ghiotán a sheasann do ghuth Alice in RED. Lean an fráma go Bob agus féach cad a tharlaíonn nuair a athraíonn nó a athsheolann Mallory é.",
+    "modes": [
+      "Gnáth-tharchur",
+      "Fráma athraithe",
+      "Fráma athsheolta"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Idirlíon",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Tá an sampla fuaime agus na giotáin rúnda úra i bhfearann RED Alice. Ríomhtar an téacs criptithe agus an chlib anseo.",
+      "Níl fuaim neamhchriptithe ná eochracha le léamh ag BLACK sa fhráma optúil.",
+      "Is féidir le Eve an fráma criptithe a bhreathnú. Is féidir le Mallory é a athrú, a mhoilliú nó a athsheoladh.",
+      "Cuireann ríomhaire BLACK Bob an fráma ar aghaidh chuig RED. Caitear le sonraí isteach mar shonraí neamhiontaofa.",
+      "Seiceálann RED formáid an fhráma, an chlib agus staid an athsheolta; ní aisghabhann sé an sampla fuaime ach má éiríonn leis an tseiceáil."
+    ],
+    "normal": "Iompraíonn an líonra an fráma bunaidh.",
+    "tamper": "Athraíonn Mallory giotán amháin sa téacs criptithe agus coinníonn sé an chlib bhunaidh.",
+    "replay": "Seolann Mallory fráma ar glacadh leis cheana arís.",
+    "accepted": "Glactha: aisghabhadh an fhuaim neamhchriptithe laistigh de RED.",
+    "rejected": "Ní mheaitseálann an chlib: ní scaoiltear fuaim neamhchriptithe.",
+    "duplicate": "Glacadh leis an gcuntar cheana: diúltaíodh don athsheoladh.",
+    "plain": "Sampla neamhchriptithe",
+    "key": "Eochair shamplach OTP",
+    "cipher": "Sampla criptithe",
+    "tag": "Clib",
+    "counter": "Cuntar",
+    "output": "Aschur neamhchriptithe RED an ghlacadóra",
+    "none": "Dada",
+    "prev": "Céim roimhe seo",
+    "next": "An chéad chéim eile",
+    "note": "Léiriú teagaisc amháin: XOR ceithre ghiotán, clib de réir modal 257 agus seiceáil cuntair. Ní paraiméadar slándála táirgthe é 257 ná an chlib shamplach."
+  },
+  "chapterMenu": "Caibidlí",
+  "media": {
+    "title": "Cad is féidir linn a dhéanamh le cúlchiste eochracha?",
+    "intro": "Guth, físeán, téacs nó comhaid: is giotáin iad ar fad don OTP. Leanann ídiú eochracha méid na sonraí criptithe. Úsáideann glao cúlchiste gach treo; úsáideann aistriú comhaid cúlchiste an treo seolta.",
+    "modes": [
+      "Glao gutha",
+      "Glao físe",
+      "Teachtaireacht téacs",
+      "Taifeadadh gutha",
+      "Grianghraf",
+      "Comhad físe",
+      "PDF / comhad eile"
+    ],
+    "mode": "Cineál cumarsáide",
+    "gb": "Toilleadh microSD in aghaidh an ghléis (GB)",
+    "peers": "Líon na dteagmhálaithe péireáilte",
+    "reserve": "Spás nach le haghaidh eochracha / spás breise (%)",
+    "audio": "Ráta giotán fuaime (kbps / treo)",
+    "video": "Ráta giotán físe breise (kbps / treo)",
+    "minutes": "Fad glao / taifeadta amháin (nóim)",
+    "mb": "Méid comhaid amháin (MB)",
+    "textBytes": "Méid UTF-8 teachtaireachta amháin (bearta)",
+    "count": "Líon glaonna / aistrithe",
+    "frame": "Eatramh léiritheach frámaí beo (ms)",
+    "tag": "Masc rúnda in aghaidh fráma / bloic (giotáin)",
+    "chunk": "Bloc comhaid / teachtaireachta (bearta)",
+    "advanced": "Coigeartaigh toimhdí an ríomha",
+    "pair": "Cúlchiste déthreo leithdháilte ar theagmhálaí amháin",
+    "dir": "Cúlchiste i ngach treo",
+    "used": "Ídiú iomlán na n-oibríochtaí roghnaithe",
+    "remaining": "Cúlchiste fágtha sa treo seolta",
+    "limit": "Uaslíon oibríochtaí iomlána in aghaidh na péireála",
+    "hours": "Uasfhad glao déthreo leanúnaigh",
+    "fit": "Oireann na hoibríochtaí roghnaithe don chúlchiste seo.",
+    "over": "Sáraíonn na hoibríochtaí roghnaithe an cúlchiste treoch; stop roimh thosú an aistrithe.",
+    "payload": "Pálasta aontreo in aghaidh na hoibríochta",
+    "auth": "Masc fíordheimhnithe aontreo in aghaidh na hoibríochta",
+    "copyRate": "Ráta éifeachtach aistrithe fhisiciúil (Mbps)",
+    "entropyRate": "Ráta giniúna giotán rúnda cáilithe (Mbps)",
+    "replenish": "Eochracha a ullmhú agus a athlíonadh",
+    "copyTime": "Am chun cúlchiste déthreo teagmhálaí amháin a chóipeáil",
+    "generateTime": "Am chun an cúlchiste sin a ghiniúint ón tús",
+    "mesh": "Péirí ar leith má phéireálann gach duine le gach duine",
+    "note": "Roinntear an toilleadh go cothrom de réir teagmhálaí agus treo; is aonaid dheachúlacha iad GB/MB. Áirítear maisc fíordheimhnithe; ní áirítear ullmhú eochracha hais, admhálacha, stuáil ná forchostas prótacail eile. Léiríonn masc nialas giotán costas criptithe amháin.",
+    "invalid": "Cuir isteach uimhir laistigh den raon bailí.",
+    "powerTitle": "Ní hionann toilleadh eochracha agus saol ceallra",
+    "powerIntro": "Am reatha measta dhá cheallra neamhspleácha. Coigeartaigh na meánualaí don chineál cumarsáide roghnaithe; ní mór fíorídiú fuinnimh na próiseála físe a thomhas.",
+    "redWh": "Fuinneamh ceallra RED (Wh)",
+    "blackWh": "Fuinneamh ceallra BLACK (Wh)",
+    "redW": "Meánualach RED (W)",
+    "blackW": "Meánualach BLACK (W)",
+    "eff": "Éifeachtúlacht tiontaithe (%)",
+    "powerReserve": "Cúlchiste fuinnimh ceallra (%)",
+    "powerResult": "Am reatha measta in aghaidh luchtaithe",
+    "powerNote": "Samhail meánualaigh amháin; ní meastachán ama luchtaithe ná moladh ceallra í. Tá athlíonadh eochracha agus luchtú ceallraí neamhspleách.",
+    "mixedTitle": "Úsáid mheasctha le teagmhálaí amháin",
+    "mixedIntro": "Samhlaigh péireáil amháin: úsáideann glaonna, teachtaireachtaí agus comhaid seolta agus faighte an dá chúlchiste treocha neamhspleácha. Coigeartaigh na méideanna agus na faid léiritheacha thíos.",
+    "item": "Cineál cumarsáide",
+    "amount": "Fad (nóim) / méid (MB nó bearta)",
+    "quantity": "Líon",
+    "direction": "Treo",
+    "directions": [
+      "Seolta",
+      "Faighte",
+      "An dá threo"
+    ],
+    "outgoing": "Ídiú Alice → Bob",
+    "incoming": "Ídiú Bob → Alice",
+    "outRemaining": "Fágtha Alice → Bob",
+    "inRemaining": "Fágtha Bob → Alice",
+    "mixedNote": "Úsáideann glaonna beo an fad agus an ráta giotán céanna sa dá threo. I gcás cineálacha eile, baineann an líon le gach treo roghnaithe ar leithligh. Baineann gach méid le hoibríocht amháin. Tá na toimhdí céanna maidir le ráta giotán, fráma agus masc i bhfeidhm. Pleanálann sé seo cúlchiste teagmhálaí amháin; ní úsáidtear eochracha teagmhálaithe eile.",
+    "redCharge": "Cumhacht ionchuir luchtaithe RED (W)",
+    "blackCharge": "Cumhacht ionchuir luchtaithe BLACK (W)",
+    "chargeEff": "Éifeachtúlacht luchtaithe léiritheach (%)",
+    "chargeResult": "Am idéalach má luchtaítear an dá cheallra go comhthreomhar",
+    "chargeNote": "Meánchumhacht ionchuir sheasmhach, foinsí luchtaithe ar leith, ríomh idéalach ó fholamh go lán; ní áirítear cuair luchtaithe, teas, ídiú gléis ghníomhaigh ná sábháilteacht ceallra. Ní ghlactar le nasc cumhachta comhroinnte.",
+    "help": {
+      "mode": "Cinneann cineál na cumarsáide cé na sonraí agus treonna a ídíonn eochracha.",
+      "gb": "Toilleadh iomlán an chárta. 1 GB = billiún beart.",
+      "peers": "Tá eochracha ar leith ag gach teagmhálaí. Roinntear an toilleadh inúsáidte go cothrom.",
+      "reserve": "Céatadán a choinnítear don chóras comhad agus do riachtanais eile.",
+      "audio": "Giotáin in aon soicind amháin d'fhuaim chomhbhrúite. 16 kbps = 16,000 giotán nó 2,000 beart sa soicind. De ghnáth ídíonn rátaí níos airde níos mó sonraí agus eochracha. Áirítear gach treo ar leithligh i nglaonna beo.",
+      "video": "Sonraí físe a chuirtear le fuaim. 1,000 kbps = 125,000 beart sa soicind; braitheann an cháilíocht ar an gcódóir-díchódóir agus ar an radharc.",
+      "minutes": "Fad glao nó taifeadta amháin i nóiméid.",
+      "mb": "Méid grianghraif, físeáin nó comhaid amháin. 1 MB = milliún beart.",
+      "textBytes": "Méid teachtaireachta i mbearta UTF-8. D'fhéadfadh carachtar níos mó ná beart amháin a ghlacadh.",
+      "count": "Líon na n-oibríochtaí den mhéid nó den fhad sonraithe.",
+      "frame": "Eatramh idir frámaí beo. 20 ms = 50 fráma sa soicind.",
+      "tag": "Masc rúnda a ídítear in aghaidh clibe fíordheimhnithe. 128 giotán = 16 beart. Léiríonn nialas costas criptithe amháin.",
+      "chunk": "Méid gach bloic fíordheimhnithe comhaid nó teachtaireachta i mbearta. Teastaíonn níos mó clibeanna ó bhloic níos lú.",
+      "linkMbps": "Milliúin giotán a aistrítear sa soicind. 10 Mbps = 1.25 MB/s.",
+      "entropyMbps": "Glanráta giotán rúnda tar éis eastósctha, ní ráta samplála amh.",
+      "redWh": "Fuinneamh ceallra RED. Go hidéalach, soláthraíonn 15 Wh cumhacht 1 W ar feadh 15 uair.",
+      "blackWh": "Fuinneamh ceallra BLACK. Go hidéalach, soláthraíonn 15 Wh cumhacht 1 W ar feadh 15 uair.",
+      "redW": "Meánídiú cumhachta RED.",
+      "blackW": "Meánídiú cumhachta BLACK.",
+      "eff": "Céatadán a thiontaítear ina fhuinneamh inúsáidte.",
+      "powerReserve": "Céatadán fuinnimh ceallra a choinnítear gan úsáid.",
+      "redCharge": "Meánchumhacht ionchuir luchtaithe RED.",
+      "blackCharge": "Meánchumhacht ionchuir luchtaithe BLACK.",
+      "chargeEff": "Céatadán an fhuinnimh ionchuir a stóráiltear sa cheallra.",
+      "genGb": "Méid an ábhair rúnda áitiúil le giniúint, in GB deachúlacha.",
+      "genRate": "Milliúin giotán rúnda sa soicind tar éis eastósctha, ní luas na foinse amha.",
+      "genWrite": "Milliúin beart a scríobhtar chuig microSD sa soicind.",
+      "genLink": "Milliúin giotán a aistrítear sa soicind thar an nasc fisiciúil."
+    },
+    "info": "Míniú",
+    "close": "Dún"
+  },
+  "pairing": {
+    "title": "Péireáil fhisiciúil in aghaidh an teagmhálaí",
+    "intro": "Má tá cúig chara dhéag agat, is féidir leat casadh ar gach duine agus péireáil leo ar leithligh. Ní úsáidtear cúlchiste a leithdháiltear ar chara amháin riamh chun cumarsáid a dhéanamh le cara eile. Tá a dhá chúlchiste rúnda threocha féin agus ábhar fíordheimhnithe ar leith ag gach péireáil.",
+    "you": "Tusa",
+    "contact": "Teagmhálaí",
+    "local": "Péireálacha áitiúla",
+    "independent": "Is gaol eochrach neamhspleách gach líne. Teastaíonn a bpéireáil féin ó chairde ar mian leo cumarsáid a dhéanamh lena chéile.",
+    "cableTitle": "RED → RED ag an gcruinniú fisiciúil",
+    "cableIntro": "Rogha amháin is ea nasc fisiciúil tiomnaithe nach gceanglaítear ach le fearainn RED an dá ghléas chun eochracha a aistriú. Níl rochtain ag na ríomhairí líonra ar an nasc sin. Rogha eile is ea meáin inbhainte chomhoiriúnacha ullmhaithe a sheachadadh go fisiciúil.",
+    "steps": [
+      [
+        "Fíoraigh go pearsanta",
+        "Fíoraíonn an bheirt aitheantas agus gléas a chéile. Osclaítear mód péireála ar leith, tionscanta ag an úsáideoir, ar RED."
+      ],
+      [
+        "Ullmhaigh ábhar rúnda",
+        "Leithdháiltear cúlchistí treocha a bhaineann go sonrach leis an bpéire agus ábhar fíordheimhnithe ar leith as dóthain ábhair rúnda a gineadh roimhe sin laistigh de RED."
+      ],
+      [
+        "Aistrigh ó RED go RED",
+        "Ní cheanglaítear an nascóir tiomnaithe iarrthach ach le RED. Gan nasc BLACK; tugtar tús áite do nasc optúil tiomnaithe a chaomhnaíonn aonrú leictreach. Ní mór aonrú, cumhacht agus dálaí teipe a athbhreithniú i gcás rogha cábla copair."
+      ],
+      [
+        "Críochnaigh an phéireáil",
+        "Deimhníonn an dá chríochphointe go háitiúil go bhfuil an t-aistriú críochnaithe ceangailte leis an bpéire atá beartaithe; ní ghníomhachtaítear aistrithe briste ná éiginnte. Dícheangail an nasc agus díchumasaigh port na péireála le linn gnáthoibríochta."
+      ]
+    ],
+    "note": "Is riachtanais phrótacal péireála iad sláine an aistrithe, staid chomhsheasmhach ar an dá ghléas agus bainistiú cóipeanna iarmharacha.",
+    "visual": {
+      "title": "Aistriú eochracha idir fearainn RED",
+      "labels": [
+        "Giniúint sa ghléas",
+        "Cúlchistí rúnda comhoiriúnacha",
+        "Cruinniú pearsanta",
+        "Aistriú RED amháin",
+        "Fearainn líonra ar leith"
+      ],
+      "caption": "Ullmhaítear cúlchistí rúnda comhoiriúnacha don dá threo. Is le RED amháin an nasc fisiciúil atá beartaithe; ní ghlacann BLACK páirt in aistriú eochracha."
+    }
+  },
+  "visual": {
+    "caption": "Fearainn chrua-earraí RED agus BLACK",
+    "assembled": "Cóimeáilte",
+    "exploded": "Radharc dí-chóimeáilte",
+    "slider": "Scaradh na cóimeála",
+    "layers": [
+      [
+        "Painéal tosaigh",
+        "Is le RED an scáileán tadhaill, an micreafón agus na rialuithe iontaofa; is rogha amach anseo é ceamara."
+      ],
+      [
+        "RED",
+        "Próiseálann an ríomhaire as líne guth, eochracha rúnda agus randamacht fhisiciúil; tá a sholáthar cumhachta féin aige."
+      ],
+      [
+        "Teorainn optúil",
+        "Nascann dhá bhealach sonraí solasbhunaithe ar leith na fearainn gan bealach leictreach sonraí comhroinnte."
+      ],
+      [
+        "BLACK",
+        "Iompraíonn an ríomhaire líonra frámaí criptithe agus tá a sholáthar cumhachta féin aige. Níl guth neamhchriptithe beartaithe anseo."
+      ]
+    ],
+    "note": "",
+    "scroll": "Fiosraigh an taighde",
+    "touch": {
+      "inside": "Féach taobh istigh",
+      "outside": "Taobh amuigh",
+      "screen": "Cumarsáid phríobháideach",
+      "ready": "Réidh le nascadh",
+      "contacts": "Teagmhálaithe",
+      "messages": "Teachtaireachtaí",
+      "keys": "Cúlchiste eochracha",
+      "power": "Cumhacht",
+      "emergency": "Cosaint éigeandála",
+      "ports": "Comhéadain fhisiciúla",
+      "items": [
+        [
+          "Dromchla tadhaill",
+          "Is le RED amháin an ceamara agus an t-ionchur/aschur íogair."
+        ],
+        [
+          "Cnaipe cosanta éigeandála",
+          "Tá sé mar aidhm ag rialú éigeandála cosanta an chumarsáid a stopadh, cúlchistí a chur as úsáid agus scriosadh infhíoraithe na meán eochrach a chumasú. Tá scriosadh fisiciúil ar cheann de na roghanna atá le fiosrú; ní mór do-aisghabhálacht gach cóipe áitiúla d'eochracha agus sábháilteacht an úsáideora a bhailíochtú."
+        ],
+        [
+          "microSD / SIM",
+          "Tá meáin eochrach RED agus sliotáin SIM BLACK scartha go fisiciúil, inrochtana agus deartha chun mearbhall a chosc."
+        ],
+        [
+          "Nasc péireála",
+          "Comhéadan tiomnaithe aistrithe fhisiciúil do RED amháin; iarrthóir optúil. Bealaí luchtaithe neamhspleácha."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Naisc fhisiciúla agus sliotáin chárta",
+      "intro": "Ní mór na naisc chárta, phéireála agus luchtaithe d'fhearann na n-eochracha rúnda agus d'fhearann an líonra a scaradh go fisiciúil.",
+      "side": "Radharc ón taobh · leagan amach coincheapúil",
+      "labels": [
+        "Scáileán tadhaill agus ceamara",
+        "Rialú éigeandála cosanta",
+        "RED microSD",
+        "Péireáil RED",
+        "BLACK SIM",
+        "Luchtú neamhspleách RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Rothlaigh an gléas"
+  },
+  "library": {
+    "title": "Doiciméid taighde agus taifid theicniúla",
+    "intro": "Tar éis an phríomhscéil, roghnaigh an t-ábhar is mian leat a fhiosrú.",
+    "cards": [
+      [
+        "Matamaitic agus páipéar bán",
+        "Teoirim Shannon, fíordheimhniú agus toimhdí innealtóireachta.",
+        "whitepaper/"
+      ],
+      [
+        "Samhail slándála",
+        "Ailtireacht, spriocanna taighde agus teorainneacha fíoraithe.",
+        "research/en/"
+      ],
+      [
+        "Soláthar eochracha agus an gléas amach anseo",
+        "Cruinnithe fisiciúla, giniúint as líne agus fís don fhón cliste.",
+        "provisioning/en/"
+      ],
+      [
+        "Taifid theicniúla agus foinsí",
+        "Crua-earraí, cásanna doiciméadaithe, foinsí agus riachtanais fíoraithe.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Fiosraigh"
+  },
+  "learning": {
+    "endpointTitle": "Teachtaireacht amháin, trí phointe breathnóireachta",
+    "endpointIntro": "Criptíonn Alice an teachtaireacht agus aisghabhann Bob í lena n-eochair chomhroinnte. Breathnaíonn Eve ar na sonraí criptithe atá ag trasnú an líonra. Déan comparáid idir na trí phointe breathnóireachta.",
+    "locations": [
+      "Críochphointe Alice",
+      "Idirlíon",
+      "Críochphointe Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Tarchur criptithe",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Sonraí atá ar fáil don fhreasúra",
+    "views": [
+      "GO ",
+      "Sonraí criptithe",
+      "GO "
+    ],
+    "outcomes": [
+      "Má tá timpeallacht próiseála gnáth-théacs an tseoltóra go hiomlán faoi smacht an ionsaitheora, is féidir an teachtaireacht a léamh roimh chriptiú.",
+      "Feiceann Eve an téacs criptithe agus an fhaisnéis tráchta atá inbhreathnaithe. Míníonn an chéad chuid eile conas a chosnaíonn OTP an t-ábhar.",
+      "Má tá timpeallacht próiseála gnáth-théacs an ghlacadóra go hiomlán faoi smacht an ionsaitheora, is féidir an teachtaireacht a léamh tar éis díchriptithe."
+    ],
+    "endpointTake": "An réiteach: criptiú agus scaradh críochphointí a dhearadh le chéile.",
+    "proofTitle": "Cén fáth nach leor ríomhaireacht gan teorainn?",
+    "proofIntro": "Breathnaigh ar théacs criptithe socraithe ceithre ghiotán. Lig do Eve na 16 eochair ar fad a thriail. Tagann gach teachtaireacht fhéideartha ceithre ghiotán chun cinn uair amháin go beacht.",
+    "cipher": "Téacs criptithe",
+    "message": "Teachtaireacht fhéideartha",
+    "key": "Eochair chomhoiriúnach",
+    "proofResult": "16 eochair, 16 theachtaireacht éagsúla. Ní fhágann an téacs criptithe aon iarrthóir níos dóchúla ná mar a bhí.",
+    "proofNote": "Fanann na réamhdhóchúlachtaí teachtaireachta gan athrú; ní gá do na teachtaireachtaí féin a bheith chomh dóchúil céanna. Glactar le heochair OTP neamhspleách, aonfhoirmeach ar fad socraithe sa sampla seo.",
+    "maskTitle": "Smaoineamh Wegman–Carter: maiscigh an hais",
+    "maskIntro": "Samhail teagaisc amháin: roghnaímid an uimhir phríomha bheag 17 d'aon ghnó ionas gur féidir gach féidearthacht a thaispeáint ar an scáileán. Tá luachanna idir 0 agus 16; is é modal 17 an fuílleach tar éis roinnt ar 17. hₐ(x)=a×x mod 17, clib t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Eochair hais rúnda",
+      "Teachtaireacht / fráma",
+      "Toradh hais",
+      "Masc rúnda aonúsáide",
+      "Clib tharchurtha"
+    ],
+    "maskFirst": "An chéad teachtaireacht",
+    "maskSecond": "An dara teachtaireacht",
+    "maskModes": [
+      "Úsáid maisc úra",
+      "Athúsáid an masc céanna"
+    ],
+    "maskObserve": "Tá an dá theachtaireacht agus an dá chlib ar eolas ag an bhfreasúra.",
+    "maskPossible": "Eochracha rúnda hais atá comhsheasmhach leis na breathnóireachtaí",
+    "maskConclusion": [
+      "Tá na 17 n-iarrthóir ar fad fós indéanta. Sa tsamhail teagaisc bheag seo, éiríonn le tomhas amháin ar chlib bhrionnaithe do theachtaireacht athraithe le dóchúlacht 1/17 (thart ar 5.88%). Ní dóchúlacht díchriptithe ná meastachán ar shlándáil otpphone é sin.",
+      "Má athúsáidtear masc, cealaítear é sa difríocht idir na clibeanna. Ní fhanann ach iarrthóir amháin as 17; foghlaimíonn an t-ionsaitheoir an eochair hais."
+    ],
+    "maskNote": "Léiríonn an turgnamh de réir modal 17 teachtaireachtaí aon-siombaile ar fad socraithe, ní fíormhéideanna clibe. Cinneann an teaghlach feidhmeanna hais, maisc neamhspleácha agus líon iomlán na n-iarrachtaí fíoraithe an fhíortheorainn ar bhrionnú.",
+    "advanced": "Sonraí matamaiticiúla: clib bhrionnaithe a thomhas",
+    "authPlain": "Úsáideann Bob ábhar fíordheimhnithe rúnda chun clib ionchais a ríomh, cosúil le cód seiceála rúnda don teachtaireacht. Má athraíonn Mallory teachtaireacht, caithfidh an chlib bhrionnaithe pas a fháil sa tseiceáil seo freisin. Is sampla teagaisc beag d'aon ghnó é an uimhir 17 sna turgnaimh thíos, ní paraiméadar slándála ná toradh tomhaiste do otpphone.",
+    "authToy": "Samhail teagaisc amháin",
+    "authIdeal": "Sampla idéalach clibe 128 giotán",
+    "authScale": "Má tá an chlib cheart 128 giotán dothuartha go haonfhoirmeach, tá 2¹²⁸ clib fhéideartha ann agus éiríonn le tomhas dall amháin le dóchúlacht 1/2¹²⁸ ≈ 2.94 × 10⁻³⁹. Fiú le 10¹² tomhas neamhspleách hipitéiseach sa soicind ar feadh 13.8 billiún bliain, ní bheadh sa dóchúlacht ratha ach thart ar 1 as 780 milliún.",
+    "authCaveat": "Ní paraiméadar glactha ag otpphone ná ráthaíocht ghinearálta Wegman–Carter ar bhrionnú é an sampla 128 giotán. Braitheann an fhíortheorainn ar theaghlach na bhfeidhmeanna hais, ionchódú teachtaireachtaí, maisc rúnda neamhspleácha, iarrachtaí ceadaithe agus cur chun feidhme. Is obair thaighde fós iad na roghanna seo agus a mbailíochtú."
+  },
+  "story": {
+    "boundary": "Dhá sprioc slándála éagsúla",
+    "goals": [
+      [
+        "Ábhar",
+        "Rúndacht fhoirfe teachtaireachtaí in aghaidh ríomhaireacht gan teorainn."
+      ],
+      [
+        "Críochphointe",
+        "Scar gnáth-théacs agus eochracha go fisiciúil ón ríomhaire líonra."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Eochracha a chur in áirithe agus cur isteach a láimhseáil",
+    "intro": "Tá cúlchistí seolta agus glactha ar leith ag gach péireáil. Sa tsamhail bheag seo tá 12 aonad léiritheacha i ngach treo. Roimh sheoladh, cuirimid trí aonad in áirithe go marthanach; má thagann éiginnteacht chun cinn, ní úsáidimid na haonaid sin arís choíche.",
+    "direction": "Treo cumarsáide",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Roghnaigh teagmhas",
+    "scenarios": [
+      "Gnáth-tharchur",
+      "Briseadh cumhachta",
+      "Seanstaid athchóirithe"
+    ],
+    "steps": [
+      "Réidh",
+      "Cur in áirithe marthanach",
+      "Tarchur / teagmhas",
+      "Atosaigh"
+    ],
+    "legend": [
+      "Ar fáil",
+      "Curtha in áirithe",
+      "Ídithe",
+      "Curtha as úsáid"
+    ],
+    "remaining": "Aonaid ar fáil",
+    "cursor": "Marcóir dul chun cinn marthanach",
+    "anchor": "Dul chun cinn fíoraithe go neamhspleách",
+    "other": "Cúlchiste an treo eile",
+    "prev": "Céim roimhe seo",
+    "next": "An chéad chéim eile",
+    "status": [
+      "Réidh do tharchur nua.",
+      "Cuirtear trí aonad in áirithe go marthanach roimh tharchur.",
+      "Tarchur críochnaithe; ní úsáidfear na haonaid seo arís choíche.",
+      "Tar éis atosaithe, lean ar aghaidh ag an gcéad raon sábháilte eile.",
+      "Tá toradh an tarchuir éiginnte tar éis cailliúint cumhachta. Cuir na haonaid a cuireadh in áirithe as úsáid.",
+      "Tar éis atosaithe, ná fill ar an raon a cuireadh as úsáid.",
+      "Athchóiríodh seantaifead: tá an taifead ar gcúl ón marcóir neamhspleách dul chun cinn.",
+      "Braitheadh neamhréir. Stoptar cumarsáid leis an gcúlchiste seo."
+    ],
+    "stopped": "Úsáid ar fionraí",
+    "note": "Teastaíonn taifid mharthanacha agus braite neamhspleách cúlrollta. Ní chiallaíonn cur as úsáid cúlchiste gur scriosadh go fisiciúil é."
+  },
+  "detail": {
+    "xor": "Fiosraigh criptiú giotán agus an cruthúnas matamaiticiúil",
+    "reserve": "Bainistiú eochracha le linn briseadh oibríochta",
+    "budget": "Ríomh toilleadh cumarsáide agus eochracha",
+    "mask": "Fiosraigh matamaitic an fhíordheimhnithe",
+    "summary": "Oibríonn rúndacht, fíordheimhniú agus scaradh fisiciúil le chéile."
+  },
+  "generation": {
+    "title": "Giniúint eochracha sa ghléas",
+    "intro": "Tosaíonn teagmháil amháin an ghiniúint. Tarlaíonn bailiú eantrópachta, eastóscadh agus stóráil laistigh de RED.",
+    "stages": [
+      [
+        "Foinse fhisiciúil",
+        "Torann leictreonach nó teagmhais chandamacha"
+      ],
+      [
+        "Tástálacha sláinte",
+        "Monatóireacht leanúnach ar shamplaí amha"
+      ],
+      [
+        "Eastóscadh matamaiticiúil",
+        "Aschur teoranta ó dhóthain eantrópachta"
+      ],
+      [
+        "RED microSD",
+        "Cúlchiste áitiúil nach bhfuil roinnte fós"
+      ]
+    ],
+    "button": "Gin eochracha",
+    "fault": "Taispeáin teip foinse",
+    "reset": "Athshocraigh",
+    "states": [
+      "Réidh le tosú",
+      "Cúlchiste áitiúil réidh. Teastaíonn péireáil fhisiciúil.",
+      "Earráid foinse: stopadh an ghiniúint. Níor ceadaíodh ábhar nua.",
+      "Earráid stórála: níor ceadaíodh cúlchiste nua. Ní ath-leithdháiltear ábhar éiginnte."
+    ],
+    "note": "Tar éis locht, ní mór an fhoinse agus an cúlchiste a athbhailíochtú.",
+    "calc": "Ríomh am giniúna eochracha",
+    "capacity": "Ábhar le giniúint (GB)",
+    "rate": "Glanráta tar éis eastósctha (Mbit/s, toimhdithe)",
+    "write": "Ráta scríofa microSD (MB/s, toimhdithe)",
+    "link": "Ráta aistrithe fhisiciúil (Mbit/s, toimhdithe)",
+    "results": [
+      "Giniúint fhisiciúil",
+      "Scríobh chuig microSD áitiúil",
+      "Cóipeáil fhisiciúil (nasc idéalach)",
+      "Am seicheamhach iomlán"
+    ],
+    "hours": "uair",
+    "minutes": "nóim",
+    "days": "lá",
+    "calcNote": "GB deachúlacha. Ciallaíonn ráta giniúna an glanaschur tar éis eastósctha. Ní áirítear am scríofa chuig an sprioc ná forchostas prótacail.",
+    "deep": "Fiosraigh matamaitic na randamachta",
+    "principles": [
+      "Eantrópacht fhisiciúil",
+      "Gan leathnú cinntitheach eochracha",
+      "Gan spleáchas ar líonra",
+      "Stopadh ar theip"
+    ],
+    "screenTitle": "Cúlchiste eochracha",
+    "screenSub": "Giniúint sa ghléas",
+    "screenStates": [
+      "Réidh",
+      "Cúlchiste áitiúil réidh",
+      "Earráid foinse",
+      "Earráid stórála"
+    ],
+    "screenNotes": [
+      "Tosaigh le teagmháil amháin.",
+      "Teastaíonn péireáil fhisiciúil chun roinnt.",
+      "Giniúint eochracha nua ar fionraí.",
+      "Níor gníomhachtaíodh an t-ábhar scríofa."
+    ],
+    "faultDetail": "Fiosraigh cásanna teipe",
+    "storageFault": "Taispeáin teip stórála",
+    "idle": "Ag feitheamh",
+    "done": "Críochnaithe",
+    "blocked": "Stoptha"
+  },
+  "daily": {
+    "title": "Cúlchistí eochracha in aghaidh an teagmhálaí",
+    "intro": "Is féidir le Alice Bob, Carol nó Dave a roghnú chun teachtaireacht a sheoladh nó glao a thosú. Seiceálann an gléas dhá chúlchiste eochracha treocha na péireála sin. Tá cúlchiste neamhspleách ag gach péireáil.",
+    "features": [
+      [
+        "Glao gutha",
+        "Sprioc an chéad fhréamhshamhail"
+      ],
+      [
+        "Glao físe",
+        "Sprioc amach anseo"
+      ],
+      [
+        "Teachtaireachtaí agus taifeadtaí",
+        "Sprioc amach anseo"
+      ],
+      [
+        "Grianghraif, físeáin agus comhaid",
+        "Sprioc amach anseo"
+      ]
+    ],
+    "open": "Fiosraigh an comhéadan cumarsáide",
+    "contacts": "Péireálacha",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Seol",
+    "in": "Faigh",
+    "actions": [
+      "Seol teachtaireacht ghearr amháin",
+      "Glao gutha 10 nóim",
+      "Seol comhad 5 MB",
+      "Faigh comhad 5 MB"
+    ],
+    "actionNames": [
+      "Teachtaireacht ghearr",
+      "Glao gutha",
+      "Seoladh comhaid",
+      "Glacadh comhaid"
+    ],
+    "status": [
+      "Roghnaigh teagmhálaí agus oibríocht.",
+      "Baineadh ídiú eochracha den chúlchiste.",
+      "Cúlchiste eochracha neamhleor. Níor tosaíodh an oibríocht."
+    ],
+    "reset": "Athshocraigh",
+    "note": "Ríomh: teachtaireachtaí 500 beart, guth 16 kbps in aghaidh an treo, frámaí 20 ms, maisc 128 giotán agus bloic 4096 beart. Ní áirítear forchostas prótacail.",
+    "detail": "Lean fráma thar an líonra",
+    "low": "Cúlchiste íseal",
+    "ready": "Péireáilte",
+    "used": "Costas na hoibríochta deireanaí",
+    "none": "Gan oibríocht fós"
+  },
+  "glossary": {
+    "metadata": [
+      "meiteashonraí",
+      "Am, méid, seoltaí agus faisnéis eile faoin gcumarsáid seachas a hábhar."
+    ],
+    "zero-day": [
+      "leochaileacht lá nialais",
+      "Leochaileacht nach raibh deis éifeachtach ag lucht cosanta í a phaisteáil fós."
+    ],
+    "zero-click": [
+      "saothrú gan chliceáil",
+      "Ionsaí nach n-éilíonn aon ghníomh ón íospartach, amhail cliceáil ar nasc."
+    ],
+    "endpoint": [
+      "slándáil na gcríochphointí",
+      "Gléasanna agus timpeallachtaí a láimhseálann teachtaireachtaí nó fuaim inléite a chosaint."
+    ],
+    "e2ee": [
+      "criptiú ó cheann ceann",
+      "Criptiú ina gcriptíonn agus ina ndíchriptíonn na críochphointí cumarsáide an t-ábhar. Braitheann slándáil gnáth-théacs ar shláine na ngléasanna sin."
+    ],
+    "pqc": [
+      "cripteagrafaíocht iar-chandamach",
+      "Algartaim atá deartha in aghaidh ionsaithe candamacha agus clasaiceacha aitheanta, agus iad fós bunaithe ar thoimhdí ríomhaireachtúla."
+    ],
+    "pnp": [
+      "fadhb P i gcoinne NP",
+      "Fadhb oscailte a fhiafraíonn an bhfuil réiteach éifeachtach ag gach fadhb chinnteoireachta is féidir a fhíorú go héifeachtach. Chuirfeadh P = NP feidhmeanna aontreo caighdeánacha ríomhaireachtúla as an áireamh go haisimptóiteach; ní bhunaíonn P ≠ NP astu féin go bhfuil siad ann. Braitheann iarmhairtí praiticiúla ar chostais algartam."
+    ],
+    "asi": [
+      "sárintleacht shaorga",
+      "Cineál hipitéiseach IS a sháraíonn cumas an duine thar raon leathan tascanna cognaíocha."
+    ],
+    "airgap": [
+      "bearna aeir",
+      "Dícheangal fisiciúil córais íogair ó líonraí. Cuireann otpphone an prionsabal seo i bhfeidhm trí chrua-earraí RED gan raidió, cumhacht neamhspleách agus naisc optúla a iompraíonn sonraí criptithe fíordheimhnithe. Cruthaíonn na comhéadain optúla bealaí rialaithe sonraí."
+    ],
+    "otp": [
+      "ceap aonúsáide",
+      "Ceap aonfhoirmeach, neamhspleách, rúnda atá ar a laghad chomh fada leis an teachtaireacht agus nach n-athúsáidtear riamh."
+    ],
+    "its": [
+      "rúndacht fhaisnéis-theoiriciúil",
+      "Rúndacht atá bunaithe ar theorainneacha matamaiticiúla ar an bhfaisnéis atá ar fáil don fhreasúra, neamhspleách ar chumhacht ríomhaireachta."
+    ],
+    "plaintext": [
+      "gnáth-théacs",
+      "Ábhar inléite roimh chriptiú nó tar éis díchriptithe."
+    ]
+  },
+  "contextSources": {
+    "title": "Fianaise agus foinsí",
+    "more": "Fiosraigh teagmhais dhoiciméadaithe agus foinsí",
+    "items": [
+      [
+        "PCLOB · Maoirseacht faireachais SAM",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Treoir WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Laigí cripteagrafacha (Iúil 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Measúnú taighde iar-chandamaigh (1 Nollaig 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P i gcoinne NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Tréimhsí ama tascanna",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Litir ag iarraidh sos (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Spriocanna slándála",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Teorainneacha",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Úsáid shábháilte",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Rúndacht fhoirfe (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Deimhniú fóiréinseach Graphite (Meitheamh 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Iniúchadh agus próiseas slándála (21 Samhain 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 Meán Fómhair 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Na Náisiúin Aontaithe · Díospóireacht na Comhairle Slándála ar IS (19 Nollaig 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Aistriú láithreach chuig cripteagrafaíocht iar-chandamach",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA agus CISA · Comhráiteas maidir le slándáil chripteagrafach",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Ocht gcuideachta teicneolaíochta · Comhráiteas maidir le haistriú chuig PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
