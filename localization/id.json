@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Masa depan komunikasi privat",
+  "nav": [
+    "Mengapa?",
+    "Matematika",
+    "Perangkat keras",
+    "Kunci",
+    "Riset"
+  ],
+  "language": "Bahasa situs",
+  "theme": "Ubah tema",
+  "skip": "Lewati ke konten",
+  "fallback": "Bahasa ini belum siap. Anda sedang membaca edisi bahasa Inggris; alfabet eksperimen dapat diubah secara terpisah.",
+  "eyebrow": "PROYEK REKAYASA INDEPENDEN · TAHAP RISET",
+  "hero": "Telepon yang dirancang untuk panggilan privat",
+  "lead": "otpphone adalah konsep telepon yang dirancang untuk menahan penyadapan. Jika kunci sekali pakai digunakan dengan benar, bahkan superkomputer dan komputer kuantum tidak dapat menguraikan percakapan terenkripsi. Untuk mengurangi risiko spyware, desain ini memisahkan suara dan kunci rahasia secara fisik dari perangkat keras yang terhubung ke internet.",
+  "start": "Lihat cara kerjanya",
+  "expert": "Jelajahi riset",
+  "concept": "Konsep perangkat · belum dibuat",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "MENGAPA",
+      "title": "Pengawasan digital dan kecerdasan buatan",
+      "paragraphs": [
+        "Novel Nineteen Eighty-Four karya George Orwell menggambarkan masyarakat tempat kemungkinan pengawasan terus-menerus mengubah cara orang berpikir dan berbicara. Pengungkapan Edward Snowden pada 2013 membawa program pengawasan pemerintah ke perdebatan publik. Dewan Pengawas Privasi dan Kebebasan Sipil AS menyelidiki pengumpulan massal catatan telepon dan kewenangan pengawasan lainnya. Bahkan [[metadata]] suatu panggilan dapat mengungkap hubungan dan kebiasaan.",
+        "Serangan paling canggih dapat tetap dirahasiakan selama bertahun-tahun. EternalBlue dikenal luas pada 2017 dan digunakan dalam WannaCry setelah Microsoft merilis tambalan keamanan. Pada 2021, Citizen Lab mendokumentasikan FORCEDENTRY, eksploitasi iMessage [[zero-click]] yang digunakan untuk mengirim spyware. Kerentanan [[zero-day]] dapat dieksploitasi jauh sebelum penemuannya diketahui publik. Selama kita bergantung pada perangkat terhubung, kerentanan yang belum ditemukan tetap menjadi bagian dari model ancaman kita.",
+        "Kecerdasan buatan membuka kemungkinan baru dalam kriptoanalisis. Pada Juli 2026, Anthropic melaporkan kemajuan terhadap skema tanda tangan kandidat HAWK dan AES dengan jumlah putaran yang dikurangi. Risetnya pada akhir November membahas asumsi kisi yang mendasari [[pqc]]. NCSC Inggris menilai hasil teoretis tersebut pada 1 Desember dan mempertahankan keyakinannya terhadap ML-KEM dan ML-DSA yang telah diterapkan. Penemuan matematika di masa depan dapat mengubah asumsi keamanan yang mendasari sistem keuangan dan komunikasi privat.",
+        "Pada 2 Desember 2026, NSA melaporkan bahwa perusahaan AI terdepan telah mengungkap penemuan yang memengaruhi beberapa sistem kriptografi yang digunakan. NSA mendesak operator sistem keamanan nasional untuk mempercepat transisi ke kriptografi pascakuantum. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, dan Oracle menanggapi dengan dukungan bersama untuk mempercepat migrasi ke standar NIST. Laju penemuan matematika kini menjadi perhatian nyata pemerintah dan industri teknologi. Bagaimana komunikasi privat dapat tetap aman melintasi generasi kemampuan komputasi?",
+        "METR memantau durasi dan kompleksitas tugas yang dapat diselesaikan agen AI. International AI Safety Report 2026 menghimpun bukti peningkatan kemampuan siber dan beragam penilaian ilmiah mengenai kemungkinan hilangnya kendali di masa depan. Esai Dario Amodei dan surat terbuka Future of Life Institute tahun 2023 juga menarik perhatian pada konsekuensi teknologi ini. Siapa yang akan mengendalikan terobosan yang dipercepat oleh persaingan antarlaboratorium, perusahaan, dan negara?",
+        "Bayangkan [[asi]] di masa depan, sebuah negara, atau laboratorium riset menemukan algoritma matematika yang jauh lebih efisien. Terobosan itu dapat dirahasiakan demi keunggulan strategis. Masalah [[pnp]] yang belum terpecahkan menggambarkan pertanyaan mendasar tentang komputasi; bahkan tanpa menyelesaikannya, suatu penemuan dapat menggugurkan asumsi kriptografi tertentu. Komunikasi privat layak memiliki landasan yang tetap berlaku sekalipun kemampuan komputasi lawan menjadi tak terbatas."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "KEAMANAN TITIK AKHIR",
+      "title": "Keamanan titik akhir",
+      "paragraphs": [
+        "Ketika Alice menelepon Bob, teleponnya menangkap suara, mengenkripsinya, dan mengirimkannya melalui jaringan. Telepon Bob mendekripsi data dan memutar suara. [[e2ee]] melindungi isi selama transit. Kedua perangkat menangani [[plaintext]], sehingga [[endpoint]] keduanya sama pentingnya. Eve adalah pengamat pasif lalu lintas jaringan; Mallory adalah lawan aktif yang dapat mengubah, memblokir, atau mengirim ulang pesan.",
+        "Android, iOS, Windows, macOS, dan Linux menawarkan mekanisme keamanan yang berharga. Signal, SimpleX, dan Session melindungi pesan, Qubes OS memisahkan domain keamanan, sedangkan Tails dan Tor Browser meningkatkan privasi dan anonimitas. Semua pendekatan ini bergantung pada integritas komponen yang menangani data terbaca. Penyerang yang menguasai lingkungan itu dapat menangkap percakapan langsung dari sumbernya.",
+        "Mikrofon, komponen firmware, atau proses berhak istimewa yang telah disusupi dapat menangkap percakapan sebelum enkripsi. Pembaruan dan kompartementalisasi mengurangi paparan terhadap serangan yang diketahui. Pemisahan fisik, yang terinspirasi prinsip [[airgap]], menawarkan cara menghilangkan akses jaringan langsung dari perangkat keras sensitif itu sendiri.",
+        "Lingkungan fisik juga penting. Telepon, jam tangan, laptop, dan mikrofon di sekitar dapat merekam ucapan. Perangkat aktif yang telah disusupi dapat menyimpan rekaman secara luring dan mengirimkannya ketika kembali terhubung. Kantong pelindung radio menangani sinyal radio; privasi akustik memerlukan tindakan pencegahan terpisah, termasuk menjauhkan perangkat perekam yang tidak diperlukan.",
+        "otpphone menerapkan prinsip ini melalui domain RED yang terisolasi secara elektrik dengan prosesor, catu daya, antarmuka audio, dan penyimpanan rahasianya sendiri. BLACK menangani jaringan. Dua tautan optik searah khusus membawa bingkai terenkripsi yang terautentikasi antardomain. RED penerima memvalidasi struktur bingkai, kebaruan, dan tag autentikasi Wegman–Carter sebelum mengeluarkan teks terang. Kombinasi ini dirancang untuk membatasi secara ketat akses komputer jaringan ke operasi sensitif; parser, firmware, dan batas fisik merupakan sasaran verifikasi rekayasa yang eksplisit."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ONE-TIME PAD",
+      "title": "Kerahasiaan sempurna dengan one-time pad",
+      "paragraphs": [
+        "Pada 1949, Claude Shannon merumuskan sifat yang dikenal sebagai kerahasiaan sempurna. [[otp]] yang digunakan dengan benar mencapai [[its]]: dengan asumsi kunci yang tepat, teks sandi pesan berpanjang tetap tidak memberikan informasi tambahan apa pun tentang isinya kepada lawan, bahkan dengan komputasi tak terbatas.",
+        "Cobalah tanpa komputer. Pilih alfabet dan beri nomor setiap simbol mulai dari nol. Tambahkan nomor setiap simbol pesan ke nomor kunci rahasia yang bersesuaian, kembali ke awal setelah akhir alfabet. Penerima mengurangkan nomor kunci yang sama.",
+        "Untuk setiap pesan dengan panjang yang sama, ada tepat satu kunci yang cocok. Jika pad terdistribusi seragam, independen dari pesan, rahasia, dan tidak pernah digunakan kembali, peluang mengamati teks sandi tersebut sama untuk setiap kemungkinan pesan. Penyerang tidak memperoleh informasi tambahan tentang pesan mana yang dikirim.",
+        "Tugas otpphone adalah mewujudkan sifat matematika ini dalam perangkat keras. Pembuatan kunci secara luring, pemasangan pasangan yang aman, autentikasi berbasis teori informasi, dan pemisahan fisik membentuk landasan rekayasa perangkat yang diusulkan."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTIKASI PESAN",
+      "title": "Autentikasi pesan",
+      "paragraphs": [
+        "Jika Mallory mengubah sebagian teks sandi Alice, pesan yang didekripsi Bob juga dapat berubah. Bob perlu memeriksa bahwa pesan berasal dari Alice dan belum diubah. Autentikasi pesan memberikan perlindungan tambahan ini.",
+        "Pendekatan Wegman–Carter menggunakan materi autentikasi rahasia yang terpisah. Pengirim menghasilkan tag dari pesan dan materi rahasia. Penerima menjalankan pemeriksaan yang sesuai dan menolak data yang gagal melewatinya.",
+        "Autentikasi Wegman–Carter melindungi tag yang diturunkan dari pesan dengan masker rahasia baru. Penyerang yang mengubah bingkai harus menghasilkan tag yang valid juga. Keluarga hash, panjang tag, dan jumlah percobaan verifikasi yang diizinkan menentukan batas probabilitas pemalsuan."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARSITEKTUR PERANGKAT KERAS",
+      "title": "Domain perangkat keras RED dan BLACK",
+      "paragraphs": [
+        "Domain RED yang diusulkan tidak memiliki antarmuka jaringan atau perangkat keras komunikasi nirkabel. Konektivitas internet berada di BLACK. Data yang melintasi batas dibatasi pada antarmuka optik yang telah ditetapkan.",
+        "RED menangani mikrofon, keluaran audio berkabel, layar, dan penyimpanan kunci rahasia. Kamera akan menjadi bagian RED jika komunikasi video dikembangkan kelak. RED dan BLACK memiliki prosesor, memori, dan catu daya independen.",
+        "Setiap arah menggunakan pemancar dan penerima optik khusus, mempertahankan pemisahan elektrik antara kedua komputer. RED mengenkripsi muatan dan menambahkan tag autentikasi. BLACK mengangkut bingkai yang tidak dapat dibacanya. Di ujung lain, RED membatasi ukuran dan format bingkai, memverifikasi kebaruan dan autentikasi, lalu mendekode audio. Antarmuka optik terbatas ini merupakan satu-satunya jalur data yang dimaksudkan selama komunikasi normal."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "SIKLUS HIDUP KUNCI",
+      "title": "Pembuatan kunci luring dan pemasangan pasangan",
+      "paragraphs": [
+        "Dalam alur yang direncanakan, Alice menekan satu tombol. Modul keacakan fisik di dalam RED membuat materi rahasia secara luring dan menuliskannya ke kartu microSD sendiri. Tujuannya adalah menjalankan operasi ini tanpa komputer terpisah.",
+        "Sumber fisik harus memasok entropi rahasia yang cukup. Uji kesehatan sumber dan ekstraksi matematis yang sesuai diterapkan; seed pendek tidak pernah diperluas menjadi pad panjang. Jika sumber gagal, pembuatan dihentikan tanpa beralih ke alternatif komputasional.",
+        "Alice dan Bob bertemu langsung dan berbagi cadangan khusus pasangan untuk setiap arah serta materi autentikasi terpisah melalui koneksi RED. Bit rahasia yang dialokasikan untuk setiap arah hanya digunakan sekali."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "PERJALANAN SEBUAH PANGGILAN",
+      "title": "Komunikasi privat dan konsumsi kunci",
+      "paragraphs": [
+        "Setelah pemasangan pasangan yang aman, Alice dan Bob berpisah. Ketika Alice berbicara, domain RED miliknya mengodekan audio, mengenkripsinya dengan bit kunci baru, dan menambahkan tag autentikasi.",
+        "Komputer BLACK Alice mengangkut bingkai melalui jaringan ke komputer BLACK Bob. Domain RED Bob memeriksa bingkai, mendekripsinya dengan kunci yang cocok, dan memutar audio melalui headphone berkabel. Lalu lintas dari Bob ke Alice menggunakan cadangan terpisah.",
+        "Tujuannya adalah arsitektur komunikasi yang tidak memerlukan operator jaringan tepercaya. Dalam praktiknya, ini berarti mengelola cadangan rahasia yang terbatas dengan cermat dan melindungi perangkat keras tepercaya.",
+        "Suara adalah sasaran perangkat keras pertama. Panggilan video, pesan teks, rekaman suara, foto, video, dan transfer berkas dapat menggunakan prinsip OTP yang sama; semuanya merupakan sasaran antarmuka, penyimpanan, dan kinerja selanjutnya."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "RISET",
+      "title": "Riset ilmiah dan rekayasa",
+      "paragraphs": [
+        "otpphone berada pada tahap riset dan desain. Pembuatan kunci, pemisahan fisik, dan autentikasi dikembangkan bersama untuk menerapkan hasil matematika pada perangkat komunikasi.",
+        "Program verifikasi kami berfokus pada perangkat keras tepercaya, siklus hidup kunci, firmware, parser, asal-usul komponen, kebocoran fisik dan elektromagnetik, serta metadata lalu lintas. Enam gerbang verifikasi fisik menentukan bukti yang diperlukan sebelum arsitektur yang diusulkan dapat dinyatakan memenuhi syarat.",
+        "Perpustakaan riset menghimpun pembuktian matematika, komponen kandidat, desain protokol, langkah mitigasi rekayasa, dan eksperimen yang diperlukan untuk mengevaluasinya."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Telepon Alice",
+    "Jaringan",
+    "Telepon Bob",
+    "Teks terang",
+    "Teks sandi",
+    "Teks terang",
+    "Telepon yang disusupi dapat membocorkan teks terang."
+  ],
+  "otp": {
+    "title": "Cobalah dengan pensil dan kertas",
+    "intro": "Urutan simbol dan ukuran alfabet menentukan perhitungan. Ini adalah himpunan simbol bersama, bukan tata letak papan ketik fisik. Gunakan papan ketik sendiri atau pilih himpunan lain.",
+    "alphabet": "Alfabet enkripsi",
+    "custom": "Himpunan simbol saya sendiri",
+    "follow": "Ikuti bahasa situs",
+    "sample": "Himpunan simbol ilustratif untuk sistem tulisan ini, bukan seluruh aksara. Tambahkan simbol sendiri jika diperlukan.",
+    "customLabel": "Masukkan simbol secara berurutan (spasi boleh disertakan)",
+    "apply": "Terapkan alfabet",
+    "size": "Jumlah simbol",
+    "msg": "Pesan",
+    "key": "Kunci pembelajaran",
+    "cipher": "Teks sandi",
+    "decoded": "Pesan yang dipulihkan",
+    "example": "Muat ulang contoh",
+    "mode": "Operasi",
+    "encrypt": "Enkripsi",
+    "decrypt": "Dekripsi",
+    "alternative": "Berikan makna lain pada teks sandi yang sama",
+    "alternativeInput": "Pesan lain dengan panjang sama",
+    "alternateKey": "Kunci yang menghasilkan pesan ini",
+    "formula": "Tambahkan atau kurangi setiap kolom, kembali ke awal sesuai ukuran alfabet.",
+    "invalid": "Gunakan simbol dalam alfabet; masukan dan kunci harus sama panjang (1–64 simbol).",
+    "invalidAlphabet": "Gunakan 2–256 simbol berbeda yang valid.",
+    "privacy": "Dihitung di peramban Anda. Jangan masukkan kunci rahasia sungguhan.",
+    "inputRow": "Masukan",
+    "keyRow": "Kunci",
+    "outputRow": "Hasil",
+    "prior": "Lihat bagaimana satu teks sandi cocok dengan dua pesan berbeda. Pengetahuan sebelumnya mengenai pesan mana yang lebih mungkin tetap tidak berubah; teks sandi tidak menambahkan informasi baru.",
+    "bitTitle": "Gagasan yang sama dalam komputer: XOR",
+    "bitText": "Dalam biner, alfabet hanya berisi 0 dan 1. Penjumlahan modulo 2 adalah XOR. Menerapkan XOR dengan kunci yang sama sekali lagi memulihkan pesan. Komunikasi nyata memerlukan bit rahasia baru untuk setiap bit pesan. Karena itu perangkat sebenarnya menggunakan bit digital, bukan alfabet huruf.",
+    "cipherInput": "Teks sandi",
+    "lengthHelp": "Ketika panjang pesan berubah, panjang kunci pembelajaran dan pesan alternatif ikut disesuaikan. Keduanya tetap dapat diedit."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, headphone, layar",
+    "Entropi fisik, kunci rahasia, prosesor",
+    "Baterai independen",
+    "Prosesor jaringan",
+    "Wi-Fi / seluler",
+    "Baterai independen",
+    "Dua arah optik",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematika dan makalah teknis",
+      "whitepaper/"
+    ],
+    [
+      "Model keamanan teknis",
+      "research/en/"
+    ],
+    [
+      "Distribusi kunci dan arsitektur masa depan",
+      "provisioning/en/"
+    ],
+    [
+      "Register riset teknis: 155 catatan",
+      "technical-register/"
+    ],
+    [
+      "Semua eksperimen teknis dan alat rekayasa",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Riset independen dan nonkomersial. Tanpa pelacakan. Tanpa akun.",
+  "bits": {
+    "title": "Ubah satu bit dan amati hasilnya",
+    "msg": "Bit pesan",
+    "key": "Bit kunci",
+    "cipher": "Bit teks sandi",
+    "decoded": "Bit yang dipulihkan",
+    "click": "Ketuk bit pada dua baris pertama. XOR menghasilkan 1 untuk bit berbeda dan 0 untuk bit identik."
+  },
+  "auth": {
+    "title": "Dapatkah penyerang menebak tag yang benar?",
+    "intro": "Model pembelajaran yang sengaja diperkecil, bukan MAC produksi: 17 nilai, a dan b rahasia, tag t = (a × x + b) mod 17. Pilih a dan b secara independen dan seragam. Penyerang melihat pasangan valid x = 5, t = 8 dan mencoba mengganti x dengan 9.",
+    "guess": "Tag tebakan penyerang",
+    "pairs": "Pasangan kunci rahasia yang konsisten dengan pengamatan",
+    "match": "Pasangan yang menerima tebakan",
+    "prob": "Satu tebakan dalam model pembelajaran",
+    "explain": "Semua 17 kemungkinan pasangan rahasia sama mungkin. Tag apa pun yang ditebak, tepat satu pasangan menerimanya. Menghitung seluruh pasangan tidak memberi tahu penyerang pasangan mana yang digunakan.",
+    "detail": "Hasil 1/17 hanya berlaku pada model afin dengan satu pengamatan ini. Konstruksi Wegman–Carter nyata membutuhkan keluarga hash yang sesuai, masker independen, dan batas untuk seluruh percobaan verifikasi.",
+    "table": [
+      "a rahasia",
+      "b rahasia",
+      "Tag baru",
+      "Tebakan"
+    ],
+    "yes": "Terima",
+    "no": "Tolak",
+    "tableToggle": "Periksa semua 17 kemungkinan pasangan kunci"
+  },
+  "method": {
+    "title": "Merancang keamanan sebagai rangkaian",
+    "items": [
+      [
+        "Kunci dapat dicuri melalui jaringan",
+        "Pembuatan luring di dalam RED dan hanya transfer fisik tepercaya."
+      ],
+      [
+        "Keacakan dapat diprediksi",
+        "Model sumber fisik, batas bawah entropi, independensi, ekstraksi yang sesuai, dan uji kesehatan. Hentikan saat gagal; tanpa ekspansi deterministik."
+      ],
+      [
+        "Kunci dapat digunakan kembali",
+        "Cadangan arah dan autentikasi terpisah; reservasi persisten sebelum konsumsi, buang rentang yang tidak pasti, dan hentikan jika rollback terdeteksi."
+      ],
+      [
+        "Paket diubah atau dikirim ulang",
+        "Materi autentikasi rahasia terpisah, pencacah terautentikasi, dan tidak mengeluarkan teks terang sebelum verifikasi."
+      ],
+      [
+        "Perangkat atau kunci disusupi secara fisik",
+        "Penguasaan fisik, penyimpanan tepercaya, hentikan penggunaan cadangan terdampak setelah insiden, dan distribusikan kunci baru secara langsung. Kendali ini memerlukan verifikasi."
+      ]
+    ],
+    "toggle": "Periksa risiko dan langkah mitigasi rekayasa"
+  },
+  "entropy": {
+    "title": "Dari mana keacakan berasal?",
+    "intro": "Bayangkan dua dadu bersisi enam yang adil dan independen. Bersama-sama ada 36 hasil yang sama mungkin. Beri nomor 0 hingga 35; terima nilai 0–31 dan tulis sebagai lima bit, buang empat lainnya dan lempar lagi.",
+    "dice1": "Dadu pertama",
+    "dice2": "Dadu kedua",
+    "value": "Nomor hasil",
+    "bits": "Lima bit hasil",
+    "discard": "Buang hasil ini dan lempar lagi.",
+    "accept": "Setiap hasil dari 32 hasil yang diterima mewakili tepat satu string lima bit yang berbeda.",
+    "explain": "Dadu adil dan independen memiliki 36 hasil yang sama mungkin. 32 hasil pertama menghasilkan lima bit seragam; empat lainnya dibuang.",
+    "tech": "Bagaimana ini berlaku pada pembuatan di perangkat?",
+    "steps": [
+      [
+        "Pilih sumber fisik",
+        "Derau avalans elektronik atau peristiwa kuantum adalah kandidat sumber di dalam RED. Pengguna tidak diminta merekam audio sekitar."
+      ],
+      [
+        "Karakterisasi entropi",
+        "Evaluasi sampel mentah, ketergantungan, dan keterprediksian; tetapkan batas bawah yang beralasan. Pemanggilan pustaka atau keluaran yang tampak acak bukan bukti memadai."
+      ],
+      [
+        "Kondisikan dan pantau",
+        "Gunakan ekstraksi/pengondisian yang sesuai dengan asumsi yang dinyatakan dan uji kesehatan berkelanjutan. Memperluas seed pendek secara deterministik tidak menciptakan entropi rahasia baru."
+      ],
+      [
+        "Siapkan cadangan rahasia",
+        "Justifikasi distribusi sasaran menggunakan entropi sumber yang cukup; siapkan cadangan per arah dan autentikasi terpisah serta distribusikan salinan yang cocok melalui transfer fisik tepercaya."
+      ]
+    ],
+    "note": "Hasil dadu adil bersifat eksak; sumber fisik nyata membutuhkan pengukuran, model sumber, dan analisis keamanan, bukan asumsi keseragaman. Uji statistik saja tidak membuktikan kerahasiaan sempurna.",
+    "source": "NIST SP 800-90B: Sumber entropi"
+  },
+  "budget": {
+    "title": "Berapa banyak materi kunci yang dihabiskan suatu panggilan?",
+    "intro": "OTP mengonsumsi materi kunci sesuai volume data. Contoh ini menggunakan cadangan gabungan kedua arah per perangkat dan mengasumsikan masker autentikasi terpisah per bingkai.",
+    "capacity": "Total cadangan per perangkat",
+    "rate": "Bitrate suara per arah",
+    "frame": "Durasi bingkai",
+    "tag": "Masker autentikasi rahasia ilustratif per bingkai",
+    "payload": "Konsumsi suara per jam",
+    "auth": "Konsumsi masker autentikasi per jam",
+    "hours": "Perkiraan durasi panggilan dua arah",
+    "note": "GB/MB desimal; suara dua arah kontinu, muatan dibulatkan ke satuan byte. Tidak mencakup penyiapan kunci hash, padding, cadangan yang dibuang, dan overhead protokol."
+  },
+  "journey": {
+    "title": "Ikuti satu bingkai antara kedua perangkat",
+    "intro": "Empat bit yang mewakili suara Alice dienkripsi di RED. Ikuti bingkai hingga Bob, lalu lihat apa yang terjadi ketika Mallory mengubah atau mengirimnya ulang.",
+    "modes": [
+      "Transportasi normal",
+      "Bingkai diubah",
+      "Bingkai dikirim ulang"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Sampel suara dan bit rahasia baru berada di domain RED Alice. Teks sandi dan tag dihitung di sini.",
+      "Bingkai optik tidak memuat audio terang maupun kunci yang dapat dibaca BLACK.",
+      "Eve dapat mengamati bingkai terenkripsi. Mallory dapat mengubah, menunda, atau mengirimnya ulang.",
+      "Komputer BLACK Bob meneruskan bingkai ke RED. Data masuk dianggap tidak tepercaya.",
+      "RED memeriksa format bingkai, tag, dan status pengiriman ulang; hanya jika berhasil, sampel audio dipulihkan."
+    ],
+    "normal": "Jaringan membawa bingkai asli.",
+    "tamper": "Mallory membalik satu bit teks sandi sambil mempertahankan tag asli.",
+    "replay": "Mallory mengirim lagi bingkai yang telah diterima.",
+    "accepted": "Diterima: audio terang dipulihkan di dalam RED.",
+    "rejected": "Tag tidak cocok: audio terang tidak dikeluarkan.",
+    "duplicate": "Pencacah sudah diterima: pengiriman ulang ditolak.",
+    "plain": "Sampel terang",
+    "key": "Contoh kunci OTP",
+    "cipher": "Sampel terenkripsi",
+    "tag": "Tag",
+    "counter": "Pencacah",
+    "output": "Keluaran teks terang RED penerima",
+    "none": "Tidak ada",
+    "prev": "Langkah sebelumnya",
+    "next": "Langkah berikutnya",
+    "note": "Hanya demonstrasi pembelajaran: XOR empat bit, tag modulo 257, dan pemeriksaan pencacah. Baik 257 maupun tag contoh bukan parameter keamanan produksi."
+  },
+  "chapterMenu": "Bab",
+  "media": {
+    "title": "Apa yang dapat dilakukan dengan cadangan kunci?",
+    "intro": "Suara, video, teks, atau berkas: bagi OTP, semuanya adalah bit. Konsumsi kunci mengikuti volume data yang dienkripsi. Panggilan menggunakan cadangan setiap arah; transfer berkas menggunakan cadangan arah pengirim.",
+    "modes": [
+      "Panggilan suara",
+      "Panggilan video",
+      "Pesan teks",
+      "Rekaman suara",
+      "Foto",
+      "Berkas video",
+      "PDF / berkas lain"
+    ],
+    "mode": "Jenis komunikasi",
+    "gb": "Kapasitas microSD per perangkat (GB)",
+    "peers": "Jumlah kontak terpasang",
+    "reserve": "Ruang nonkunci / cadangan (%)",
+    "audio": "Bitrate audio (kbps / arah)",
+    "video": "Bitrate video tambahan (kbps / arah)",
+    "minutes": "Durasi satu panggilan / rekaman (mnt)",
+    "mb": "Ukuran satu berkas (MB)",
+    "textBytes": "Ukuran UTF-8 satu pesan (byte)",
+    "count": "Jumlah panggilan / transfer",
+    "frame": "Interval bingkai langsung ilustratif (ms)",
+    "tag": "Masker rahasia per bingkai / potongan (bit)",
+    "chunk": "Potongan berkas / pesan (byte)",
+    "advanced": "Sesuaikan asumsi perhitungan",
+    "pair": "Cadangan dua arah yang dialokasikan untuk satu kontak",
+    "dir": "Cadangan di setiap arah",
+    "used": "Total konsumsi operasi terpilih",
+    "remaining": "Sisa cadangan arah pengirim",
+    "limit": "Maksimum operasi lengkap per pasangan",
+    "hours": "Panggilan dua arah kontinu maksimum",
+    "fit": "Operasi yang dipilih dapat ditampung cadangan ini.",
+    "over": "Operasi terpilih melebihi cadangan arah; hentikan sebelum memulai transfer.",
+    "payload": "Muatan satu arah per operasi",
+    "auth": "Masker autentikasi satu arah per operasi",
+    "copyRate": "Laju transfer fisik efektif (Mbps)",
+    "entropyRate": "Laju pembuatan bit rahasia yang terkualifikasi (Mbps)",
+    "replenish": "Menyiapkan dan mengisi ulang kunci",
+    "copyTime": "Waktu untuk menyalin cadangan dua arah satu kontak",
+    "generateTime": "Waktu membuat cadangan itu dari awal",
+    "mesh": "Pasangan berbeda jika setiap orang berpasangan dengan semua orang",
+    "note": "Kapasitas dibagi rata berdasarkan kontak dan arah; GB/MB menggunakan satuan desimal. Masker autentikasi disertakan; penyiapan kunci hash, konfirmasi penerimaan, padding, dan overhead protokol lainnya tidak disertakan. Masker nol bit hanya menampilkan biaya enkripsi.",
+    "invalid": "Masukkan angka dalam rentang yang valid.",
+    "powerTitle": "Kapasitas kunci dan masa pakai baterai berbeda",
+    "powerIntro": "Perkiraan waktu operasi dua baterai independen. Sesuaikan beban rata-rata dengan jenis komunikasi yang dipilih; energi pemrosesan video nyata harus diukur.",
+    "redWh": "Energi baterai RED (Wh)",
+    "blackWh": "Energi baterai BLACK (Wh)",
+    "redW": "Beban rata-rata RED (W)",
+    "blackW": "Beban rata-rata BLACK (W)",
+    "eff": "Efisiensi konversi (%)",
+    "powerReserve": "Cadangan energi baterai (%)",
+    "powerResult": "Perkiraan waktu operasi per pengisian",
+    "powerNote": "Hanya model beban rata-rata; bukan perkiraan waktu pengisian atau rekomendasi baterai. Pengisian ulang kunci dan pengisian baterai bersifat independen.",
+    "mixedTitle": "Penggunaan campuran dengan satu kontak",
+    "mixedIntro": "Bayangkan satu pasangan: panggilan, pesan dan berkas yang dikirim maupun diterima semuanya menggunakan dua cadangan independennya, masing-masing untuk satu arah. Sesuaikan ukuran dan durasi ilustratif di bawah.",
+    "item": "Jenis komunikasi",
+    "amount": "Durasi (mnt) / ukuran (MB atau byte)",
+    "quantity": "Jumlah",
+    "direction": "Arah",
+    "directions": [
+      "Dikirim",
+      "Diterima",
+      "Kedua arah"
+    ],
+    "outgoing": "Konsumsi Alice → Bob",
+    "incoming": "Konsumsi Bob → Alice",
+    "outRemaining": "Sisa Alice → Bob",
+    "inRemaining": "Sisa Bob → Alice",
+    "mixedNote": "Panggilan langsung menggunakan durasi dan bitrate yang sama di kedua arah. Untuk jenis lain, jumlah berlaku secara terpisah pada setiap arah yang dipilih. Setiap ukuran adalah per operasi. Asumsi bitrate, bingkai, dan masker yang sama berlaku. Ini merencanakan cadangan satu kontak; kunci kontak lain tidak digunakan.",
+    "redCharge": "Daya masukan pengisian RED (W)",
+    "blackCharge": "Daya masukan pengisian BLACK (W)",
+    "chargeEff": "Efisiensi pengisian ilustratif (%)",
+    "chargeResult": "Waktu ideal jika kedua baterai diisi secara paralel",
+    "chargeNote": "Daya masukan rata-rata konstan, sumber pengisian terpisah, perhitungan ideal dari kosong hingga penuh; tidak mencakup kurva pengisian, panas, konsumsi perangkat aktif, dan keselamatan baterai. Tidak mengasumsikan sambungan daya bersama.",
+    "help": {
+      "mode": "Jenis komunikasi menentukan data dan arah mana yang mengonsumsi kunci.",
+      "gb": "Kapasitas total kartu. 1 GB = satu miliar byte.",
+      "peers": "Setiap kontak memiliki kunci terpisah. Kapasitas yang dapat digunakan dibagi rata.",
+      "reserve": "Persentase yang disisakan untuk sistem berkas dan keperluan lain.",
+      "audio": "Bit dalam satu detik audio terkompresi. 16 kbps = 16.000 bit atau 2.000 byte per detik. Laju lebih tinggi umumnya mengonsumsi lebih banyak data dan kunci. Panggilan langsung menghitung setiap arah secara terpisah.",
+      "video": "Data video yang ditambahkan ke audio. 1.000 kbps = 125.000 byte per detik; kualitas bergantung pada codec dan adegan.",
+      "minutes": "Durasi satu panggilan atau rekaman dalam menit.",
+      "mb": "Ukuran satu foto, video, atau berkas. 1 MB = satu juta byte.",
+      "textBytes": "Ukuran pesan dalam byte UTF-8. Satu karakter dapat menempati beberapa byte.",
+      "count": "Jumlah operasi dengan ukuran atau durasi yang ditentukan.",
+      "frame": "Interval antarbingkai langsung. 20 ms = 50 bingkai per detik.",
+      "tag": "Masker rahasia yang dikonsumsi per tag autentikasi. 128 bit = 16 byte. Nol hanya menunjukkan biaya enkripsi.",
+      "chunk": "Ukuran dalam byte setiap potongan berkas atau pesan terautentikasi. Potongan yang lebih kecil memerlukan lebih banyak tag.",
+      "linkMbps": "Jutaan bit yang ditransfer per detik. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Laju bit rahasia bersih setelah ekstraksi, bukan laju pengambilan sampel mentah.",
+      "redWh": "Energi baterai RED. Secara ideal 15 Wh memasok 1 W selama 15 jam.",
+      "blackWh": "Energi baterai BLACK. Secara ideal 15 Wh memasok 1 W selama 15 jam.",
+      "redW": "Konsumsi daya rata-rata RED.",
+      "blackW": "Konsumsi daya rata-rata BLACK.",
+      "eff": "Persentase yang diubah menjadi energi yang dapat digunakan.",
+      "powerReserve": "Persentase energi baterai yang dibiarkan tidak terpakai.",
+      "redCharge": "Daya masukan pengisian rata-rata RED.",
+      "blackCharge": "Daya masukan pengisian rata-rata BLACK.",
+      "chargeEff": "Persentase energi masukan yang disimpan dalam baterai.",
+      "genGb": "Jumlah materi rahasia lokal yang akan dibuat, dalam GB desimal.",
+      "genRate": "Jutaan bit rahasia per detik setelah ekstraksi, bukan kecepatan sumber mentah.",
+      "genWrite": "Jutaan byte yang ditulis ke microSD per detik.",
+      "genLink": "Jutaan bit yang ditransfer per detik melalui tautan fisik."
+    },
+    "info": "Penjelasan",
+    "close": "Tutup"
+  },
+  "pairing": {
+    "title": "Pemasangan pasangan fisik per kontak",
+    "intro": "Jika memiliki lima belas teman, Anda dapat bertemu dan memasangkan perangkat dengan masing-masing secara terpisah. Cadangan yang dialokasikan untuk satu teman tidak pernah digunakan untuk berkomunikasi dengan teman lain. Setiap pasangan memiliki dua cadangan rahasia, masing-masing untuk satu arah, serta materi autentikasi terpisah.",
+    "you": "Anda",
+    "contact": "Kontak",
+    "local": "Pasangan lokal",
+    "independent": "Setiap garis adalah hubungan kunci independen. Teman yang ingin saling berkomunikasi memerlukan pasangan sendiri.",
+    "cableTitle": "RED → RED saat pertemuan fisik",
+    "cableIntro": "Salah satu pilihan adalah sambungan fisik khusus yang hanya terhubung ke domain RED kedua perangkat untuk transfer kunci. Komputer jaringan tidak memiliki akses ke sambungan tersebut. Pilihan lain adalah menyerahkan secara fisik media lepas-pasang yang telah disiapkan dan saling cocok.",
+    "steps": [
+      [
+        "Verifikasi langsung",
+        "Kedua orang memverifikasi identitas dan perangkat satu sama lain. Mode pemasangan khusus yang dimulai pengguna dibuka di RED."
+      ],
+      [
+        "Siapkan materi rahasia",
+        "Cadangan khusus pasangan per arah dan materi autentikasi terpisah dialokasikan dari materi rahasia yang cukup yang sebelumnya dibuat di dalam RED."
+      ],
+      [
+        "Transfer dari RED ke RED",
+        "Konektor khusus kandidat hanya terhubung ke RED. Tidak ada sambungan BLACK; tautan optik khusus yang mempertahankan isolasi elektrik lebih disukai. Alternatif kabel tembaga memerlukan peninjauan isolasi, daya, dan kondisi gangguan."
+      ],
+      [
+        "Selesaikan pemasangan",
+        "Kedua titik akhir mengonfirmasi secara lokal bahwa transfer yang selesai terikat pada hubungan yang dimaksud; transfer terputus atau tidak pasti tidak diaktifkan. Putuskan tautan dan nonaktifkan port pemasangan selama operasi normal."
+      ]
+    ],
+    "note": "Integritas transfer, konsistensi keadaan pada kedua perangkat, dan pengelolaan salinan tersisa merupakan persyaratan protokol pemasangan.",
+    "visual": {
+      "title": "Transfer kunci antardomain RED",
+      "labels": [
+        "Pembuatan di perangkat",
+        "Cadangan rahasia yang cocok",
+        "Pertemuan langsung",
+        "Transfer khusus RED",
+        "Domain jaringan terpisah"
+      ],
+      "caption": "Cadangan rahasia yang cocok disiapkan untuk kedua arah. Tautan fisik yang diusulkan hanya milik RED; BLACK tidak berpartisipasi dalam transfer kunci."
+    }
+  },
+  "visual": {
+    "caption": "Domain perangkat keras RED dan BLACK",
+    "assembled": "Terakit",
+    "exploded": "Tampilan terurai",
+    "slider": "Pemisahan rakitan",
+    "layers": [
+      [
+        "Panel depan",
+        "Layar sentuh, mikrofon, dan kontrol tepercaya merupakan bagian RED; kamera adalah opsi masa depan."
+      ],
+      [
+        "RED",
+        "Komputer luring memproses suara, kunci rahasia, dan keacakan fisik; memiliki catu daya sendiri."
+      ],
+      [
+        "Batas optik",
+        "Dua jalur data berbasis cahaya yang terpisah menghubungkan domain tanpa jalur data elektrik bersama."
+      ],
+      [
+        "BLACK",
+        "Komputer jaringan mengangkut bingkai terenkripsi dan memiliki catu daya sendiri. Suara terang tidak dimaksudkan berada di sini."
+      ]
+    ],
+    "note": "",
+    "scroll": "Jelajahi riset",
+    "touch": {
+      "inside": "Lihat bagian dalam",
+      "outside": "Eksterior",
+      "screen": "Komunikasi privat",
+      "ready": "Siap terhubung",
+      "contacts": "Kontak",
+      "messages": "Pesan",
+      "keys": "Cadangan kunci",
+      "power": "Daya",
+      "emergency": "Perlindungan darurat",
+      "ports": "Antarmuka fisik",
+      "items": [
+        [
+          "Permukaan sentuh",
+          "Kamera serta masukan/keluaran sensitif hanya milik RED."
+        ],
+        [
+          "Tombol perlindungan darurat",
+          "Kontrol darurat yang terlindung dari aktivasi tidak sengaja bertujuan menghentikan komunikasi, menghentikan penggunaan cadangan, dan memungkinkan pemusnahan media kunci yang dapat diverifikasi. Pemusnahan fisik merupakan salah satu opsi untuk diteliti; ketidakmungkinan memulihkan seluruh salinan kunci lokal dan keselamatan pengguna harus divalidasi."
+        ],
+        [
+          "microSD / SIM",
+          "Media kunci RED dan slot SIM BLACK terpisah secara fisik, dapat diakses, dan dirancang agar tidak tertukar."
+        ],
+        [
+          "Sambungan pemasangan",
+          "Antarmuka transfer fisik khusus RED; kandidat optik. Jalur pengisian independen."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Sambungan fisik dan slot kartu",
+      "intro": "Sambungan kartu, pemasangan, dan pengisian domain kunci rahasia dan domain jaringan harus terpisah secara fisik.",
+      "side": "Tampak samping · tata letak konseptual",
+      "labels": [
+        "Layar sentuh dan kamera",
+        "Kontrol darurat terlindung",
+        "microSD RED",
+        "Pemasangan RED",
+        "SIM BLACK",
+        "Pengisian RED / BLACK independen"
+      ],
+      "detail": ""
+    },
+    "rotation": "Putar perangkat"
+  },
+  "library": {
+    "title": "Dokumen riset dan catatan teknis",
+    "intro": "Setelah membaca uraian utama, pilih topik yang ingin dijelajahi.",
+    "cards": [
+      [
+        "Matematika dan makalah teknis",
+        "Teorema Shannon, autentikasi, dan asumsi rekayasa.",
+        "whitepaper/"
+      ],
+      [
+        "Model keamanan",
+        "Arsitektur, tujuan riset, dan batas verifikasi.",
+        "research/en/"
+      ],
+      [
+        "Distribusi kunci dan perangkat masa depan",
+        "Pertemuan fisik, pembuatan luring, dan visi ponsel pintar.",
+        "provisioning/en/"
+      ],
+      [
+        "Catatan teknis dan sumber",
+        "Perangkat keras, kasus terdokumentasi, sumber, dan persyaratan verifikasi.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Jelajahi"
+  },
+  "learning": {
+    "endpointTitle": "Satu pesan, tiga titik pengamatan",
+    "endpointIntro": "Alice mengenkripsi pesan dan Bob memulihkannya menggunakan kunci bersama. Eve mengamati data terenkripsi yang melintasi jaringan. Bandingkan tiga titik pengamatan.",
+    "locations": [
+      "Titik akhir Alice",
+      "Internet",
+      "Titik akhir Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Transportasi terenkripsi",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Data yang dapat diakses lawan",
+    "views": [
+      "GO ",
+      "Data terenkripsi",
+      "GO "
+    ],
+    "outcomes": [
+      "Jika lingkungan pemrosesan teks terang pengirim sepenuhnya disusupi, pesan dapat dibaca sebelum enkripsi.",
+      "Eve melihat teks sandi dan informasi lalu lintas yang dapat diamati. Bagian berikutnya menjelaskan bagaimana OTP melindungi isi.",
+      "Jika lingkungan pemrosesan teks terang penerima sepenuhnya disusupi, pesan dapat dibaca setelah dekripsi."
+    ],
+    "endpointTake": "Solusi: rancang enkripsi dan pemisahan titik akhir secara bersamaan.",
+    "proofTitle": "Mengapa komputasi tak terbatas tidak cukup?",
+    "proofIntro": "Pertimbangkan teks sandi empat bit yang tetap. Biarkan Eve mencoba semua 16 kunci. Setiap kemungkinan pesan empat bit muncul tepat sekali.",
+    "cipher": "Teks sandi",
+    "message": "Kemungkinan pesan",
+    "key": "Kunci yang cocok",
+    "proofResult": "16 kunci, 16 pesan berbeda. Teks sandi tidak membuat satu kandidat pun lebih mungkin daripada sebelumnya.",
+    "proofNote": "Probabilitas awal pesan tetap tidak berubah; pesan itu sendiri tidak harus sama mungkin. Contoh ini mengasumsikan kunci OTP dengan panjang tetap, independen, dan seragam.",
+    "maskTitle": "Gagasan Wegman–Carter: tutupi hash dengan masker",
+    "maskIntro": "Hanya model pembelajaran: kita sengaja memilih bilangan prima kecil 17 agar setiap kemungkinan dapat ditampilkan di layar. Nilai berkisar dari 0 hingga 16; modulo 17 adalah sisa pembagian dengan 17. hₐ(x)=a×x mod 17, tag t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Kunci hash rahasia",
+      "Pesan / bingkai",
+      "Hasil hash",
+      "Masker rahasia sekali pakai",
+      "Tag yang dikirim"
+    ],
+    "maskFirst": "Pesan pertama",
+    "maskSecond": "Pesan kedua",
+    "maskModes": [
+      "Gunakan masker baru",
+      "Gunakan kembali masker yang sama"
+    ],
+    "maskObserve": "Lawan mengetahui kedua pesan dan kedua tag.",
+    "maskPossible": "Kunci hash rahasia yang konsisten dengan pengamatan",
+    "maskConclusion": [
+      "Semua 17 kandidat tetap mungkin. Dalam model pembelajaran kecil ini, satu tebakan tag palsu untuk pesan yang diubah berhasil dengan probabilitas 1/17 (sekitar 5,88%). Ini bukan probabilitas dekripsi maupun perkiraan keamanan otpphone.",
+      "Penggunaan ulang masker membuatnya saling menghapus dalam selisih tag. Hanya satu dari 17 kandidat tersisa; penyerang mengetahui kunci hash."
+    ],
+    "maskNote": "Eksperimen modulo 17 menggambarkan pesan satu simbol berpanjang tetap, bukan ukuran tag nyata. Keluarga hash, masker independen, dan total percobaan verifikasi menentukan batas pemalsuan nyata.",
+    "advanced": "Rincian matematika: menebak tag palsu",
+    "authPlain": "Bob menggunakan materi autentikasi rahasia untuk menghitung tag yang diharapkan, seperti kode pemeriksaan rahasia bagi pesan. Jika Mallory mengubah pesan, tag palsu juga harus melewati pemeriksaan ini. Angka 17 dalam eksperimen di bawah merupakan contoh pembelajaran yang sengaja diperkecil, bukan parameter keamanan atau hasil pengukuran otpphone.",
+    "authToy": "Hanya model pembelajaran",
+    "authIdeal": "Contoh tag ideal 128 bit",
+    "authScale": "Jika tag 128 bit yang benar tidak dapat diprediksi dan terdistribusi seragam, ada 2¹²⁸ kemungkinan tag dan satu tebakan buta berhasil dengan probabilitas 1/2¹²⁸ ≈ 2.94 × 10⁻³⁹. Bahkan satu triliun tebakan independen hipotetis per detik selama 13,8 miliar tahun hanya memberikan probabilitas keberhasilan sekitar 1 banding 780 juta.",
+    "authCaveat": "Contoh 128 bit bukan parameter otpphone yang telah dipilih atau jaminan pemalsuan Wegman–Carter secara umum. Batas sebenarnya bergantung pada keluarga hash, pengodean pesan, masker rahasia independen, percobaan yang diizinkan, dan implementasi. Pilihan ini dan validasinya masih merupakan pekerjaan riset."
+  },
+  "story": {
+    "boundary": "Dua tujuan keamanan yang berbeda",
+    "goals": [
+      [
+        "Isi",
+        "Kerahasiaan pesan sempurna terhadap komputasi tak terbatas."
+      ],
+      [
+        "Titik akhir",
+        "Pisahkan secara fisik teks terang dan kunci dari komputer jaringan."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Reservasi kunci dan penanganan gangguan",
+    "intro": "Setiap pasangan memiliki cadangan pengiriman dan penerimaan terpisah. Dalam model kecil ini terdapat 12 unit ilustratif di setiap arah. Sebelum mengirim, kita mereservasi tiga unit secara persisten; jika timbul ketidakpastian, unit tersebut tidak pernah digunakan lagi.",
+    "direction": "Arah komunikasi",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Pilih peristiwa",
+    "scenarios": [
+      "Transmisi normal",
+      "Gangguan daya",
+      "Keadaan lama dipulihkan"
+    ],
+    "steps": [
+      "Siap",
+      "Reservasi persisten",
+      "Transmisi / peristiwa",
+      "Mulai ulang"
+    ],
+    "legend": [
+      "Tersedia",
+      "Direservasi",
+      "Dikonsumsi",
+      "Dihentikan penggunaannya"
+    ],
+    "remaining": "Unit tersedia",
+    "cursor": "Penanda kemajuan persisten",
+    "anchor": "Kemajuan terverifikasi independen",
+    "other": "Cadangan arah lainnya",
+    "prev": "Langkah sebelumnya",
+    "next": "Langkah berikutnya",
+    "status": [
+      "Siap untuk transmisi baru.",
+      "Tiga unit direservasi secara persisten sebelum transmisi.",
+      "Transmisi selesai; unit ini tidak akan pernah digunakan lagi.",
+      "Setelah mulai ulang, lanjutkan pada rentang aman berikutnya.",
+      "Hasil transmisi tidak pasti setelah kehilangan daya. Hentikan penggunaan unit yang direservasi.",
+      "Setelah mulai ulang, jangan kembali ke rentang yang telah dihentikan penggunaannya.",
+      "Catatan lama dipulihkan: catatan tertinggal dari penanda kemajuan independen.",
+      "Ketidakcocokan terdeteksi. Komunikasi menggunakan cadangan ini dihentikan."
+    ],
+    "stopped": "Penggunaan ditangguhkan",
+    "note": "Memerlukan catatan persisten dan deteksi rollback independen. Menghentikan penggunaan cadangan tidak berarti penghapusan fisik."
+  },
+  "detail": {
+    "xor": "Jelajahi enkripsi bit dan pembuktian matematika",
+    "reserve": "Pengelolaan kunci saat terjadi gangguan",
+    "budget": "Hitung kapasitas komunikasi dan kunci",
+    "mask": "Jelajahi matematika autentikasi",
+    "summary": "Kerahasiaan, autentikasi, dan pemisahan fisik bekerja bersama."
+  },
+  "generation": {
+    "title": "Pembuatan kunci di perangkat",
+    "intro": "Satu sentuhan memulai pembuatan. Pengumpulan entropi, ekstraksi, dan penyimpanan berlangsung di dalam RED.",
+    "stages": [
+      [
+        "Sumber fisik",
+        "Derau elektronik atau peristiwa kuantum"
+      ],
+      [
+        "Uji kesehatan",
+        "Pemantauan berkelanjutan sampel mentah"
+      ],
+      [
+        "Ekstraksi matematis",
+        "Keluaran terbatas dari entropi yang cukup"
+      ],
+      [
+        "microSD RED",
+        "Cadangan lokal yang belum dibagikan"
+      ]
+    ],
+    "button": "Buat kunci",
+    "fault": "Tampilkan kegagalan sumber",
+    "reset": "Atur ulang",
+    "states": [
+      "Siap memulai",
+      "Cadangan lokal siap. Pemasangan fisik diperlukan.",
+      "Kesalahan sumber: pembuatan dihentikan. Tidak ada materi baru yang disetujui.",
+      "Kesalahan penyimpanan: tidak ada cadangan baru yang disetujui. Materi yang tidak pasti tidak dialokasikan ulang."
+    ],
+    "note": "Setelah gangguan, sumber dan cadangan harus divalidasi ulang.",
+    "calc": "Hitung waktu pembuatan kunci",
+    "capacity": "Materi yang akan dibuat (GB)",
+    "rate": "Laju bersih setelah ekstraksi (Mbit/s, asumsi)",
+    "write": "Laju tulis microSD (MB/s, asumsi)",
+    "link": "Laju transfer fisik (Mbit/s, asumsi)",
+    "results": [
+      "Pembuatan fisik",
+      "Penulisan microSD lokal",
+      "Penyalinan fisik (tautan ideal)",
+      "Total waktu berurutan"
+    ],
+    "hours": "jam",
+    "minutes": "mnt",
+    "days": "hari",
+    "calcNote": "GB desimal. Laju pembuatan berarti keluaran bersih setelah ekstraksi. Waktu penulisan di tujuan dan overhead protokol tidak disertakan.",
+    "deep": "Jelajahi matematika keacakan",
+    "principles": [
+      "Entropi fisik",
+      "Tanpa ekspansi kunci deterministik",
+      "Tanpa ketergantungan jaringan",
+      "Berhenti saat gagal"
+    ],
+    "screenTitle": "Cadangan kunci",
+    "screenSub": "Pembuatan di perangkat",
+    "screenStates": [
+      "Siap",
+      "Cadangan lokal siap",
+      "Kesalahan sumber",
+      "Kesalahan penyimpanan"
+    ],
+    "screenNotes": [
+      "Mulai dengan satu sentuhan.",
+      "Pemasangan fisik diperlukan untuk berbagi.",
+      "Pembuatan kunci baru ditangguhkan.",
+      "Materi tertulis tidak diaktifkan."
+    ],
+    "faultDetail": "Jelajahi skenario kegagalan",
+    "storageFault": "Tampilkan kegagalan penyimpanan",
+    "idle": "Menunggu",
+    "done": "Selesai",
+    "blocked": "Dihentikan"
+  },
+  "daily": {
+    "title": "Cadangan kunci per kontak",
+    "intro": "Alice dapat memilih Bob, Carol, atau Dave untuk mengirim pesan atau memulai panggilan. Perangkat memeriksa dua cadangan kunci milik pasangan itu, masing-masing untuk satu arah. Setiap pasangan memiliki cadangan independen.",
+    "features": [
+      [
+        "Panggilan suara",
+        "Sasaran prototipe pertama"
+      ],
+      [
+        "Panggilan video",
+        "Sasaran masa depan"
+      ],
+      [
+        "Pesan dan rekaman",
+        "Sasaran masa depan"
+      ],
+      [
+        "Foto, video, dan berkas",
+        "Sasaran masa depan"
+      ]
+    ],
+    "open": "Jelajahi antarmuka komunikasi",
+    "contacts": "Pasangan",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Kirim",
+    "in": "Terima",
+    "actions": [
+      "Kirim satu pesan singkat",
+      "Panggilan suara 10 menit",
+      "Kirim berkas 5 MB",
+      "Terima berkas 5 MB"
+    ],
+    "actionNames": [
+      "Pesan singkat",
+      "Panggilan suara",
+      "Pengiriman berkas",
+      "Penerimaan berkas"
+    ],
+    "status": [
+      "Pilih kontak dan operasi.",
+      "Konsumsi kunci dikurangi dari cadangan.",
+      "Cadangan kunci tidak cukup. Operasi tidak dimulai."
+    ],
+    "reset": "Atur ulang",
+    "note": "Perhitungan: pesan 500 byte, suara 16 kbps per arah, bingkai 20 ms, masker 128 bit, dan potongan 4096 byte. Overhead protokol tidak disertakan.",
+    "detail": "Ikuti bingkai melintasi jaringan",
+    "low": "Cadangan rendah",
+    "ready": "Terpasang",
+    "used": "Biaya operasi terakhir",
+    "none": "Belum ada operasi"
+  },
+  "glossary": {
+    "metadata": [
+      "metadata",
+      "Waktu, ukuran, alamat, dan informasi lain tentang komunikasi, bukan isinya."
+    ],
+    "zero-day": [
+      "zero-day",
+      "Kerentanan yang belum dapat ditambal secara efektif oleh pihak pertahanan."
+    ],
+    "zero-click": [
+      "zero-click",
+      "Serangan yang tidak memerlukan tindakan korban, seperti mengeklik tautan."
+    ],
+    "endpoint": [
+      "keamanan titik akhir",
+      "Melindungi perangkat dan lingkungan yang menangani pesan atau audio yang dapat dibaca."
+    ],
+    "e2ee": [
+      "enkripsi ujung ke ujung",
+      "Enkripsi yang dilakukan oleh titik akhir yang berkomunikasi untuk mengenkripsi dan mendekripsi isi. Keamanan teks terang bergantung pada integritas perangkat tersebut."
+    ],
+    "pqc": [
+      "kriptografi pascakuantum",
+      "Algoritma yang dirancang untuk menghadapi serangan kuantum dan klasik yang diketahui, tetapi tetap berdasarkan asumsi komputasional."
+    ],
+    "pnp": [
+      "P versus NP",
+      "Masalah terbuka yang menanyakan apakah setiap masalah keputusan yang dapat diverifikasi secara efisien memiliki solusi efisien. P = NP akan meniadakan fungsi satu arah komputasional standar secara asimtotik; P ≠ NP saja tidak membuktikan keberadaannya. Konsekuensi praktis bergantung pada biaya algoritma."
+    ],
+    "asi": [
+      "superkecerdasan buatan",
+      "Bentuk AI hipotetis yang melampaui kemampuan manusia dalam berbagai tugas kognitif."
+    ],
+    "airgap": [
+      "celah udara (air gap)",
+      "Pemisahan fisik sistem sensitif dari jaringan. otpphone menerapkan prinsip ini melalui perangkat keras RED tanpa radio, daya independen, dan tautan optik yang membawa data terenkripsi terautentikasi. Antarmuka optik membentuk jalur data terkendali."
+    ],
+    "otp": [
+      "one-time pad",
+      "Pad rahasia yang seragam, independen, setidaknya sepanjang pesan, dan tidak pernah digunakan kembali."
+    ],
+    "its": [
+      "kerahasiaan berbasis teori informasi",
+      "Kerahasiaan yang berlandaskan batas matematis informasi yang tersedia bagi lawan, terlepas dari kemampuan komputasinya."
+    ],
+    "plaintext": [
+      "teks terang",
+      "Isi yang dapat dibaca sebelum enkripsi atau setelah dekripsi."
+    ]
+  },
+  "contextSources": {
+    "title": "Bukti dan sumber",
+    "more": "Jelajahi peristiwa dan sumber terdokumentasi",
+    "items": [
+      [
+        "PCLOB · Pengawasan atas surveilans AS",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Panduan WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kelemahan kriptografi (Juli 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Penilaian riset pascakuantum (1 Des 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Cakrawala waktu tugas",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Surat penundaan (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Tujuan keamanan",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Keterbatasan",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Penggunaan aman",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Kerahasiaan sempurna (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Konfirmasi forensik Graphite (Juni 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen dkk. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Audit dan proses keamanan (21 November 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 September 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo dkk. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Perserikatan Bangsa-Bangsa · Debat Dewan Keamanan tentang AI (19 Desember 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Transisi segera ke kriptografi pascakuantum",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA, dan CISA · Pernyataan bersama keamanan kriptografi",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Delapan perusahaan teknologi · Pernyataan bersama transisi PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}

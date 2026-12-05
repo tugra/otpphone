@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Mengapa?",
+      "Matematika",
+      "Perangkat keras",
+      "Kunci",
+      "Riset"
+    ],
+    "menu": "Menu",
+    "language": "Bahasa situs",
+    "theme": "Ubah tema",
+    "system": "Gunakan tema sistem",
+    "project": "Riset independen",
+    "description": "Meneliti kerahasiaan sempurna dan perangkat keras yang terpisah secara fisik.",
+    "resources": "Riset",
+    "paper": "Makalah ilmiah",
+    "security": "Model keamanan",
+    "provision": "Distribusi kunci",
+    "records": "Register teknis",
+    "lab": "Laboratorium riset",
+    "source": "Kode sumber",
+    "home": "Uraian utama",
+    "top": "Kembali ke atas",
+    "status": "Tahap riset dan desain",
+    "search": "Cari catatan teknis",
+    "filter": "Kategori catatan",
+    "all": "Semua kategori",
+    "count": "Catatan yang cocok",
+    "empty": "Tidak ada catatan yang cocok.",
+    "fallback": "Dokumen ini belum diterjemahkan ke bahasa yang dipilih. Edisi bahasa Inggris ditampilkan."
+  },
+  "overview": {
+    "paper": [
+      "Kerahasiaan sempurna dan riset perangkat keras",
+      "Teorema OTP ideal dan verifikasi perangkat yang diusulkan adalah persoalan terpisah.",
+      "Kerahasiaan sempurna · jika probabilitas bersyarat terdefinisi",
+      [
+        [
+          "Prinsip yang terbukti",
+          "Kunci independen, seragam, rahasia, dan sekali pakai."
+        ],
+        [
+          "Riset protokol",
+          "Autentikasi berbasis teori informasi dan materi rahasia terpisah."
+        ],
+        [
+          "Riset perangkat keras",
+          "Batas fisik, entropi, dan siklus hidup kunci."
+        ]
+      ]
+    ],
+    "security": [
+      "Ancaman, mitigasi desain, dan verifikasi",
+      "Mengurangi permukaan serangan bukan bukti keamanan seluruh perangkat.",
+      "Mitigasi yang diusulkan",
+      "Bukti yang diperlukan",
+      [
+        [
+          "Pengamatan jaringan",
+          "Kerahasiaan isi OTP",
+          "Asumsi dan distribusi kunci",
+          "perfect-secrecy"
+        ],
+        [
+          "Komputer jaringan disusupi",
+          "Pemisahan RED / BLACK",
+          "Peninjauan antarmuka dan isolasi",
+          "red-black"
+        ],
+        [
+          "Bingkai palsu atau dikirim ulang",
+          "Autentikasi dan pemeriksaan pencacah",
+          "Pengujian protokol dan gangguan",
+          "auth"
+        ],
+        [
+          "Entropi fisik tidak memadai",
+          "Uji sumber dan penghentian saat gagal",
+          "Batas bawah entropi dan peninjauan ekstraktor",
+          "integrated-entropy"
+        ],
+        [
+          "RED atau keamanan fisik disusupi",
+          "Domain tepercaya yang lebih kecil",
+          "Evaluasi fisik dan kanal samping",
+          "limitations"
+        ]
+      ],
+      "Arsitektur tidak secara otomatis melindungi metadata, ketersediaan, atau domain RED yang disusupi."
+    ],
+    "provision": [
+      "Pembuatan, pemasangan, dan pengisian ulang kunci",
+      "Materi rahasia disiapkan di perangkat dan menjadi cadangan bersama hanya setelah transfer fisik tepercaya selesai.",
+      [
+        [
+          "Pembuatan",
+          "Entropi fisik dan microSD lokal di RED"
+        ],
+        [
+          "Alokasi",
+          "Cadangan independen per kontak dan arah"
+        ],
+        [
+          "Pertemuan",
+          "Verifikasi identitas dan transfer fisik khusus RED"
+        ],
+        [
+          "Penggunaan / pengisian ulang",
+          "Gunakan sekali, berhenti saat habis, bagikan materi baru"
+        ]
+      ],
+      "Konsep masa depan: lingkungan jaringan sehari-hari dan domain tepercaya terpisah untuk komunikasi privat."
+    ],
+    "register": [
+      "Kategori catatan teknis",
+      "Persyaratan, komponen kandidat, antarmuka, insiden terdokumentasi, dan sumber. Jumlah catatan bukan hasil verifikasi.",
+      "Catatan",
+      "Kategori",
+      "Per halaman",
+      "Hapus filter"
+    ],
+    "related": "Lanjutkan penjelajahan",
+    "contents": "Daftar isi"
+  },
+  "inline": {
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "whitepaper": "Makalah ilmiah",
+    "research": "Model keamanan",
+    "provisioning": "Distribusi kunci",
+    "technical-register": "Register teknis",
+    "back": "← Kembali ke riset",
+    "contents": "Daftar isi",
+    "sections": "Bagian riset",
+    "expand": "Perluas semua",
+    "collapse": "Ciutkan semua",
+    "navigation": "Navigasi"
+  }
+}
