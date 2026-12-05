@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Miks?",
+      "Matemaatika",
+      "Seade",
+      "Võtmed",
+      "Uurimistöö"
+    ],
+    "menu": "Menüü",
+    "language": "Saidi keel",
+    "theme": "Muuda kujundusteemat",
+    "system": "Kasuta süsteemi teemat",
+    "project": "Sõltumatu uurimistöö",
+    "description": "Täiusliku salastatuse ja füüsiliselt eraldatud riistvara uurimine.",
+    "resources": "Uurimistöö",
+    "paper": "Teadusartikkel",
+    "security": "Turvamudel",
+    "provision": "Võtmete ettevalmistamine",
+    "records": "Tehniline register",
+    "lab": "Uurimislabor",
+    "source": "Lähtekood",
+    "home": "Põhilugu",
+    "top": "Tagasi üles",
+    "status": "Uurimis- ja projekteerimisetapp",
+    "search": "Otsi tehnilisi kirjeid",
+    "filter": "Kirje kategooria",
+    "all": "Kõik kategooriad",
+    "count": "Sobivad kirjed",
+    "empty": "Sobivaid kirjeid pole.",
+    "fallback": "See dokument pole veel valitud keelde tõlgitud. Kuvatakse ingliskeelne versioon."
+  },
+  "overview": {
+    "paper": [
+      "Täiuslik salastatus ja riistvarauuringud",
+      "Ideaalse OTP teoreem ja kavandatava seadme valideerimine on erinevad küsimused.",
+      "Täiuslik salastatus · kui tinglik tõenäosus on määratud",
+      [
+        [
+          "Tõestatud põhimõte",
+          "Sõltumatu, salajane, ühtlaselt juhuslik ühekordne võti."
+        ],
+        [
+          "Protokolliuuringud",
+          "Infoteoreetiline autentimine, eraldi salajane materjal."
+        ],
+        [
+          "Riistvarauuringud",
+          "Füüsilised piirid, entroopia ja võtmete elutsükkel."
+        ]
+      ]
+    ],
+    "security": [
+      "Oht, kavandatud vastumeede ja kontroll",
+      "Ründepinna vähendamine ei tõesta kogu seadme turvalisust.",
+      "Kavandatud vastumeede",
+      "Nõutavad tõendid",
+      [
+        [
+          "Võrguliikluse jälgimine",
+          "OTP sisu konfidentsiaalsus",
+          "Võtmete eeldused ja jaotus",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromiteeritud võrguarvuti",
+          "RED / BLACK eraldamine",
+          "Liideste ja isolatsiooni kontroll",
+          "red-black"
+        ],
+        [
+          "Võltsitud või taasesitatud kaadrid",
+          "Autentimine ja loenduri kontroll",
+          "Protokolli- ja rikketestid",
+          "auth"
+        ],
+        [
+          "Nõrk füüsiline entroopia",
+          "Allikatestid ja turvaline peatumine rikke korral",
+          "Entroopiapiiri ja ekstraheerija kontroll",
+          "integrated-entropy"
+        ],
+        [
+          "RED-i või füüsiline kompromiteerimine",
+          "Usaldatava domeeni vähendamine",
+          "Füüsiline ja külgkanalite hindamine",
+          "limitations"
+        ]
+      ],
+      "See arhitektuur ei kaitse automaatselt metaandmeid, käideldavust ega kompromiteeritud RED-domeeni."
+    ],
+    "provision": [
+      "Võtmete genereerimine, sidumine ja täiendamine",
+      "Salajane materjal valmistatakse seadmes; ühine varu tekib alles usaldatud füüsilise ülekande järel.",
+      [
+        [
+          "Genereeri",
+          "Füüsiline entroopia ja kohalik microSD RED-is"
+        ],
+        [
+          "Eralda",
+          "Sõltumatud varud kontakti ja suuna kohta"
+        ],
+        [
+          "Kohtu",
+          "Isiku kontroll ja ainult RED-i füüsiline ülekanne"
+        ],
+        [
+          "Kasuta / täienda",
+          "Ühekordne kasutus; peatu ammendumisel ja jaga värsket materjali"
+        ]
+      ],
+      "Tulevikuvisioon: igapäevane võrgukeskkond ja eraldi usaldatav erasuhtluse domeen."
+    ],
+    "register": [
+      "Tehniliste kirjete kategooriad",
+      "Nõuded, kandidaatkomponendid, liidesed, dokumenteeritud intsidendid ja allikad. Kirjete arv ei ole valideerimise tulemus.",
+      "Kirjed",
+      "Kategooriad",
+      "Lehe kohta",
+      "Tühjenda filtrid"
+    ],
+    "related": "Uuri edasi",
+    "contents": "Sisukord"
+  },
+  "inline": {
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "whitepaper": "Tehniline valge raamat",
+    "research": "Uurimistöö",
+    "provisioning": "Võtmete ettevalmistamine",
+    "technical-register": "Tehniline register",
+    "back": "Tagasi",
+    "contents": "Sisukord",
+    "sections": "Jaotised",
+    "expand": "Laienda",
+    "collapse": "Ahenda",
+    "navigation": "Navigeerimine"
+  }
+}
