@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Zašto?",
+      "Matematika",
+      "Uređaj",
+      "Ključevi",
+      "Istraživanje"
+    ],
+    "menu": "Meni",
+    "language": "Jezik stranice",
+    "theme": "Promijeni temu",
+    "system": "Koristi sistemsku temu",
+    "project": "Nezavisno istraživanje",
+    "description": "Istraživanje savršene tajnosti i fizički odvojenog hardvera.",
+    "resources": "Istraživanje",
+    "paper": "Naučni rad",
+    "security": "Sigurnosni model",
+    "provision": "Opskrba ključevima",
+    "records": "Tehnički registar",
+    "lab": "Istraživačka laboratorija",
+    "source": "Izvorni kod",
+    "home": "Glavna priča",
+    "top": "Nazad na vrh",
+    "status": "Faza istraživanja i projektovanja",
+    "search": "Pretraži tehničke zapise",
+    "filter": "Kategorija zapisa",
+    "all": "Sve kategorije",
+    "count": "Pronađeni zapisi",
+    "empty": "Nema odgovarajućih zapisa.",
+    "fallback": "Ovaj dokument još nije preveden na odabrani jezik. Prikazuje se engleska verzija."
+  },
+  "overview": {
+    "paper": [
+      "Savršena tajnost i istraživanje hardvera",
+      "Teorem o idealnom OTP-u i validacija predloženog uređaja dva su različita pitanja.",
+      "Savršena tajnost · kada je uslovna vjerovatnoća definisana",
+      [
+        [
+          "Dokazani princip",
+          "Nezavisan, tajan, uniformno raspodijeljen ključ za jednokratnu upotrebu."
+        ],
+        [
+          "Istraživanje protokola",
+          "Informacijsko-teorijska autentikacija, zaseban tajni materijal."
+        ],
+        [
+          "Istraživanje hardvera",
+          "Fizičke granice, entropija i životni ciklus ključeva."
+        ]
+      ]
+    ],
+    "security": [
+      "Prijetnja, projektno rješenje i provjera",
+      "Smanjenje površine napada ne dokazuje sigurnost cijelog uređaja.",
+      "Predloženo rješenje",
+      "Potrebni dokazi",
+      [
+        [
+          "Posmatranje mreže",
+          "Povjerljivost sadržaja uz OTP",
+          "Pretpostavke o ključevima i njihova distribucija",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromitovani mrežni računar",
+          "Razdvajanje RED / BLACK",
+          "Pregled interfejsa i izolacije",
+          "red-black"
+        ],
+        [
+          "Krivotvoreni ili ponovljeni okviri",
+          "Autentikacija i provjere brojača",
+          "Testovi protokola i kvarova",
+          "auth"
+        ],
+        [
+          "Slaba fizička entropija",
+          "Testovi izvora i zaustavljanje generisanja u slučaju kvara",
+          "Granica entropije i pregled ekstraktora",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromitovanje RED-a ili fizičko kompromitovanje",
+          "Smanjiti pouzdanu domenu",
+          "Fizička procjena i procjena bočnih kanala",
+          "limitations"
+        ]
+      ],
+      "Metapodaci, dostupnost i kompromitovana domena RED nisu automatski zaštićeni ovom arhitekturom."
+    ],
+    "provision": [
+      "Generisanje, uparivanje i obnavljanje ključeva",
+      "Tajni materijal priprema se unutar uređaja; zajednička rezerva postoji tek nakon pouzdanog fizičkog prijenosa.",
+      [
+        [
+          "Generiši",
+          "Fizička entropija i lokalni microSD unutar RED-a"
+        ],
+        [
+          "Dodijeli",
+          "Nezavisne rezerve za svaki kontakt i smjer"
+        ],
+        [
+          "Susret",
+          "Provjera identiteta i fizički prijenos isključivo putem RED-a"
+        ],
+        [
+          "Koristi / obnovi",
+          "Jednokratna upotreba; zaustavi se nakon iscrpljenja i podijeli novi materijal"
+        ]
+      ],
+      "Vizija budućnosti: svakodnevno mrežno okruženje i zasebna pouzdana domena privatne komunikacije."
+    ],
+    "register": [
+      "Kategorije tehničkih zapisa",
+      "Zahtjevi, kandidatske komponente, interfejsi, dokumentovani incidenti i izvori. Broj zapisa nije rezultat validacije.",
+      "Zapisi",
+      "Kategorije",
+      "Po stranici",
+      "Očisti filtere"
+    ],
+    "related": "Nastavi istraživati",
+    "contents": "Sadržaj"
+  },
+  "inline": {
+    "previous": "Prethodno",
+    "next": "Sljedeće",
+    "whitepaper": "NAUČNI RAD",
+    "research": "SIGURNOSNI MODEL",
+    "provisioning": "OPSKRBA KLJUČEVIMA",
+    "technical-register": "TEHNIČKI REGISTAR",
+    "back": "← Nazad na istraživanje",
+    "contents": "Sadržaj",
+    "sections": "Istraživački odjeljci",
+    "expand": "Proširi sve",
+    "collapse": "Sažmi sve",
+    "navigation": "Navigacija"
+  }
+}

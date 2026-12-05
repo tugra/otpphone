@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | E ardhmja e komunikimit privat",
+  "nav": [
+    "Pse?",
+    "Matematika",
+    "Pajisja",
+    "Çelësat",
+    "Kërkimi"
+  ],
+  "language": "Gjuha e faqes",
+  "theme": "Ndrysho temën",
+  "skip": "Kalo te përmbajtja",
+  "fallback": "Ky version gjuhësor nuk është ende gati. Po lexoni versionin anglisht; alfabetin e eksperimentit mund ta ndryshoni veçmas.",
+  "eyebrow": "PROJEKT I PAVARUR INXHINIERIK · FAZË KËRKIMORE",
+  "hero": "Një telefon i projektuar për biseda private",
+  "lead": "otpphone është një koncept telefoni i projektuar për t'i rezistuar përgjimit. Kur çelësat njëpërdorimësh përdoren saktë, as superkompjuterët dhe as kompjuterët kuantikë nuk mund ta deshifrojnë bisedën e shifruar. Për të zvogëluar rrezikun nga programet spiunuese, projekti ndan fizikisht zërin dhe çelësat sekretë nga pajisjet elektronike të lidhura me internetin.",
+  "start": "Shihni si funksionon",
+  "expert": "Eksploroni kërkimin",
+  "concept": "Koncept pajisjeje · ende i pandërtuar",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "PSE",
+      "title": "Mbikëqyrja digjitale dhe inteligjenca artificiale",
+      "paragraphs": [
+        "Romani 1984 i George Orwell përshkruan një shoqëri ku mundësia e vëzhgimit të vazhdueshëm ndryshon mënyrën se si njerëzit mendojnë dhe flasin. Zbulimet e Edward Snowden në vitin 2013 sollën programet shtetërore të mbikëqyrjes në debatin publik. Bordi amerikan i Mbikëqyrjes së Privatësisë dhe Lirive Civile hetoi grumbullimin masiv të të dhënave telefonike dhe kompetenca të tjera mbikëqyrjeje. Edhe [[metadata]] e një telefonate mund të zbulojnë marrëdhënie dhe zakone.",
+        "Sulmet më të avancuara mund të mbeten të fshehta për vite. EternalBlue u bë gjerësisht i njohur në vitin 2017 dhe u përdor në WannaCry pasi Microsoft publikoi një përditësim korrigjues. Në vitin 2021, Citizen Lab dokumentoi FORCEDENTRY, një shfrytëzim [[zero-click]] në iMessage që përdorej për të instaluar programe spiunuese. Një [[zero-day]] mund të shfrytëzohet shumë kohë përpara se zbulimi i tij të bëhet publik. Për sa kohë varemi nga pajisjet e lidhura, dobësitë e pazbuluara mbeten pjesë e modelit tonë të kërcënimit.",
+        "Inteligjenca artificiale po hap mundësi të reja në kriptanalizë. Në korrik 2026, Anthropic raportoi përparime kundër skemës kandidate të nënshkrimit HAWK dhe AES-it me numër të reduktuar raundesh. Kërkimi i tij në fund të nëntorit trajtoi supozimet mbi rrjetat matematikore që qëndrojnë në themel të [[pqc]]. NCSC e Mbretërisë së Bashkuar vlerësoi rezultatin teorik më 1 dhjetor dhe ruajti besimin te ML-KEM dhe ML-DSA të vendosura në përdorim. Zbulimet e ardhshme matematikore mund të ndryshojnë supozimet e sigurisë nga të cilat varen sistemet financiare dhe komunikimet private.",
+        "Më 2 dhjetor 2026, NSA raportoi se kompanitë e avancuara të inteligjencës artificiale kishin zbuluar rezultate që prekin disa sisteme kriptografike në përdorim. Ajo u kërkoi operatorëve të sistemeve të sigurisë kombëtare të përshpejtonin kalimin te kriptografia postkuantike. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI dhe Oracle u përgjigjën me mbështetje të përbashkët për kalimin më të shpejtë te standardet e NIST-it. Ritmi i zbulimeve matematikore tashmë është një shqetësim konkret për qeveritë dhe industrinë e teknologjisë. Si mund të mbetet i sigurt komunikimi privat përgjatë brezave të njëpasnjëshëm të fuqisë llogaritëse?",
+        "METR ndjek kohëzgjatjen dhe kompleksitetin e detyrave që agjentët e inteligjencës artificiale mund të përfundojnë. International AI Safety Report 2026 mbledh prova mbi aftësitë kibernetike në rritje dhe vlerësime të ndryshme shkencore mbi një humbje të mundshme të kontrollit në të ardhmen. Esetë e Dario Amodei dhe letra e hapur e Future of Life Institute e vitit 2023 tërheqin gjithashtu vëmendjen te pasojat e këtyre teknologjive. Kush do t'i kontrollojë zbulimet e përshpejtuara nga konkurrenca mes laboratorëve, kompanive dhe shteteve?",
+        "Përfytyroni një [[asi]] të ardhshme, një shtet ose një laborator kërkimor që zbulon një algoritëm matematikor shumë më efikas. Një zbulim i tillë mund të mbahet sekret për përparësi strategjike. Problemi i pazgjidhur [[pnp]] ilustron pyetjet më të thella rreth llogaritjes; edhe pa e zgjidhur atë, një zbulim mund të zhvlerësojë një supozim të caktuar kriptografik. Komunikimi privat meriton një themel që mbetet i vlefshëm edhe nëse fuqia llogaritëse e kundërshtarit bëhet e pakufizuar."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SIGURIA E PAJISJEVE FUNDORE",
+      "title": "Siguria e pajisjeve fundore",
+      "paragraphs": [
+        "Kur Alice telefonon Bob, telefoni i saj regjistron zërin, e shifron dhe e dërgon nëpërmjet rrjetit. Telefoni i Bob deshifron të dhënat dhe riprodhon tingullin. [[e2ee]] mbron përmbajtjen gjatë transmetimit. Të dyja pajisjet përpunojnë [[plaintext]], ndaj [[endpoint]] e tyre është po aq e rëndësishme. Eve është vëzhguese pasive e trafikut të rrjetit; Mallory është kundërshtar aktiv që mund të ndryshojë, bllokojë ose ritransmetojë mesazhe.",
+        "Android, iOS, Windows, macOS dhe Linux ofrojnë mekanizma të vlefshëm sigurie. Signal, SimpleX dhe Session mbrojnë mesazhet, Qubes OS ndan domenet e sigurisë, ndërsa Tails dhe Tor Browser përmirësojnë privatësinë dhe anonimitetin. Të gjitha këto qasje varen nga integriteti i komponentëve që përpunojnë të dhëna të lexueshme. Një sulmues që kontrollon atë mjedis mund ta regjistrojë bisedën në burim.",
+        "Një mikrofon, komponent firmueri ose proces me privilegje i komprometuar mund të regjistrojë bisedën përpara shifrimit. Përditësimet dhe ndarja në domene zvogëlojnë ekspozimin ndaj sulmeve të njohura. Ndarja fizike, e frymëzuar nga parimi [[airgap]], ofron një mënyrë për të hequr qasjen e drejtpërdrejtë në rrjet nga vetë pajisja elektronike e ndjeshme.",
+        "Mjedisi fizik ka gjithashtu rëndësi. Telefonat, orët, laptopët dhe mikrofonat pranë mund të regjistrojnë të folurën. Një pajisje e komprometuar dhe e furnizuar me energji mund të ruajë regjistrime jashtë rrjetit dhe t'i transmetojë kur rilidhet. Çantat mbrojtëse nga sinjalet radio trajtojnë sinjalet radio; privatësia akustike kërkon masa të veçanta, duke përfshirë largimin e pajisjeve të panevojshme regjistruese.",
+        "otpphone zbaton këtë parim nëpërmjet një domeni RED të izoluar elektrikisht, me procesorin, furnizimin me energji, ndërfaqet audio dhe ruajtjen sekrete të vetat. BLACK menaxhon rrjetin. Dy lidhje optike të posaçme me drejtime të veçanta transportojnë korniza të shifruara dhe të autentikuara mes domeneve. RED marrës verifikon strukturën e kornizës, freskinë dhe etiketën e autentikimit Wegman–Carter përpara se të lëshojë tekstin e pashifruar. Ky kombinim është projektuar të kufizojë ndjeshëm qasjen e kompjuterit të rrjetit në operacionet e ndjeshme; analizuesi sintaksor, firmueri dhe kufiri fizik janë objektiva të qarta të verifikimit inxhinierik."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ÇELËSI NJËPËRDORIMËSH",
+      "title": "Fshehtësia e përsosur me çelësin njëpërdorimësh",
+      "paragraphs": [
+        "Në vitin 1949, Claude Shannon formalizoi një veti të njohur si fshehtësia e përsosur. Një [[otp]] i përdorur saktë arrin [[its]]: nën supozimet e sakta për çelësin, teksti i shifruar i një mesazhi me gjatësi fikse nuk i jep kundërshtarit asnjë informacion shtesë për përmbajtjen, edhe me fuqi llogaritëse të pakufizuar.",
+        "Provojeni pa kompjuter. Zgjidhni një alfabet dhe numëroni çdo simbol duke filluar nga zero. Shtoni çdo numër të mesazhit me numrin përkatës të çelësit sekret, duke u kthyer në fillim kur arrini fundin e alfabetit. Marrësi zbret po ata numra të çelësit.",
+        "Për çdo mesazh me gjatësi të njëjtë ekziston pikërisht një çelës përkatës. Nëse çelësi ka shpërndarje uniforme, është i pavarur nga mesazhi, sekret dhe nuk ripërdoret kurrë, teksti i shifruar i vëzhguar ka të njëjtën gjasë për çdo mesazh të mundshëm. Sulmuesi nuk mëson asgjë shtesë rreth mesazhit të dërguar.",
+        "Detyra e otpphone është ta mishërojë këtë veti matematikore në pajisje elektronike. Gjenerimi i çelësave jashtë rrjetit, çiftimi i sigurt, autentikimi informacion-teorik dhe ndarja fizike formojnë bazën inxhinierike të pajisjes së propozuar."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTIKIMI I MESAZHEVE",
+      "title": "Autentikimi i mesazheve",
+      "paragraphs": [
+        "Nëse Mallory ndryshon një pjesë të tekstit të shifruar të Alice, mund të ndryshojë edhe mesazhi që Bob deshifron. Bob duhet të kontrollojë që mesazhi erdhi nga Alice dhe nuk është ndryshuar. Autentikimi i mesazhit ofron këtë mbrojtje shtesë.",
+        "Qasja Wegman–Carter përdor material sekret të veçantë autentikimi. Dërguesi gjeneron një etiketë nga mesazhi dhe materiali sekret. Marrësi kryen kontrollin përkatës dhe refuzon të dhënat që nuk e kalojnë.",
+        "Autentikimi Wegman–Carter mbron një etiketë të nxjerrë nga mesazhi me një maskë të re sekrete. Një sulmues që ndryshon një kornizë duhet të prodhojë edhe një etiketë të vlefshme. Familja e zgjedhur e funksioneve hash, gjatësia e etiketës dhe numri i lejuar i provave të verifikimit përcaktojnë kufirin e falsifikimit."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARKITEKTURA E PAJISJES",
+      "title": "Domenet elektronike RED dhe BLACK",
+      "paragraphs": [
+        "Domeni RED i propozuar nuk ka ndërfaqe rrjeti ose pajisje komunikimi pa tela. Lidhja me internetin i përket BLACK. Të dhënat që kalojnë kufirin kufizohen te ndërfaqet optike të përcaktuara.",
+        "RED menaxhon mikrofonin, daljen audio me kabllo, ekranin dhe ruajtjen e çelësave sekretë. Kamera do t'i përkiste RED nëse zhvillohet komunikimi me video në të ardhmen. RED dhe BLACK kanë procesorë, memorie dhe furnizime me energji të pavarura.",
+        "Çdo drejtim përdor një transmetues dhe marrës optik të posaçëm, duke ruajtur ndarjen elektrike mes dy kompjuterëve. RED shifron përmbajtjen dhe shton një etiketë autentikimi. BLACK transporton kornizën e palexueshme që rezulton. Në anën tjetër, RED zbaton kufijtë e madhësisë dhe formatit të kornizës, verifikon freskinë dhe autentikimin, pastaj dekodon audion. Këto ndërfaqe optike të kufizuara janë të vetmet rrugë të parashikuara të të dhënave gjatë komunikimit normal."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "CIKLI JETËSOR I ÇELËSAVE",
+      "title": "Gjenerimi i çelësave jashtë rrjetit dhe çiftimi",
+      "paragraphs": [
+        "Në rrjedhën e parashikuar të punës, Alice shtyp një buton. Një modul i rastësisë fizike brenda RED gjeneron material sekret jashtë rrjetit dhe e shkruan në kartën e vet microSD. Synimi është që ky operacion të kryhet pa një kompjuter tjetër.",
+        "Burimi fizik duhet të sigurojë entropi sekrete të mjaftueshme. Zbatohen teste të funksionimit të burimit dhe ekstraktim i përshtatshëm matematikor; një farë e shkurtër nuk zgjerohet kurrë në një çelës të gjatë. Nëse burimi dështon, gjenerimi ndalet, pa kalim te kriptografia llogaritëse.",
+        "Alice dhe Bob takohen fizikisht dhe ndajnë rezerva të posaçme për çiftin sipas drejtimeve dhe material autentikimi të veçantë nëpërmjet lidhjes RED. Bitët sekretë të caktuar për çdo drejtim përdoren vetëm një herë."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "UDHËTIMI I NJË TELEFONATE",
+      "title": "Komunikimi privat dhe konsumi i çelësave",
+      "paragraphs": [
+        "Pas çiftimit të sigurt, Alice dhe Bob vazhdojnë secili rrugën e vet. Kur Alice flet, domeni i saj RED kodon audion, e shifron me bitë të rinj çelësi dhe shton një etiketë autentikimi.",
+        "Kompjuteri BLACK i Alice transporton kornizën nëpërmjet rrjetit te kompjuteri BLACK i Bob. Domeni RED i Bob kontrollon kornizën, e deshifron me çelësin përkatës dhe riprodhon audion në kufje me kabllo. Trafiku nga Bob te Alice përdor një rezervë të veçantë.",
+        "Synimi është një arkitekturë komunikimi që nuk kërkon një operator rrjeti të besuar. Në praktikë, kjo nënkupton administrimin e kujdesshëm të rezervave sekrete të fundme dhe mbrojtjen e pajisjes së besuar.",
+        "Zëri është objektivi i parë i pajisjes. Videotelefonatat, mesazhet tekstuale, regjistrimet zanore, fotografitë, videot dhe transferimet e skedarëve mund të përdorin të njëjtin parim OTP; ato janë objektiva të mëvonshëm të ndërfaqes, ruajtjes dhe performancës."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "KËRKIMI",
+      "title": "Kërkimi shkencor dhe inxhinierik",
+      "paragraphs": [
+        "otpphone është në fazën e kërkimit dhe projektimit. Gjenerimi i çelësave, ndarja fizike dhe autentikimi zhvillohen së bashku për të sjellë rezultatet matematikore në një pajisje komunikimi.",
+        "Programi ynë i verifikimit përqendrohet te pajisja e besuar, cikli jetësor i çelësave, firmueri, analizuesi sintaksor, origjina e komponentëve, rrjedhjet fizike dhe elektromagnetike dhe metatëdhënat e trafikut. Gjashtë etapa të verifikimit fizik përcaktojnë provat e nevojshme përpara se arkitektura e propozuar të mund të kualifikohet.",
+        "Biblioteka kërkimore bashkon prova matematikore, komponentë kandidatë, projektim protokolli, kundërmasa inxhinierike dhe eksperimentet e nevojshme për vlerësimin e tyre."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Telefoni i Alice",
+    "Rrjeti",
+    "Telefoni i Bob",
+    "Tekst i pashifruar",
+    "Tekst i shifruar",
+    "Tekst i pashifruar",
+    "Një telefon i komprometuar mund të zbulojë tekstin e pashifruar."
+  ],
+  "otp": {
+    "title": "Provojeni me laps dhe letër",
+    "intro": "Rendi i simboleve dhe madhësia e alfabetit përcaktojnë llogaritjen. Ky është një grup i përbashkët simbolesh, jo renditje fizike e tastierës. Përdorni tastierën tuaj ose zgjidhni një grup tjetër.",
+    "alphabet": "Alfabeti i shifrimit",
+    "custom": "Grupi im i simboleve",
+    "follow": "Ndiq gjuhën e faqes",
+    "sample": "Grup ilustrues simbolesh për këtë sistem shkrimi, jo shkrimi i plotë. Shtoni simbolet tuaja sipas nevojës.",
+    "customLabel": "Futni simbolet sipas rendit (mund të përfshihet hapësira)",
+    "apply": "Zbato alfabetin",
+    "size": "Numri i simboleve",
+    "msg": "Mesazhi",
+    "key": "Çelësi mësimor",
+    "cipher": "Teksti i shifruar",
+    "decoded": "Mesazhi i rikuperuar",
+    "example": "Ringarko shembullin",
+    "mode": "Operacioni",
+    "encrypt": "Shifro",
+    "decrypt": "Deshifro",
+    "alternative": "Jepini të njëjtit tekst të shifruar një kuptim tjetër",
+    "alternativeInput": "Një mesazh tjetër me gjatësi të njëjtë",
+    "alternateKey": "Çelësi që prodhon këtë mesazh",
+    "formula": "Shtoni ose zbritni në çdo kolonë, duke u kthyer në fillim sipas madhësisë së alfabetit.",
+    "invalid": "Përdorni simbolet e alfabetit; hyrja dhe çelësi duhet të kenë gjatësi të barabartë (1–64 simbole).",
+    "invalidAlphabet": "Përdorni 2–256 simbole të ndryshme dhe të vlefshme.",
+    "privacy": "Llogaritet në shfletuesin tuaj. Mos futni çelësa sekretë realë.",
+    "inputRow": "Hyrja",
+    "keyRow": "Çelësi",
+    "outputRow": "Rezultati",
+    "prior": "Shihni si një tekst i shifruar përputhet me dy mesazhe të ndryshme. Njohuritë paraprake se cili mesazh ishte më i mundshëm mbeten të pandryshuara; teksti i shifruar nuk shton informacion të ri.",
+    "bitTitle": "E njëjta ide në kompjuter: XOR",
+    "bitText": "Në sistemin binar alfabeti përmban vetëm 0 dhe 1. Mbledhja modulo 2 është XOR. Zbatimi i të njëjtit çelës me XOR për herë të dytë rikuperon mesazhin. Komunikimi real kërkon një bit të ri sekret për çdo bit mesazhi. Prandaj pajisja reale përdor bitë digjitalë dhe jo alfabet shkronjash.",
+    "cipherInput": "Teksti i shifruar",
+    "lengthHelp": "Kur ndryshon gjatësia e mesazhit, përshtaten edhe gjatësitë e çelësit mësimor dhe mesazhit alternativ. Të dy mund të redaktohen."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofoni, kufjet, ekrani",
+    "Entropia fizike, çelësat sekretë, procesori",
+    "Bateri e pavarur",
+    "Procesori i rrjetit",
+    "Wi-Fi / rrjeti celular",
+    "Bateri e pavarur",
+    "Dy drejtime optike",
+    "Interneti"
+  ],
+  "links": [
+    [
+      "Matematika dhe punimi shkencor",
+      "whitepaper/"
+    ],
+    [
+      "Modeli teknik i sigurisë",
+      "research/en/"
+    ],
+    [
+      "Furnizimi me çelësa dhe arkitektura e ardhshme",
+      "provisioning/en/"
+    ],
+    [
+      "Regjistri teknik kërkimor: 155 regjistrime",
+      "technical-register/"
+    ],
+    [
+      "Të gjitha eksperimentet teknike dhe mjetet inxhinierike",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Kërkim i pavarur, jokomercial. Pa gjurmim. Pa llogari përdoruesish.",
+  "bits": {
+    "title": "Ndryshoni një bit dhe vëzhgoni rezultatin",
+    "msg": "Bitët e mesazhit",
+    "key": "Bitët e çelësit",
+    "cipher": "Bitët e tekstit të shifruar",
+    "decoded": "Bitët e rikuperuar",
+    "click": "Prekni bitët në dy rreshtat e parë. XOR prodhon 1 për bitë të ndryshëm, 0 për bitë të njëjtë."
+  },
+  "auth": {
+    "title": "A mund ta gjejë sulmuesi etiketën e saktë?",
+    "intro": "Model mësimor qëllimisht i vogël, jo MAC prodhimi: 17 vlera, a dhe b sekrete, etiketa t = (a × x + b) mod 17. Zgjidhni a dhe b në mënyrë të pavarur dhe uniforme. Sulmuesi sheh një çift të vlefshëm x = 5, t = 8 dhe përpiqet të zëvendësojë x me 9.",
+    "guess": "Etiketa e hamendësuar nga sulmuesi",
+    "pairs": "Çiftet e çelësave sekretë në përputhje me vëzhgimin",
+    "match": "Çiftet që pranojnë hamendësimin",
+    "prob": "Një provë në modelin mësimor",
+    "explain": "Të 17 çiftet e mundshme sekrete janë njësoj të mundshme. Cilado etiketë të hamendësohet, pikërisht një çift e pranon. Llogaritja e të gjitha çifteve nuk i tregon sulmuesit se cili është përdorur.",
+    "detail": "Rezultati 1/17 i përket vetëm këtij modeli afin me një vëzhgim. Një konstruksion real Wegman–Carter kërkon familje të përshtatshme funksionesh hash, maska të pavarura dhe kufi për të gjitha provat e verifikimit.",
+    "table": [
+      "a sekret",
+      "b sekret",
+      "Etiketa e re",
+      "Hamendësimi"
+    ],
+    "yes": "Prano",
+    "no": "Refuzo",
+    "tableToggle": "Shqyrtoni të 17 çiftet e mundshme të çelësave"
+  },
+  "method": {
+    "title": "Projektimi i sigurisë si një zinxhir",
+    "items": [
+      [
+        "Çelësat mund të vidhen nëpërmjet rrjetit",
+        "Gjenerim jashtë rrjetit brenda RED dhe vetëm transferim fizik i besuar."
+      ],
+      [
+        "Rastësia mund të jetë e parashikueshme",
+        "Model i burimit fizik, kufi i poshtëm i entropisë, pavarësi, ekstraktim i përshtatshëm dhe teste funksionimi. Ndalim në rast defekti; pa zgjerim determinist."
+      ],
+      [
+        "Një çelës mund të ripërdoret",
+        "Rezerva të veçanta sipas drejtimit dhe autentikimit; rezervim i qëndrueshëm përpara konsumit, përjashtim i intervaleve të pasigurta dhe ndalim kur zbulohet kthim në gjendje të mëparshme."
+      ],
+      [
+        "Një paketë ndryshohet ose ritransmetohet",
+        "Material sekret autentikimi i veçantë, numërues të autentikuar dhe asnjë lëshim i tekstit të pashifruar përpara verifikimit."
+      ],
+      [
+        "Një pajisje ose çelës komprometohet fizikisht",
+        "Ruajtje fizike, memorie e besuar, nxjerrje nga përdorimi e rezervave të prekura pas një incidenti dhe furnizim me çelësa të rinj gjatë takimit fizik. Këto kontrolle kërkojnë verifikim."
+      ]
+    ],
+    "toggle": "Shqyrtoni rreziqet dhe kundërmasat inxhinierike"
+  },
+  "entropy": {
+    "title": "Nga vjen rastësia?",
+    "intro": "Përfytyroni dy zare të pavarura, të paanshme, me gjashtë faqe. Së bashku kanë 36 rezultate njësoj të mundshme. Numërojini nga 0 deri në 35; pranoni vlerat 0–31 dhe shkruajini si pesë bitë, hidhni katër të tjerat dhe hidhni zaret përsëri.",
+    "dice1": "Zari i parë",
+    "dice2": "Zari i dytë",
+    "value": "Numri i rezultatit",
+    "bits": "Pesë bitët rezultues",
+    "discard": "Hidhni këtë rezultat dhe hidhni zaret përsëri.",
+    "accept": "Secili nga 32 rezultatet e pranuara përfaqëson pikërisht një varg të ndryshëm prej pesë bitësh.",
+    "explain": "Zaret e pavarura dhe të paanshme kanë 36 rezultate njësoj të mundshme. 32 rezultatet e para japin pesë bitë uniformë; katër të tjerat hidhen.",
+    "tech": "Si zbatohet kjo te gjenerimi në pajisje?",
+    "steps": [
+      [
+        "Zgjidhni një burim fizik",
+        "Zhurma elektronike e ortekut ose ngjarjet kuantike janë burime kandidate brenda RED. Përdoruesve nuk u kërkohet të mbledhin audio nga mjedisi."
+      ],
+      [
+        "Karakterizoni entropinë",
+        "Vlerësoni mostrat e papërpunuara, varësitë dhe parashikueshmërinë; përcaktoni një kufi të poshtëm të justifikuar. Thirrja e një biblioteke ose një dalje që duket rastësore nuk është provë e mjaftueshme."
+      ],
+      [
+        "Kondiciononi dhe monitoroni",
+        "Përdorni ekstraktim/kondicionim të përshtatshëm me supozime të deklaruara dhe teste të vazhdueshme funksionimi. Zgjerimi determinist i një fare të shkurtër nuk krijon entropi të re sekrete."
+      ],
+      [
+        "Përgatitni rezervat sekrete",
+        "Justifikoni shpërndarjen e synuar me entropi të mjaftueshme të burimit; përgatitni rezerva të veçanta sipas drejtimit dhe autentikimit, duke shpërndarë kopjet përkatëse nëpërmjet transferimit fizik të besuar."
+      ]
+    ],
+    "note": "Rezultati për zaret e paanshme është i saktë; burimet fizike reale kërkojnë matje, model burimi dhe analizë sigurie në vend të supozimit të uniformitetit. Vetëm testet statistikore nuk provojnë fshehtësi të përsosur.",
+    "source": "NIST SP 800-90B: Burimet e entropisë"
+  },
+  "budget": {
+    "title": "Sa material çelësi konsumon një telefonatë?",
+    "intro": "OTP konsumon material çelësi sipas vëllimit të të dhënave. Ky shembull përdor rezervën e kombinuar për të dy drejtimet në çdo pajisje dhe supozon maskë autentikimi të veçantë për çdo kornizë.",
+    "capacity": "Rezerva totale për pajisje",
+    "rate": "Shpejtësia e bitëve të zërit për drejtim",
+    "frame": "Kohëzgjatja e kornizës",
+    "tag": "Maska sekrete ilustruese e autentikimit për kornizë",
+    "payload": "Konsumi i zërit në orë",
+    "auth": "Konsumi i maskave të autentikimit në orë",
+    "hours": "Kohëzgjatja e vlerësuar e telefonatës dykahëshe",
+    "note": "GB/MB dhjetore; zë dykahësh i vazhdueshëm, përmbajtje e rrumbullakosur në bajte. Përjashton konfigurimin e çelësit hash, mbushjen, rezervat e hedhura dhe kostot shtesë të protokollit."
+  },
+  "journey": {
+    "title": "Ndiqni një kornizë mes dy pajisjeve",
+    "intro": "Katër bitë që përfaqësojnë zërin e Alice shifrohen në RED. Ndiqni kornizën deri te Bob, pastaj shihni çfarë ndodh kur Mallory e ndryshon ose e ritransmeton.",
+    "modes": [
+      "Transport normal",
+      "Kornizë e ndryshuar",
+      "Kornizë e ritransmetuar"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Interneti",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Mostra e tingullit dhe bitët e rinj sekretë ndodhen në domenin RED të Alice. Teksti i shifruar dhe etiketa llogariten këtu.",
+      "Korniza optike nuk përmban as audio të pashifruar, as çelësa që BLACK mund t'i lexojë.",
+      "Eve mund të vëzhgojë kornizën e shifruar. Mallory mund ta ndryshojë, vonojë ose ritransmetojë.",
+      "Kompjuteri BLACK i Bob ia përcjell kornizën RED. Të dhënat hyrëse trajtohen si të pabesuara.",
+      "RED kontrollon formatin e kornizës, etiketën dhe gjendjen e ritransmetimit; vetëm nëse ka sukses rikuperon mostrën audio."
+    ],
+    "normal": "Rrjeti transporton kornizën origjinale.",
+    "tamper": "Mallory ndryshon një bit të tekstit të shifruar duke ruajtur etiketën origjinale.",
+    "replay": "Mallory dërgon përsëri një kornizë tashmë të pranuar.",
+    "accepted": "Pranuar: audioja e pashifruar u rikuperua brenda RED.",
+    "rejected": "Etiketa nuk përputhet: nuk lëshohet audio e pashifruar.",
+    "duplicate": "Numëruesi tashmë i pranuar: ritransmetimi u refuzua.",
+    "plain": "Mostra e pashifruar",
+    "key": "Çelësi OTP i shembullit",
+    "cipher": "Mostra e shifruar",
+    "tag": "Etiketa",
+    "counter": "Numëruesi",
+    "output": "Dalja e pashifruar e RED marrës",
+    "none": "Asnjë",
+    "prev": "Hapi i mëparshëm",
+    "next": "Hapi tjetër",
+    "note": "Vetëm demonstrim mësimor: XOR me katër bitë, etiketë modulo 257 dhe kontroll numëruesi. As 257 dhe as etiketa e shembullit nuk janë parametra sigurie prodhimi."
+  },
+  "chapterMenu": "Kapitujt",
+  "media": {
+    "title": "Çfarë mund të bëjmë me një rezervë çelësash?",
+    "intro": "Zëri, videoja, teksti ose skedarët: për OTP, të gjitha janë bitë. Konsumi i çelësave ndjek vëllimin e të dhënave të shifruara. Një telefonatë përdor rezervën e secilit drejtim; transferimi i një skedari përdor rezervën e drejtimit të dërgimit.",
+    "modes": [
+      "Telefonatë zanore",
+      "Videotelefonatë",
+      "Mesazh tekstual",
+      "Regjistrim zanor",
+      "Fotografi",
+      "Skedar video",
+      "PDF / skedar tjetër"
+    ],
+    "mode": "Lloji i komunikimit",
+    "gb": "Kapaciteti microSD për pajisje (GB)",
+    "peers": "Numri i kontakteve të çiftuara",
+    "reserve": "Hapësirë për të dhëna të tjera / rezervë (%)",
+    "audio": "Shpejtësia audio (kbps / drejtim)",
+    "video": "Shpejtësia shtesë e videos (kbps / drejtim)",
+    "minutes": "Kohëzgjatja e një telefonate / regjistrimi (min)",
+    "mb": "Madhësia e një skedari (MB)",
+    "textBytes": "Madhësia UTF-8 e një mesazhi (bajte)",
+    "count": "Numri i telefonatave / transferimeve",
+    "frame": "Intervali ilustrues i kornizave drejtpërdrejt (ms)",
+    "tag": "Maska sekrete për kornizë / bllok (bitë)",
+    "chunk": "Blloku i skedarit / mesazhit (bajte)",
+    "advanced": "Përshtat supozimet e llogaritjes",
+    "pair": "Rezerva dykahëshe e caktuar për një kontakt",
+    "dir": "Rezerva në secilin drejtim",
+    "used": "Konsumi total për operacionet e zgjedhura",
+    "remaining": "Rezerva e mbetur në drejtimin e dërgimit",
+    "limit": "Numri maksimal i operacioneve të plota për çiftim",
+    "hours": "Telefonata maksimale dykahëshe e vazhdueshme",
+    "fit": "Operacionet e zgjedhura përshtaten në këtë rezervë.",
+    "over": "Operacionet e zgjedhura tejkalojnë rezervën e drejtimit; ndaloni përpara fillimit të transferimit.",
+    "payload": "Përmbajtja për një drejtim për operacion",
+    "auth": "Maska e autentikimit për një drejtim për operacion",
+    "copyRate": "Shpejtësia efektive e transferimit fizik (Mbps)",
+    "entropyRate": "Shpejtësia e kualifikuar e gjenerimit të bitëve sekretë (Mbps)",
+    "replenish": "Përgatitja dhe rimbushja e çelësave",
+    "copyTime": "Koha për të kopjuar rezervën dykahëshe të një kontakti",
+    "generateTime": "Koha për ta gjeneruar atë rezervë nga fillimi",
+    "mesh": "Çifte të ndryshme nëse secili çiftohet me të gjithë",
+    "note": "Kapaciteti ndahet njësoj sipas kontaktit dhe drejtimit; GB/MB janë dhjetore. Maskat e autentikimit përfshihen; konfigurimi i çelësit hash, konfirmimet e marrjes, mbushja dhe kostot e tjera të protokollit përjashtohen. Një maskë me zero bitë tregon vetëm koston e shifrimit.",
+    "invalid": "Futni një numër brenda intervalit të vlefshëm.",
+    "powerTitle": "Kapaciteti i çelësave dhe jetëgjatësia e baterisë janë të ndryshme",
+    "powerIntro": "Kohëzgjatja e vlerësuar e punës së dy baterive të pavarura. Përshtatni ngarkesat mesatare sipas llojit të komunikimit; energjia reale e përpunimit të videos duhet matur.",
+    "redWh": "Energjia e baterisë RED (Wh)",
+    "blackWh": "Energjia e baterisë BLACK (Wh)",
+    "redW": "Ngarkesa mesatare RED (W)",
+    "blackW": "Ngarkesa mesatare BLACK (W)",
+    "eff": "Efikasiteti i konvertimit (%)",
+    "powerReserve": "Rezerva e energjisë së baterisë (%)",
+    "powerResult": "Kohëzgjatja e vlerësuar për karikim",
+    "powerNote": "Vetëm model i ngarkesës mesatare; jo vlerësim i kohës së karikimit ose rekomandim baterie. Rimbushja e çelësave dhe karikimi i baterisë janë të pavarura.",
+    "mixedTitle": "Përdorimi i përzier me një kontakt",
+    "mixedIntro": "Përfytyroni një çiftim: telefonatat, mesazhet dhe skedarët e dërguar e të marrë konsumojnë dy rezervat e tij të pavarura sipas drejtimeve. Përshtatni madhësitë dhe kohëzgjatjet ilustruese më poshtë.",
+    "item": "Lloji i komunikimit",
+    "amount": "Kohëzgjatja (min) / madhësia (MB ose bajte)",
+    "quantity": "Numri",
+    "direction": "Drejtimi",
+    "directions": [
+      "Dërguar",
+      "Marrë",
+      "Të dy drejtimet"
+    ],
+    "outgoing": "Konsumi Alice → Bob",
+    "incoming": "Konsumi Bob → Alice",
+    "outRemaining": "Mbetur Alice → Bob",
+    "inRemaining": "Mbetur Bob → Alice",
+    "mixedNote": "Telefonatat drejtpërdrejt përdorin të njëjtën kohëzgjatje dhe shpejtësi bitësh në të dy drejtimet. Për llojet e tjera, numri zbatohet veçmas për secilin drejtim të zgjedhur. Çdo madhësi i përket një operacioni. Zbatohen të njëjtat supozime për shpejtësinë, kornizat dhe maskat. Kjo planifikon rezervën e një kontakti; çelësat e kontakteve të tjera nuk përdoren.",
+    "redCharge": "Fuqia hyrëse e karikimit RED (W)",
+    "blackCharge": "Fuqia hyrëse e karikimit BLACK (W)",
+    "chargeEff": "Efikasiteti ilustrues i karikimit (%)",
+    "chargeResult": "Koha ideale nëse të dyja bateritë karikohen paralelisht",
+    "chargeNote": "Fuqia hyrëse mesatare konstante, burime të veçanta karikimi, llogaritje ideale nga bateria bosh në të mbushur; përjashton kurbat e karikimit, nxehtësinë, konsumin e pajisjes aktive dhe sigurinë e baterisë. Nuk supozohet lidhje e përbashkët energjie.",
+    "help": {
+      "mode": "Lloji i komunikimit përcakton cilat të dhëna dhe drejtime konsumojnë çelësa.",
+      "gb": "Kapaciteti total i kartës. 1 GB = një miliard bajte.",
+      "peers": "Çdo kontakt ka çelësa të veçantë. Kapaciteti i përdorshëm ndahet në mënyrë të barabartë.",
+      "reserve": "Përqindja e ruajtur për sistemin e skedarëve dhe nevoja të tjera.",
+      "audio": "Bitët në një sekondë audioje të kompresuar. 16 kbps = 16 000 bitë ose 2 000 bajte në sekondë. Shpejtësitë më të larta zakonisht konsumojnë më shumë të dhëna dhe çelësa. Telefonatat drejtpërdrejt llogarisin secilin drejtim veçmas.",
+      "video": "Të dhënat video të shtuara te audioja. 1 000 kbps = 125 000 bajte në sekondë; cilësia varet nga kodeku dhe skena.",
+      "minutes": "Kohëzgjatja e një telefonate ose regjistrimi në minuta.",
+      "mb": "Madhësia e një fotografie, videoje ose skedari. 1 MB = një milion bajte.",
+      "textBytes": "Madhësia e mesazhit në bajte UTF-8. Një karakter mund të zërë disa bajte.",
+      "count": "Numri i operacioneve me madhësinë ose kohëzgjatjen e përcaktuar.",
+      "frame": "Intervali mes kornizave drejtpërdrejt. 20 ms = 50 korniza në sekondë.",
+      "tag": "Maska sekrete e konsumuar për çdo etiketë autentikimi. 128 bitë = 16 bajte. Zero tregon vetëm koston e shifrimit.",
+      "chunk": "Madhësia në bajte e çdo blloku të autentikuar skedari ose mesazhi. Blloqet më të vogla kërkojnë më shumë etiketa.",
+      "linkMbps": "Milionë bitë të transferuar në sekondë. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Shpejtësia neto e bitëve sekretë pas ekstraktimit, jo shpejtësia e mostrimit bruto.",
+      "redWh": "Energjia e baterisë RED. Idealisht 15 Wh furnizojnë 1 W për 15 orë.",
+      "blackWh": "Energjia e baterisë BLACK. Idealisht 15 Wh furnizojnë 1 W për 15 orë.",
+      "redW": "Konsumi mesatar i fuqisë RED.",
+      "blackW": "Konsumi mesatar i fuqisë BLACK.",
+      "eff": "Përqindja e konvertuar në energji të përdorshme.",
+      "powerReserve": "Përqindja e energjisë së baterisë e lënë e papërdorur.",
+      "redCharge": "Fuqia hyrëse mesatare e karikimit RED.",
+      "blackCharge": "Fuqia hyrëse mesatare e karikimit BLACK.",
+      "chargeEff": "Përqindja e energjisë hyrëse e ruajtur në bateri.",
+      "genGb": "Sasia e materialit sekret lokal për t'u gjeneruar, në GB dhjetore.",
+      "genRate": "Milionë bitë sekretë në sekondë pas ekstraktimit, jo shpejtësia bruto e burimit.",
+      "genWrite": "Milionë bajte të shkruar në microSD në sekondë.",
+      "genLink": "Milionë bitë të transferuar në sekondë përmes lidhjes fizike."
+    },
+    "info": "Shpjegim",
+    "close": "Mbyll"
+  },
+  "pairing": {
+    "title": "Çiftimi fizik për çdo kontakt",
+    "intro": "Nëse keni pesëmbëdhjetë miq, mund të takoheni dhe të çiftoheni me secilin veçmas. Një rezervë e caktuar për një mik nuk përdoret kurrë për komunikim me një tjetër. Çdo çiftim ka dy rezerva të veta sekrete sipas drejtimeve dhe material të veçantë autentikimi.",
+    "you": "Ju",
+    "contact": "Kontakti",
+    "local": "Çiftimet lokale",
+    "independent": "Çdo vijë është një marrëdhënie e pavarur çelësash. Miqtë që duan të komunikojnë me njëri-tjetrin kanë nevojë për çiftimin e tyre.",
+    "cableTitle": "RED → RED gjatë takimit fizik",
+    "cableIntro": "Një mundësi është një lidhje fizike e posaçme e lidhur vetëm me domenet RED të të dyja pajisjeve për transferimin e çelësave. Kompjuterët e rrjetit nuk kanë qasje në atë lidhje. Një tjetër mundësi është dorëzimi fizik i mediave të lëvizshme të përgatitura e përkatëse.",
+    "steps": [
+      [
+        "Verifikimi fizik",
+        "Të dy personat verifikojnë identitetin dhe pajisjen e tjetrit. Në RED hapet një mënyrë e veçantë çiftimi e nisur nga përdoruesi."
+      ],
+      [
+        "Përgatitja e materialit sekret",
+        "Rezervat sipas drejtimeve të posaçme për çiftin dhe materiali i veçantë i autentikimit caktohen nga materiali i mjaftueshëm sekret i gjeneruar më parë brenda RED."
+      ],
+      [
+        "Transferimi RED te RED",
+        "Një lidhës kandidat i posaçëm lidhet vetëm me RED. Pa lidhje BLACK; preferohet një lidhje optike e posaçme që ruan izolimin elektrik. Alternativa me kabllo bakri kërkon shqyrtim të izolimit, energjisë dhe kushteve të defektit."
+      ],
+      [
+        "Përfundimi i çiftimit",
+        "Të dyja pajisjet fundore konfirmojnë lokalisht se transferimi i përfunduar lidhet me shoqërimin e synuar; transferimet e ndërprera ose të pasigurta nuk aktivizohen. Shkëputni lidhjen dhe çaktivizoni portën e çiftimit gjatë punës normale."
+      ]
+    ],
+    "note": "Integriteti i transferimit, gjendja e njëtrajtshme në të dyja pajisjet dhe menaxhimi i kopjeve të mbetura janë kërkesa të protokollit të çiftimit.",
+    "visual": {
+      "title": "Transferimi i çelësave mes domeneve RED",
+      "labels": [
+        "Gjenerimi në pajisje",
+        "Rezervat përkatëse sekrete",
+        "Takimi fizik",
+        "Transferim vetëm përmes RED",
+        "Domene të veçanta rrjeti"
+      ],
+      "caption": "Rezervat përkatëse sekrete përgatiten për të dy drejtimet. Lidhja fizike e propozuar i përket vetëm RED; BLACK nuk merr pjesë në transferimin e çelësave."
+    }
+  },
+  "visual": {
+    "caption": "Domenet elektronike RED dhe BLACK",
+    "assembled": "E montuar",
+    "exploded": "Pamje e çmontuar",
+    "slider": "Ndarja e montimit",
+    "layers": [
+      [
+        "Paneli i përparmë",
+        "Ekrani me prekje, mikrofoni dhe komandat e besuara i përkasin RED; kamera është një mundësi e ardhshme."
+      ],
+      [
+        "RED",
+        "Kompjuteri jashtë rrjetit përpunon zërin, çelësat sekretë dhe rastësinë fizike; ka furnizimin e vet me energji."
+      ],
+      [
+        "Kufiri optik",
+        "Dy rrugë të veçanta të të dhënave të bazuara në dritë lidhin domenet pa rrugë të përbashkët elektrike të të dhënave."
+      ],
+      [
+        "BLACK",
+        "Kompjuteri i rrjetit transporton korniza të shifruara dhe ka furnizimin e vet me energji. Këtu nuk parashikohet zë i pashifruar."
+      ]
+    ],
+    "note": "",
+    "scroll": "Eksploroni kërkimin",
+    "touch": {
+      "inside": "Shihni brendësinë",
+      "outside": "Pamja e jashtme",
+      "screen": "Komunikim privat",
+      "ready": "Gati për lidhje",
+      "contacts": "Kontaktet",
+      "messages": "Mesazhet",
+      "keys": "Rezerva e çelësave",
+      "power": "Energjia",
+      "emergency": "Mbrojtje emergjente",
+      "ports": "Ndërfaqet fizike",
+      "items": [
+        [
+          "Sipërfaqja me prekje",
+          "Kamera dhe hyrjet/daljet e ndjeshme i përkasin vetëm RED."
+        ],
+        [
+          "Butoni i mbrojtjes emergjente",
+          "Një komandë emergjente e mbrojtur synon të ndalojë komunikimin, të nxjerrë rezervat nga përdorimi dhe të mundësojë shkatërrimin e verifikueshëm të mediave të çelësave. Shkatërrimi fizik është një nga mundësitë për t'u hetuar; pamundësia e rikuperimit të të gjitha kopjeve lokale të çelësave dhe siguria e përdoruesit duhen validuar."
+        ],
+        [
+          "microSD / SIM",
+          "Mediat e çelësave RED dhe foletë SIM të BLACK janë fizikisht të veçanta, të qasshme dhe të projektuara për të shmangur ngatërrimin."
+        ],
+        [
+          "Lidhja e çiftimit",
+          "Ndërfaqe fizike e posaçme transferimi vetëm për RED; kandidat optik. Rrugë të pavarura karikimi."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Lidhjet fizike dhe foletë e kartave",
+      "intro": "Lidhjet e kartave, çiftimit dhe karikimit të domenit të çelësave sekretë dhe domenit të rrjetit duhet të ndahen fizikisht.",
+      "side": "Pamje anësore · planimetri konceptuale",
+      "labels": [
+        "Ekrani me prekje dhe kamera",
+        "Komanda e mbrojtur emergjente",
+        "RED microSD",
+        "Çiftimi RED",
+        "BLACK SIM",
+        "Karikim i pavarur RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Rrotullo pajisjen"
+  },
+  "library": {
+    "title": "Dokumentet kërkimore dhe regjistrimet teknike",
+    "intro": "Pas rrëfimit kryesor, zgjidhni temën që dëshironi të eksploroni.",
+    "cards": [
+      [
+        "Matematika dhe punimi shkencor",
+        "Teorema e Shannon, autentikimi dhe supozimet inxhinierike.",
+        "whitepaper/"
+      ],
+      [
+        "Modeli i sigurisë",
+        "Arkitektura, objektivat kërkimore dhe kufijtë e verifikimit.",
+        "research/en/"
+      ],
+      [
+        "Furnizimi me çelësa dhe pajisja e ardhshme",
+        "Takimet fizike, gjenerimi jashtë rrjetit dhe vizioni i telefonit inteligjent.",
+        "provisioning/en/"
+      ],
+      [
+        "Regjistrimet teknike dhe burimet",
+        "Pajisjet elektronike, rastet e dokumentuara, burimet dhe kërkesat e verifikimit.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Eksploro"
+  },
+  "learning": {
+    "endpointTitle": "Një mesazh, tri pika vëzhgimi",
+    "endpointIntro": "Alice shifron mesazhin dhe Bob e rikuperon me çelësin e tyre të përbashkët. Eve vëzhgon të dhënat e shifruara që kalojnë rrjetin. Krahasoni tri pikat e vëzhgimit.",
+    "locations": [
+      "Pajisja fundore e Alice",
+      "Interneti",
+      "Pajisja fundore e Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Transport i shifruar",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Të dhënat e qasshme për kundërshtarin",
+    "views": [
+      "GO ",
+      "Të dhëna të shifruara",
+      "GO "
+    ],
+    "outcomes": [
+      "Nëse mjedisi i dërguesit që përpunon tekstin e pashifruar është plotësisht i komprometuar, mesazhi mund të lexohet përpara shifrimit.",
+      "Eve sheh tekstin e shifruar dhe informacionin e vëzhgueshëm të trafikut. Seksioni tjetër shpjegon si OTP mbron përmbajtjen.",
+      "Nëse mjedisi i marrësit që përpunon tekstin e pashifruar është plotësisht i komprometuar, mesazhi mund të lexohet pas deshifrimit."
+    ],
+    "endpointTake": "Zgjidhja: projektoni së bashku shifrimin dhe ndarjen e pajisjeve fundore.",
+    "proofTitle": "Pse fuqia llogaritëse e pakufizuar nuk mjafton?",
+    "proofIntro": "Merrni një tekst të shifruar fiks me katër bitë. Lëreni Eve të provojë të 16 çelësat. Çdo mesazh i mundshëm me katër bitë shfaqet pikërisht një herë.",
+    "cipher": "Teksti i shifruar",
+    "message": "Mesazhi i mundshëm",
+    "key": "Çelësi përkatës",
+    "proofResult": "16 çelësa, 16 mesazhe të ndryshme. Teksti i shifruar nuk e bën asnjë kandidat më të mundshëm se më parë.",
+    "proofNote": "Probabilitetet paraprake të mesazheve mbeten të pandryshuara; vetë mesazhet nuk duhet të jenë njësoj të mundshme. Ky shembull supozon një çelës OTP me gjatësi fikse, të pavarur dhe uniform.",
+    "maskTitle": "Ideja Wegman–Carter: maskoni hash-in",
+    "maskIntro": "Vetëm model mësimor: zgjedhim qëllimisht numrin e vogël të thjeshtë 17 që të mund të shfaqet çdo mundësi në ekran. Vlerat shkojnë nga 0 deri në 16; modulo 17 është mbetja pas pjesëtimit me 17. hₐ(x)=a×x mod 17, etiketa t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Çelësi sekret hash",
+      "Mesazhi / korniza",
+      "Rezultati hash",
+      "Maska sekrete njëpërdorimëshe",
+      "Etiketa e transmetuar"
+    ],
+    "maskFirst": "Mesazhi i parë",
+    "maskSecond": "Mesazhi i dytë",
+    "maskModes": [
+      "Përdor maska të reja",
+      "Ripërdor të njëjtën maskë"
+    ],
+    "maskObserve": "Kundërshtari njeh të dy mesazhet dhe të dy etiketat.",
+    "maskPossible": "Çelësat sekretë hash në përputhje me vëzhgimet",
+    "maskConclusion": [
+      "Të 17 kandidatët mbeten të mundshëm. Në këtë model të vogël mësimor, një hamendësim i etiketës së falsifikuar për një mesazh të ndryshuar ka probabilitet suksesi 1/17 (rreth 5,88%). Ky nuk është as probabilitet deshifrimi dhe as vlerësim i sigurisë së otpphone.",
+      "Ripërdorimi i maskës e anulon atë në diferencën e etiketave. Mbetet vetëm një nga 17 kandidatët; sulmuesi mëson çelësin hash."
+    ],
+    "maskNote": "Eksperimenti modulo 17 ilustron mesazhe me gjatësi fikse, me një simbol, jo madhësi reale etiketash. Familja hash, maskat e pavarura dhe numri total i provave të verifikimit përcaktojnë kufirin real të falsifikimit.",
+    "advanced": "Hollësi matematikore: hamendësimi i një etikete të falsifikuar",
+    "authPlain": "Bob përdor material sekret autentikimi për të llogaritur etiketën e pritur, si një kod sekret kontrolli për mesazhin. Nëse Mallory ndryshon një mesazh, etiketa e falsifikuar duhet ta kalojë edhe këtë kontroll. Numri 17 në eksperimentet më poshtë është një shembull mësimor qëllimisht i vogël, jo parametër sigurie ose rezultat i matur për otpphone.",
+    "authToy": "Vetëm model mësimor",
+    "authIdeal": "Shembull i etiketës ideale 128-bitëshe",
+    "authScale": "Nëse etiketa e saktë 128-bitëshe është uniformisht e paparashikueshme, ka 2¹²⁸ etiketa të mundshme dhe një hamendësim i verbër ka probabilitet suksesi 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Edhe 10¹² prova hipotetike të pavarura në sekondë për 13,8 miliardë vjet do të jepnin një probabilitet suksesi vetëm rreth 1 në 780 milionë.",
+    "authCaveat": "Shembulli me 128 bitë nuk është parametër i miratuar i otpphone ose garanci e përgjithshme kundër falsifikimit Wegman–Carter. Kufiri real varet nga familja hash, kodimi i mesazhit, maskat e pavarura sekrete, provat e lejuara dhe implementimi. Këto zgjedhje dhe validimi i tyre mbeten punë kërkimore."
+  },
+  "story": {
+    "boundary": "Dy objektiva të ndryshëm sigurie",
+    "goals": [
+      [
+        "Përmbajtja",
+        "Fshehtësi e përsosur e mesazheve përballë fuqisë llogaritëse të pakufizuar."
+      ],
+      [
+        "Pajisja fundore",
+        "Ndani fizikisht tekstin e pashifruar dhe çelësat nga kompjuteri i rrjetit."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Rezervimi i çelësave dhe trajtimi i ndërprerjeve",
+    "intro": "Çdo çiftim ka rezerva të veçanta për dërgim dhe marrje. Në këtë model të vogël ka 12 njësi ilustruese në secilin drejtim. Përpara dërgimit, rezervojmë në mënyrë të qëndrueshme tri njësi; nëse lind pasiguri, nuk i përdorim më kurrë ato njësi.",
+    "direction": "Drejtimi i komunikimit",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Zgjidhni një ngjarje",
+    "scenarios": [
+      "Transmetim normal",
+      "Ndërprerje energjie",
+      "Gjendje e vjetër e rikthyer"
+    ],
+    "steps": [
+      "Gati",
+      "Rezervim i regjistruar në mënyrë të qëndrueshme",
+      "Transmetim / ngjarje",
+      "Rinisje"
+    ],
+    "legend": [
+      "Të disponueshme",
+      "Të rezervuara",
+      "Të konsumuara",
+      "Të nxjerra nga përdorimi"
+    ],
+    "remaining": "Njësitë e disponueshme",
+    "cursor": "Shënuesi i qëndrueshëm i progresit",
+    "anchor": "Progresi i verifikuar në mënyrë të pavarur",
+    "other": "Rezerva e drejtimit tjetër",
+    "prev": "Hapi i mëparshëm",
+    "next": "Hapi tjetër",
+    "status": [
+      "Gati për transmetim të ri.",
+      "Tri njësi rezervohen në mënyrë të qëndrueshme përpara transmetimit.",
+      "Transmetimi përfundoi; këto njësi nuk do të përdoren më kurrë.",
+      "Pas rinisjes, vazhdoni në intervalin e ardhshëm të sigurt.",
+      "Rezultati i transmetimit është i pasigurt pas humbjes së energjisë. Nxirrni nga përdorimi njësitë e rezervuara.",
+      "Pas rinisjes, mos u ktheni kurrë te intervali i nxjerrë nga përdorimi.",
+      "U rikthye një regjistrim i vjetër: regjistrimi është prapa shënuesit të pavarur të progresit.",
+      "U zbulua mospërputhje. Komunikimi me këtë rezervë u ndal."
+    ],
+    "stopped": "Përdorimi i pezulluar",
+    "note": "Kërkon regjistrime të qëndrueshme dhe zbulim të pavarur të kthimit në gjendje të mëparshme. Nxjerrja e një rezerve nga përdorimi nuk nënkupton fshirje fizike."
+  },
+  "detail": {
+    "xor": "Eksploroni shifrimin e bitëve dhe provën matematikore",
+    "reserve": "Menaxhimi i çelësave gjatë ndërprerjeve",
+    "budget": "Llogaritni kapacitetin e komunikimit dhe të çelësave",
+    "mask": "Eksploroni matematikën e autentikimit",
+    "summary": "Konfidencialiteti, autentikimi dhe ndarja fizike veprojnë së bashku."
+  },
+  "generation": {
+    "title": "Gjenerimi i çelësave në pajisje",
+    "intro": "Një prekje nis gjenerimin. Mbledhja e entropisë, ekstraktimi dhe ruajtja zhvillohen brenda RED.",
+    "stages": [
+      [
+        "Burimi fizik",
+        "Zhurmë elektronike ose ngjarje kuantike"
+      ],
+      [
+        "Teste funksionimi",
+        "Monitorim i vazhdueshëm i mostrave të papërpunuara"
+      ],
+      [
+        "Ekstraktimi matematikor",
+        "Dalje e kufizuar nga entropia e mjaftueshme"
+      ],
+      [
+        "RED microSD",
+        "Rezervë lokale, ende e pandarë"
+      ]
+    ],
+    "button": "Gjenero çelësat",
+    "fault": "Shfaq defektin e burimit",
+    "reset": "Rivendos",
+    "states": [
+      "Gati për fillim",
+      "Rezerva lokale gati. Kërkohet çiftim fizik.",
+      "Gabim burimi: gjenerimi u ndal. Nuk miratohet material i ri.",
+      "Gabim ruajtjeje: nuk miratohet rezervë e re. Materiali i pasigurt nuk caktohet përsëri."
+    ],
+    "note": "Pas një defekti, burimi dhe rezerva duhet të validohen përsëri.",
+    "calc": "Llogaritni kohën e gjenerimit të çelësave",
+    "capacity": "Materiali për t'u gjeneruar (GB)",
+    "rate": "Shpejtësia neto pas ekstraktimit (Mbit/s, e supozuar)",
+    "write": "Shpejtësia e shkrimit microSD (MB/s, e supozuar)",
+    "link": "Shpejtësia e transferimit fizik (Mbit/s, e supozuar)",
+    "results": [
+      "Gjenerimi fizik",
+      "Shkrimi lokal në microSD",
+      "Kopjimi fizik (lidhje ideale)",
+      "Koha totale sekuenciale"
+    ],
+    "hours": "orë",
+    "minutes": "min",
+    "days": "ditë",
+    "calcNote": "GB dhjetore. Shpejtësia e gjenerimit nënkupton daljen neto pas ekstraktimit. Koha e shkrimit në destinacion dhe kostot shtesë të protokollit përjashtohen.",
+    "deep": "Eksploroni matematikën e rastësisë",
+    "principles": [
+      "Entropia fizike",
+      "Pa zgjerim determinist të çelësave",
+      "Pa varësi nga rrjeti",
+      "Ndalim në rast defekti"
+    ],
+    "screenTitle": "Rezerva e çelësave",
+    "screenSub": "Gjenerimi në pajisje",
+    "screenStates": [
+      "Gati",
+      "Rezerva lokale gati",
+      "Gabim burimi",
+      "Gabim ruajtjeje"
+    ],
+    "screenNotes": [
+      "Filloni me një prekje.",
+      "Kërkohet çiftim fizik për ndarje.",
+      "Gjenerimi i çelësave të rinj u pezullua.",
+      "Materiali i shkruar nuk u aktivizua."
+    ],
+    "faultDetail": "Eksploroni skenarët e defekteve",
+    "storageFault": "Shfaq defektin e ruajtjes",
+    "idle": "Në pritje",
+    "done": "Përfunduar",
+    "blocked": "Ndaluar"
+  },
+  "daily": {
+    "title": "Rezervat e çelësave për çdo kontakt",
+    "intro": "Alice mund të zgjedhë Bob, Carol ose Dave për të dërguar mesazh ose nisur telefonatë. Pajisja kontrollon dy rezervat e çelësave sipas drejtimeve të atij çiftimi. Çdo çiftim ka rezervë të pavarur.",
+    "features": [
+      [
+        "Telefonatë zanore",
+        "Objektivi i parë i prototipit"
+      ],
+      [
+        "Videotelefonatë",
+        "Objektiv i ardhshëm"
+      ],
+      [
+        "Mesazhe dhe regjistrime",
+        "Objektiv i ardhshëm"
+      ],
+      [
+        "Fotografi, video dhe skedarë",
+        "Objektiv i ardhshëm"
+      ]
+    ],
+    "open": "Eksploroni ndërfaqen e komunikimit",
+    "contacts": "Çiftimet",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Dërgo",
+    "in": "Merr",
+    "actions": [
+      "Dërgo një mesazh të shkurtër",
+      "Telefonatë zanore 10 min",
+      "Dërgo skedar 5 MB",
+      "Merr skedar 5 MB"
+    ],
+    "actionNames": [
+      "Mesazh i shkurtër",
+      "Telefonatë zanore",
+      "Dërgim skedari",
+      "Marrje skedari"
+    ],
+    "status": [
+      "Zgjidhni një kontakt dhe operacion.",
+      "Konsumi i çelësave u zbrit nga rezerva.",
+      "Rezervë e pamjaftueshme çelësash. Operacioni nuk filloi."
+    ],
+    "reset": "Rivendos",
+    "note": "Llogaritja: mesazhe 500 bajte, zë 16 kbps për drejtim, korniza 20 ms, maska 128-bitëshe dhe blloqe 4096 bajte. Kostot shtesë të protokollit përjashtohen.",
+    "detail": "Ndiqni një kornizë përgjatë rrjetit",
+    "low": "Rezervë e ulët",
+    "ready": "Çiftuar",
+    "used": "Kostoja e operacionit të fundit",
+    "none": "Ende asnjë operacion"
+  },
+  "glossary": {
+    "metadata": [
+      "metatëdhëna",
+      "Koha, madhësia, adresat dhe informacione të tjera rreth komunikimit, në vend të përmbajtjes së tij."
+    ],
+    "zero-day": [
+      "zero-day",
+      "Një dobësi për të cilën mbrojtësit nuk kanë pasur ende mundësi efektive ta korrigjojnë."
+    ],
+    "zero-click": [
+      "zero-click",
+      "Një sulm që nuk kërkon veprim nga viktima, si klikimi i një lidhjeje."
+    ],
+    "endpoint": [
+      "siguria e pajisjeve fundore",
+      "Mbrojtja e pajisjeve dhe mjediseve që përpunojnë mesazhe ose audio të lexueshme."
+    ],
+    "e2ee": [
+      "shifrimi nga skaji në skaj",
+      "Shifrim në të cilin pajisjet fundore komunikuese shifrojnë dhe deshifrojnë përmbajtjen. Siguria e tekstit të pashifruar varet nga integriteti i atyre pajisjeve."
+    ],
+    "pqc": [
+      "kriptografia postkuantike",
+      "Algoritme të projektuara kundër sulmeve të njohura kuantike dhe klasike, ende të bazuara në supozime llogaritëse."
+    ],
+    "pnp": [
+      "P kundrejt NP",
+      "Problem i hapur që pyet nëse çdo problem vendimmarrjeje i verifikueshëm me efikasitet ka zgjidhje efikase. P = NP do të përjashtonte asimptotikisht funksionet standarde llogaritëse njëkahëshe; vetëm P ≠ NP nuk provon ekzistencën e tyre. Pasojat praktike varen nga kostot e algoritmeve."
+    ],
+    "asi": [
+      "superinteligjenca artificiale",
+      "Një formë hipotetike e inteligjencës artificiale që tejkalon aftësitë njerëzore në një gamë të gjerë detyrash njohëse."
+    ],
+    "airgap": [
+      "izolimi fizik nga rrjeti (air gap)",
+      "Shkëputja fizike e një sistemi të ndjeshëm nga rrjetet. otpphone zbaton këtë parim me pajisje RED pa radio, energji të pavarur dhe lidhje optike që transportojnë të dhëna të shifruara e të autentikuara. Ndërfaqet optike formojnë rrugë të kontrolluara të të dhënave."
+    ],
+    "otp": [
+      "çelësi njëpërdorimësh",
+      "Një çelës uniform, i pavarur, sekret, të paktën aq i gjatë sa mesazhi, që nuk ripërdoret kurrë."
+    ],
+    "its": [
+      "fshehtësia informacion-teorike",
+      "Konfidencialitet i bazuar në kufijtë matematikorë të informacionit të disponueshëm për kundërshtarin, pavarësisht fuqisë llogaritëse."
+    ],
+    "plaintext": [
+      "teksti i pashifruar",
+      "Përmbajtje e lexueshme përpara shifrimit ose pas deshifrimit."
+    ]
+  },
+  "contextSources": {
+    "title": "Provat dhe burimet",
+    "more": "Eksploroni ngjarjet dhe burimet e dokumentuara",
+    "items": [
+      [
+        "PCLOB · mbikëqyrja e programeve amerikane të survejimit",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · udhëzime për WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · dobësitë kriptografike (korrik 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · vlerësimi i kërkimit postkuantik (1 dhjetor 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P kundrejt NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · horizontet kohore të detyrave",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · letra për pezullimin (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · objektivat e sigurisë",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · kufizimet",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · përdorimi i sigurt",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · fshehtësia e përsosur (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · konfirmimi forenzik i Graphite (qershor 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · auditimi dhe procesi i sigurisë (21 nëntor 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 shtator 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Kombet e Bashkuara · debati i Këshillit të Sigurimit mbi IA (19 dhjetor 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · kalimi i menjëhershëm te kriptografia postkuantike",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA dhe CISA · deklaratë e përbashkët mbi sigurinë kriptografike",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Tetë kompani teknologjike · deklaratë e përbashkët mbi kalimin te PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}

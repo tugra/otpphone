@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Pse?",
+      "Matematika",
+      "Pajisja",
+      "Çelësat",
+      "Kërkimi"
+    ],
+    "menu": "Menyja",
+    "language": "Gjuha e faqes",
+    "theme": "Ndrysho temën",
+    "system": "Përdor temën e sistemit",
+    "project": "Kërkim i pavarur",
+    "description": "Eksplorimi i fshehtësisë së përsosur dhe pajisjeve elektronike fizikisht të ndara.",
+    "resources": "Kërkimi",
+    "paper": "Punimi shkencor",
+    "security": "Modeli i sigurisë",
+    "provision": "Furnizimi me çelësa",
+    "records": "Regjistri teknik",
+    "lab": "Laboratori kërkimor",
+    "source": "Kodi burimor",
+    "home": "Rrëfimi kryesor",
+    "top": "Kthehu në fillim",
+    "status": "Faza e kërkimit dhe projektimit",
+    "search": "Kërko regjistrimet teknike",
+    "filter": "Kategoria e regjistrimeve",
+    "all": "Të gjitha kategoritë",
+    "count": "Regjistrimet përkatëse",
+    "empty": "Nuk ka regjistrime përkatëse.",
+    "fallback": "Ky dokument nuk është përkthyer ende në gjuhën e zgjedhur. Shfaqet versioni anglisht."
+  },
+  "overview": {
+    "paper": [
+      "Fshehtësia e përsosur dhe kërkimi mbi pajisjet",
+      "Teorema e OTP ideal dhe validimi i pajisjes së propozuar janë çështje të ndryshme.",
+      "Fshehtësia e përsosur · kur probabiliteti i kushtëzuar është i përcaktuar",
+      [
+        [
+          "Parim i provuar",
+          "Çelës i pavarur, sekret, uniform dhe njëpërdorimësh."
+        ],
+        [
+          "Kërkimi i protokollit",
+          "Autentikim informacion-teorik, material sekret i veçantë."
+        ],
+        [
+          "Kërkimi i pajisjes",
+          "Kufijtë fizikë, entropia dhe cikli jetësor i çelësave."
+        ]
+      ]
+    ],
+    "security": [
+      "Kërcënimi, përgjigjja e projektimit dhe verifikimi",
+      "Zvogëlimi i sipërfaqes së sulmit nuk provon sigurinë e një pajisjeje të tërë.",
+      "Përgjigjja e propozuar",
+      "Provat e kërkuara",
+      [
+        [
+          "Vëzhgimi i rrjetit",
+          "Konfidencialiteti i përmbajtjes me OTP",
+          "Supozimet dhe shpërndarja e çelësave",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompjuter rrjeti i komprometuar",
+          "Ndarja RED / BLACK",
+          "Shqyrtimi i ndërfaqes dhe izolimit",
+          "red-black"
+        ],
+        [
+          "Korniza të falsifikuara ose të ritransmetuara",
+          "Autentikimi dhe kontrollet e numëruesit",
+          "Testet e protokollit dhe defekteve",
+          "auth"
+        ],
+        [
+          "Entropi fizike e dobët",
+          "Testet e burimit dhe ndalimi i gjenerimit në rast defekti",
+          "Kufiri i entropisë dhe shqyrtimi i ekstraktuesit",
+          "integrated-entropy"
+        ],
+        [
+          "Komprometimi i RED ose komprometimi fizik",
+          "Zvogëlimi i domenit të besuar",
+          "Vlerësimi fizik dhe i kanaleve anësore",
+          "limitations"
+        ]
+      ],
+      "Metatëdhënat, disponueshmëria dhe domeni RED i komprometuar nuk mbrohen automatikisht nga kjo arkitekturë."
+    ],
+    "provision": [
+      "Gjenerimi, çiftimi dhe rimbushja e çelësave",
+      "Materiali sekret përgatitet brenda pajisjes; një rezervë e përbashkët ekziston vetëm pas transferimit fizik të besuar.",
+      [
+        [
+          "Gjenero",
+          "Entropia fizike dhe microSD lokale brenda RED"
+        ],
+        [
+          "Cakto",
+          "Rezerva të pavarura për çdo kontakt dhe drejtim"
+        ],
+        [
+          "Takohu",
+          "Verifikimi i identitetit dhe transferimi fizik vetëm përmes RED"
+        ],
+        [
+          "Përdor / rimbush",
+          "Një përdorim; ndalo kur shteron dhe ndaj material të ri"
+        ]
+      ],
+      "Vizioni i ardhshëm: një mjedis rrjeti i përditshëm dhe një domen i veçantë i besuar për komunikim privat."
+    ],
+    "register": [
+      "Kategoritë e regjistrimeve teknike",
+      "Kërkesat, komponentët kandidatë, ndërfaqet, incidentet e dokumentuara dhe burimet. Numrat e regjistrimeve nuk janë rezultate validimi.",
+      "Regjistrime",
+      "Kategori",
+      "Për faqe",
+      "Pastro filtrat"
+    ],
+    "related": "Vazhdo eksplorimin",
+    "contents": "Përmbajtja"
+  },
+  "inline": {
+    "previous": "I mëparshmi",
+    "next": "Tjetri",
+    "whitepaper": "PUNIMI SHKENCOR",
+    "research": "MODELI I SIGURISË",
+    "provisioning": "FURNIZIMI ME ÇELËSA",
+    "technical-register": "REGJISTRI TEKNIK",
+    "back": "← Kthehu te kërkimi",
+    "contents": "Përmbajtja",
+    "sections": "Seksionet kërkimore",
+    "expand": "Zgjero të gjitha",
+    "collapse": "Mblidh të gjitha",
+    "navigation": "Navigimi"
+  }
+}
