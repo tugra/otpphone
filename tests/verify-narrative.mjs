@@ -97,7 +97,11 @@ for(const l of ['en','tr']){
  }
 }
 const readme=read('../README.md'),readmeArt=read('../assets/readme-device.svg');
-check(readme.includes('assets/readme-device.svg')&&readme.includes('assets/wordmark-dark.svg'),'repository illustration');
+check(readme.includes('assets/readme-device.svg'),'repository illustration');
+for(const theme of ['dark','light']){
+ const path='assets/brand/otpphone-lockup-'+theme+'.svg', art=read('../'+path);
+ check(readme.includes(path)&&/^<svg\b/.test(art)&&art.includes('viewBox=')&&art.includes('<path')&&art.includes('aria-label="otpphone"'),'repository brand lockup '+theme);
+}
 check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&&readmeArt.includes('TRNG'),'four exploded layers');
 
 
