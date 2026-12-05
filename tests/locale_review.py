@@ -69,6 +69,9 @@ with sync_playwright() as p:
                         assert page.locator('#message').get_attribute('dir')=='auto'
                         assert page.locator('#key').get_attribute('dir')=='auto'
                         assert page.locator('#alternative').get_attribute('dir')=='auto'
+                        # Viewport overflow checks intentionally skip SVGs; verify physical screen text separately.
+                        bounds=page.locator('#hero-device .touch-face text').evaluate_all("(es)=>es.map(e=>{const b=e.getBBox();return {text:e.textContent,x:b.x,right:b.x+b.width}})")
+                        assert len(bounds)==6 and all(b['x']>=9 and b['right']<=171 for b in bounds),(engine,code,theme,width,bounds)
                         if args.screenshots and width in {390,1280}:
                             args.screenshots.mkdir(parents=True,exist_ok=True)
                             page.screenshot(path=str(args.screenshots/f'{engine}-{code}-{theme}-{width}-hero.png'),animations='disabled')
