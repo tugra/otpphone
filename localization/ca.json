@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | El futur de la comunicació privada",
+  "nav": [
+    "Per què?",
+    "Matemàtiques",
+    "Maquinari",
+    "Claus",
+    "Recerca"
+  ],
+  "language": "Idioma del web",
+  "theme": "Canvia el tema",
+  "skip": "Ves al contingut",
+  "fallback": "Aquesta llengua encara no està disponible. Estàs llegint l'edició anglesa; l'alfabet de l'experiment es pot canviar per separat.",
+  "eyebrow": "PROJECTE D'ENGINYERIA INDEPENDENT · FASE DE RECERCA",
+  "hero": "Un telèfon dissenyat per a trucades privades",
+  "lead": "otpphone és un concepte de telèfon dissenyat per resistir les escoltes. Amb claus d'un sol ús utilitzades correctament, ni els superordinadors ni els ordinadors quàntics poden desxifrar la conversa xifrada. Per reduir els riscos del programari espia, el disseny separa físicament la veu i les claus secretes del maquinari connectat a Internet.",
+  "start": "Descobreix com funciona",
+  "expert": "Explora la recerca",
+  "concept": "Concepte de dispositiu · encara no construït",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "PER QUÈ",
+      "title": "Vigilància digital i intel·ligència artificial",
+      "paragraphs": [
+        "La novel·la 1984 de George Orwell descriu una societat en què la possibilitat d'una observació constant canvia la manera de pensar i parlar de les persones. Les revelacions d'Edward Snowden el 2013 van portar els programes de vigilància governamental al debat públic. El Consell de Supervisió de la Privacitat i les Llibertats Civils dels Estats Units va investigar la recopilació massiva de registres telefònics i altres facultats de vigilància. Fins i tot les [[metadata]] d'una trucada poden revelar relacions i hàbits.",
+        "Els atacs més avançats poden romandre secrets durant anys. EternalBlue es va donar a conèixer àmpliament el 2017 i es va utilitzar a WannaCry després que Microsoft publiqués un pedaç. El 2021, Citizen Lab va documentar FORCEDENTRY, una explotació [[zero-click]] d'iMessage utilitzada per distribuir programari espia. Una vulnerabilitat [[zero-day]] es pot explotar molt abans que se'n faci públic el descobriment. Mentre depenguem de dispositius connectats, les vulnerabilitats desconegudes continuaran formant part del nostre model d'amenaces.",
+        "La intel·ligència artificial obre noves possibilitats en la criptoanàlisi. El juliol de 2026, Anthropic va comunicar avenços contra l'esquema de signatura candidat HAWK i una variant d'AES amb menys rondes. La seva recerca de finals de novembre abordava els supòsits sobre reticles en què es basa la [[pqc]]. El NCSC britànic va avaluar el resultat teòric l'1 de desembre i va mantenir la confiança en els sistemes ML-KEM i ML-DSA desplegats. Els descobriments matemàtics futurs podrien canviar els supòsits de seguretat dels quals depenen els sistemes financers i les comunicacions privades.",
+        "El 2 de desembre de 2026, l'NSA va informar que empreses d'IA capdavanteres havien revelat descobriments que afectaven alguns sistemes criptogràfics en ús. Va instar els operadors dels sistemes de seguretat nacional a accelerar la transició a la criptografia postquàntica. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI i Oracle van respondre amb un suport conjunt a una migració més ràpida als estàndards del NIST. El ritme dels descobriments matemàtics és ara una preocupació concreta per als governs i la indústria tecnològica. Com pot continuar sent segura la comunicació privada al llarg de successives generacions de potència de càlcul?",
+        "METR estudia la durada i la complexitat de les tasques que poden completar els agents d'IA. L'International AI Safety Report 2026 aplega proves sobre l'augment de les capacitats cibernètiques i diverses valoracions científiques d'una possible pèrdua de control futura. Els assajos de Dario Amodei i la carta oberta del Future of Life Institute del 2023 també destaquen les conseqüències d'aquestes tecnologies. Qui controlarà els avenços accelerats per la competència entre laboratoris, empreses i estats?",
+        "Imagina que una futura [[asi]], un estat o un laboratori de recerca descobreix un algorisme matemàtic molt més eficient. Un avenç així es podria mantenir en secret per obtenir un avantatge estratègic. El problema encara obert [[pnp]] il·lustra qüestions més profundes sobre la computació; fins i tot sense resoldre'l, un descobriment pot invalidar un supòsit criptogràfic concret. La comunicació privada mereix un fonament que continuï sent vàlid encara que la potència de càlcul de l'adversari esdevingui il·limitada."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SEGURETAT DELS EXTREMS",
+      "title": "Seguretat dels dispositius finals",
+      "paragraphs": [
+        "Quan l'Alice truca al Bob, el seu telèfon capta la veu, la xifra i l'envia per la xarxa. El telèfon del Bob desxifra les dades i reprodueix el so. El [[e2ee]] protegeix el contingut en trànsit. Tots dos dispositius tracten [[plaintext]], de manera que la seva [[endpoint]] és igualment important. L'Eve és una observadora passiva del trànsit de xarxa; en Mallory és un adversari actiu que pot modificar, bloquejar o repetir missatges.",
+        "Android, iOS, Windows, macOS i Linux ofereixen mecanismes de seguretat valuosos. Signal, SimpleX i Session protegeixen missatges, Qubes OS separa dominis de seguretat, i Tails i Tor Browser milloren la privacitat i l'anonimat. Tots aquests enfocaments depenen de la integritat dels components que tracten dades llegibles. Un atacant que controli aquest entorn pot capturar una conversa a l'origen.",
+        "Un micròfon, un component de microprogramari o un procés privilegiat compromès pot capturar una conversa abans del xifratge. Les actualitzacions i la compartimentació redueixen l'exposició als atacs coneguts. La separació física, inspirada en el principi d'[[airgap]], ofereix una manera d'eliminar l'accés directe a la xarxa del mateix maquinari sensible.",
+        "L'entorn físic també importa. Els telèfons, rellotges, portàtils i micròfons propers poden enregistrar converses. Un dispositiu compromès i alimentat podria desar enregistraments sense connexió i transmetre'ls quan es tornés a connectar. Les bosses de blindatge radioelèctric tracten els senyals de ràdio; la privacitat acústica requereix precaucions separades, com allunyar els dispositius d'enregistrament innecessaris.",
+        "otpphone aplica aquest principi mitjançant un domini RED aïllat elèctricament amb processador, alimentació, interfícies d'àudio i emmagatzematge secret propis. BLACK s'encarrega de la xarxa. Dos enllaços òptics direccionals dedicats transporten trames xifrades i autenticades entre els dominis. El RED receptor valida l'estructura de la trama, la frescor i l'etiqueta d'autenticació Wegman–Carter abans d'alliberar el text en clar. Aquesta combinació està dissenyada per restringir considerablement l'accés de l'ordinador de xarxa a les operacions sensibles; l'analitzador, el microprogramari i la frontera física són objectius explícits de verificació d'enginyeria."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "CLAU D'UN SOL ÚS",
+      "title": "Secret perfecte amb una clau d'un sol ús",
+      "paragraphs": [
+        "El 1949, Claude Shannon va formalitzar una propietat coneguda com a secret perfecte. Una [[otp]] utilitzada correctament aconsegueix [[its]]: sota els supòsits precisos sobre la clau, el text xifrat d'un missatge de longitud fixa no proporciona a l'adversari cap informació addicional sobre el contingut, ni tan sols amb capacitat de càlcul il·limitada.",
+        "Prova-ho sense ordinador. Tria un alfabet i numera cada símbol a partir de zero. Suma a cada número del missatge el número corresponent de la clau secreta, tornant al principi en arribar al final de l'alfabet. El receptor resta els mateixos números de la clau.",
+        "Per a cada missatge de la mateixa longitud hi ha exactament una clau corresponent. Si la clau és uniforme, independent del missatge, secreta i no es reutilitza mai, el text xifrat observat té la mateixa versemblança per a cada missatge possible. L'atacant no aprèn res addicional sobre quin missatge s'ha enviat.",
+        "La tasca d'otpphone és materialitzar aquesta propietat matemàtica en maquinari. La generació de claus sense connexió, l'aparellament segur, l'autenticació basada en la teoria de la informació i la separació física constitueixen la base d'enginyeria del dispositiu proposat."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTICACIÓ DE MISSATGES",
+      "title": "Autenticació de missatges",
+      "paragraphs": [
+        "Si en Mallory modifica una part del text xifrat de l'Alice, el missatge que desxifra en Bob també pot canviar. En Bob ha de comprovar que el missatge prové de l'Alice i que no ha estat alterat. L'autenticació de missatges ofereix aquesta protecció addicional.",
+        "L'enfocament Wegman–Carter utilitza material secret d'autenticació separat. L'emissor genera una etiqueta a partir del missatge i del material secret. El receptor fa la comprovació corresponent i rebutja les dades que no la superen.",
+        "L'autenticació Wegman–Carter protegeix una etiqueta derivada del missatge amb una màscara secreta nova. Un atacant que modifica una trama també ha de produir una etiqueta vàlida. La família de funcions hash seleccionada, la longitud de l'etiqueta i els intents de verificació permesos determinen la cota de falsificació."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARQUITECTURA DE MAQUINARI",
+      "title": "Dominis de maquinari RED i BLACK",
+      "paragraphs": [
+        "El domini RED proposat no té interfície de xarxa ni maquinari de comunicació sense fil. La connectivitat a Internet correspon a BLACK. Les dades que travessen la frontera es limiten a les interfícies òptiques designades.",
+        "RED gestiona el micròfon, la sortida d'àudio amb cable, la pantalla i l'emmagatzematge de claus secretes. Una càmera pertanyeria a RED si es desenvolupés la comunicació per vídeo en el futur. RED i BLACK disposen de processadors, memòries i fonts d'alimentació independents.",
+        "Cada sentit utilitza un emissor i un receptor òptics dedicats, preservant la separació elèctrica entre els dos ordinadors. RED xifra la càrrega útil i hi afegeix una etiqueta d'autenticació. BLACK transporta la trama opaca resultant. A l'altre extrem, RED imposa la mida i el format de la trama, verifica la frescor i l'autenticació i després descodifica l'àudio. Aquestes interfícies òptiques limitades són les úniques vies de dades previstes durant la comunicació normal."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "CICLE DE VIDA DE LES CLAUS",
+      "title": "Generació de claus sense connexió i aparellament",
+      "paragraphs": [
+        "En el flux de treball previst, l'Alice prem un botó. Un mòdul d'aleatorietat física dins de RED genera material secret sense connexió i l'escriu a la seva pròpia targeta microSD. L'objectiu és dur a terme aquesta operació sense cap ordinador separat.",
+        "La font física ha de proporcionar prou entropia secreta. S'apliquen proves de funcionament de la font i una extracció matemàtica adequada; una llavor curta no s'expandeix mai en una clau llarga. Si la font falla, s'atura la generació sense recórrer a criptografia computacional.",
+        "L'Alice i en Bob es troben en persona i comparteixen reserves direccionals específiques de la parella i material d'autenticació separat a través de la connexió RED. Els bits secrets assignats a cada sentit només es fan servir una vegada."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "EL RECORREGUT D'UNA TRUCADA",
+      "title": "Comunicació privada i consum de claus",
+      "paragraphs": [
+        "Després de l'aparellament segur, l'Alice i en Bob segueixen camins separats. Quan l'Alice parla, el seu domini RED codifica l'àudio, el xifra amb bits de clau nous i hi afegeix una etiqueta d'autenticació.",
+        "L'ordinador BLACK de l'Alice transporta la trama per la xarxa fins a l'ordinador BLACK del Bob. El domini RED del Bob comprova la trama, la desxifra amb la clau corresponent i reprodueix l'àudio mitjançant auriculars amb cable. El trànsit del Bob a l'Alice utilitza una reserva separada.",
+        "L'objectiu és una arquitectura de comunicació que no requereixi un operador de xarxa de confiança. A la pràctica, això implica gestionar acuradament les reserves secretes finites i protegir el maquinari de confiança.",
+        "La veu és el primer objectiu de maquinari. Les videotrucades, els missatges de text, els enregistraments de veu, les fotografies, els vídeos i les transferències de fitxers poden utilitzar el mateix principi OTP; són objectius posteriors d'interfície, emmagatzematge i rendiment."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "RECERCA",
+      "title": "Recerca científica i d'enginyeria",
+      "paragraphs": [
+        "otpphone es troba en fase de recerca i disseny. La generació de claus, la separació física i l'autenticació es desenvolupen conjuntament per incorporar els resultats matemàtics a un dispositiu de comunicació.",
+        "El nostre programa de verificació se centra en el maquinari de confiança, el cicle de vida de les claus, el microprogramari, l'analitzador, la procedència dels components, les fuites físiques i electromagnètiques i les metadades del trànsit. Sis etapes de verificació física defineixen les proves necessàries abans de poder qualificar l'arquitectura proposada.",
+        "La biblioteca de recerca aplega demostracions matemàtiques, components candidats, disseny de protocols, contramesures d'enginyeria i els experiments necessaris per avaluar-los."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Telèfon de l'Alice",
+    "Xarxa",
+    "Telèfon del Bob",
+    "Text en clar",
+    "Text xifrat",
+    "Text en clar",
+    "Un telèfon compromès pot exposar el text en clar."
+  ],
+  "otp": {
+    "title": "Prova-ho amb llapis i paper",
+    "intro": "L'ordre dels símbols i la mida de l'alfabet defineixen el càlcul. És un conjunt de símbols compartit, no una disposició física del teclat. Fes servir el teu teclat o tria un conjunt diferent.",
+    "alphabet": "Alfabet de xifratge",
+    "custom": "El meu conjunt de símbols",
+    "follow": "Segueix l'idioma del web",
+    "sample": "Conjunt de símbols il·lustratiu d'aquest sistema d'escriptura, no l'escriptura completa. Afegeix-hi els teus símbols si cal.",
+    "customLabel": "Introdueix els símbols per ordre (s'hi pot incloure l'espai)",
+    "apply": "Aplica l'alfabet",
+    "size": "Nombre de símbols",
+    "msg": "Missatge",
+    "key": "Clau didàctica",
+    "cipher": "Text xifrat",
+    "decoded": "Missatge recuperat",
+    "example": "Recarrega l'exemple",
+    "mode": "Operació",
+    "encrypt": "Xifra",
+    "decrypt": "Desxifra",
+    "alternative": "Dona un altre significat al mateix text xifrat",
+    "alternativeInput": "Un altre missatge de la mateixa longitud",
+    "alternateKey": "Clau que produeix aquest missatge",
+    "formula": "Suma o resta cada columna, tornant al principi en arribar a la mida de l'alfabet.",
+    "invalid": "Utilitza símbols de l'alfabet; l'entrada i la clau han de tenir la mateixa longitud (1–64 símbols).",
+    "invalidAlphabet": "Utilitza entre 2 i 256 símbols diferents i vàlids.",
+    "privacy": "Es calcula al navegador. No hi introdueixis claus secretes reals.",
+    "inputRow": "Entrada",
+    "keyRow": "Clau",
+    "outputRow": "Resultat",
+    "prior": "Observa com un text xifrat encaixa amb dos missatges diferents. El coneixement previ sobre quin missatge era més probable no canvia; el text xifrat no aporta informació nova.",
+    "bitTitle": "La mateixa idea en un ordinador: XOR",
+    "bitText": "En binari l'alfabet només conté 0 i 1. La suma mòdul 2 és XOR. Aplicar la mateixa clau amb XOR per segona vegada recupera el missatge. La comunicació real requereix un bit secret nou per cada bit del missatge. Per això el dispositiu real utilitza bits digitals en lloc d'un alfabet de lletres.",
+    "cipherInput": "Text xifrat",
+    "lengthHelp": "Quan canvia la longitud del missatge, també s'ajusten les longituds de la clau didàctica i del missatge alternatiu. Tots dos es poden editar."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Micròfon, auriculars, pantalla",
+    "Entropia física, claus secretes, processador",
+    "Bateria independent",
+    "Processador de xarxa",
+    "Wi-Fi / xarxa mòbil",
+    "Bateria independent",
+    "Dos sentits òptics",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matemàtiques i document científic",
+      "whitepaper/"
+    ],
+    [
+      "Model tècnic de seguretat",
+      "research/en/"
+    ],
+    [
+      "Provisió de claus i arquitectura futura",
+      "provisioning/en/"
+    ],
+    [
+      "Registre tècnic de recerca: 155 registres",
+      "technical-register/"
+    ],
+    [
+      "Tots els experiments tècnics i les eines d'enginyeria",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Recerca independent i no comercial. Sense seguiment. Sense comptes.",
+  "bits": {
+    "title": "Canvia un bit i observa el resultat",
+    "msg": "Bits del missatge",
+    "key": "Bits de la clau",
+    "cipher": "Bits del text xifrat",
+    "decoded": "Bits recuperats",
+    "click": "Toca els bits de les dues primeres files. XOR produeix 1 per a bits diferents i 0 per a bits iguals."
+  },
+  "auth": {
+    "title": "Pot l'atacant encertar l'etiqueta correcta?",
+    "intro": "Model didàctic deliberadament petit, no un MAC de producció: 17 valors, a i b secrets, etiqueta t = (a × x + b) mod 17. Tria a i b de manera independent i uniforme. L'atacant veu una parella vàlida x = 5, t = 8 i intenta substituir x per 9.",
+    "guess": "Etiqueta que intenta endevinar l'atacant",
+    "pairs": "Parelles de claus secretes compatibles amb l'observació",
+    "match": "Parelles que accepten l'intent",
+    "prob": "Un intent en el model didàctic",
+    "explain": "Les 17 parelles secretes possibles són igualment probables. Sigui quina sigui l'etiqueta proposada, exactament una parella l'accepta. Calcular totes les parelles no indica a l'atacant quina s'ha utilitzat.",
+    "detail": "El resultat 1/17 només correspon a aquest model afí amb una sola observació. Una construcció Wegman–Carter real necessita una família hash adequada, màscares independents i una cota per al conjunt d'intents de verificació.",
+    "table": [
+      "a secret",
+      "b secret",
+      "Etiqueta nova",
+      "Intent"
+    ],
+    "yes": "Accepta",
+    "no": "Rebutja",
+    "tableToggle": "Examina les 17 parelles de claus possibles"
+  },
+  "method": {
+    "title": "Dissenyar la seguretat com una cadena",
+    "items": [
+      [
+        "Les claus es podrien robar per la xarxa",
+        "Generació sense connexió dins de RED i només transferència física de confiança."
+      ],
+      [
+        "L'aleatorietat podria ser predictible",
+        "Model de font física, cota inferior d'entropia, independència, extracció adequada i proves de funcionament. Aturada en cas de fallada; sense expansió determinista."
+      ],
+      [
+        "Es podria reutilitzar una clau",
+        "Reserves separades per sentit i per autenticació; reserva persistent abans del consum, descart dels intervals incerts i aturada si es detecta una reversió d'estat."
+      ],
+      [
+        "Un paquet es modifica o es reenvia",
+        "Material secret d'autenticació separat, comptadors autenticats i cap alliberament de text en clar abans de la verificació."
+      ],
+      [
+        "Un dispositiu o una clau pateix un compromís físic",
+        "Custòdia física, emmagatzematge de confiança, retirada de les reserves afectades després d'un incident i provisió de claus noves en persona. Aquests controls requereixen verificació."
+      ]
+    ],
+    "toggle": "Examina els riscos i les contramesures d'enginyeria"
+  },
+  "entropy": {
+    "title": "D'on prové l'aleatorietat?",
+    "intro": "Imagina dos daus equilibrats i independents de sis cares. Junts tenen 36 resultats igualment probables. Numera'ls de 0 a 35; accepta els valors 0–31 i escriu-los com cinc bits, descarta els quatre restants i torna a tirar.",
+    "dice1": "Primer dau",
+    "dice2": "Segon dau",
+    "value": "Número del resultat",
+    "bits": "Cinc bits resultants",
+    "discard": "Descarta aquest resultat i torna a tirar.",
+    "accept": "Cadascun dels 32 resultats acceptats representa exactament una cadena diferent de cinc bits.",
+    "explain": "Els daus equilibrats i independents tenen 36 resultats igualment probables. Els primers 32 donen cinc bits uniformes; els quatre restants es descarten.",
+    "tech": "Com s'aplica això a la generació al dispositiu?",
+    "steps": [
+      [
+        "Tria una font física",
+        "El soroll electrònic d'allau o els esdeveniments quàntics són fonts candidates dins de RED. No es demana als usuaris que enregistrin àudio ambiental."
+      ],
+      [
+        "Caracteritza l'entropia",
+        "Avalua les mostres brutes, les dependències i la predictibilitat; estableix una cota inferior justificada. Una crida a una biblioteca o una sortida aparentment aleatòria no són proves suficients."
+      ],
+      [
+        "Condiciona i supervisa",
+        "Utilitza extracció o condicionament adequats amb supòsits declarats i proves de funcionament contínues. Expandir deterministament una llavor curta no crea entropia secreta nova."
+      ],
+      [
+        "Prepara les reserves secretes",
+        "Justifica la distribució objectiu amb prou entropia de la font; prepara reserves separades per sentit i per autenticació, distribuint còpies corresponents mitjançant transferència física de confiança."
+      ]
+    ],
+    "note": "El resultat dels daus equilibrats és exacte; les fonts físiques reals requereixen mesures, un model de font i una anàlisi de seguretat en comptes de pressuposar uniformitat. Les proves estadístiques per si soles no demostren el secret perfecte.",
+    "source": "NIST SP 800-90B: fonts d'entropia"
+  },
+  "budget": {
+    "title": "Quant material de clau consumeix una trucada?",
+    "intro": "L'OTP consumeix material de clau segons el volum de dades. Aquest exemple utilitza la reserva combinada dels dos sentits per dispositiu i pressuposa una màscara d'autenticació separada per trama.",
+    "capacity": "Reserva total per dispositiu",
+    "rate": "Taxa de bits de veu per sentit",
+    "frame": "Durada de la trama",
+    "tag": "Màscara secreta d'autenticació il·lustrativa per trama",
+    "payload": "Consum de veu per hora",
+    "auth": "Consum de màscares d'autenticació per hora",
+    "hours": "Durada estimada de la trucada bidireccional",
+    "note": "GB/MB decimals; veu bidireccional contínua, càrrega útil arrodonida a bytes. Exclou la configuració de la clau hash, el farciment, les reserves descartades i la sobrecàrrega del protocol."
+  },
+  "journey": {
+    "title": "Segueix una trama entre els dos dispositius",
+    "intro": "Quatre bits que representen la veu de l'Alice es xifren a RED. Segueix la trama fins al Bob i observa què passa si en Mallory la modifica o la reenvia.",
+    "modes": [
+      "Transport normal",
+      "Trama modificada",
+      "Trama reenviada"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "La mostra de so i els bits secrets nous són al domini RED de l'Alice. El text xifrat i l'etiqueta es calculen aquí.",
+      "La trama òptica no conté ni àudio en clar ni claus que BLACK pugui llegir.",
+      "L'Eve pot observar la trama xifrada. En Mallory la pot modificar, endarrerir o reenviar.",
+      "L'ordinador BLACK del Bob reenvia la trama a RED. Les dades entrants es tracten com a no fiables.",
+      "RED comprova el format de la trama, l'etiqueta i l'estat de repetició; només si tot és correcte recupera la mostra d'àudio."
+    ],
+    "normal": "La xarxa transporta la trama original.",
+    "tamper": "En Mallory inverteix un bit del text xifrat i conserva l'etiqueta original.",
+    "replay": "En Mallory torna a enviar una trama ja acceptada.",
+    "accepted": "Acceptada: àudio en clar recuperat dins de RED.",
+    "rejected": "L'etiqueta no coincideix: no s'allibera àudio en clar.",
+    "duplicate": "Comptador ja acceptat: repetició rebutjada.",
+    "plain": "Mostra en clar",
+    "key": "Clau OTP d'exemple",
+    "cipher": "Mostra xifrada",
+    "tag": "Etiqueta",
+    "counter": "Comptador",
+    "output": "Sortida en clar del RED receptor",
+    "none": "Cap",
+    "prev": "Pas anterior",
+    "next": "Pas següent",
+    "note": "Només demostració didàctica: XOR de quatre bits, etiqueta mòdul 257 i comprovació del comptador. Ni 257 ni l'etiqueta de l'exemple són paràmetres de seguretat de producció."
+  },
+  "chapterMenu": "Capítols",
+  "media": {
+    "title": "Què podem fer amb una reserva de claus?",
+    "intro": "Veu, vídeo, text o fitxers: per a l'OTP, tot són bits. El consum de claus depèn del volum de dades xifrades. Una trucada utilitza la reserva de cada sentit; una transferència de fitxers utilitza la reserva del sentit d'enviament.",
+    "modes": [
+      "Trucada de veu",
+      "Videotrucada",
+      "Missatge de text",
+      "Enregistrament de veu",
+      "Fotografia",
+      "Fitxer de vídeo",
+      "PDF / altre fitxer"
+    ],
+    "mode": "Tipus de comunicació",
+    "gb": "Capacitat microSD per dispositiu (GB)",
+    "peers": "Nombre de contactes aparellats",
+    "reserve": "Espai per a altres dades / reserva (%)",
+    "audio": "Taxa de bits d'àudio (kbps / sentit)",
+    "video": "Taxa de bits addicional de vídeo (kbps / sentit)",
+    "minutes": "Durada d'una trucada / enregistrament (min)",
+    "mb": "Mida d'un fitxer (MB)",
+    "textBytes": "Mida UTF-8 d'un missatge (bytes)",
+    "count": "Nombre de trucades / transferències",
+    "frame": "Interval il·lustratiu de trames en directe (ms)",
+    "tag": "Màscara secreta per trama / bloc (bits)",
+    "chunk": "Bloc de fitxer / missatge (bytes)",
+    "advanced": "Ajusta els supòsits del càlcul",
+    "pair": "Reserva bidireccional assignada a un contacte",
+    "dir": "Reserva en cada sentit",
+    "used": "Consum total de les operacions seleccionades",
+    "remaining": "Reserva restant en el sentit d'enviament",
+    "limit": "Màxim d'operacions completes per aparellament",
+    "hours": "Trucada bidireccional contínua màxima",
+    "fit": "Les operacions seleccionades caben en aquesta reserva.",
+    "over": "Les operacions seleccionades superen la reserva direccional; atura't abans d'iniciar la transferència.",
+    "payload": "Càrrega útil d'un sentit per operació",
+    "auth": "Màscara d'autenticació d'un sentit per operació",
+    "copyRate": "Velocitat efectiva de transferència física (Mbps)",
+    "entropyRate": "Taxa qualificada de generació de bits secrets (Mbps)",
+    "replenish": "Preparació i reposició de claus",
+    "copyTime": "Temps per copiar la reserva bidireccional d'un contacte",
+    "generateTime": "Temps per generar aquesta reserva des de zero",
+    "mesh": "Parelles diferents si tothom s'aparella amb tothom",
+    "note": "La capacitat es divideix equitativament per contacte i sentit; GB/MB són decimals. S'inclouen les màscares d'autenticació; se n'exclouen la configuració de la clau hash, les confirmacions de recepció, el farciment i altres sobrecàrregues del protocol. Una màscara de zero bits només mostra el cost del xifratge.",
+    "invalid": "Introdueix un nombre dins de l'interval vàlid.",
+    "powerTitle": "La capacitat de claus i l'autonomia de la bateria són diferents",
+    "powerIntro": "Autonomia estimada de dues bateries independents. Ajusta les càrregues mitjanes al tipus de comunicació seleccionat; cal mesurar l'energia real del processament de vídeo.",
+    "redWh": "Energia de la bateria RED (Wh)",
+    "blackWh": "Energia de la bateria BLACK (Wh)",
+    "redW": "Càrrega mitjana RED (W)",
+    "blackW": "Càrrega mitjana BLACK (W)",
+    "eff": "Eficiència de conversió (%)",
+    "powerReserve": "Reserva energètica de la bateria (%)",
+    "powerResult": "Autonomia estimada per càrrega",
+    "powerNote": "Només un model de càrrega mitjana; no és una estimació del temps de càrrega ni una recomanació de bateria. La reposició de claus i la càrrega de bateries són independents.",
+    "mixedTitle": "Ús mixt amb un contacte",
+    "mixedIntro": "Imagina un aparellament: les trucades, els missatges i els fitxers enviats i rebuts consumeixen les seves dues reserves direccionals independents. Ajusta les mides i durades il·lustratives següents.",
+    "item": "Tipus de comunicació",
+    "amount": "Durada (min) / mida (MB o bytes)",
+    "quantity": "Quantitat",
+    "direction": "Sentit",
+    "directions": [
+      "Enviat",
+      "Rebut",
+      "Tots dos sentits"
+    ],
+    "outgoing": "Consum Alice → Bob",
+    "incoming": "Consum Bob → Alice",
+    "outRemaining": "Restant Alice → Bob",
+    "inRemaining": "Restant Bob → Alice",
+    "mixedNote": "Les trucades en directe utilitzen la mateixa durada i taxa de bits en tots dos sentits. En altres tipus, la quantitat s'aplica separadament a cada sentit seleccionat. Cada mida correspon a una operació. S'apliquen els mateixos supòsits de taxa de bits, trames i màscares. Això planifica la reserva d'un contacte; no es fan servir les claus d'altres contactes.",
+    "redCharge": "Potència d'entrada de càrrega RED (W)",
+    "blackCharge": "Potència d'entrada de càrrega BLACK (W)",
+    "chargeEff": "Eficiència de càrrega il·lustrativa (%)",
+    "chargeResult": "Temps ideal si les dues bateries es carreguen en paral·lel",
+    "chargeNote": "Potència d'entrada mitjana constant, fonts de càrrega separades i càlcul ideal de buit a ple; exclou les corbes de càrrega, la calor, el consum del dispositiu actiu i la seguretat de la bateria. No es pressuposa cap connexió d'alimentació compartida.",
+    "help": {
+      "mode": "El tipus de comunicació determina quines dades i sentits consumeixen claus.",
+      "gb": "Capacitat total de la targeta. 1 GB = mil milions de bytes.",
+      "peers": "Cada contacte té claus separades. La capacitat utilitzable es divideix equitativament.",
+      "reserve": "Percentatge reservat per al sistema de fitxers i altres necessitats.",
+      "audio": "Bits en un segon d'àudio comprimit. 16 kbps = 16.000 bits o 2.000 bytes per segon. Les taxes més altes solen consumir més dades i claus. Les trucades en directe compten cada sentit per separat.",
+      "video": "Dades de vídeo afegides a l'àudio. 1.000 kbps = 125.000 bytes per segon; la qualitat depèn del còdec i de l'escena.",
+      "minutes": "Durada d'una trucada o enregistrament en minuts.",
+      "mb": "Mida d'una fotografia, vídeo o fitxer. 1 MB = un milió de bytes.",
+      "textBytes": "Mida del missatge en bytes UTF-8. Un caràcter pot ocupar diversos bytes.",
+      "count": "Nombre d'operacions de la mida o durada especificada.",
+      "frame": "Interval entre trames en directe. 20 ms = 50 trames per segon.",
+      "tag": "Màscara secreta consumida per etiqueta d'autenticació. 128 bits = 16 bytes. Zero només mostra el cost de xifratge.",
+      "chunk": "Mida en bytes de cada bloc autenticat de fitxer o missatge. Els blocs més petits necessiten més etiquetes.",
+      "linkMbps": "Milions de bits transferits per segon. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Taxa neta de bits secrets després de l'extracció, no taxa de mostreig brut.",
+      "redWh": "Energia de la bateria RED. Idealment, 15 Wh alimenten 1 W durant 15 hores.",
+      "blackWh": "Energia de la bateria BLACK. Idealment, 15 Wh alimenten 1 W durant 15 hores.",
+      "redW": "Consum mitjà de potència RED.",
+      "blackW": "Consum mitjà de potència BLACK.",
+      "eff": "Percentatge convertit en energia utilitzable.",
+      "powerReserve": "Percentatge d'energia de la bateria que es manté sense utilitzar.",
+      "redCharge": "Potència d'entrada mitjana de càrrega RED.",
+      "blackCharge": "Potència d'entrada mitjana de càrrega BLACK.",
+      "chargeEff": "Percentatge de l'energia d'entrada emmagatzemat a la bateria.",
+      "genGb": "Quantitat de material secret local que cal generar, en GB decimals.",
+      "genRate": "Milions de bits secrets per segon després de l'extracció, no velocitat bruta de la font.",
+      "genWrite": "Milions de bytes escrits a la microSD per segon.",
+      "genLink": "Milions de bits transferits per segon a través de l'enllaç físic."
+    },
+    "info": "Explicació",
+    "close": "Tanca"
+  },
+  "pairing": {
+    "title": "Aparellament físic per contacte",
+    "intro": "Si tens quinze amics, pots trobar-te amb cadascun i aparellar-t'hi per separat. Una reserva assignada a un amic no s'utilitza mai per comunicar-se amb un altre. Cada aparellament té dues reserves secretes direccionals pròpies i material d'autenticació separat.",
+    "you": "Tu",
+    "contact": "Contacte",
+    "local": "Aparellaments locals",
+    "independent": "Cada línia és una relació de claus independent. Els amics que es vulguin comunicar entre ells necessiten el seu propi aparellament.",
+    "cableTitle": "RED → RED durant la trobada física",
+    "cableIntro": "Una opció és una connexió física dedicada connectada només als dominis RED dels dos dispositius per transferir claus. Els ordinadors de xarxa no tenen accés a aquesta connexió. Una altra opció és el lliurament físic de suports extraïbles corresponents i preparats.",
+    "steps": [
+      [
+        "Verifica en persona",
+        "Totes dues persones verifiquen la identitat i el dispositiu de l'altra. A RED s'obre un mode d'aparellament específic iniciat per l'usuari."
+      ],
+      [
+        "Prepara el material secret",
+        "Les reserves direccionals específiques de la parella i el material d'autenticació separat s'assignen a partir de prou material secret generat prèviament dins de RED."
+      ],
+      [
+        "Transfereix de RED a RED",
+        "Un connector dedicat candidat es connecta només a RED. Sense connexió a BLACK; es prefereix un enllaç òptic dedicat que preservi l'aïllament elèctric. L'alternativa amb cable de coure requereix revisar l'aïllament, l'alimentació i les condicions de fallada."
+      ],
+      [
+        "Completa l'aparellament",
+        "Tots dos extrems confirmen localment que la transferència completada està vinculada a l'associació prevista; les transferències interrompudes o incertes no s'activen. Desconnecta l'enllaç i desactiva el port d'aparellament durant el funcionament normal."
+      ]
+    ],
+    "note": "La integritat de la transferència, l'estat coherent als dos dispositius i la gestió de còpies residuals són requisits del protocol d'aparellament.",
+    "visual": {
+      "title": "Transferència de claus entre dominis RED",
+      "labels": [
+        "Generació al dispositiu",
+        "Reserves secretes corresponents",
+        "Trobada en persona",
+        "Transferència només per RED",
+        "Dominis de xarxa separats"
+      ],
+      "caption": "Es preparen reserves secretes corresponents per a tots dos sentits. L'enllaç físic proposat pertany només a RED; BLACK no participa en la transferència de claus."
+    }
+  },
+  "visual": {
+    "caption": "Dominis de maquinari RED i BLACK",
+    "assembled": "Muntat",
+    "exploded": "Vista explosionada",
+    "slider": "Separació del conjunt",
+    "layers": [
+      [
+        "Panell frontal",
+        "La pantalla tàctil, el micròfon i els controls de confiança pertanyen a RED; una càmera és una opció futura."
+      ],
+      [
+        "RED",
+        "L'ordinador sense connexió processa la veu, les claus secretes i l'aleatorietat física; té alimentació pròpia."
+      ],
+      [
+        "Frontera òptica",
+        "Dues vies de dades separades basades en la llum connecten els dominis sense una via elèctrica de dades compartida."
+      ],
+      [
+        "BLACK",
+        "L'ordinador de xarxa transporta trames xifrades i té alimentació pròpia. No s'hi preveu veu en clar."
+      ]
+    ],
+    "note": "",
+    "scroll": "Explora la recerca",
+    "touch": {
+      "inside": "Mira l'interior",
+      "outside": "Exterior",
+      "screen": "Comunicació privada",
+      "ready": "A punt per connectar",
+      "contacts": "Contactes",
+      "messages": "Missatges",
+      "keys": "Reserva de claus",
+      "power": "Alimentació",
+      "emergency": "Protecció d'emergència",
+      "ports": "Interfícies físiques",
+      "items": [
+        [
+          "Superfície tàctil",
+          "La càmera i les entrades i sortides sensibles pertanyen només a RED."
+        ],
+        [
+          "Botó de protecció d'emergència",
+          "Un control d'emergència protegit té com a objectiu aturar la comunicació, retirar les reserves i permetre la destrucció verificable dels suports de claus. La destrucció física és una de les opcions que cal investigar; s'han de validar la irrecuperabilitat de totes les còpies locals de claus i la seguretat de l'usuari."
+        ],
+        [
+          "microSD / SIM",
+          "Els suports de claus RED i les ranures SIM BLACK estan físicament separats, són accessibles i estan dissenyats per evitar confusions."
+        ],
+        [
+          "Connexió d'aparellament",
+          "Interfície física de transferència dedicada només a RED; candidata òptica. Vies de càrrega independents."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Connexions físiques i ranures de targeta",
+      "intro": "Les connexions de targeta, aparellament i càrrega del domini de claus secretes i del domini de xarxa han d'estar físicament separades.",
+      "side": "Vista lateral · disposició conceptual",
+      "labels": [
+        "Pantalla tàctil i càmera",
+        "Control d'emergència protegit",
+        "RED microSD",
+        "Aparellament RED",
+        "BLACK SIM",
+        "Càrrega independent RED / BLACK"
+      ],
+      "detail": ""
+    },
+    "rotation": "Gira el dispositiu"
+  },
+  "library": {
+    "title": "Documents de recerca i registres tècnics",
+    "intro": "Després del relat principal, tria el tema que vols explorar.",
+    "cards": [
+      [
+        "Matemàtiques i document científic",
+        "Teorema de Shannon, autenticació i supòsits d'enginyeria.",
+        "whitepaper/"
+      ],
+      [
+        "Model de seguretat",
+        "Arquitectura, objectius de recerca i límits de verificació.",
+        "research/en/"
+      ],
+      [
+        "Provisió de claus i dispositiu futur",
+        "Trobades físiques, generació sense connexió i visió del telèfon intel·ligent.",
+        "provisioning/en/"
+      ],
+      [
+        "Registres tècnics i fonts",
+        "Maquinari, casos documentats, fonts i requisits de verificació.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Explora"
+  },
+  "learning": {
+    "endpointTitle": "Un missatge, tres punts d'observació",
+    "endpointIntro": "L'Alice xifra el missatge i en Bob el recupera amb la clau compartida. L'Eve observa les dades xifrades que travessen la xarxa. Compara els tres punts d'observació.",
+    "locations": [
+      "Dispositiu final de l'Alice",
+      "Internet",
+      "Dispositiu final del Bob"
+    ],
+    "nodes": [
+      "Alice",
+      "Transport xifrat",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Dades accessibles a l'adversari",
+    "views": [
+      "GO ",
+      "Dades xifrades",
+      "GO "
+    ],
+    "outcomes": [
+      "Si l'entorn de l'emissor que tracta el text en clar està completament compromès, el missatge es pot llegir abans del xifratge.",
+      "L'Eve veu el text xifrat i la informació de trànsit observable. L'apartat següent explica com l'OTP protegeix el contingut.",
+      "Si l'entorn del receptor que tracta el text en clar està completament compromès, el missatge es pot llegir després del desxifratge."
+    ],
+    "endpointTake": "La solució: dissenyar conjuntament el xifratge i la separació dels extrems.",
+    "proofTitle": "Per què no n'hi ha prou amb una potència de càlcul il·limitada?",
+    "proofIntro": "Considera un text xifrat fix de quatre bits. Deixa que l'Eve provi les 16 claus. Cada missatge possible de quatre bits apareix exactament una vegada.",
+    "cipher": "Text xifrat",
+    "message": "Missatge possible",
+    "key": "Clau corresponent",
+    "proofResult": "16 claus, 16 missatges diferents. El text xifrat no fa cap candidat més probable que abans.",
+    "proofNote": "Les probabilitats prèvies dels missatges no canvien; els missatges no han de ser necessàriament equiprobables. Aquest exemple pressuposa una clau OTP de longitud fixa, independent i uniforme.",
+    "maskTitle": "La idea Wegman–Carter: emmascarar el hash",
+    "maskIntro": "Només un model didàctic: triem deliberadament el nombre primer petit 17 perquè es puguin mostrar totes les possibilitats a la pantalla. Els valors van de 0 a 16; mòdul 17 és el residu de dividir per 17. hₐ(x)=a×x mod 17, etiqueta t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Clau hash secreta",
+      "Missatge / trama",
+      "Resultat hash",
+      "Màscara secreta d'un sol ús",
+      "Etiqueta transmesa"
+    ],
+    "maskFirst": "Primer missatge",
+    "maskSecond": "Segon missatge",
+    "maskModes": [
+      "Utilitza màscares noves",
+      "Reutilitza la mateixa màscara"
+    ],
+    "maskObserve": "L'adversari coneix els dos missatges i les dues etiquetes.",
+    "maskPossible": "Claus hash secretes compatibles amb les observacions",
+    "maskConclusion": [
+      "Els 17 candidats continuen sent possibles. En aquest petit model didàctic, un intent d'endevinar l'etiqueta falsificada d'un missatge modificat té probabilitat d'èxit 1/17 (aproximadament 5,88%). Això no és ni una probabilitat de desxifratge ni una estimació de la seguretat d'otpphone.",
+      "Reutilitzar una màscara la cancel·la en la diferència d'etiquetes. Només queda un dels 17 candidats; l'atacant aprèn la clau hash."
+    ],
+    "maskNote": "L'experiment mòdul 17 il·lustra missatges de longitud fixa i d'un sol símbol, no mides reals d'etiqueta. La família hash, les màscares independents i el total d'intents de verificació determinen la cota real de falsificació.",
+    "advanced": "Detall matemàtic: endevinar una etiqueta falsificada",
+    "authPlain": "En Bob utilitza material secret d'autenticació per calcular una etiqueta esperada, com un codi secret de comprovació del missatge. Si en Mallory modifica un missatge, l'etiqueta falsificada també ha de superar aquesta comprovació. El nombre 17 dels experiments següents és un exemple didàctic deliberadament petit, no un paràmetre de seguretat ni un resultat mesurat d'otpphone.",
+    "authToy": "Només model didàctic",
+    "authIdeal": "Exemple d'etiqueta ideal de 128 bits",
+    "authScale": "Si l'etiqueta correcta de 128 bits és uniformement impredictible, hi ha 2¹²⁸ etiquetes possibles i un intent a cegues té probabilitat d'èxit 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Fins i tot un bilió hipotètic d'intents independents per segon durant 13.800 milions d'anys donaria una probabilitat d'èxit de només aproximadament 1 entre 780 milions.",
+    "authCaveat": "L'exemple de 128 bits no és un paràmetre adoptat per otpphone ni una garantia general de falsificació de Wegman–Carter. La cota real depèn de la família hash, la codificació del missatge, les màscares secretes independents, els intents permesos i la implementació. Aquestes decisions i la seva validació continuen sent objecte de recerca."
+  },
+  "story": {
+    "boundary": "Dos objectius de seguretat diferents",
+    "goals": [
+      [
+        "Contingut",
+        "Secret perfecte del missatge davant una potència de càlcul il·limitada."
+      ],
+      [
+        "Dispositiu final",
+        "Separar físicament el text en clar i les claus de l'ordinador de xarxa."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Reserva de claus i gestió d'interrupcions",
+    "intro": "Cada aparellament té reserves separades d'enviament i recepció. En aquest petit model hi ha 12 unitats il·lustratives en cada sentit. Abans d'enviar, reservem tres unitats de manera persistent; si sorgeix incertesa, no tornem a utilitzar mai aquestes unitats.",
+    "direction": "Sentit de comunicació",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Tria un esdeveniment",
+    "scenarios": [
+      "Transmissió normal",
+      "Interrupció d'alimentació",
+      "Estat antic restaurat"
+    ],
+    "steps": [
+      "A punt",
+      "Reserva persistent",
+      "Transmissió / esdeveniment",
+      "Reinici"
+    ],
+    "legend": [
+      "Disponibles",
+      "Reservades",
+      "Consumides",
+      "Retirades"
+    ],
+    "remaining": "Unitats disponibles",
+    "cursor": "Marcador de progrés persistent",
+    "anchor": "Progrés verificat independentment",
+    "other": "Reserva de l'altre sentit",
+    "prev": "Pas anterior",
+    "next": "Pas següent",
+    "status": [
+      "A punt per a una nova transmissió.",
+      "Es reserven tres unitats de manera persistent abans de la transmissió.",
+      "Transmissió completada; aquestes unitats no es tornaran a utilitzar mai.",
+      "Després del reinici, continua a l'interval segur següent.",
+      "El resultat de la transmissió és incert després de la pèrdua d'alimentació. Retira les unitats reservades.",
+      "Després del reinici, no tornis mai a l'interval retirat.",
+      "S'ha restaurat un registre antic: el registre va per darrere del marcador de progrés independent.",
+      "S'ha detectat una discrepància. S'atura la comunicació amb aquesta reserva."
+    ],
+    "stopped": "Ús suspès",
+    "note": "Requereix registres persistents i detecció independent de la reversió d'estat. Retirar una reserva no implica esborrar-la físicament."
+  },
+  "detail": {
+    "xor": "Explora el xifratge de bits i la demostració matemàtica",
+    "reserve": "Gestió de claus durant les interrupcions",
+    "budget": "Calcula la capacitat de comunicació i de claus",
+    "mask": "Explora les matemàtiques de l'autenticació",
+    "summary": "La confidencialitat, l'autenticació i la separació física treballen conjuntament."
+  },
+  "generation": {
+    "title": "Generació de claus al dispositiu",
+    "intro": "Un toc inicia la generació. La recollida d'entropia, l'extracció i l'emmagatzematge es fan dins de RED.",
+    "stages": [
+      [
+        "Font física",
+        "Soroll electrònic o esdeveniments quàntics"
+      ],
+      [
+        "Proves de funcionament",
+        "Supervisió contínua de mostres brutes"
+      ],
+      [
+        "Extracció matemàtica",
+        "Sortida acotada a partir d'entropia suficient"
+      ],
+      [
+        "RED microSD",
+        "Reserva local, encara no compartida"
+      ]
+    ],
+    "button": "Genera claus",
+    "fault": "Mostra una fallada de la font",
+    "reset": "Reinicia",
+    "states": [
+      "A punt per començar",
+      "Reserva local preparada. Cal aparellament físic.",
+      "Error de la font: generació aturada. No s'aprova material nou.",
+      "Error d'emmagatzematge: no s'aprova cap reserva nova. El material incert no es reassigna."
+    ],
+    "note": "Després d'una fallada, cal tornar a validar la font i la reserva.",
+    "calc": "Calcula el temps de generació de claus",
+    "capacity": "Material que cal generar (GB)",
+    "rate": "Taxa neta després de l'extracció (Mbit/s, suposada)",
+    "write": "Taxa d'escriptura a microSD (MB/s, suposada)",
+    "link": "Taxa de transferència física (Mbit/s, suposada)",
+    "results": [
+      "Generació física",
+      "Escriptura local a microSD",
+      "Còpia física (enllaç ideal)",
+      "Temps seqüencial total"
+    ],
+    "hours": "hores",
+    "minutes": "min",
+    "days": "dies",
+    "calcNote": "GB decimals. La taxa de generació és la sortida neta després de l'extracció. S'exclouen el temps d'escriptura a la destinació i la sobrecàrrega del protocol.",
+    "deep": "Explora les matemàtiques de l'aleatorietat",
+    "principles": [
+      "Entropia física",
+      "Sense expansió determinista de claus",
+      "Sense dependència de xarxa",
+      "Aturada en cas de fallada"
+    ],
+    "screenTitle": "Reserva de claus",
+    "screenSub": "Generació al dispositiu",
+    "screenStates": [
+      "A punt",
+      "Reserva local preparada",
+      "Error de la font",
+      "Error d'emmagatzematge"
+    ],
+    "screenNotes": [
+      "Comença amb un toc.",
+      "Cal aparellament físic per compartir.",
+      "Generació de claus noves suspesa.",
+      "El material escrit no s'ha activat."
+    ],
+    "faultDetail": "Explora els escenaris de fallada",
+    "storageFault": "Mostra una fallada d'emmagatzematge",
+    "idle": "En espera",
+    "done": "Completat",
+    "blocked": "Aturat"
+  },
+  "daily": {
+    "title": "Reserves de claus per contacte",
+    "intro": "L'Alice pot seleccionar en Bob, la Carol o en Dave per enviar un missatge o iniciar una trucada. El dispositiu comprova les dues reserves direccionals de claus d'aquell aparellament. Cada aparellament té una reserva independent.",
+    "features": [
+      [
+        "Trucada de veu",
+        "Primer objectiu del prototip"
+      ],
+      [
+        "Videotrucada",
+        "Objectiu futur"
+      ],
+      [
+        "Missatges i enregistraments",
+        "Objectiu futur"
+      ],
+      [
+        "Fotografies, vídeo i fitxers",
+        "Objectiu futur"
+      ]
+    ],
+    "open": "Explora la interfície de comunicació",
+    "contacts": "Aparellaments",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Envia",
+    "in": "Rep",
+    "actions": [
+      "Envia un missatge curt",
+      "Trucada de veu de 10 min",
+      "Envia un fitxer de 5 MB",
+      "Rep un fitxer de 5 MB"
+    ],
+    "actionNames": [
+      "Missatge curt",
+      "Trucada de veu",
+      "Transmissió de fitxer",
+      "Recepció de fitxer"
+    ],
+    "status": [
+      "Tria un contacte i una operació.",
+      "Consum de claus deduït de la reserva.",
+      "Reserva de claus insuficient. No s'ha iniciat l'operació."
+    ],
+    "reset": "Reinicia",
+    "note": "Càlcul: missatges de 500 bytes, veu de 16 kbps per sentit, trames de 20 ms, màscares de 128 bits i blocs de 4096 bytes. S'exclou la sobrecàrrega del protocol.",
+    "detail": "Segueix una trama per la xarxa",
+    "low": "Reserva baixa",
+    "ready": "Aparellat",
+    "used": "Cost de l'última operació",
+    "none": "Encara no hi ha cap operació"
+  },
+  "glossary": {
+    "metadata": [
+      "metadades",
+      "Temps, mida, adreces i altra informació sobre la comunicació, no sobre el contingut."
+    ],
+    "zero-day": [
+      "zero-day",
+      "Una vulnerabilitat per a la qual els defensors encara no han tingut una oportunitat efectiva d'aplicar un pedaç."
+    ],
+    "zero-click": [
+      "zero-click",
+      "Un atac que no requereix cap acció de la víctima, com ara fer clic en un enllaç."
+    ],
+    "endpoint": [
+      "seguretat dels dispositius finals",
+      "Protecció dels dispositius i entorns que tracten missatges o àudio llegibles."
+    ],
+    "e2ee": [
+      "xifratge d'extrem a extrem",
+      "Xifratge en què els extrems comunicants xifren i desxifren el contingut. La seguretat del text en clar depèn de la integritat d'aquests dispositius."
+    ],
+    "pqc": [
+      "criptografia postquàntica",
+      "Algorismes dissenyats contra atacs quàntics i clàssics coneguts, encara basats en supòsits computacionals."
+    ],
+    "pnp": [
+      "P contra NP",
+      "Un problema obert que pregunta si tot problema de decisió verificable eficientment té una solució eficient. P = NP descartaria asimptòticament les funcions unidireccionals computacionals estàndard; P ≠ NP per si sol no n'estableix l'existència. Les conseqüències pràctiques depenen dels costos dels algorismes."
+    ],
+    "asi": [
+      "superintel·ligència artificial",
+      "Una forma hipotètica d'IA que supera la capacitat humana en un ampli ventall de tasques cognitives."
+    ],
+    "airgap": [
+      "aïllament físic de la xarxa (air gap)",
+      "Desconnexió física d'un sistema sensible de les xarxes. otpphone aplica aquest principi mitjançant maquinari RED sense ràdio, alimentació independent i enllaços òptics que transporten dades xifrades i autenticades. Les interfícies òptiques formen vies de dades controlades."
+    ],
+    "otp": [
+      "clau d'un sol ús",
+      "Una clau uniforme, independent i secreta, com a mínim tan llarga com el missatge i que no es reutilitza mai."
+    ],
+    "its": [
+      "secret basat en la teoria de la informació",
+      "Confidencialitat fonamentada en límits matemàtics de la informació disponible per a un adversari, independentment de la potència de càlcul."
+    ],
+    "plaintext": [
+      "text en clar",
+      "Contingut llegible abans del xifratge o després del desxifratge."
+    ]
+  },
+  "contextSources": {
+    "title": "Proves i fonts",
+    "more": "Explora els esdeveniments i les fonts documentats",
+    "items": [
+      [
+        "PCLOB · supervisió de la vigilància dels EUA",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · orientacions sobre WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · debilitats criptogràfiques (juliol de 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · avaluació de la recerca postquàntica (1 de desembre de 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P contra NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · horitzons temporals de tasques",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · carta de pausa (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · objectius de seguretat",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · limitacions",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · ús segur",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · secret perfecte (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · confirmació forense de Graphite (juny de 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen et al. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · auditoria i procés de seguretat (21 de novembre de 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27 de setembre de 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo et al. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Nacions Unides · debat del Consell de Seguretat sobre IA (19 de desembre de 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · transició immediata a la criptografia postquàntica",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA i CISA · declaració conjunta sobre seguretat criptogràfica",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Vuit empreses tecnològiques · declaració conjunta sobre la transició a PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}

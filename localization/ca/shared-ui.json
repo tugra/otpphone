@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Per què?",
+      "Matemàtiques",
+      "Maquinari",
+      "Claus",
+      "Recerca"
+    ],
+    "menu": "Menú",
+    "language": "Idioma del web",
+    "theme": "Canvia el tema",
+    "system": "Utilitza el tema del sistema",
+    "project": "Recerca independent",
+    "description": "Exploració del secret perfecte i del maquinari físicament separat.",
+    "resources": "Recerca",
+    "paper": "Document científic",
+    "security": "Model de seguretat",
+    "provision": "Provisió de claus",
+    "records": "Registre tècnic",
+    "lab": "Laboratori de recerca",
+    "source": "Codi font",
+    "home": "Relat principal",
+    "top": "Torna a l'inici",
+    "status": "Fase de recerca i disseny",
+    "search": "Cerca registres tècnics",
+    "filter": "Categoria de registres",
+    "all": "Totes les categories",
+    "count": "Registres coincidents",
+    "empty": "No hi ha registres coincidents.",
+    "fallback": "Aquest document encara no s'ha traduït a la llengua seleccionada. Es mostra l'edició anglesa."
+  },
+  "overview": {
+    "paper": [
+      "Secret perfecte i recerca de maquinari",
+      "El teorema de l'OTP ideal i la validació del dispositiu proposat són qüestions diferents.",
+      "Secret perfecte · quan la probabilitat condicionada està definida",
+      [
+        [
+          "Principi demostrat",
+          "Clau independent, secreta, uniforme i d'un sol ús."
+        ],
+        [
+          "Recerca de protocols",
+          "Autenticació basada en la teoria de la informació, material secret separat."
+        ],
+        [
+          "Recerca de maquinari",
+          "Fronteres físiques, entropia i cicle de vida de les claus."
+        ]
+      ]
+    ],
+    "security": [
+      "Amenaça, resposta de disseny i verificació",
+      "Reduir la superfície d'atac no demostra la seguretat de tot un dispositiu.",
+      "Resposta proposada",
+      "Proves necessàries",
+      [
+        [
+          "Observació de la xarxa",
+          "Confidencialitat del contingut amb OTP",
+          "Supòsits i distribució de claus",
+          "perfect-secrecy"
+        ],
+        [
+          "Ordinador de xarxa compromès",
+          "Separació RED / BLACK",
+          "Revisió d'interfície i aïllament",
+          "red-black"
+        ],
+        [
+          "Trames falsificades o reenviades",
+          "Autenticació i comprovació de comptadors",
+          "Proves del protocol i de fallades",
+          "auth"
+        ],
+        [
+          "Entropia física feble",
+          "Proves de la font i aturada en cas de fallada",
+          "Cota d'entropia i revisió de l'extractor",
+          "integrated-entropy"
+        ],
+        [
+          "Compromís de RED o compromís físic",
+          "Reducció del domini de confiança",
+          "Avaluació física i de canals laterals",
+          "limitations"
+        ]
+      ],
+      "Les metadades, la disponibilitat i un domini RED compromès no queden protegits automàticament per aquesta arquitectura."
+    ],
+    "provision": [
+      "Generació, aparellament i reposició de claus",
+      "El material secret es prepara al dispositiu; només hi ha una reserva compartida després d'una transferència física de confiança.",
+      [
+        [
+          "Genera",
+          "Entropia física i microSD local dins de RED"
+        ],
+        [
+          "Assigna",
+          "Reserves independents per contacte i sentit"
+        ],
+        [
+          "Troba't",
+          "Verificació d'identitat i transferència física només per RED"
+        ],
+        [
+          "Utilitza / reposa",
+          "Un sol ús; aturada en esgotar-se i compartició de material nou"
+        ]
+      ],
+      "Visió futura: un entorn de xarxa quotidià i un domini de confiança separat per a la comunicació privada."
+    ],
+    "register": [
+      "Categories de registres tècnics",
+      "Requisits, components candidats, interfícies, incidents documentats i fonts. Els recomptes de registres no són resultats de validació.",
+      "Registres",
+      "Categories",
+      "Per pàgina",
+      "Esborra els filtres"
+    ],
+    "related": "Continua explorant",
+    "contents": "Continguts"
+  },
+  "inline": {
+    "previous": "Anterior",
+    "next": "Següent",
+    "whitepaper": "DOCUMENT CIENTÍFIC",
+    "research": "MODEL DE SEGURETAT",
+    "provisioning": "PROVISIÓ DE CLAUS",
+    "technical-register": "REGISTRE TÈCNIC",
+    "back": "← Torna a la recerca",
+    "contents": "Continguts",
+    "sections": "Apartats de recerca",
+    "expand": "Desplega-ho tot",
+    "collapse": "Plega-ho tot",
+    "navigation": "Navegació"
+  }
+}
