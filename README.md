@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://tugrateng.com/otpphone/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
-      <img src="assets/wordmark.svg" width="280" alt="otpphone">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/otpphone-lockup-dark.svg">
+      <img src="assets/brand/otpphone-lockup-light.svg" width="360" alt="otpphone">
     </picture>
   </a>
 </p>
@@ -111,7 +111,11 @@ python3 -m http.server 8080
 
 Open [localhost:8080](http://localhost:8080/). The [GitHub Actions workflow](.github/workflows/verify-website.yml) also checks the packaged runtime in Chromium, Firefox and WebKit, without deployment.
 
-The current narrative is available in English and Turkish. Other language selections explicitly fall back to English where the new narrative is unfinished. Earlier translation drafts are retained; the target is 41 complete editions. See [changelog](CHANGELOG.md) for development history.
+The current production package supports 24 languages, including English and Turkish. The remaining 17 complete translation drafts are being qualified in the separate final localization release candidate. Unsupported locale selections fall back to English. See [changelog](CHANGELOG.md) for development history.
+
+## Visual identity
+
+[Brand assets and usage guide](assets/brand/README.md) · [Primary SVG icon](assets/brand/otpphone-icon.svg)
 
 ## Foundations and contribution
 
