@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Hvers vegna?",
+      "Stærðfræði",
+      "Tæki",
+      "Lyklar",
+      "Rannsóknir"
+    ],
+    "menu": "Valmynd",
+    "language": "Tungumál vefsins",
+    "theme": "Breyta útliti",
+    "system": "Nota útlit kerfis",
+    "project": "Sjálfstæðar rannsóknir",
+    "description": "Rannsóknir á fullkominni leynd og efnislega aðskildum vélbúnaði.",
+    "resources": "Rannsóknir",
+    "paper": "Vísindagrein",
+    "security": "Öryggislíkan",
+    "provision": "Lykilafhending",
+    "records": "Tækniskrá",
+    "lab": "Rannsóknarstofa",
+    "source": "Frumkóði",
+    "home": "Meginsaga",
+    "top": "Efst á síðu",
+    "status": "Rannsóknar- og hönnunarstig",
+    "search": "Leita í tækniskrá",
+    "filter": "Flokkur færslu",
+    "all": "Allir flokkar",
+    "count": "Samsvarandi færslur",
+    "empty": "Engar samsvarandi færslur.",
+    "fallback": "Þetta skjal hefur ekki enn verið þýtt á valið tungumál. Enska útgáfan er birt."
+  },
+  "overview": {
+    "paper": [
+      "Fullkomin leynd og vélbúnaðarrannsóknir",
+      "Hin fræðilega OTP-setning og sannprófun fyrirhugaðs tækis eru ólíkar spurningar.",
+      "Fullkomin leynd · þegar skilyrtu líkurnar eru skilgreindar",
+      [
+        [
+          "Sönnuð meginregla",
+          "Óháður, leyndur, jafndreifður einnota lykill."
+        ],
+        [
+          "Rannsóknir á samskiptareglum",
+          "Sannvottun samkvæmt upplýsingafræði, aðskilið leyniefni."
+        ],
+        [
+          "Vélbúnaðarrannsóknir",
+          "Efnisleg mörk, óreiða og lífsferill lykla."
+        ]
+      ]
+    ],
+    "security": [
+      "Ógn, viðbrögð hönnunar og sannprófun",
+      "Minnkun árásarflatar staðfestir ekki öryggi alls tækisins.",
+      "Fyrirhuguð viðbrögð",
+      "Nauðsynleg gögn",
+      [
+        [
+          "Athugun netumferðar",
+          "Leynd innihalds með OTP",
+          "Lykilforsendur og dreifing",
+          "perfect-secrecy"
+        ],
+        [
+          "Nettölva tekin yfir",
+          "Aðskilnaður RED / BLACK",
+          "Athugun viðmóta og einangrunar",
+          "red-black"
+        ],
+        [
+          "Falsaðir eða endursendir rammar",
+          "Sannvottun og teljarapróf",
+          "Samskiptareglu- og bilunarpróf",
+          "auth"
+        ],
+        [
+          "Veik efnisleg óreiða",
+          "Uppsprettupróf og örugg stöðvun við bilun",
+          "Óreiðumörk og úttekt útdráttaraðferðar",
+          "integrated-entropy"
+        ],
+        [
+          "RED tekið yfir eða efnislegt inngrip",
+          "Minnka trausta svæðið",
+          "Mat á efnislegri vernd og hliðarrásum",
+          "limitations"
+        ]
+      ],
+      "Lýsigögn, tiltækileiki og RED-svæði sem hefur verið tekið yfir njóta ekki sjálfkrafa verndar þessa arkitektúrs."
+    ],
+    "provision": [
+      "Lykilmyndun, pörun og endurnýjun",
+      "Leyniefni er undirbúið innan tækisins; sameiginlegur forði verður aðeins til eftir traustan efnislegan flutning.",
+      [
+        [
+          "Mynda",
+          "Efnisleg óreiða og staðbundið microSD innan RED"
+        ],
+        [
+          "Úthluta",
+          "Óháður forði fyrir hvern tengilið og stefnu"
+        ],
+        [
+          "Hittast",
+          "Sannreyna auðkenni og flytja efni aðeins um RED"
+        ],
+        [
+          "Nota / endurnýja",
+          "Einnota; stöðva þegar forði þrýtur og deila nýju efni"
+        ]
+      ],
+      "Framtíðarsýn: venjulegt netumhverfi og aðskilið traust svæði fyrir einkasamskipti."
+    ],
+    "register": [
+      "Flokkar tæknifærslna",
+      "Kröfur, íhlutir til skoðunar, viðmót, skráð atvik og heimildir. Fjöldi færslna er ekki niðurstaða sannprófunar.",
+      "Færslur",
+      "Flokkar",
+      "Á síðu",
+      "Hreinsa síur"
+    ],
+    "related": "Kannaðu áfram",
+    "contents": "Efnisyfirlit"
+  },
+  "inline": {
+    "previous": "Fyrra",
+    "next": "Næsta",
+    "whitepaper": "Rannsóknarskýrsla",
+    "research": "Rannsóknir",
+    "provisioning": "Lykilafhending",
+    "technical-register": "Tækniskrá",
+    "back": "Til baka",
+    "contents": "Efnisyfirlit",
+    "sections": "Kaflar",
+    "expand": "Opna",
+    "collapse": "Fella saman",
+    "navigation": "Leiðsögn"
+  }
+}

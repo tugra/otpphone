@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Framtíð einkasamskipta",
+  "nav": [
+    "Hvers vegna?",
+    "Stærðfræði",
+    "Vélbúnaður",
+    "Lyklar",
+    "Rannsóknir"
+  ],
+  "language": "Tungumál vefsins",
+  "theme": "Breyta útliti",
+  "skip": "Fara í efni",
+  "fallback": "Þetta tungumál er ekki tilbúið enn. Þú lest ensku útgáfuna; hægt er að breyta stafrófi tilraunarinnar sérstaklega.",
+  "eyebrow": "SJÁLFSTÆTT VERKFRÆÐIVERKEFNI · RANNSÓKNARSTIG",
+  "hero": "Sími hannaður fyrir einkasímtöl",
+  "lead": "otpphone er símahugmynd sem er hönnuð til að standast hlerun. Með rétt notuðum einnota lyklum geta hvorki ofurtölvur né skammtatölvur ráðið dulkóðað samtal. Til að draga úr hættu af njósnahugbúnaði aðskilur hönnunin rödd og leynilykla efnislega frá vélbúnaði sem tengist internetinu.",
+  "start": "Sjáðu hvernig þetta virkar",
+  "expert": "Kannaðu rannsóknirnar",
+  "concept": "Tækjahugmynd · ekki smíðað enn",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "HVERS VEGNA",
+      "title": "Stafrænt eftirlit og gervigreind",
+      "paragraphs": [
+        "Skáldsagan Nineteen Eighty-Four eftir George Orwell lýsir samfélagi þar sem möguleikinn á stöðugu eftirliti breytir því hvernig fólk hugsar og talar. Uppljóstranir Edwards Snowden árið 2013 komu eftirlitsáætlunum stjórnvalda inn í opinbera umræðu. Bandaríska eftirlitsnefndin um friðhelgi einkalífs og borgaraleg réttindi rannsakaði fjöldasöfnun símaskráa og aðrar eftirlitsheimildir. Jafnvel [[metadata]] símtals geta afhjúpað tengsl og venjur.",
+        "Öflugustu árásirnar geta haldist leyndar árum saman. EternalBlue varð almennt þekkt árið 2017 og var notað í WannaCry eftir að Microsoft gaf út öryggisuppfærslu. Árið 2021 skrásetti Citizen Lab FORCEDENTRY, [[zero-click]] árás á iMessage sem var notuð til að koma njósnahugbúnaði fyrir. [[zero-day]] getur verið nýtt löngu áður en uppgötvun þess verður opinber. Svo lengi sem við reiðum okkur á nettengd tæki eru óuppgötvaðir veikleikar hluti af ógnarlíkani okkar.",
+        "Gervigreind opnar nýja möguleika í dulmálsgreiningu. Í júlí 2026 greindi Anthropic frá framförum gegn undirskriftaraðferðinni HAWK, sem er til skoðunar, og AES með færri umferðum. Rannsóknir fyrirtækisins í lok nóvember beindust að forsendum um grindur sem liggja að baki [[pqc]]. Breska NCSC mat fræðilegu niðurstöðuna 1. desember og hélt fast við traust sitt á ML-KEM og ML-DSA í notkun. Stærðfræðilegar uppgötvanir framtíðarinnar gætu breytt öryggisforsendum fjármálakerfa og einkasamskipta.",
+        "Þann 2. desember 2026 greindi NSA frá því að leiðandi gervigreindarfyrirtæki hefðu upplýst um uppgötvanir sem snerta sum dulmálskerfi í notkun. Stofnunin hvatti rekstraraðila þjóðaröryggiskerfa til að flýta umskiptum yfir í dulritun sem þolir skammtatölvur. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI og Oracle lýstu sameiginlega yfir stuðningi við hraðari innleiðingu NIST-staðla. Hraði stærðfræðilegra uppgötvana er nú áþreifanlegt áhyggjuefni stjórnvalda og tæknigeirans. Hvernig geta einkasamskipti haldist örugg í gegnum sífellt öflugri kynslóðir tölvutækni?",
+        "METR fylgist með lengd og flækjustigi verkefna sem gervigreindarfulltrúar geta lokið. International AI Safety Report 2026 tekur saman gögn um vaxandi netöryggisgetu og ólík vísindaleg möt á hugsanlegu stjórnleysi í framtíðinni. Ritgerðir Darios Amodei og opið bréf Future of Life Institute frá 2023 vekja einnig athygli á afleiðingum þessarar tækni. Hver mun stjórna uppgötvunum sem samkeppni rannsóknarstofa, fyrirtækja og ríkja flýtir fyrir?",
+        "Ímyndum okkur að framtíðar-[[asi]], ríki eða rannsóknarstofa uppgötvi mun skilvirkara stærðfræðilegt reiknirit. Slík uppgötvun gæti verið leyndarmál í þágu stefnumarkandi yfirburða. Óleysta [[pnp]] vandamálið varpar ljósi á dýpri spurningar um útreikninga; jafnvel án lausnar þess gæti uppgötvun ógilt tiltekna dulmálsforsendu. Einkasamskipti eiga skilið grundvöll sem heldur gildi sínu þótt reiknigeta andstæðings verði ótakmörkuð."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "ÖRYGGI ENDASTÖÐVA",
+      "title": "Öryggi endastöðva",
+      "paragraphs": [
+        "Þegar Alice hringir í Bob nemur sími hennar röddina, dulkóðar hana og sendir um netið. Sími Bobs afkóðar gögnin og spilar hljóðið. [[e2ee]] verndar efnið í flutningi. Bæði tækin vinna með [[plaintext]] og því er [[endpoint]] þeirra jafn mikilvægt. Eve fylgist óvirkt með netumferð; Mallory er virkur andstæðingur sem getur breytt, stöðvað eða endursent skilaboð.",
+        "Android, iOS, Windows, macOS og Linux bjóða upp á gagnlegar öryggisráðstafanir. Signal, SimpleX og Session verja skilaboð, Qubes OS aðskilur öryggissvæði og Tails og Tor Browser bæta friðhelgi og nafnleynd. Allar þessar aðferðir reiða sig á heilleika þeirra íhluta sem vinna með læsileg gögn. Árásaraðili sem ræður því umhverfi getur tekið samtal upp við upptökin.",
+        "Hljóðnemi, fastbúnaðarhluti eða forréttindaferli sem hefur verið tekið yfir getur tekið samtal upp fyrir dulkóðun. Uppfærslur og hólfaskipting draga úr útsetningu fyrir þekktum árásum. Efnislegur aðskilnaður, innblásinn af meginreglunni um [[airgap]], býður upp á leið til að fjarlægja beinan netaðgang úr viðkvæma vélbúnaðinum sjálfum.",
+        "Umhverfið skiptir líka máli. Símar, úr, fartölvur og hljóðnemar í nágrenninu geta tekið upp tal. Tæki sem hefur verið tekið yfir og er í gangi gæti geymt upptökur án nettengingar og sent þær þegar það tengist aftur. Töskur sem skýla útvarpsmerkjum taka á útvarpsmerkjum; hljóðræn friðhelgi krefst sérstakra varúðarráðstafana, meðal annars að óþarfa upptökutækjum sé haldið fjarri.",
+        "otpphone beitir þessari meginreglu með rafmagnslega einangruðu RED-svæði með eigin örgjörva, aflgjafa, hljóðviðmótum og leynigeymslu. BLACK sér um nettengingu. Tvær sérhæfðar einstefnu ljóstengingar flytja sannvottaða dulkóðaða ramma á milli svæðanna. RED á móttökustað sannreynir rammagerð, ferskleika og Wegman–Carter sannvottunarmerkið áður en ódulkóðuð gögn eru afhent. Þessi samsetning er hönnuð til að takmarka verulega aðgang nettölvunnar að viðkvæmum aðgerðum; þáttari, fastbúnaður og efnisleg mörk eru skýr viðfangsefni verkfræðilegrar sannprófunar."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "EINNOTA LYKLAR",
+      "title": "Fullkomin leynd með einnota lykli",
+      "paragraphs": [
+        "Árið 1949 setti Claude Shannon fram formlega skilgreiningu á eiginleika sem nefnist fullkomin leynd. Rétt notaður [[otp]] veitir [[its]]: að uppfylltum nákvæmum forsendum um lykilinn gefur dulmál skilaboða af fastri lengd andstæðingi engar viðbótarupplýsingar um innihaldið, jafnvel með ótakmarkaða reiknigetu.",
+        "Prófaðu án tölvu. Veldu stafróf og númeraðu hvert tákn frá núlli. Leggðu númer hvers skilaboðatákns við samsvarandi númer leynilykilsins og byrjaðu aftur frá upphafi þegar komið er að enda stafrófsins. Móttakandinn dregur sömu lykiltölur frá.",
+        "Fyrir öll skilaboð af sömu lengd er nákvæmlega einn samsvarandi lykill. Ef lykillinn er jafndreifður, óháður skilaboðunum, leyndur og aldrei endurnotaður, eru líkurnar á dulmálinu þær sömu fyrir öll möguleg skilaboð. Árásaraðilinn fær engar viðbótarupplýsingar um hvaða skilaboð voru send.",
+        "Verkefni otpphone er að útfæra þennan stærðfræðilega eiginleika í vélbúnaði. Lykilmyndun án nettengingar, örugg pörun, sannvottun samkvæmt upplýsingafræði og efnislegur aðskilnaður mynda verkfræðilegan grundvöll fyrirhugaðs tækis."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "SANNVOTTUN SKILABOÐA",
+      "title": "Sannvottun skilaboða",
+      "paragraphs": [
+        "Ef Mallory breytir hluta af dulmáli Alice geta skilaboðin sem Bob afkóðar einnig breyst. Bob þarf að staðfesta að skilaboðin séu frá Alice og að þeim hafi ekki verið breytt. Sannvottun skilaboða veitir þessa viðbótarvörn.",
+        "Wegman–Carter aðferðin notar aðskilið leyniefni til sannvottunar. Sendandinn myndar merki úr skilaboðunum og leyniefninu. Móttakandinn framkvæmir samsvarandi sannprófun og hafnar gögnum sem standast hana ekki.",
+        "Wegman–Carter sannvottun ver merki sem leitt er af skilaboðunum með nýrri leynigrímu. Árásaraðili sem breytir ramma verður einnig að mynda gilt merki. Valin fjölskylda hakkafalla, lengd merkis og leyfður fjöldi sannprófunartilrauna ákvarða efri mörk fölsunarlíkinda."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "ARKITEKTÚR VÉLBÚNAÐAR",
+      "title": "RED og BLACK vélbúnaðarsvæði",
+      "paragraphs": [
+        "Fyrirhugað RED-svæði hefur hvorki netviðmót né þráðlausan fjarskiptavélbúnað. Nettenging tilheyrir BLACK. Gögn sem fara yfir mörkin eru takmörkuð við tilgreind ljósviðmót.",
+        "RED sér um hljóðnema, hljóðútgang með snúru, skjá og geymslu leynilykla. Myndavél myndi tilheyra RED ef myndsamskipti yrðu þróuð síðar. RED og BLACK hafa sjálfstæða örgjörva, minni og aflgjafa.",
+        "Hvor stefna notar sérstakan ljóssendi og ljósnema sem viðhalda rafmagnslegum aðskilnaði tölvanna tveggja. RED dulkóðar innihaldið og bætir við sannvottunarmerki. BLACK flytur ógegnsæja rammann sem verður til. Á hinum endanum framfylgir RED stærð og sniði ramma, sannreynir ferskleika og sannvottun og afkóðar síðan hljóðið. Þessi þröngu ljósviðmót eru einu fyrirhuguðu gagnaleiðirnar við venjuleg samskipti."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "LÍFSFERILL LYKLA",
+      "title": "Lykilmyndun án nettengingar og pörun",
+      "paragraphs": [
+        "Í fyrirhuguðu vinnuferli ýtir Alice á einn hnapp. Eining fyrir efnislegt slembiferli innan RED myndar leyniefni án nettengingar og skrifar það á eigið microSD-kort. Markmiðið er að framkvæma aðgerðina án sérstakrar tölvu.",
+        "Efnislegi uppsprettugjafinn verður að veita næga leynilega óreiðu. Heilbrigðispróf uppsprettu og viðeigandi stærðfræðileg útdráttaraðferð eru notuð; stutt fræ er aldrei þanið út í langan lykil. Ef uppsprettan bilar stöðvast myndunin án reiknilegrar varaleiðar.",
+        "Alice og Bob hittast í eigin persónu og deila parbundnum lyklaforða fyrir hvora stefnu og aðskildu sannvottunarefni um RED-tenginguna. Leynibitar sem úthlutað er fyrir hvora stefnu eru aðeins notaðir einu sinni."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "FERÐALAG SÍMTALS",
+      "title": "Einkasamskipti og lykilnotkun",
+      "paragraphs": [
+        "Eftir örugga pörun fara Alice og Bob hvort sína leið. Þegar Alice talar kóðar RED-svæði hennar hljóðið, dulkóðar það með nýjum lykilbitum og bætir við sannvottunarmerki.",
+        "BLACK-tölva Alice flytur rammann um netið til BLACK-tölvu Bobs. RED-svæði Bobs sannreynir rammann, afkóðar hann með samsvarandi lykli og spilar hljóðið um heyrnartól með snúru. Umferð frá Bob til Alice notar aðskilinn forða.",
+        "Markmiðið er samskiptaarkitektúr sem krefst ekki trausts fjarskiptafyrirtækis. Í reynd felur það í sér vandaða umsjón með endanlegum leyniforða og vernd trausts vélbúnaðar.",
+        "Raddskipti eru fyrsta vélbúnaðarmarkmiðið. Myndsímtöl, textaskilaboð, raddupptökur, ljósmyndir, myndskeið og skráaflutningur geta nýtt sömu OTP-meginreglu; þau eru síðari markmið varðandi viðmót, geymslu og afköst."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "RANNSÓKNIR",
+      "title": "Vísindalegar og verkfræðilegar rannsóknir",
+      "paragraphs": [
+        "otpphone er á rannsóknar- og hönnunarstigi. Lykilmyndun, efnislegur aðskilnaður og sannvottun eru þróuð saman til að færa stærðfræðilegar niðurstöður yfir í samskiptatæki.",
+        "Sannprófunaráætlun okkar beinist að traustum vélbúnaði, lífsferli lykla, fastbúnaði, þáttara, uppruna íhluta, efnislegum og rafsegulleka og lýsigögnum umferðar. Sex efnisleg sannprófunarþrep skilgreina þau gögn sem þarf áður en hægt er að samþykkja fyrirhugaðan arkitektúr.",
+        "Rannsóknarsafnið sameinar stærðfræðilegar sannanir, íhluti til skoðunar, samskiptaregluhönnun, verkfræðilegar mótvægisaðgerðir og tilraunir sem þarf til að meta þær."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Sími Alice",
+    "Net",
+    "Sími Bobs",
+    "Ódulkóðaður texti",
+    "Dulmál",
+    "Ódulkóðaður texti",
+    "Sími sem hefur verið tekinn yfir getur afhjúpað ódulkóðuð gögn."
+  ],
+  "otp": {
+    "title": "Prófaðu með blýanti og blaði",
+    "intro": "Röð tákna og stærð stafrófsins skilgreina útreikninginn. Þetta er sameiginlegt táknasafn, ekki raunverulegt lyklaborðsútlit. Notaðu eigið lyklaborð eða veldu annað safn.",
+    "alphabet": "Dulkóðunarstafróf",
+    "custom": "Mitt eigið táknasafn",
+    "follow": "Fylgja tungumáli vefsins",
+    "sample": "Dæmi um táknasafn fyrir þetta ritkerfi, ekki allt ritkerfið. Bættu við eigin táknum ef þörf krefur.",
+    "customLabel": "Sláðu inn tákn í röð (bil má vera með)",
+    "apply": "Nota stafróf",
+    "size": "Fjöldi tákna",
+    "msg": "Skilaboð",
+    "key": "Kennslulykill",
+    "cipher": "Dulmál",
+    "decoded": "Endurheimt skilaboð",
+    "example": "Endurhlaða dæmi",
+    "mode": "Aðgerð",
+    "encrypt": "Dulkóða",
+    "decrypt": "Afkóða",
+    "alternative": "Gefðu sama dulmáli aðra merkingu",
+    "alternativeInput": "Önnur skilaboð af sömu lengd",
+    "alternateKey": "Lykill sem gefur þessi skilaboð",
+    "formula": "Leggðu saman eða dragðu frá í hverjum dálki, með umslagi við stærð stafrófsins.",
+    "invalid": "Notaðu tákn úr stafrófinu; inntak og lykill verða að vera jafn löng (1–64 tákn).",
+    "invalidAlphabet": "Notaðu 2–256 ólík, gild tákn.",
+    "privacy": "Reiknað í vafranum þínum. Sláðu ekki inn raunverulega leynilykla.",
+    "inputRow": "Inntak",
+    "keyRow": "Lykill",
+    "outputRow": "Niðurstaða",
+    "prior": "Sjáðu hvernig eitt dulmál passar við tvenn ólík skilaboð. Fyrri þekking um hvor skilaboðin voru líklegri helst óbreytt; dulmálið bætir engum nýjum upplýsingum við.",
+    "bitTitle": "Sama hugmynd í tölvu: XOR",
+    "bitText": "Í tvíundarkerfinu inniheldur stafrófið aðeins 0 og 1. Samlagning modulo 2 er XOR. Með því að nota sama lykil með XOR öðru sinni fást skilaboðin aftur. Raunveruleg samskipti krefjast nýs leynibita fyrir hvern skilaboðabita. Þess vegna notar raunverulega tækið stafræna bita fremur en bókstafastafróf.",
+    "cipherInput": "Dulmál",
+    "lengthHelp": "Þegar lengd skilaboðanna breytist breytist lengd kennslulykilsins og hinna skilaboðanna líka. Enn er hægt að breyta hvoru tveggja."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Hljóðnemi, heyrnartól, skjár",
+    "Efnisleg óreiða, leynilyklar, örgjörvi",
+    "Sjálfstæð rafhlaða",
+    "Netörgjörvi",
+    "Wi-Fi / farsímanet",
+    "Sjálfstæð rafhlaða",
+    "Tvær ljósstefnur",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Stærðfræði og rannsóknarskýrsla",
+      "whitepaper/"
+    ],
+    [
+      "Tæknilegt öryggislíkan",
+      "research/en/"
+    ],
+    [
+      "Lykilafhending og framtíðararkitektúr",
+      "provisioning/en/"
+    ],
+    [
+      "Tæknileg rannsóknarskrá: 155 færslur",
+      "technical-register/"
+    ],
+    [
+      "Allar tæknilegar tilraunir og verkfræðiverkfæri",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Sjálfstæðar rannsóknir án viðskiptatilgangs. Engin rakning. Engir reikningar.",
+  "bits": {
+    "title": "Breyttu bita og fylgstu með niðurstöðunni",
+    "msg": "Skilaboðabitar",
+    "key": "Lykilbitar",
+    "cipher": "Dulmálsbitar",
+    "decoded": "Endurheimtir bitar",
+    "click": "Ýttu á bitana í fyrstu tveimur röðunum. XOR gefur 1 fyrir ólíka bita og 0 fyrir eins bita."
+  },
+  "auth": {
+    "title": "Getur árásaraðilinn giskað á rétt merki?",
+    "intro": "Vísvitandi lítið kennslulíkan, ekki MAC fyrir raunnotkun: 17 gildi, leynileg a og b, merki t = (a × x + b) mod 17. Veldu a og b óháð og jafndreift. Árásaraðilinn sér gilt par x = 5, t = 8 og reynir að skipta x út fyrir 9.",
+    "guess": "Merki sem árásaraðili giskar á",
+    "pairs": "Leynd lykilpör sem samræmast athuguninni",
+    "match": "Pör sem samþykkja ágiskunina",
+    "prob": "Ein ágiskun í kennslulíkaninu",
+    "explain": "Öll 17 mögulegu leynipörin eru jafnlíkleg. Hvaða merki sem giskað er á samþykkir nákvæmlega eitt par það. Útreikningur allra paranna segir árásaraðilanum ekki hvert þeirra var notað.",
+    "detail": "Niðurstaðan 1/17 á aðeins við um þetta affína líkan með einni athugun. Raunveruleg Wegman–Carter útfærsla þarf viðeigandi fjölskyldu hakkafalla, óháðar grímur og mörk yfir sannprófunartilraunir.",
+    "table": [
+      "Leynt a",
+      "Leynt b",
+      "Nýtt merki",
+      "Ágiskun"
+    ],
+    "yes": "Samþykkja",
+    "no": "Hafna",
+    "tableToggle": "Skoða öll 17 mögulegu lykilpörin"
+  },
+  "method": {
+    "title": "Hannaðu öryggi sem keðju",
+    "items": [
+      [
+        "Lyklar gætu verið stolnir um net",
+        "Myndun án nettengingar innan RED og aðeins traustur efnislegur flutningur."
+      ],
+      [
+        "Slembigildi gætu verið fyrirsjáanleg",
+        "Líkan efnislegrar uppsprettu, neðri mörk óreiðu, óhæði, viðeigandi útdráttur og heilbrigðispróf. Stöðvun við bilun; engin ákveðin útþensla."
+      ],
+      [
+        "Lykill gæti verið endurnotaður",
+        "Aðskilinn forði eftir stefnu og til sannvottunar; varanleg frátekt fyrir notkun, farga óvissum bilum og stöðva við greinda afturköllun."
+      ],
+      [
+        "Pakki er breyttur eða endursendur",
+        "Aðskilið leynilegt sannvottunarefni, sannvottaðir teljarar og engin afhending ódulkóðaðra gagna fyrir sannprófun."
+      ],
+      [
+        "Tæki eða lykill er tekinn yfir með efnislegum aðgangi",
+        "Efnisleg varsla, traust geymsla, taka viðkomandi forða úr notkun eftir atvik og afhenda nýja lykla í eigin persónu. Þessar ráðstafanir krefjast sannprófunar."
+      ]
+    ],
+    "toggle": "Skoða áhættu og verkfræðilegar mótvægisaðgerðir"
+  },
+  "entropy": {
+    "title": "Hvaðan kemur slembnin?",
+    "intro": "Ímyndaðu þér tvo óháða, sanngjarna sexhliða teninga. Saman hafa þeir 36 jafnlíklegar útkomur. Númeraðu þær frá 0 til 35; samþykktu gildin 0–31 og skrifaðu þau sem fimm bita, hafnaðu hinum fjórum og kastaðu aftur.",
+    "dice1": "Fyrri teningur",
+    "dice2": "Seinni teningur",
+    "value": "Númer útkomu",
+    "bits": "Fimm bitar útkomunnar",
+    "discard": "Hafnaðu þessari útkomu og kastaðu aftur.",
+    "accept": "Hver hinna 32 samþykktu útkoma samsvarar nákvæmlega einum ólíkum fimm bita streng.",
+    "explain": "Óháðir sanngjarnir teningar hafa 36 jafnlíklegar útkomur. Fyrstu 32 útkomurnar gefa fimm jafndreifða bita; hinum fjórum er hafnað.",
+    "tech": "Hvernig á þetta við um myndun í tækinu?",
+    "steps": [
+      [
+        "Veldu efnislega uppsprettu",
+        "Rafeindaflóðsuð eða skammtaatburðir eru mögulegar uppsprettur innan RED. Notendur eru ekki beðnir um að safna umhverfishljóði."
+      ],
+      [
+        "Greindu óreiðuna",
+        "Metið hrá sýni, fylgni og fyrirsjáanleika; setjið rökstudd neðri mörk. Kall á hugbúnaðarsafn eða úttak sem virðist slembið er ekki næg sönnun."
+      ],
+      [
+        "Vinnið úr og vaktið",
+        "Notið viðeigandi útdrátt og skilyrðingu með tilgreindum forsendum og samfelldum heilbrigðisprófum. Ákveðin útþensla stutts fræs myndar ekki nýja leynilega óreiðu."
+      ],
+      [
+        "Undirbúið leyniforða",
+        "Rökstyðjið markdreifinguna með nægri óreiðu uppsprettunnar; undirbúið aðskilinn forða fyrir stefnur og sannvottun og dreifið samsvarandi eintökum með traustum efnislegum flutningi."
+      ]
+    ],
+    "note": "Niðurstaðan fyrir sanngjarna teninga er nákvæm; raunverulegar efnislegar uppsprettur krefjast mælinga, uppsprettulíkans og öryggisgreiningar fremur en forsendu um jafndreifingu. Tölfræðipróf ein og sér sanna ekki fullkomna leynd.",
+    "source": "NIST SP 800-90B: Óreiðuuppsprettur"
+  },
+  "budget": {
+    "title": "Hve mikið lykilefni notar símtal?",
+    "intro": "OTP eyðir lykilefni í samræmi við gagnamagnið. Þetta dæmi notar samanlagðan forða fyrir báðar stefnur í hverju tæki og gerir ráð fyrir sérstakri sannvottunargrímu fyrir hvern ramma.",
+    "capacity": "Heildarforði í hverju tæki",
+    "rate": "Bitahraði raddar í hvora stefnu",
+    "frame": "Lengd ramma",
+    "tag": "Dæmi um leynilega sannvottunargrímu á ramma",
+    "payload": "Raddnotkun á klukkustund",
+    "auth": "Notkun sannvottunargríma á klukkustund",
+    "hours": "Áætluð lengd tvíátta símtals",
+    "note": "Tugakerfis GB/MB; samfelld tvíátta rödd, gagnamagn námundað að heilum bætum. Undanskilin eru uppsetning hakkalykils, fylling, ónýttur forði og viðbótarkostnaður samskiptareglu."
+  },
+  "journey": {
+    "title": "Fylgdu einum ramma milli tækjanna tveggja",
+    "intro": "Fjórir bitar sem tákna rödd Alice eru dulkóðaðir í RED. Fylgdu rammanum til Bobs og sjáðu svo hvað gerist þegar Mallory breytir honum eða endursendir hann.",
+    "modes": [
+      "Venjulegur flutningur",
+      "Breyttur rammi",
+      "Endursendur rammi"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Hljóðsýnið og nýju leynibitarnir eru í RED-svæði Alice. Dulmálið og merkið eru reiknuð hér.",
+      "Ljósramminn inniheldur hvorki ódulkóðað hljóð né lykla sem BLACK getur lesið.",
+      "Eve getur fylgst með dulkóðaða rammanum. Mallory getur breytt honum, tafið hann eða endursent.",
+      "BLACK-tölva Bobs framsendir rammann til RED. Litið er á innkomandi gögn sem ótraust.",
+      "RED sannreynir snið ramma, merki og stöðu endursendingarvarna; aðeins ef það tekst endurheimtir það hljóðsýnið."
+    ],
+    "normal": "Netið flytur upprunalega rammann.",
+    "tamper": "Mallory snýr einum bita dulmálsins við en heldur upprunalega merkinu.",
+    "replay": "Mallory sendir aftur ramma sem þegar hefur verið samþykktur.",
+    "accepted": "Samþykkt: ódulkóðað hljóð endurheimt innan RED.",
+    "rejected": "Merki stenst ekki: ekkert ódulkóðað hljóð afhent.",
+    "duplicate": "Teljari þegar samþykktur: endursendingu hafnað.",
+    "plain": "Ódulkóðað sýni",
+    "key": "OTP-dæmilykill",
+    "cipher": "Dulkóðað sýni",
+    "tag": "Merki",
+    "counter": "Teljari",
+    "output": "Ódulkóðað úttak RED hjá móttakanda",
+    "none": "Ekkert",
+    "prev": "Fyrra skref",
+    "next": "Næsta skref",
+    "note": "Aðeins kennsludæmi: fjögurra bita XOR, merki modulo 257 og sannprófun teljara. Hvorki 257 né dæmimerkið eru öryggisbreytur fyrir raunnotkun."
+  },
+  "chapterMenu": "Kaflar",
+  "media": {
+    "title": "Hvað getum við gert með lyklaforða?",
+    "intro": "Rödd, myndskeið, texti eða skrár: fyrir OTP eru þetta allt bitar. Lykilnotkun fylgir dulkóðuðu gagnamagni. Símtal notar forða beggja stefna; skráaflutningur notar forða sendingarstefnunnar.",
+    "modes": [
+      "Raddsímtal",
+      "Myndsímtal",
+      "Textaskilaboð",
+      "Raddupptaka",
+      "Ljósmynd",
+      "Myndskeið",
+      "PDF / önnur skrá"
+    ],
+    "mode": "Tegund samskipta",
+    "gb": "Rýmd microSD í hverju tæki (GB)",
+    "peers": "Fjöldi paraðra tengiliða",
+    "reserve": "Rými fyrir annað en lykla / vararými (%)",
+    "audio": "Bitahraði hljóðs (kbps / stefna)",
+    "video": "Viðbótarbitahraði myndskeiðs (kbps / stefna)",
+    "minutes": "Lengd eins símtals / upptöku (mín.)",
+    "mb": "Stærð einnar skrár (MB)",
+    "textBytes": "UTF-8 stærð eins skeytis (bæti)",
+    "count": "Fjöldi símtala / flutninga",
+    "frame": "Dæmigerð bil milli rauntímaramma (ms)",
+    "tag": "Leynigríma á ramma / bút (bitar)",
+    "chunk": "Skráar- / skilaboðabútur (bæti)",
+    "advanced": "Breyta forsendum útreiknings",
+    "pair": "Tvíátta forði úthlutaður einum tengilið",
+    "dir": "Forði í hvora stefnu",
+    "used": "Heildarnotkun valinna aðgerða",
+    "remaining": "Eftirstandandi forði sendingarstefnu",
+    "limit": "Hámarksfjöldi heilla aðgerða á pörun",
+    "hours": "Hámarkslengd samfellds tvíátta símtals",
+    "fit": "Valdar aðgerðir rúmast innan þessa forða.",
+    "over": "Valdar aðgerðir fara yfir forða stefnunnar; stöðvið áður en flutningur hefst.",
+    "payload": "Innihald í eina stefnu á aðgerð",
+    "auth": "Sannvottunargríma í eina stefnu á aðgerð",
+    "copyRate": "Virkur efnislegur flutningshraði (Mbps)",
+    "entropyRate": "Staðfestur myndunarhraði leynibita (Mbps)",
+    "replenish": "Undirbúningur og endurnýjun lykla",
+    "copyTime": "Tími til að afrita tvíátta forða eins tengiliðar",
+    "generateTime": "Tími til að mynda þann forða frá grunni",
+    "mesh": "Ólík pör ef allir parast við alla",
+    "note": "Rýmd skiptist jafnt eftir tengiliðum og stefnu; GB/MB eru í tugakerfi. Sannvottunargrímur eru meðtaldar; uppsetning hakkalykils, staðfestingar, fylling og annar kostnaður samskiptareglunnar eru undanskilin. Núll bita gríma sýnir aðeins dulkóðunarkostnað.",
+    "invalid": "Sláðu inn tölu innan gilds bils.",
+    "powerTitle": "Lyklageymsla og ending rafhlöðu eru ólík",
+    "powerIntro": "Áætlaður keyrslutími tveggja sjálfstæðra rafhlaðna. Stilltu meðalálag fyrir valda samskiptategund; mæla þarf raunverulega orkunotkun myndvinnslu.",
+    "redWh": "Orka RED-rafhlöðu (Wh)",
+    "blackWh": "Orka BLACK-rafhlöðu (Wh)",
+    "redW": "Meðalálag RED (W)",
+    "blackW": "Meðalálag BLACK (W)",
+    "eff": "Nýtni umbreytingar (%)",
+    "powerReserve": "Ónotaður orkuforði rafhlöðu (%)",
+    "powerResult": "Áætlaður keyrslutími á hleðslu",
+    "powerNote": "Aðeins líkan meðalálags; ekki mat á hleðslutíma eða ráðlegging um rafhlöðu. Endurnýjun lykla og hleðsla rafhlöðu eru óháðar.",
+    "mixedTitle": "Blönduð notkun með einum tengilið",
+    "mixedIntro": "Ímyndaðu þér eina pörun: símtöl, send og móttekin skilaboð og skrár ganga öll á tvo óháða stefnubundna forða hennar. Stilltu dæmigerðar stærðir og tímalengdir hér að neðan.",
+    "item": "Tegund samskipta",
+    "amount": "Lengd (mín.) / stærð (MB eða bæti)",
+    "quantity": "Fjöldi",
+    "direction": "Stefna",
+    "directions": [
+      "Sent",
+      "Móttekið",
+      "Báðar stefnur"
+    ],
+    "outgoing": "Notkun Alice → Bob",
+    "incoming": "Notkun Bob → Alice",
+    "outRemaining": "Eftirstöðvar Alice → Bob",
+    "inRemaining": "Eftirstöðvar Bob → Alice",
+    "mixedNote": "Rauntímasímtöl nota sömu lengd og bitahraða í báðar stefnur. Fyrir aðrar gerðir gildir fjöldinn sérstaklega í hverri valinni stefnu. Hver stærð á við eina aðgerð. Sömu forsendur um bitahraða, ramma og grímu gilda. Hér er skipulagður forði eins tengiliðar; lyklar annarra tengiliða eru ekki notaðir.",
+    "redCharge": "Inntaksafl hleðslu RED (W)",
+    "blackCharge": "Inntaksafl hleðslu BLACK (W)",
+    "chargeEff": "Dæmigerð hleðslunýtni (%)",
+    "chargeResult": "Fræðilegur tími ef báðar rafhlöður hlaðast samtímis",
+    "chargeNote": "Fast meðalafl inn, aðskildir hleðslugjafar, fræðilegur útreikningur frá tómri að fullri rafhlöðu; hleðsluferlar, hiti, orkunotkun virks tækis og rafhlöðuöryggi undanskilin. Ekki er gert ráð fyrir sameiginlegri raftengingu.",
+    "help": {
+      "mode": "Samskiptategund ákvarðar hvaða gögn og stefnur nota lykla.",
+      "gb": "Heildarrýmd korts. 1 GB = einn milljarður bæta.",
+      "peers": "Hver tengiliður hefur aðskilda lykla. Nýtanlegri rýmd er skipt jafnt.",
+      "reserve": "Hlutfall sem frátekið er fyrir skráakerfi og aðrar þarfir.",
+      "audio": "Bitar í einni sekúndu af þjöppuðu hljóði. 16 kbps = 16.000 bitar eða 2.000 bæti á sekúndu. Meiri hraði notar yfirleitt meira gagnamagn og lykla. Rauntímasímtöl telja hvora stefnu sérstaklega.",
+      "video": "Myndgögn sem bætast við hljóð. 1.000 kbps = 125.000 bæti á sekúndu; gæði ráðast af merkjamáli og myndefni.",
+      "minutes": "Lengd eins símtals eða upptöku í mínútum.",
+      "mb": "Stærð einnar ljósmyndar, myndskeiðs eða skrár. 1 MB = ein milljón bæta.",
+      "textBytes": "Stærð skilaboða í UTF-8 bætum. Tákn getur tekið fleiri en eitt bæti.",
+      "count": "Fjöldi aðgerða með tilgreindri stærð eða lengd.",
+      "frame": "Bil milli rauntímaramma. 20 ms = 50 rammar á sekúndu.",
+      "tag": "Leynigríma sem notuð er á hvert sannvottunarmerki. 128 bitar = 16 bæti. Núll sýnir aðeins dulkóðunarkostnað.",
+      "chunk": "Stærð hvers sannvottaðs skráar- eða skilaboðabúts í bætum. Minni bútar þurfa fleiri merki.",
+      "linkMbps": "Milljónir bita fluttar á sekúndu. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Nettóhraði leynibita eftir útdrátt, ekki hraði hrás sýnatökuferlis.",
+      "redWh": "Orka RED-rafhlöðu. Við kjöraðstæður knýja 15 Wh 1 W í 15 klukkustundir.",
+      "blackWh": "Orka BLACK-rafhlöðu. Við kjöraðstæður knýja 15 Wh 1 W í 15 klukkustundir.",
+      "redW": "Meðalorkunotkun RED.",
+      "blackW": "Meðalorkunotkun BLACK.",
+      "eff": "Hlutfall sem umbreytist í nýtanlega orku.",
+      "powerReserve": "Hlutfall rafhlöðuorku sem er látið ónotað.",
+      "redCharge": "Meðalafl inn við hleðslu RED.",
+      "blackCharge": "Meðalafl inn við hleðslu BLACK.",
+      "chargeEff": "Hlutfall inntaksorku sem geymist í rafhlöðunni.",
+      "genGb": "Magn staðbundins leyniefnis sem á að mynda, í tugakerfis GB.",
+      "genRate": "Milljónir leynibita á sekúndu eftir útdrátt, ekki hráhraði uppsprettu.",
+      "genWrite": "Milljónir bæta skrifaðar á microSD á sekúndu.",
+      "genLink": "Milljónir bita fluttar á sekúndu um efnislega tengingu."
+    },
+    "info": "Útskýring",
+    "close": "Loka"
+  },
+  "pairing": {
+    "title": "Efnisleg pörun fyrir hvern tengilið",
+    "intro": "Ef þú átt fimmtán vini geturðu hitt og parað þig við hvern fyrir sig. Forði sem úthlutað er einum vini er aldrei notaður til samskipta við annan. Hver pörun hefur tvo eigin stefnubundna leyniforða og aðskilið sannvottunarefni.",
+    "you": "Þú",
+    "contact": "Tengiliður",
+    "local": "Staðbundnar paranir",
+    "independent": "Hver lína er sjálfstætt lykilsamband. Vinir sem vilja eiga samskipti sín á milli þurfa eigin pörun.",
+    "cableTitle": "RED → RED á fundi í eigin persónu",
+    "cableIntro": "Einn möguleiki er sérstök efnisleg tenging sem aðeins er tengd RED-svæðum beggja tækja til lykilflutnings. Nettölvur hafa ekki aðgang að þeirri tengingu. Annar möguleiki er efnisleg afhending samsvarandi, undirbúinna færanlegra geymslumiðla.",
+    "steps": [
+      [
+        "Sannreynið í eigin persónu",
+        "Báðir einstaklingar sannreyna auðkenni og tæki hins. Sérstakur pörunarhamur sem notandinn ræsir opnast á RED."
+      ],
+      [
+        "Undirbúið leyniefni",
+        "Parbundnum stefnuforða og aðskildu sannvottunarefni er úthlutað úr nægu leyniefni sem áður var myndað innan RED."
+      ],
+      [
+        "Flytjið frá RED til RED",
+        "Sérstakt tengi til skoðunar er aðeins tengt RED. Engin BLACK-tenging; sérstök ljósleiðaratenging sem varðveitir rafmagnseinangrun er ákjósanleg. Koparsnúra sem valkostur krefst endurskoðunar á einangrun, afli og bilunarástandi."
+      ],
+      [
+        "Ljúkið pörun",
+        "Báðar endastöðvar staðfesta á staðnum að lokið flutningsferli sé bundið við ætlað samband; rofnir eða óvissir flutningar eru ekki virkjaðir. Aftengið tenginguna og gerið pörunartengið óvirkt í venjulegri notkun."
+      ]
+    ],
+    "note": "Heilleiki flutnings, samræmd staða beggja tækja og meðferð eftirstandandi eintaka eru kröfur pörunarsamskiptareglunnar.",
+    "visual": {
+      "title": "Lykilflutningur milli RED-svæða",
+      "labels": [
+        "Myndun í tæki",
+        "Samsvarandi leyniforði",
+        "Fundur í eigin persónu",
+        "Flutningur aðeins um RED",
+        "Aðskilin netsvæði"
+      ],
+      "caption": "Samsvarandi leyniforði er undirbúinn fyrir báðar stefnur. Fyrirhuguð efnisleg tenging tilheyrir aðeins RED; BLACK tekur ekki þátt í lykilflutningi."
+    }
+  },
+  "visual": {
+    "caption": "RED og BLACK vélbúnaðarsvæði",
+    "assembled": "Samsett",
+    "exploded": "Sprengimynd",
+    "slider": "Aðskilnaður samsetningar",
+    "layers": [
+      [
+        "Framhlið",
+        "Snertiskjár, hljóðnemi og traust stjórntæki tilheyra RED; myndavél er framtíðarvalkostur."
+      ],
+      [
+        "RED",
+        "Ónettengda tölvan vinnur með rödd, leynilykla og efnislega slembni; hún hefur eigin aflgjafa."
+      ],
+      [
+        "Ljósmörk",
+        "Tvær aðskildar ljósbundnar gagnaleiðir tengja svæðin án sameiginlegrar rafmagnsgagnaleiðar."
+      ],
+      [
+        "BLACK",
+        "Nettölvan flytur dulkóðaða ramma og hefur eigin aflgjafa. Hér á engin ódulkóðuð rödd að vera."
+      ]
+    ],
+    "note": "",
+    "scroll": "Kannaðu rannsóknirnar",
+    "touch": {
+      "inside": "Sjá innviði",
+      "outside": "Ytra byrði",
+      "screen": "Einkasamskipti",
+      "ready": "Tilbúið til tengingar",
+      "contacts": "Tengiliðir",
+      "messages": "Skilaboð",
+      "keys": "Lyklaforði",
+      "power": "Afl",
+      "emergency": "Neyðarvörn",
+      "ports": "Efnisleg viðmót",
+      "items": [
+        [
+          "Snertiflötur",
+          "Myndavél og viðkvæmt inntak/úttak tilheyra aðeins RED."
+        ],
+        [
+          "Neyðarvarnarhnappur",
+          "Varinn neyðarstýribúnaður miðar að því að stöðva samskipti, taka forða úr notkun og gera sannanlega eyðingu lykilmiðla mögulega. Efnisleg eyðing er meðal valkosta til rannsóknar; staðfesta þarf að öll staðbundin lykileintök séu óendurheimtanleg og að notandinn sé öruggur."
+        ],
+        [
+          "microSD / SIM",
+          "RED-lykilmiðlar og BLACK SIM-raufar eru efnislega aðskilin, aðgengileg og hönnuð til að koma í veg fyrir rugling."
+        ],
+        [
+          "Pörunartenging",
+          "Sérstakt efnislegt flutningsviðmót aðeins fyrir RED; ljóstenging til skoðunar. Sjálfstæðar hleðsluleiðir."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Efnisleg tengi og kortaraufar",
+      "intro": "Korta-, pörunar- og hleðslutengi leynilyklasvæðisins og netsvæðisins verða að vera efnislega aðskilin.",
+      "side": "Hliðarmynd · hugmyndauppsetning",
+      "labels": [
+        "Snertiskjár og myndavél",
+        "Varinn neyðarstýribúnaður",
+        "RED microSD",
+        "RED-pörun",
+        "BLACK SIM",
+        "Sjálfstæð RED / BLACK hleðsla"
+      ],
+      "detail": ""
+    },
+    "rotation": "Snúa tæki"
+  },
+  "library": {
+    "title": "Rannsóknarskjöl og tæknilegar færslur",
+    "intro": "Eftir meginsöguna velurðu efnið sem þú vilt kanna.",
+    "cards": [
+      [
+        "Stærðfræði og rannsóknarskýrsla",
+        "Setning Shannons, sannvottun og verkfræðilegar forsendur.",
+        "whitepaper/"
+      ],
+      [
+        "Öryggislíkan",
+        "Arkitektúr, rannsóknarmarkmið og mörk sannprófunar.",
+        "research/en/"
+      ],
+      [
+        "Lykilafhending og framtíðartæki",
+        "Fundir í eigin persónu, myndun án nettengingar og framtíðarsýn snjallsíma.",
+        "provisioning/en/"
+      ],
+      [
+        "Tæknilegar færslur og heimildir",
+        "Vélbúnaður, skráð tilvik, heimildir og sannprófunarkröfur.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Kanna"
+  },
+  "learning": {
+    "endpointTitle": "Ein skilaboð, þrír athugunarstaðir",
+    "endpointIntro": "Alice dulkóðar skilaboðin og Bob endurheimtir þau með sameiginlegum lykli þeirra. Eve fylgist með dulkóðuðu gögnunum sem fara um netið. Berðu saman athugunarstaðina þrjá.",
+    "locations": [
+      "Endastöð Alice",
+      "Internet",
+      "Endastöð Bobs"
+    ],
+    "nodes": [
+      "Alice",
+      "Dulkóðaður flutningur",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Gögn sem andstæðingurinn hefur aðgang að",
+    "views": [
+      "GO ",
+      "Dulkóðuð gögn",
+      "GO "
+    ],
+    "outcomes": [
+      "Ef vinnsluumhverfi ódulkóðaðra gagna hjá sendanda hefur verið tekið alfarið yfir er hægt að lesa skilaboðin fyrir dulkóðun.",
+      "Eve sér dulmálið og sýnilegar upplýsingar um umferð. Næsti kafli útskýrir hvernig OTP ver innihaldið.",
+      "Ef vinnsluumhverfi ódulkóðaðra gagna hjá móttakanda hefur verið tekið alfarið yfir er hægt að lesa skilaboðin eftir afkóðun."
+    ],
+    "endpointTake": "Lausnin: hanna dulkóðun og aðskilnað endastöðva saman.",
+    "proofTitle": "Hvers vegna nægir ótakmörkuð reiknigeta ekki?",
+    "proofIntro": "Skoðum fast fjögurra bita dulmál. Leyfum Eve að prófa alla 16 lyklana. Öll möguleg fjögurra bita skilaboð birtast nákvæmlega einu sinni.",
+    "cipher": "Dulmál",
+    "message": "Möguleg skilaboð",
+    "key": "Samsvarandi lykill",
+    "proofResult": "16 lyklar, 16 ólík skilaboð. Dulmálið gerir engan möguleika líklegri en áður.",
+    "proofNote": "Fyrirframlíkur skilaboða haldast óbreyttar; skilaboðin sjálf þurfa ekki að vera jafnlíkleg. Dæmið gerir ráð fyrir óháðum, jafndreifðum OTP-lykli af fastri lengd.",
+    "maskTitle": "Hugmynd Wegman–Carter: gríma hakkagildið",
+    "maskIntro": "Aðeins kennslulíkan: við veljum vísvitandi litlu frumtöluna 17 svo hægt sé að sýna alla möguleika á skjánum. Gildin eru frá 0 til 16; modulo 17 er afgangurinn við deilingu með 17. hₐ(x)=a×x mod 17, merki t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Leyndur hakkalykill",
+      "Skilaboð / rammi",
+      "Hakkagildi",
+      "Einnota leynigríma",
+      "Sent merki"
+    ],
+    "maskFirst": "Fyrri skilaboð",
+    "maskSecond": "Seinni skilaboð",
+    "maskModes": [
+      "Nota nýjar grímur",
+      "Endurnota sömu grímu"
+    ],
+    "maskObserve": "Andstæðingurinn þekkir bæði skilaboðin og bæði merkin.",
+    "maskPossible": "Leyndir hakkalyklar sem samræmast athugunum",
+    "maskConclusion": [
+      "Allir 17 möguleikarnir standa eftir. Í þessu litla kennslulíkani tekst ein ágiskun á fölsuðu merki fyrir breytt skilaboð með líkum 1/17 (um 5,88%). Þetta eru hvorki líkur á afkóðun né mat á öryggi otpphone.",
+      "Endurnotkun grímu eyðir henni úr mismun merkjanna. Aðeins einn af 17 möguleikum stendur eftir; árásaraðilinn kemst að hakkalyklinum."
+    ],
+    "maskNote": "Tilraunin modulo 17 sýnir skilaboð með einu tákni af fastri lengd, ekki raunverulegar merkjastærðir. Fjölskylda hakkafalla, óháðar grímur og heildarfjöldi sannprófunartilrauna ákvarða raunveruleg efri mörk fölsunarlíkinda.",
+    "advanced": "Stærðfræðileg atriði: ágiskun á fölsuðu merki",
+    "authPlain": "Bob notar leynilegt sannvottunarefni til að reikna út vænt merki, eins og leynilegan sannprófunarkóða skilaboðanna. Ef Mallory breytir skilaboðum verður falsaða merkið einnig að standast þessa sannprófun. Talan 17 í tilraununum hér að neðan er vísvitandi lítið kennsludæmi, ekki öryggisbreyta eða mæld niðurstaða fyrir otpphone.",
+    "authToy": "Aðeins kennslulíkan",
+    "authIdeal": "Dæmi um fullkomlega ófyrirsjáanlegt 128 bita merki",
+    "authScale": "Ef rétta 128 bita merkið er jafndreift og ófyrirsjáanlegt eru 2¹²⁸ möguleg merki og ein blind ágiskun tekst með líkum 1/2¹²⁸ ≈ 2.94 × 10⁻³⁹. Jafnvel ímyndaðar þúsund milljarða óháðar ágiskanir á sekúndu í 13,8 milljarða ára gæfu aðeins um eina af 780 milljónum líkur á árangri.",
+    "authCaveat": "128 bita dæmið er ekki samþykkt öryggisbreyta otpphone eða almenn trygging gegn Wegman–Carter fölsun. Raunveruleg mörk ráðast af fjölskyldu hakkafalla, kóðun skilaboða, óháðum leynigrímum, leyfðum tilraunum og útfærslu. Þessi val og sannprófun þeirra eru áfram rannsóknarverkefni."
+  },
+  "story": {
+    "boundary": "Tvö ólík öryggismarkmið",
+    "goals": [
+      [
+        "Innihald",
+        "Fullkomin leynd skilaboða gegn ótakmarkaðri reiknigetu."
+      ],
+      [
+        "Endastöð",
+        "Aðskilja ódulkóðuð gögn og lykla efnislega frá nettölvunni."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Frátekt lykla og meðferð truflana",
+    "intro": "Hver pörun hefur aðskilinn forða til sendingar og móttöku. Í þessu litla líkani eru 12 sýnieiningar í hvora stefnu. Fyrir sendingu tökum við þrjár einingar frá með varanlegri skráningu; ef óvissa kemur upp notum við þær aldrei aftur.",
+    "direction": "Samskiptastefna",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Veldu atvik",
+    "scenarios": [
+      "Venjuleg sending",
+      "Rafmagnstruflun",
+      "Gömul staða endurheimt"
+    ],
+    "steps": [
+      "Tilbúið",
+      "Varanleg frátekt",
+      "Sending / atvik",
+      "Endurræsing"
+    ],
+    "legend": [
+      "Tiltækt",
+      "Frátekið",
+      "Notað",
+      "Tekið úr notkun"
+    ],
+    "remaining": "Tiltækar einingar",
+    "cursor": "Varanlegur framvinduvísir",
+    "anchor": "Óháð staðfest framvinda",
+    "other": "Forði hinnar stefnunnar",
+    "prev": "Fyrra skref",
+    "next": "Næsta skref",
+    "status": [
+      "Tilbúið fyrir nýja sendingu.",
+      "Þrjár einingar eru teknar frá með varanlegri skráningu fyrir sendingu.",
+      "Sendingu lokið; þessar einingar verða aldrei notaðar aftur.",
+      "Eftir endurræsingu skal halda áfram á næsta örugga bili.",
+      "Óvissa ríkir um niðurstöðu sendingar eftir rafmagnsleysi. Takið fráteknu einingarnar úr notkun.",
+      "Eftir endurræsingu má aldrei fara aftur á bilið sem tekið var úr notkun.",
+      "Gömul færsla var endurheimt: færslan er á eftir óháða framvinduvísinum.",
+      "Ósamræmi fannst. Samskipti með þessum forða eru stöðvuð."
+    ],
+    "stopped": "Notkun stöðvuð",
+    "note": "Krefst varanlegra skráninga og óháðrar greiningar á afturköllun stöðu. Að taka forða úr notkun felur ekki í sér efnislega eyðingu."
+  },
+  "detail": {
+    "xor": "Kannaðu bitadulkóðun og stærðfræðisönnunina",
+    "reserve": "Lykilstjórnun við truflanir",
+    "budget": "Reiknaðu samskipta- og lyklageymslurýmd",
+    "mask": "Kannaðu stærðfræði sannvottunar",
+    "summary": "Leynd, sannvottun og efnislegur aðskilnaður vinna saman."
+  },
+  "generation": {
+    "title": "Lykilmyndun í tækinu",
+    "intro": "Ein snerting ræsir myndun. Söfnun óreiðu, útdráttur og geymsla fara fram innan RED.",
+    "stages": [
+      [
+        "Efnisleg uppspretta",
+        "Rafeindasuð eða skammtaatburðir"
+      ],
+      [
+        "Heilbrigðispróf",
+        "Samfellt eftirlit með hráum sýnum"
+      ],
+      [
+        "Stærðfræðilegur útdráttur",
+        "Takmarkað úttak úr nægri óreiðu"
+      ],
+      [
+        "RED microSD",
+        "Staðbundinn forði sem hefur ekki verið deilt"
+      ]
+    ],
+    "button": "Mynda lykla",
+    "fault": "Sýna bilun í uppsprettu",
+    "reset": "Endurstilla",
+    "states": [
+      "Tilbúið til að hefja",
+      "Staðbundinn forði tilbúinn. Efnisleg pörun nauðsynleg.",
+      "Uppsprettuvilla: myndun stöðvuð. Ekkert nýtt efni samþykkt.",
+      "Geymsluvilla: enginn nýr forði samþykktur. Óvissu efni er ekki úthlutað aftur."
+    ],
+    "note": "Eftir bilun þarf að sannreyna uppsprettuna og forðann á ný.",
+    "calc": "Reiknaðu tíma lykilmyndunar",
+    "capacity": "Efni sem á að mynda (GB)",
+    "rate": "Nettóhraði eftir útdrátt (Mbit/s, áætlaður)",
+    "write": "Skrifhraði microSD (MB/s, áætlaður)",
+    "link": "Efnislegur flutningshraði (Mbit/s, áætlaður)",
+    "results": [
+      "Efnisleg myndun",
+      "Staðbundin skrif á microSD",
+      "Efnisleg afritun (kjörtenging)",
+      "Samanlagður tími í röð"
+    ],
+    "hours": "klukkustundir",
+    "minutes": "mín.",
+    "days": "dagar",
+    "calcNote": "GB í tugakerfi. Myndunarhraði er nettóúttak eftir útdrátt. Skriftími á áfangastað og viðbótarkostnaður samskiptareglu eru undanskilin.",
+    "deep": "Kannaðu stærðfræði slembni",
+    "principles": [
+      "Efnisleg óreiða",
+      "Engin ákveðin útþensla lykla",
+      "Engin háð neti",
+      "Stöðvun við bilun"
+    ],
+    "screenTitle": "Lyklaforði",
+    "screenSub": "Myndun í tækinu",
+    "screenStates": [
+      "Tilbúið",
+      "Staðbundinn forði tilbúinn",
+      "Uppsprettuvilla",
+      "Geymsluvilla"
+    ],
+    "screenNotes": [
+      "Byrjaðu með einni snertingu.",
+      "Efnisleg pörun er nauðsynleg til að deila.",
+      "Myndun nýrra lykla stöðvuð.",
+      "Skrifað efni var ekki virkjað."
+    ],
+    "faultDetail": "Kannaðu bilunartilvik",
+    "storageFault": "Sýna geymslubilun",
+    "idle": "Bíður",
+    "done": "Lokið",
+    "blocked": "Stöðvað"
+  },
+  "daily": {
+    "title": "Lyklaforði hvers tengiliðar",
+    "intro": "Alice getur valið Bob, Carol eða Dave til að senda skilaboð eða hefja símtal. Tækið athugar tvo stefnubundna lyklaforða pörunarinnar. Hver pörun hefur sjálfstæðan forða.",
+    "features": [
+      [
+        "Raddsímtal",
+        "Markmið fyrstu frumgerðar"
+      ],
+      [
+        "Myndsímtal",
+        "Framtíðarmarkmið"
+      ],
+      [
+        "Skilaboð og upptökur",
+        "Framtíðarmarkmið"
+      ],
+      [
+        "Ljósmyndir, myndskeið og skrár",
+        "Framtíðarmarkmið"
+      ]
+    ],
+    "open": "Kannaðu samskiptaviðmótið",
+    "contacts": "Paranir",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Senda",
+    "in": "Taka við",
+    "actions": [
+      "Senda ein stutt skilaboð",
+      "10 mín. raddsímtal",
+      "Senda 5 MB skrá",
+      "Taka við 5 MB skrá"
+    ],
+    "actionNames": [
+      "Stutt skilaboð",
+      "Raddsímtal",
+      "Skráarsending",
+      "Skráarmóttaka"
+    ],
+    "status": [
+      "Veldu tengilið og aðgerð.",
+      "Lykilnotkun dregin frá forðanum.",
+      "Ónógur lyklaforði. Aðgerð ekki hafin."
+    ],
+    "reset": "Endurstilla",
+    "note": "Útreikningur: 500 bæta skilaboð, 16 kbps rödd í hvora stefnu, 20 ms rammar, 128 bita grímur og 4096 bæta bútar. Viðbótarkostnaður samskiptareglu undanskilinn.",
+    "detail": "Fylgdu ramma um netið",
+    "low": "Lítill forði",
+    "ready": "Parað",
+    "used": "Kostnaður síðustu aðgerðar",
+    "none": "Engin aðgerð enn"
+  },
+  "glossary": {
+    "metadata": [
+      "lýsigögn",
+      "Tími, stærð, vistföng og aðrar upplýsingar um samskipti fremur en innihald þeirra."
+    ],
+    "zero-day": [
+      "núll-dags veikleiki",
+      "Veikleiki sem varnaraðilar hafa ekki enn haft raunhæft tækifæri til að lagfæra."
+    ],
+    "zero-click": [
+      "árás án smells",
+      "Árás sem krefst engrar aðgerðar fórnarlambsins, svo sem að smella á tengil."
+    ],
+    "endpoint": [
+      "öryggi endastöðva",
+      "Vernd tækja og umhverfis sem vinna með læsileg skilaboð eða hljóð."
+    ],
+    "e2ee": [
+      "dulkóðun frá enda til enda",
+      "Dulkóðun þar sem samskiptaendastöðvar dulkóða og afkóða innihaldið. Öryggi ódulkóðaðra gagna ræðst af heilleika þeirra tækja."
+    ],
+    "pqc": [
+      "dulritun sem þolir skammtatölvur",
+      "Reiknirit hönnuð gegn þekktum skammta- og hefðbundnum árásum, enn byggð á reiknilegum forsendum."
+    ],
+    "pnp": [
+      "P á móti NP",
+      "Óleyst vandamál sem spyr hvort sérhvert ákvörðunarvandamál sem hægt er að sannreyna á skilvirkan hátt eigi skilvirka lausn. P = NP myndi útiloka stöðluð reiknileg einstefnuföll í aðfelluskilningi; P ≠ NP eitt og sér staðfestir ekki tilvist þeirra. Hagnýtar afleiðingar ráðast af kostnaði reiknirita."
+    ],
+    "asi": [
+      "ofurgervigreind",
+      "Ímynduð gerð gervigreindar sem fer fram úr mannlegri getu á fjölbreyttu sviði hugrænna verkefna."
+    ],
+    "airgap": [
+      "efnislegt netbil (air gap)",
+      "Efnisleg aftenging viðkvæms kerfis frá netum. otpphone beitir þessari meginreglu með RED-vélbúnaði án útvarpsbúnaðar, sjálfstæðu afli og ljóstengingum sem flytja sannvottuð dulkóðuð gögn. Ljósviðmótin mynda stýrðar gagnaleiðir."
+    ],
+    "otp": [
+      "einnota lykill (one-time pad)",
+      "Jafndreifður, óháður, leyndur lykill sem er að minnsta kosti jafn langur og skilaboðin og aldrei endurnotaður."
+    ],
+    "its": [
+      "leynd samkvæmt upplýsingafræði",
+      "Leynd sem byggir á stærðfræðilegum mörkum upplýsinga sem andstæðingi standa til boða, óháð reiknigetu."
+    ],
+    "plaintext": [
+      "ódulkóðuð gögn",
+      "Læsilegt innihald fyrir dulkóðun eða eftir afkóðun."
+    ]
+  },
+  "contextSources": {
+    "title": "Gögn og heimildir",
+    "more": "Kannaðu skráð atvik og heimildir",
+    "items": [
+      [
+        "PCLOB · Eftirlit með eftirlitsaðgerðum í Bandaríkjunum",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Leiðbeiningar um WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Veikleikar í dulritun (júlí 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Mat á rannsóknum á dulritun gegn skammtatölvum (1. desember 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P á móti NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Tímamörk verkefna",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Bréf um hlé (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Öryggismarkmið",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Takmarkanir",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Örugg notkun",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Fullkomin leynd (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Réttartæknileg staðfesting Graphite (júní 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen o.fl. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Öryggisúttekt og ferli (21. nóvember 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27. september 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo o.fl. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Sameinuðu þjóðirnar · Umræða öryggisráðsins um gervigreind (19. desember 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Tafarlaus umskipti yfir í dulritun gegn skammtatölvum",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA og CISA · Sameiginleg yfirlýsing um dulritunaröryggi",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Átta tæknifyrirtæki · Sameiginleg yfirlýsing um PQC-umskipti",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
