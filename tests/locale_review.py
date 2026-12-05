@@ -115,6 +115,11 @@ with sync_playwright() as p:
                         page.goto(urljoin(base,kind+'/'+code+'/'),wait_until='domcontentloaded')
                         assert page.locator('html').get_attribute('lang')==code
                         assert page.locator('html').get_attribute('dir')==('rtl' if code in {'ar','he','fa'} else 'ltr')
+                        assert page.locator('link[rel=icon]').count()==1
+                        icon_url=urljoin(page.url,page.locator('link[rel=icon]').get_attribute('href'))
+                        assert icon_url==urljoin(base,'assets/icon.svg'),(code,kind,icon_url)
+                        icon_response=page.request.get(icon_url)
+                        assert icon_response.ok and 'viewBox="0 0 64 64"' in icon_response.text()
                         assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                         assert page.locator('#footer .site-footer-grid').count()==1
                         assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
