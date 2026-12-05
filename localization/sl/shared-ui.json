@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Zakaj?",
+      "Matematika",
+      "Naprava",
+      "Ključi",
+      "Raziskave"
+    ],
+    "menu": "Meni",
+    "language": "Jezik spletnega mesta",
+    "theme": "Spremeni temo",
+    "system": "Uporabi sistemsko temo",
+    "project": "Neodvisne raziskave",
+    "description": "Raziskovanje popolne tajnosti in fizično ločene strojne opreme.",
+    "resources": "Raziskave",
+    "paper": "Bela knjiga",
+    "security": "Varnostni model",
+    "provision": "Oskrba s ključi",
+    "records": "Tehnični register",
+    "lab": "Raziskovalni laboratorij",
+    "source": "Izvorna koda",
+    "home": "Glavna zgodba",
+    "top": "Nazaj na vrh",
+    "status": "Faza raziskovanja in načrtovanja",
+    "search": "Išči tehnične zapise",
+    "filter": "Kategorija zapisov",
+    "all": "Vse kategorije",
+    "count": "Ujemajoči se zapisi",
+    "empty": "Ni ujemajočih se zapisov.",
+    "fallback": "Ta dokument še ni preveden v izbrani jezik. Prikazana je angleška različica."
+  },
+  "overview": {
+    "paper": [
+      "Popolna tajnost in raziskovanje strojne opreme",
+      "Izrek o idealnem OTP in preverjanje predlagane naprave sta različni vprašanji.",
+      "Popolna tajnost · kadar je pogojna verjetnost definirana",
+      [
+        [
+          "Dokazano načelo",
+          "Neodvisen, tajen, enakomerno porazdeljen ključ za enkratno uporabo."
+        ],
+        [
+          "Raziskovanje protokola",
+          "Informacijskoteoretično overjanje, ločen tajni material."
+        ],
+        [
+          "Raziskovanje strojne opreme",
+          "Fizične meje, entropija in življenjski cikel ključev."
+        ]
+      ]
+    ],
+    "security": [
+      "Grožnja, odziv zasnove in preverjanje",
+      "Zmanjšanje napadne površine ne dokazuje varnosti celotne naprave.",
+      "Predlagani odziv",
+      "Potrebni dokazi",
+      [
+        [
+          "Opazovanje omrežja",
+          "Zaupnost vsebine z OTP",
+          "Predpostavke o ključih in njihova razdelitev",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromitiran omrežni računalnik",
+          "Ločitev RED / BLACK",
+          "Pregled vmesnikov in izolacije",
+          "red-black"
+        ],
+        [
+          "Ponarejeni ali ponovno poslani okvirji",
+          "Overjanje in preverjanje števcev",
+          "Preizkusi protokola in napak",
+          "auth"
+        ],
+        [
+          "Šibka fizična entropija",
+          "Preizkusi vira in ustavitev ustvarjanja ob napaki",
+          "Meja entropije in pregled ekstraktorja",
+          "integrated-entropy"
+        ],
+        [
+          "Kompromitiranje RED ali fizično kompromitiranje",
+          "Zmanjšanje zaupanja vrednega področja",
+          "Fizična ocena in analiza stranskih kanalov",
+          "limitations"
+        ]
+      ],
+      "Metapodatki, razpoložljivost in kompromitirano področje RED s to arhitekturo niso samodejno zaščiteni."
+    ],
+    "provision": [
+      "Ustvarjanje, seznanjanje in obnavljanje ključev",
+      "Tajni material se pripravi znotraj naprave; skupna zaloga obstaja šele po zaupanja vrednem fizičnem prenosu.",
+      [
+        [
+          "Ustvari",
+          "Fizična entropija in lokalna microSD znotraj RED"
+        ],
+        [
+          "Dodeli",
+          "Neodvisne zaloge za vsak stik in smer"
+        ],
+        [
+          "Srečanje",
+          "Preverjanje identitete in fizični prenos samo prek RED"
+        ],
+        [
+          "Uporabi / obnovi",
+          "Enkratna uporaba; ustavitev ob izčrpanju in razdelitev novega materiala"
+        ]
+      ],
+      "Prihodnja vizija: vsakodnevno omrežno okolje in ločeno zaupanja vredno področje zasebnega komuniciranja."
+    ],
+    "register": [
+      "Kategorije tehničnih zapisov",
+      "Zahteve, možni sestavni deli, vmesniki, dokumentirani incidenti in viri. Število zapisov ni rezultat validacije.",
+      "Zapisi",
+      "Kategorije",
+      "Na stran",
+      "Počisti filtre"
+    ],
+    "related": "Nadaljujte raziskovanje",
+    "contents": "Kazalo"
+  },
+  "inline": {
+    "previous": "Prejšnje",
+    "next": "Naslednje",
+    "whitepaper": "BELA KNJIGA",
+    "research": "VARNOSTNI MODEL",
+    "provisioning": "OSKRBA S KLJUČI",
+    "technical-register": "TEHNIČNI REGISTER",
+    "back": "← Nazaj na raziskave",
+    "contents": "Kazalo",
+    "sections": "Raziskovalni razdelki",
+    "expand": "Razširi vse",
+    "collapse": "Strni vse",
+    "navigation": "Navigacija"
+  }
+}
