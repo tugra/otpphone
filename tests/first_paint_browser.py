@@ -57,6 +57,7 @@ async def check(browser,locale,expected,query='',stored=None,blocked_storage=Fal
         await asyncio.wait_for(intercepted.wait(),15)
         await expect(page.locator('html')).to_have_attribute('data-otp-boot','shell')
         await expect(page.locator('html')).to_have_attribute('lang',expected)
+        await expect(page.locator('html')).to_have_attribute('dir','rtl' if expected in {'ar','he','fa'} else 'ltr')
         await expect(page.locator('main .hero h1')).to_be_visible()
         await expect(page.locator('main .hero h1')).to_have_text(headings[expected])
         heading=headings[expected]

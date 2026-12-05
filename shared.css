@@ -21,3 +21,6 @@
 
 /* Manual light mode opts out of browser automatic darkening where supported. */
 :root[data-theme=light] body{color-scheme:only light;background-color:var(--bg);color:var(--text)}
+
+/* Keep shared chrome text aligned with the document language. */
+:root[dir="rtl"] .site-footer{text-align:start}

@@ -106,3 +106,12 @@
 
 /* Do not paint the static fallback before the browser locale is selected. */
 html[data-otp-boot="pending"] body,html[data-otp-boot="pending"] body *{visibility:hidden!important}
+
+/* RTL prose follows the reading direction; indexed mathematical and hardware diagrams
+   retain a stable left-to-right visual order independent of the interface language. */
+:root[dir="rtl"] :is(.hero,.chapter,.chapter-body>h2,.chapter-body>p,.chapter-body>h3,.chapter-body>.small,.chapter .chapter-body>h2,.flow>div,.domain,.pair-cable strong,.layer-list button,.hero-scroll,.product-stage-note,.hero-art figcaption,.learning-tabs button,.daily-contacts button,.daily-actions button,.device-side-legend,.device-rotation){text-align:start}
+:root[dir="rtl"] :is(.hero h1,.chapter h2,.eyebrow,.hero-art-top,.chapter-number,.generation-phone-top small){letter-spacing:normal}
+:root[dir="rtl"] :is(#symbols,#calc table,.bit-row,.proof-grid,.proof-legend,.reserve-units,.journey-steps,.domains,.endpoint-track,.entropy-map){direction:ltr}
+:root[dir="rtl"] :is(#calc table th,.bit-row>strong,.proof-legend>span,.journey-steps button,.domains>.domain,.domains>.optical,.endpoint-track>.endpoint-node){direction:rtl;text-align:start}
+:root[dir="rtl"] :is(.auth-comparison strong,.auth-summary strong,.mask-sheet code,.proof-grid code,.frame-data dd){direction:ltr;unicode-bidi:isolate}
+:root[dir="rtl"] #calc table td{unicode-bidi:isolate}

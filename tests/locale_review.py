@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 parser=argparse.ArgumentParser()
 parser.add_argument('url')
 parser.add_argument('--production',action='store_true')
+parser.add_argument('--screenshots',type=Path)
 parser.add_argument('--engine',action='append',choices=['chromium','firefox','webkit'])
 args=parser.parse_args()
 engines=args.engine or ['chromium','firefox','webkit']
@@ -47,6 +48,9 @@ with sync_playwright() as p:
                     assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                     assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
                     assert page.locator('#alphabet-select option').count()==43
+                    icon=page.locator('link[rel=icon]').get_attribute('href')
+                    response=page.request.get(urljoin(page.url,icon))
+                    assert response.ok and '<svg' in response.text() and 'viewBox="0 0 64 64"' in response.text()
                     assert page.locator('#authentication .auth-comparison').is_visible()
                     assert page.locator('#authentication .auth-comparison strong').all_text_contents()==['1/17','1/2¹²⁸']
                     assert '10⁻³⁹' in page.locator('#authentication .auth-comparison').inner_text()
@@ -54,6 +58,20 @@ with sync_playwright() as p:
                     assert 'OPTICAL' not in page.locator('#hero-device svg').first.text_content()
                     assert page.locator('html').get_attribute('dir')==('rtl' if code in {'ar','he','fa'} else 'ltr')
                     check_geometry(page,(engine,code,theme,width,'main'))
+                    if code in {'ar','he','fa'}:
+                        assert page.locator('.hero h1').evaluate("(e)=>getComputedStyle(e).letterSpacing")=='normal'
+                        assert page.locator('.chapter-body > p').first.evaluate("(e)=>getComputedStyle(e).textAlign") in {'start','right'}
+                        for selector in ['#symbols','#calc table','.bit-row','.proof-grid','.reserve-units','.journey-steps','.domains','.endpoint-track','.entropy-map']:
+                            element=page.locator(selector).first
+                            assert element.count()==1,(code,selector)
+                            assert element.evaluate("(e)=>getComputedStyle(e).direction")=='ltr',(code,selector)
+                        assert page.locator('.auth-comparison strong').first.evaluate("(e)=>getComputedStyle(e).direction")=='ltr'
+                        assert page.locator('#message').get_attribute('dir')=='auto'
+                        assert page.locator('#key').get_attribute('dir')=='auto'
+                        assert page.locator('#alternative').get_attribute('dir')=='auto'
+                        if args.screenshots and width in {390,1280}:
+                            args.screenshots.mkdir(parents=True,exist_ok=True)
+                            page.screenshot(path=str(args.screenshots/f'{engine}-{code}-{theme}-{width}-hero.png'),animations='disabled')
                     page.locator('#hero-inside').click()
                     assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
                     page.locator('#hero-inside').click()
@@ -96,6 +114,7 @@ with sync_playwright() as p:
                     for kind in ['whitepaper','research','provisioning','technical-register']:
                         page.goto(urljoin(base,kind+'/'+code+'/'),wait_until='domcontentloaded')
                         assert page.locator('html').get_attribute('lang')==code
+                        assert page.locator('html').get_attribute('dir')==('rtl' if code in {'ar','he','fa'} else 'ltr')
                         assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                         assert page.locator('#footer .site-footer-grid').count()==1
                         assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
