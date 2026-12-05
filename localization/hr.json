@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Budućnost privatne komunikacije",
+  "nav": [
+    "Zašto?",
+    "Matematika",
+    "Hardver",
+    "Ključevi",
+    "Istraživanje"
+  ],
+  "language": "Jezik web-mjesta",
+  "theme": "Promijeni temu",
+  "skip": "Preskoči na sadržaj",
+  "fallback": "Ova jezična verzija još nije spremna. Čitate englesko izdanje; abecedu eksperimenta možete promijeniti zasebno.",
+  "eyebrow": "NEOVISNI INŽENJERSKI PROJEKT · FAZA ISTRAŽIVANJA",
+  "hero": "Telefon osmišljen za privatne pozive",
+  "lead": "otpphone je koncept telefona osmišljenog da se odupre prisluškivanju. Uz ispravno korištene jednokratne ključeve ni superračunala ni kvantna računala ne mogu dešifrirati šifrirani razgovor. Kako bi se smanjili rizici špijunskog softvera, dizajn fizički odvaja glas i tajne ključeve od hardvera povezanog s internetom.",
+  "start": "Pogledajte kako radi",
+  "expert": "Istražite projekt",
+  "concept": "Koncept uređaja · još nije izrađen",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "ZAŠTO",
+      "title": "Digitalni nadzor i umjetna inteligencija",
+      "paragraphs": [
+        "Roman 1984. Georgea Orwella opisuje društvo u kojem mogućnost stalnog promatranja mijenja način na koji ljudi misle i govore. Otkrića Edwarda Snowdena iz 2013. uvela su državne programe nadzora u javnu raspravu. Američki Privacy and Civil Liberties Oversight Board istraživao je masovno prikupljanje telefonskih zapisa i druge nadzorne ovlasti. Čak i [[metadata]] poziva mogu otkriti odnose i navike.",
+        "Najnapredniji napadi mogu godinama ostati tajni. EternalBlue postao je široko poznat 2017. i upotrijebljen je u WannaCryju nakon što je Microsoft objavio zakrpu. Godine 2021. Citizen Lab dokumentirao je FORCEDENTRY, iMessage exploit tipa [[zero-click]] korišten za dostavu špijunskog softvera. Ranjivost [[zero-day]] može se iskorištavati dugo prije nego što njezino otkriće postane javno. Dok god ovisimo o povezanim uređajima, neotkrivene ranjivosti ostaju dio našeg modela prijetnji.",
+        "Umjetna inteligencija otvara nove mogućnosti u kriptoanalizi. U srpnju 2026. Anthropic je izvijestio o napretku protiv kandidatske potpisne sheme HAWK i AES-a sa smanjenim brojem rundi. Istraživanje s kraja studenoga bavilo se pretpostavkama o rešetkama na kojima se temelji [[pqc]]. Britanski NCSC ocijenio je teorijski rezultat 1. prosinca i zadržao povjerenje u implementirane ML-KEM i ML-DSA. Buduća matematička otkrića mogla bi promijeniti sigurnosne pretpostavke o kojima ovise financijski sustavi i privatna komunikacija.",
+        "Dana 2. prosinca 2026. NSA je izvijestila da su vodeće tvrtke za umjetnu inteligenciju objavile otkrića koja utječu na neke kriptografske sustave u uporabi. Pozvala je operatore sustava nacionalne sigurnosti da ubrzaju prijelaz na postkvantnu kriptografiju. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI i Oracle zajednički su podržali brži prijelaz na standarde NIST-a. Tempo matematičkih otkrića sada je konkretna briga vlada i tehnološke industrije. Kako privatna komunikacija može ostati sigurna kroz uzastopne generacije računalne snage?",
+        "METR prati trajanje i složenost zadataka koje agenti umjetne inteligencije mogu dovršiti. International AI Safety Report 2026 okuplja dokaze o rastu kibernetičkih sposobnosti i različite znanstvene procjene mogućeg budućeg gubitka kontrole. Eseji Daria Amodeija i otvoreno pismo Future of Life Institutea iz 2023. također skreću pozornost na posljedice tih tehnologija. Tko će kontrolirati proboje koje ubrzava natjecanje laboratorija, tvrtki i država?",
+        "Zamislite da buduća [[asi]], država ili istraživački laboratorij otkrije mnogo učinkovitiji matematički algoritam. Takav bi se proboj mogao držati u tajnosti radi strateške prednosti. Neriješeni problem [[pnp]] ilustrira dublja pitanja o računanju; čak i bez njegova rješenja, otkriće može opovrgnuti određenu kriptografsku pretpostavku. Privatna komunikacija zaslužuje temelj koji ostaje valjan čak i ako računalna snaga protivnika postane neograničena."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "SIGURNOST KRAJNJIH UREĐAJA",
+      "title": "Sigurnost krajnjih uređaja",
+      "paragraphs": [
+        "Kada Alice nazove Boba, njezin telefon snima glas, šifrira ga i šalje preko mreže. Bobov telefon dešifrira podatke i reproducira zvuk. [[e2ee]] štiti sadržaj u prijenosu. Oba uređaja obrađuju [[plaintext]], pa je njihova [[endpoint]] jednako važna. Eve je pasivni promatrač mrežnog prometa; Mallory je aktivni protivnik koji može mijenjati, blokirati ili ponovno slati poruke.",
+        "Android, iOS, Windows, macOS i Linux nude vrijedne sigurnosne mehanizme. Signal, SimpleX i Session štite poruke, Qubes OS odvaja sigurnosne domene, a Tails i Tor Browser poboljšavaju privatnost i anonimnost. Svi ti pristupi ovise o integritetu komponenti koje obrađuju čitljive podatke. Napadač koji kontrolira to okruženje može snimiti razgovor na izvoru.",
+        "Kompromitirani mikrofon, komponenta firmvera ili privilegirani proces mogu snimiti razgovor prije šifriranja. Ažuriranja i razdvajanje domena smanjuju izloženost poznatim napadima. Fizičko odvajanje, nadahnuto načelom [[airgap]], omogućuje uklanjanje izravnog mrežnog pristupa iz samog osjetljivog hardvera.",
+        "Važno je i fizičko okruženje. Obližnji telefoni, satovi, prijenosna računala i mikrofoni mogu snimati govor. Kompromitirani uređaj pod napajanjem mogao bi pohranjivati snimke izvan mreže i slati ih kada se ponovno poveže. Torbice s radiofrekvencijskim oklopom odnose se na radijske signale; akustična privatnost zahtijeva zasebne mjere opreza, uključujući udaljavanje nepotrebnih uređaja za snimanje.",
+        "otpphone primjenjuje to načelo putem električki izolirane domene RED s vlastitim procesorom, napajanjem, audiosučeljima i tajnom pohranom. BLACK upravlja mrežom. Dvije namjenske jednosmjerne optičke veze prenose autentikirane šifrirane okvire između domena. Prijamni RED provjerava strukturu okvira, svježinu i autentikacijsku oznaku Wegman–Carter prije oslobađanja otvorenog teksta. Ta je kombinacija osmišljena kako bi snažno ograničila pristup mrežnog računala osjetljivim operacijama; parser, firmver i fizička granica izričiti su ciljevi inženjerske provjere."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "JEDNOKRATNI KLJUČ",
+      "title": "Savršena tajnost s jednokratnim ključem",
+      "paragraphs": [
+        "Godine 1949. Claude Shannon formalizirao je svojstvo poznato kao savršena tajnost. Ispravno korišten [[otp]] ostvaruje [[its]]: uz precizne pretpostavke o ključu, šifrat poruke fiksne duljine protivniku ne daje nikakvu dodatnu informaciju o sadržaju, čak ni uz neograničenu računalnu snagu.",
+        "Isprobajte bez računala. Odaberite abecedu i numerirajte svaki simbol počevši od nule. Svakom broju poruke dodajte odgovarajući broj tajnog ključa, vraćajući se na početak na kraju abecede. Primatelj oduzima iste brojeve ključa.",
+        "Za svaku poruku jednake duljine postoji točno jedan odgovarajući ključ. Ako je jednokratni ključ uniforman, neovisan o poruci, tajan i nikada se ne koristi ponovno, opaženi šifrat ima jednaku vjerodostojnost za svaku moguću poruku. Napadač ne saznaje ništa dodatno o tome koja je poruka poslana.",
+        "Zadatak otpphonea jest ostvariti to matematičko svojstvo u hardveru. Generiranje ključeva izvan mreže, sigurno uparivanje, informacijsko-teorijska autentikacija i fizičko odvajanje čine inženjerski temelj predloženog uređaja."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "AUTENTIKACIJA PORUKA",
+      "title": "Autentikacija poruka",
+      "paragraphs": [
+        "Ako Mallory izmijeni dio Aliceina šifrata, može se promijeniti i poruka koju Bob dešifrira. Bob mora provjeriti da poruka dolazi od Alice i da nije izmijenjena. Autentikacija poruka pruža tu dodatnu zaštitu.",
+        "Pristup Wegman–Carter koristi zaseban tajni autentikacijski materijal. Pošiljatelj generira oznaku iz poruke i tajnog materijala. Primatelj provodi odgovarajuću provjeru i odbija podatke koji je ne prolaze.",
+        "Autentikacija Wegman–Carter štiti oznaku izvedenu iz poruke svježom tajnom maskom. Napadač koji mijenja okvir mora izraditi i valjanu oznaku. Odabrana obitelj funkcija sažimanja, duljina oznake i dopušteni pokušaji provjere određuju granicu vjerojatnosti krivotvorenja."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "HARDVERSKA ARHITEKTURA",
+      "title": "Hardverske domene RED i BLACK",
+      "paragraphs": [
+        "Predložena domena RED nema mrežno sučelje ni hardver za bežičnu komunikaciju. Internetska povezivost pripada domeni BLACK. Podaci koji prelaze granicu ograničeni su na određena optička sučelja.",
+        "RED upravlja mikrofonom, žičanim audioizlazom, zaslonom i pohranom tajnih ključeva. Kamera bi pripadala domeni RED ako se bude razvijala buduća videokomunikacija. RED i BLACK imaju neovisne procesore, memoriju i izvore napajanja.",
+        "Svaki smjer koristi namjenski optički odašiljač i prijamnik, čuvajući električko odvajanje dvaju računala. RED šifrira korisni sadržaj i dodaje autentikacijsku oznaku. BLACK prenosi dobiveni neprozirni okvir. Na drugom kraju RED provodi ograničenja veličine i formata okvira, provjerava svježinu i autentikaciju te zatim dekodira zvuk. Ta uska optička sučelja jedini su predviđeni podatkovni putovi tijekom normalne komunikacije."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "ŽIVOTNI CIKLUS KLJUČEVA",
+      "title": "Generiranje ključeva izvan mreže i uparivanje",
+      "paragraphs": [
+        "U predviđenom postupku Alice pritisne jednu tipku. Modul fizičke slučajnosti unutar RED-a generira tajni materijal izvan mreže i zapisuje ga na vlastitu microSD karticu. Cilj je izvesti tu operaciju bez zasebnog računala.",
+        "Fizički izvor mora pružiti dostatnu tajnu entropiju. Primjenjuju se provjere ispravnosti izvora i odgovarajuća matematička ekstrakcija; kratka početna vrijednost nikada se ne proširuje u dugi jednokratni ključ. Ako izvor zakaže, generiranje se zaustavlja bez računalne zamjenske metode.",
+        "Alice i Bob sastaju se osobno i preko veze RED dijele zalihe za svaki smjer specifične za par i zaseban autentikacijski materijal. Tajni bitovi dodijeljeni svakom smjeru koriste se samo jednom."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "PUT POZIVA",
+      "title": "Privatna komunikacija i potrošnja ključeva",
+      "paragraphs": [
+        "Nakon sigurnog uparivanja Alice i Bob odlaze svojim putem. Kada Alice govori, njezina domena RED kodira zvuk, šifrira ga svježim bitovima ključa i dodaje autentikacijsku oznaku.",
+        "Aliceino računalo BLACK prenosi okvir preko mreže do Bobova računala BLACK. Bobova domena RED provjerava okvir, dešifrira ga odgovarajućim ključem i reproducira zvuk preko žičanih slušalica. Promet od Boba prema Alice koristi zasebnu zalihu.",
+        "Cilj je komunikacijska arhitektura koja ne zahtijeva pouzdanog mrežnog posrednika. U praksi to znači pažljivo upravljanje konačnim tajnim zalihama i zaštitu pouzdanog hardvera.",
+        "Glas je prvi hardverski cilj. Videopozivi, tekstualne poruke, glasovne snimke, fotografije, videozapisi i prijenosi datoteka mogu koristiti isto načelo OTP-a; oni su naknadni ciljevi za sučelja, pohranu i performanse."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "ISTRAŽIVANJE",
+      "title": "Znanstveno i inženjersko istraživanje",
+      "paragraphs": [
+        "otpphone je u fazi istraživanja i dizajna. Generiranje ključeva, fizičko odvajanje i autentikacija razvijaju se zajedno kako bi se matematički rezultati prenijeli u komunikacijski uređaj.",
+        "Naš program provjere usmjeren je na pouzdani hardver, životni ciklus ključeva, firmver, parser, podrijetlo komponenti, fizička i elektromagnetska curenja te metapodatke prometa. Šest etapa fizičke provjere određuje dokaze potrebne prije kvalifikacije predložene arhitekture.",
+        "Istraživačka knjižnica okuplja matematičke dokaze, kandidatske komponente, dizajn protokola, inženjerske protumjere i eksperimente potrebne za njihovo vrednovanje."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alicein telefon",
+    "Mreža",
+    "Bobov telefon",
+    "Otvoreni tekst",
+    "Šifrat",
+    "Otvoreni tekst",
+    "Kompromitirani telefon može otkriti otvoreni tekst."
+  ],
+  "otp": {
+    "title": "Isprobajte olovkom i papirom",
+    "intro": "Redoslijed simbola i veličina abecede određuju izračun. To je zajednički skup simbola, a ne fizički raspored tipkovnice. Koristite vlastitu tipkovnicu ili odaberite drugi skup.",
+    "alphabet": "Abeceda za šifriranje",
+    "custom": "Moj skup simbola",
+    "follow": "Prati jezik web-mjesta",
+    "sample": "Ilustrativni skup simbola za ovaj sustav pisanja, a ne cjelovito pismo. Po potrebi dodajte vlastite simbole.",
+    "customLabel": "Unesite simbole redom (može uključivati razmak)",
+    "apply": "Primijeni abecedu",
+    "size": "Broj simbola",
+    "msg": "Poruka",
+    "key": "Ključ za učenje",
+    "cipher": "Šifrat",
+    "decoded": "Obnovljena poruka",
+    "example": "Ponovno učitaj primjer",
+    "mode": "Operacija",
+    "encrypt": "Šifriraj",
+    "decrypt": "Dešifriraj",
+    "alternative": "Dajte istom šifratu drugo značenje",
+    "alternativeInput": "Druga poruka jednake duljine",
+    "alternateKey": "Ključ koji proizvodi ovu poruku",
+    "formula": "Zbrajajte ili oduzimajte u svakom stupcu, vraćajući se na početak pri veličini abecede.",
+    "invalid": "Koristite simbole iz abecede; ulaz i ključ moraju biti jednake duljine (1–64 simbola).",
+    "invalidAlphabet": "Koristite 2–256 različitih valjanih simbola.",
+    "privacy": "Izračun se odvija u vašem pregledniku. Ne unosite stvarne tajne ključeve.",
+    "inputRow": "Ulaz",
+    "keyRow": "Ključ",
+    "outputRow": "Rezultat",
+    "prior": "Pogledajte kako jedan šifrat odgovara dvjema različitim porukama. Prethodno znanje o tome koja je poruka vjerojatnija ostaje nepromijenjeno; šifrat ne dodaje novu informaciju.",
+    "bitTitle": "Ista ideja u računalu: XOR",
+    "bitText": "U binarnom sustavu abeceda sadrži samo 0 i 1. Zbrajanje modulo 2 je XOR. Ponovna primjena istog ključa operacijom XOR obnavlja poruku. Stvarna komunikacija zahtijeva svjež tajni bit za svaki bit poruke. Zato stvarni uređaj koristi digitalne bitove umjesto abecede slova.",
+    "cipherInput": "Šifrat",
+    "lengthHelp": "Kada se duljina poruke promijeni, mijenjaju se i duljine ključa za učenje i alternativne poruke. Oboje se i dalje može uređivati."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, slušalice, zaslon",
+    "Fizička entropija, tajni ključevi, procesor",
+    "Neovisna baterija",
+    "Mrežni procesor",
+    "Wi-Fi / mobilna mreža",
+    "Neovisna baterija",
+    "Dva optička smjera",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matematika i znanstveni rad",
+      "whitepaper/"
+    ],
+    [
+      "Tehnički sigurnosni model",
+      "research/en/"
+    ],
+    [
+      "Raspodjela ključeva i buduća arhitektura",
+      "provisioning/en/"
+    ],
+    [
+      "Tehnički istraživački registar: 155 zapisa",
+      "technical-register/"
+    ],
+    [
+      "Svi tehnički eksperimenti i inženjerski alati",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Neovisno nekomercijalno istraživanje. Bez praćenja. Bez računa.",
+  "bits": {
+    "title": "Promijenite bit i promatrajte rezultat",
+    "msg": "Bitovi poruke",
+    "key": "Bitovi ključa",
+    "cipher": "Bitovi šifrata",
+    "decoded": "Obnovljeni bitovi",
+    "click": "Dodirnite bitove u prva dva retka. XOR daje 1 za različite bitove, a 0 za jednake bitove."
+  },
+  "auth": {
+    "title": "Može li napadač pogoditi ispravnu oznaku?",
+    "intro": "Namjerno malen model za učenje, a ne produkcijski MAC: 17 vrijednosti, tajni a i b, oznaka t = (a × x + b) mod 17. Odaberite a i b neovisno i jednoliko nasumično. Napadač vidi valjan par x = 5, t = 8 i pokušava zamijeniti x vrijednošću 9.",
+    "guess": "Oznaka koju napadač pogađa",
+    "pairs": "Parovi tajnih ključeva u skladu s opažanjem",
+    "match": "Parovi koji prihvaćaju pokušaj",
+    "prob": "Jedan pokušaj u modelu za učenje",
+    "explain": "Svih 17 mogućih tajnih parova jednako je vjerojatno. Koju god oznaku napadač pogodi, prihvaća je točno jedan par. Izračun svih parova ne otkriva napadaču koji je korišten.",
+    "detail": "Rezultat 1/17 vrijedi samo za ovaj afini model s jednim opažanjem. Stvarna konstrukcija Wegman–Carter zahtijeva odgovarajuću obitelj funkcija sažetka, neovisne maske i granicu koja obuhvaća pokušaje provjere.",
+    "table": [
+      "Tajni a",
+      "Tajni b",
+      "Nova oznaka",
+      "Pokušaj"
+    ],
+    "yes": "Prihvati",
+    "no": "Odbij",
+    "tableToggle": "Pregledajte svih 17 mogućih parova ključeva"
+  },
+  "method": {
+    "title": "Projektiranje sigurnosti kao lanca",
+    "items": [
+      [
+        "Ključevi bi mogli biti ukradeni preko mreže",
+        "Generiranje izvan mreže unutar RED-a i isključivo pouzdan fizički prijenos."
+      ],
+      [
+        "Slučajnost bi mogla biti predvidljiva",
+        "Model fizičkog izvora, donja granica entropije, neovisnost, prikladna ekstrakcija i testovi ispravnosti. Zaustavljanje pri kvaru; bez determinističkog proširivanja."
+      ],
+      [
+        "Ključ bi se mogao ponovno koristiti",
+        "Odvojene rezerve po smjeru i za autentikaciju; trajna rezervacija prije potrošnje, odbacivanje nesigurnih raspona i zaustavljanje pri otkrivenom povratku na starije stanje."
+      ],
+      [
+        "Paket je izmijenjen ili ponovno poslan",
+        "Odvojeni tajni autentikacijski materijal, autentificirana brojila i bez otkrivanja otvorenog teksta prije provjere."
+      ],
+      [
+        "Uređaj ili ključ fizički je kompromitiran",
+        "Fizička kontrola, pouzdana pohrana, povlačenje pogođenih rezervi nakon incidenta i osobna distribucija novih ključeva. Te kontrole zahtijevaju provjeru."
+      ]
+    ],
+    "toggle": "Pregledajte rizike i inženjerske protumjere"
+  },
+  "entropy": {
+    "title": "Odakle dolazi slučajnost?",
+    "intro": "Zamislite dvije neovisne, poštene šesterostrane kocke. Zajedno imaju 36 jednako vjerojatnih ishoda. Numerirajte ih od 0 do 35; prihvatite vrijednosti 0–31 i zapišite ih kao pet bitova, odbacite preostale četiri i ponovno bacite kocke.",
+    "dice1": "Prva kocka",
+    "dice2": "Druga kocka",
+    "value": "Broj ishoda",
+    "bits": "Pet dobivenih bitova",
+    "discard": "Odbacite ovaj ishod i ponovno bacite kocke.",
+    "accept": "Svaki od 32 prihvaćena ishoda predstavlja točno jedan različit niz od pet bitova.",
+    "explain": "Neovisne poštene kocke imaju 36 jednako vjerojatnih ishoda. Prva 32 ishoda daju pet jednoliko raspodijeljenih bitova; preostala četiri odbacuju se.",
+    "tech": "Kako se to primjenjuje na generiranje u uređaju?",
+    "steps": [
+      [
+        "Odaberite fizički izvor",
+        "Elektronički lavinski šum ili kvantni događaji kandidati su za izvore unutar RED-a. Od korisnika se ne traži prikupljanje okolnog zvuka."
+      ],
+      [
+        "Karakterizirajte entropiju",
+        "Procijenite sirove uzorke, ovisnosti i predvidljivost; utvrdite opravdanu donju granicu. Poziv biblioteke ili izlaz koji izgleda nasumično nije dovoljan dokaz."
+      ],
+      [
+        "Obradite i nadzirite",
+        "Primijenite odgovarajuću ekstrakciju ili kondicioniranje uz navedene pretpostavke i kontinuirane testove ispravnosti. Determinističko proširivanje kratkog sjemena ne stvara novu tajnu entropiju."
+      ],
+      [
+        "Pripremite tajne rezerve",
+        "Opravdajte ciljnu raspodjelu dostatnom entropijom izvora; pripremite odvojene smjerne i autentikacijske rezerve te raspodijelite odgovarajuće kopije pouzdanim fizičkim prijenosom."
+      ]
+    ],
+    "note": "Rezultat za poštene kocke je točan; stvarni fizički izvori zahtijevaju mjerenja, model izvora i sigurnosnu analizu umjesto pretpostavke jednolikosti. Sami statistički testovi ne dokazuju savršenu tajnost.",
+    "source": "NIST SP 800-90B: Izvori entropije"
+  },
+  "budget": {
+    "title": "Koliko ključnog materijala troši poziv?",
+    "intro": "OTP troši ključni materijal razmjerno količini podataka. Ovaj primjer koristi ukupnu rezervu za oba smjera po uređaju i pretpostavlja zasebnu autentikacijsku masku po okviru.",
+    "capacity": "Ukupna rezerva po uređaju",
+    "rate": "Brzina prijenosa glasa po smjeru",
+    "frame": "Trajanje okvira",
+    "tag": "Ilustrativna tajna autentikacijska maska po okviru",
+    "payload": "Potrošnja za glas po satu",
+    "auth": "Potrošnja autentikacijskih maski po satu",
+    "hours": "Procijenjeno trajanje dvosmjernog poziva",
+    "note": "Decimalni GB/MB; neprekidni dvosmjerni glas, korisni podaci zaokruženi na bajtove. Ne uključuje inicijalizaciju ključa sažetka, popunjavanje, odbačene rezerve i režiju protokola."
+  },
+  "journey": {
+    "title": "Pratite jedan okvir između dvaju uređaja",
+    "intro": "Četiri bita koja predstavljaju Alicin glas šifrirana su u RED-u. Pratite okvir do Boba, a zatim pogledajte što se događa kada ga Mallory izmijeni ili ponovno pošalje.",
+    "modes": [
+      "Uobičajeni prijenos",
+      "Izmijenjeni okvir",
+      "Ponovljeni okvir"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Uzorak zvuka i svježi tajni bitovi nalaze se u Alicinoj domeni RED. Ovdje se izračunavaju šifrat i oznaka.",
+      "Optički okvir ne sadrži ni otvoreni zvuk ni ključeve koje bi BLACK mogao čitati.",
+      "Eve može promatrati šifrirani okvir. Mallory ga može izmijeniti, odgoditi ili ponovno poslati.",
+      "Bobovo računalo BLACK prosljeđuje okvir RED-u. Dolazni podaci smatraju se nepouzdanima.",
+      "RED provjerava format okvira, oznaku i stanje ponavljanja; samo nakon uspjeha obnavlja uzorak zvuka."
+    ],
+    "normal": "Mreža prenosi izvorni okvir.",
+    "tamper": "Mallory mijenja jedan bit šifrata zadržavajući izvornu oznaku.",
+    "replay": "Mallory ponovno šalje već prihvaćeni okvir.",
+    "accepted": "Prihvaćeno: otvoreni zvuk obnovljen unutar RED-a.",
+    "rejected": "Oznake se ne podudaraju: otvoreni zvuk nije otkriven.",
+    "duplicate": "Brojilo već prihvaćeno: ponavljanje odbijeno.",
+    "plain": "Otvoreni uzorak",
+    "key": "Primjer OTP ključa",
+    "cipher": "Šifrirani uzorak",
+    "tag": "Oznaka",
+    "counter": "Brojilo",
+    "output": "Otvoreni izlaz primateljeva RED-a",
+    "none": "Nema",
+    "prev": "Prethodni korak",
+    "next": "Sljedeći korak",
+    "note": "Samo demonstracija za učenje: četverobitni XOR, oznaka modulo 257 i provjera brojila. Ni 257 ni oznaka iz primjera nisu produkcijski sigurnosni parametri."
+  },
+  "chapterMenu": "Poglavlja",
+  "media": {
+    "title": "Što možemo učiniti s rezervom ključeva?",
+    "intro": "Glas, video, tekst ili datoteke: za OTP su sve to bitovi. Potrošnja ključeva prati količinu šifriranih podataka. Poziv koristi rezervu svakog smjera; prijenos datoteke koristi rezervu smjera slanja.",
+    "modes": [
+      "Glasovni poziv",
+      "Videopoziv",
+      "Tekstualna poruka",
+      "Glasovna snimka",
+      "Fotografija",
+      "Videodatoteka",
+      "PDF / druga datoteka"
+    ],
+    "mode": "Vrsta komunikacije",
+    "gb": "Kapacitet microSD po uređaju (GB)",
+    "peers": "Broj uparenih kontakata",
+    "reserve": "Prostor izvan ključeva / rezerva (%)",
+    "audio": "Brzina prijenosa zvuka (kbit/s / smjer)",
+    "video": "Dodatna brzina prijenosa videa (kbit/s / smjer)",
+    "minutes": "Trajanje jednog poziva / snimke (min)",
+    "mb": "Veličina jedne datoteke (MB)",
+    "textBytes": "UTF-8 veličina jedne poruke (bajtovi)",
+    "count": "Broj poziva / prijenosa",
+    "frame": "Ilustrativni interval okvira uživo (ms)",
+    "tag": "Tajna maska po okviru / bloku (bitovi)",
+    "chunk": "Blok datoteke / poruke (bajtovi)",
+    "advanced": "Prilagodite pretpostavke izračuna",
+    "pair": "Dvosmjerna rezerva dodijeljena jednom kontaktu",
+    "dir": "Rezerva u svakom smjeru",
+    "used": "Ukupna potrošnja odabranih operacija",
+    "remaining": "Preostala rezerva smjera slanja",
+    "limit": "Najveći broj potpunih operacija po uparivanju",
+    "hours": "Najdulji neprekidni dvosmjerni poziv",
+    "fit": "Odabrane operacije stanu u ovu rezervu.",
+    "over": "Odabrane operacije prelaze smjernu rezervu; zaustavite se prije početka prijenosa.",
+    "payload": "Korisni podaci u jednom smjeru po operaciji",
+    "auth": "Autentikacijska maska u jednom smjeru po operaciji",
+    "copyRate": "Učinkovita brzina fizičkog prijenosa (Mbit/s)",
+    "entropyRate": "Kvalificirana brzina generiranja tajnih bitova (Mbit/s)",
+    "replenish": "Priprema i obnavljanje ključeva",
+    "copyTime": "Vrijeme kopiranja dvosmjerne rezerve jednog kontakta",
+    "generateTime": "Vrijeme generiranja te rezerve od početka",
+    "mesh": "Broj različitih parova ako se svi uparuju sa svima",
+    "note": "Kapacitet je ravnomjerno podijeljen prema kontaktima i smjerovima; GB/MB su decimalni. Autentikacijske maske uključene su; inicijalizacija ključeva sažetka, potvrde, popunjavanje i druga režija protokola nisu. Maska od nula bitova prikazuje samo trošak šifriranja.",
+    "invalid": "Unesite broj unutar valjanog raspona.",
+    "powerTitle": "Kapacitet ključeva i trajanje baterije različite su stvari",
+    "powerIntro": "Procijenjeno vrijeme rada dviju neovisnih baterija. Prilagodite prosječno opterećenje za odabranu vrstu komunikacije; stvarna energija obrade videa mora se izmjeriti.",
+    "redWh": "Energija baterije RED-a (Wh)",
+    "blackWh": "Energija baterije BLACK-a (Wh)",
+    "redW": "Prosječno opterećenje RED-a (W)",
+    "blackW": "Prosječno opterećenje BLACK-a (W)",
+    "eff": "Učinkovitost pretvorbe (%)",
+    "powerReserve": "Energetska rezerva baterije (%)",
+    "powerResult": "Procijenjeno vrijeme rada po punjenju",
+    "powerNote": "Samo model prosječnog opterećenja; nije procjena vremena punjenja ni preporuka baterije. Obnavljanje ključeva i punjenje baterija neovisni su.",
+    "mixedTitle": "Mješovita uporaba s jednim kontaktom",
+    "mixedIntro": "Zamislite jedno uparivanje: pozivi, poslane i primljene poruke i datoteke troše njegove dvije neovisne smjerne rezerve. Prilagodite ilustrativne veličine i trajanja u nastavku.",
+    "item": "Vrsta komunikacije",
+    "amount": "Trajanje (min) / veličina (MB ili bajtovi)",
+    "quantity": "Broj",
+    "direction": "Smjer",
+    "directions": [
+      "Poslano",
+      "Primljeno",
+      "Oba smjera"
+    ],
+    "outgoing": "Potrošnja Alice → Bob",
+    "incoming": "Potrošnja Bob → Alice",
+    "outRemaining": "Preostalo Alice → Bob",
+    "inRemaining": "Preostalo Bob → Alice",
+    "mixedNote": "Pozivi uživo koriste isto trajanje i brzinu prijenosa u oba smjera. Za ostale vrste broj se primjenjuje zasebno na svaki odabrani smjer. Svaka veličina vrijedi za jednu operaciju. Primjenjuju se iste pretpostavke o brzini, okvirima i maskama. Ovo je plan rezerve jednog kontakta; ključevi drugih kontakata ne koriste se.",
+    "redCharge": "Ulazna snaga punjenja RED-a (W)",
+    "blackCharge": "Ulazna snaga punjenja BLACK-a (W)",
+    "chargeEff": "Ilustrativna učinkovitost punjenja (%)",
+    "chargeResult": "Idealno vrijeme ako se obje baterije pune paralelno",
+    "chargeNote": "Stalna prosječna ulazna snaga, odvojeni izvori punjenja, idealan izračun od prazne do pune baterije; ne uključuje krivulje punjenja, toplinu, aktivnu potrošnju uređaja ni sigurnost baterije. Ne pretpostavlja zajedničku vezu napajanja.",
+    "help": {
+      "mode": "Vrsta komunikacije određuje koji podaci i smjerovi troše ključeve.",
+      "gb": "Ukupni kapacitet kartice. 1 GB = milijarda bajtova.",
+      "peers": "Svaki kontakt ima odvojene ključeve. Iskoristivi kapacitet dijeli se ravnomjerno.",
+      "reserve": "Postotak zadržan za datotečni sustav i druge potrebe.",
+      "audio": "Bitovi u jednoj sekundi komprimiranog zvuka. 16 kbit/s = 16.000 bitova ili 2.000 bajtova u sekundi. Veće brzine općenito troše više podataka i ključeva. Pozivi uživo računaju svaki smjer zasebno.",
+      "video": "Videopodaci dodani zvuku. 1.000 kbit/s = 125.000 bajtova u sekundi; kvaliteta ovisi o kodeku i prizoru.",
+      "minutes": "Trajanje jednog poziva ili snimke u minutama.",
+      "mb": "Veličina jedne fotografije, videozapisa ili datoteke. 1 MB = milijun bajtova.",
+      "textBytes": "Veličina poruke u UTF-8 bajtovima. Znak može zauzimati više bajtova.",
+      "count": "Broj operacija navedene veličine ili trajanja.",
+      "frame": "Interval između okvira uživo. 20 ms = 50 okvira u sekundi.",
+      "tag": "Tajna maska potrošena po autentikacijskoj oznaci. 128 bitova = 16 bajtova. Nula prikazuje samo trošak šifriranja.",
+      "chunk": "Veličina svakog autentificiranog bloka datoteke ili poruke u bajtovima. Manji blokovi zahtijevaju više oznaka.",
+      "linkMbps": "Milijuni bitova prenesenih u sekundi. 10 Mbit/s = 1,25 MB/s.",
+      "entropyMbps": "Neto brzina tajnih bitova nakon ekstrakcije, a ne brzina sirovog uzorkovanja.",
+      "redWh": "Energija baterije RED-a. Idealno 15 Wh napaja 1 W tijekom 15 sati.",
+      "blackWh": "Energija baterije BLACK-a. Idealno 15 Wh napaja 1 W tijekom 15 sati.",
+      "redW": "Prosječna potrošnja energije RED-a.",
+      "blackW": "Prosječna potrošnja energije BLACK-a.",
+      "eff": "Postotak pretvoren u iskoristivu energiju.",
+      "powerReserve": "Postotak energije baterije koji ostaje neiskorišten.",
+      "redCharge": "Prosječna ulazna snaga punjenja RED-a.",
+      "blackCharge": "Prosječna ulazna snaga punjenja BLACK-a.",
+      "chargeEff": "Postotak ulazne energije pohranjen u bateriji.",
+      "genGb": "Količina lokalnog tajnog materijala za generiranje u decimalnim GB.",
+      "genRate": "Milijuni tajnih bitova u sekundi nakon ekstrakcije, a ne brzina sirovog izvora.",
+      "genWrite": "Milijuni bajtova zapisanih na microSD u sekundi.",
+      "genLink": "Milijuni bitova prenesenih fizičkom vezom u sekundi."
+    },
+    "info": "Objašnjenje",
+    "close": "Zatvori"
+  },
+  "pairing": {
+    "title": "Fizičko uparivanje za svaki kontakt",
+    "intro": "Ako imate petnaest prijatelja, možete se sastati i upariti sa svakim zasebno. Rezerva dodijeljena jednom prijatelju nikada se ne koristi za komunikaciju s drugim. Svako uparivanje ima dvije vlastite smjerne tajne rezerve i zaseban autentikacijski materijal.",
+    "you": "Vi",
+    "contact": "Kontakt",
+    "local": "Lokalna uparivanja",
+    "independent": "Svaka linija predstavlja neovisan odnos ključeva. Prijatelji koji žele međusobno komunicirati trebaju vlastito uparivanje.",
+    "cableTitle": "RED → RED pri osobnom susretu",
+    "cableIntro": "Jedna je mogućnost namjenska fizička veza priključena samo na domene RED obaju uređaja radi prijenosa ključeva. Mrežna računala nemaju pristup toj vezi. Druga je mogućnost fizička predaja odgovarajućih pripremljenih izmjenjivih medija.",
+    "steps": [
+      [
+        "Provjerite osobno",
+        "Obje osobe provjeravaju identitet i uređaj druge osobe. Na RED-u se otvara zaseban način uparivanja koji pokreće korisnik."
+      ],
+      [
+        "Pripremite tajni materijal",
+        "Smjerne rezerve za određeni par i zaseban autentikacijski materijal dodjeljuju se iz dostatnog tajnog materijala prethodno generiranog unutar RED-a."
+      ],
+      [
+        "Prenesite s RED-a na RED",
+        "Kandidatski namjenski priključak povezan je samo s RED-om. Bez veze s BLACK-om; prednost ima namjenska optička veza koja čuva električnu izolaciju. Alternativa s bakrenim kabelom zahtijeva pregled izolacije, napajanja i uvjeta kvara."
+      ],
+      [
+        "Dovršite uparivanje",
+        "Oba krajnja uređaja lokalno potvrđuju da dovršeni prijenos pripada namjeravanom odnosu; prekinuti ili nesigurni prijenosi ne aktiviraju se. Odspojite vezu i onemogućite priključak za uparivanje tijekom normalnog rada."
+      ]
+    ],
+    "note": "Integritet prijenosa, dosljedno stanje na oba uređaja i upravljanje preostalim kopijama zahtjevi su protokola uparivanja.",
+    "visual": {
+      "title": "Prijenos ključeva između domena RED",
+      "labels": [
+        "Generiranje u uređaju",
+        "Odgovarajuće tajne rezerve",
+        "Osobni susret",
+        "Prijenos samo preko RED-a",
+        "Odvojene mrežne domene"
+      ],
+      "caption": "Odgovarajuće tajne rezerve pripremaju se za oba smjera. Predložena fizička veza pripada samo RED-u; BLACK ne sudjeluje u prijenosu ključeva."
+    }
+  },
+  "visual": {
+    "caption": "Hardverske domene RED i BLACK",
+    "assembled": "Sastavljeno",
+    "exploded": "Rastavljeni prikaz",
+    "slider": "Razdvajanje sklopa",
+    "layers": [
+      [
+        "Prednja ploča",
+        "Dodirni zaslon, mikrofon i pouzdane kontrole pripadaju RED-u; kamera je buduća mogućnost."
+      ],
+      [
+        "RED",
+        "Računalo izvan mreže obrađuje glas, tajne ključeve i fizičku slučajnost; ima vlastito napajanje."
+      ],
+      [
+        "Optička granica",
+        "Dva odvojena podatkovna puta temeljena na svjetlu povezuju domene bez zajedničkog električnog podatkovnog puta."
+      ],
+      [
+        "BLACK",
+        "Mrežno računalo prenosi šifrirane okvire i ima vlastito napajanje. Otvoreni glas ovdje nije predviđen."
+      ]
+    ],
+    "note": "",
+    "scroll": "Istražite istraživanje",
+    "touch": {
+      "inside": "Pogledajte unutrašnjost",
+      "outside": "Vanjski prikaz",
+      "screen": "Privatna komunikacija",
+      "ready": "Spremno za povezivanje",
+      "contacts": "Kontakti",
+      "messages": "Poruke",
+      "keys": "Rezerva ključeva",
+      "power": "Napajanje",
+      "emergency": "Hitna zaštita",
+      "ports": "Fizička sučelja",
+      "items": [
+        [
+          "Dodirna površina",
+          "Kamera i osjetljivi ulazi i izlazi pripadaju samo RED-u."
+        ],
+        [
+          "Tipka za hitnu zaštitu",
+          "Zaštićena kontrola za hitne slučajeve namijenjena je zaustavljanju komunikacije, povlačenju rezervi i omogućavanju provjerljivog uništavanja medija s ključevima. Fizičko uništavanje jedna je od mogućnosti za istraživanje; potrebno je validirati nemogućnost oporavka svih lokalnih kopija ključeva i sigurnost korisnika."
+        ],
+        [
+          "microSD / SIM",
+          "Mediji s ključevima RED-a i SIM utori BLACK-a fizički su odvojeni, dostupni i projektirani tako da spriječe zamjenu."
+        ],
+        [
+          "Veza za uparivanje",
+          "Namjensko fizičko sučelje za prijenos samo preko RED-a; optički kandidat. Neovisni putevi punjenja."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fizičke veze i utori za kartice",
+      "intro": "Priključci kartica, uparivanja i punjenja domene tajnih ključeva i mrežne domene moraju biti fizički odvojeni.",
+      "side": "Bočni prikaz · konceptualni raspored",
+      "labels": [
+        "Dodirni zaslon i kamera",
+        "Zaštićena kontrola za hitne slučajeve",
+        "RED microSD",
+        "Uparivanje RED-a",
+        "BLACK SIM",
+        "Neovisno punjenje RED-a / BLACK-a"
+      ],
+      "detail": ""
+    },
+    "rotation": "Zakrenite uređaj"
+  },
+  "library": {
+    "title": "Istraživački dokumenti i tehnički zapisi",
+    "intro": "Nakon glavne priče odaberite temu koju želite istražiti.",
+    "cards": [
+      [
+        "Matematika i znanstveni rad",
+        "Shannonov teorem, autentikacija i inženjerske pretpostavke.",
+        "whitepaper/"
+      ],
+      [
+        "Sigurnosni model",
+        "Arhitektura, ciljevi istraživanja i granice provjere.",
+        "research/en/"
+      ],
+      [
+        "Distribucija ključeva i budući uređaj",
+        "Osobni susreti, generiranje izvan mreže i vizija pametnog telefona.",
+        "provisioning/en/"
+      ],
+      [
+        "Tehnički zapisi i izvori",
+        "Hardver, dokumentirani slučajevi, izvori i zahtjevi za provjeru.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Istraži"
+  },
+  "learning": {
+    "endpointTitle": "Jedna poruka, tri točke opažanja",
+    "endpointIntro": "Alice šifrira poruku, a Bob je obnavlja pomoću njihova zajedničkog ključa. Eve promatra šifrirane podatke koji prolaze mrežom. Usporedite tri točke opažanja.",
+    "locations": [
+      "Alicin krajnji uređaj",
+      "Internet",
+      "Bobov krajnji uređaj"
+    ],
+    "nodes": [
+      "Alice",
+      "Šifrirani prijenos",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Podaci dostupni protivniku",
+    "views": [
+      "GO ",
+      "Šifrirani podaci",
+      "GO "
+    ],
+    "outcomes": [
+      "Ako je okruženje pošiljatelja koje obrađuje otvoreni tekst potpuno kompromitirano, poruka se može pročitati prije šifriranja.",
+      "Eve vidi šifrat i uočljive informacije o prometu. Sljedeći odjeljak objašnjava kako OTP štiti sadržaj.",
+      "Ako je okruženje primatelja koje obrađuje otvoreni tekst potpuno kompromitirano, poruka se može pročitati nakon dešifriranja."
+    ],
+    "endpointTake": "Rješenje: zajedno projektirati šifriranje i odvajanje krajnjih uređaja.",
+    "proofTitle": "Zašto neograničena računalna snaga nije dovoljna?",
+    "proofIntro": "Razmotrimo fiksni četverobitni šifrat. Neka Eve isproba svih 16 ključeva. Svaka moguća četverobitna poruka pojavljuje se točno jednom.",
+    "cipher": "Šifrat",
+    "message": "Moguća poruka",
+    "key": "Odgovarajući ključ",
+    "proofResult": "16 ključeva, 16 različitih poruka. Šifrat ne čini nijednog kandidata vjerojatnijim nego prije.",
+    "proofNote": "Prethodne vjerojatnosti poruka ostaju nepromijenjene; same poruke ne moraju biti jednako vjerojatne. Primjer pretpostavlja neovisan, jednoliko raspodijeljen OTP ključ fiksne duljine.",
+    "maskTitle": "Ideja Wegman–Carter: maskiranje sažetka",
+    "maskIntro": "Samo model za učenje: namjerno odabiremo mali prosti broj 17 kako bismo na zaslonu prikazali sve mogućnosti. Vrijednosti su od 0 do 16; modulo 17 ostatak je nakon dijeljenja sa 17. hₐ(x)=a×x mod 17, oznaka t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Tajni ključ sažetka",
+      "Poruka / okvir",
+      "Rezultat sažimanja",
+      "Jednokratna tajna maska",
+      "Prenesena oznaka"
+    ],
+    "maskFirst": "Prva poruka",
+    "maskSecond": "Druga poruka",
+    "maskModes": [
+      "Koristi svježe maske",
+      "Ponovno koristi istu masku"
+    ],
+    "maskObserve": "Protivnik zna obje poruke i obje oznake.",
+    "maskPossible": "Tajni ključevi sažetka u skladu s opažanjima",
+    "maskConclusion": [
+      "Svih 17 kandidata ostaje moguće. U ovom malom modelu za učenje jedno pogađanje krivotvorene oznake za izmijenjenu poruku uspijeva s vjerojatnošću 1/17 (oko 5,88 %). To nije ni vjerojatnost dešifriranja ni procjena sigurnosti otpphonea.",
+      "Ponovna uporaba maske poništava je u razlici oznaka. Preostaje samo jedan od 17 kandidata; napadač saznaje ključ sažetka."
+    ],
+    "maskNote": "Eksperiment modulo 17 prikazuje poruke fiksne duljine s jednim simbolom, a ne stvarne veličine oznaka. Obitelj funkcija sažetka, neovisne maske i ukupni pokušaji provjere određuju stvarnu granicu krivotvorenja.",
+    "advanced": "Matematički detalj: pogađanje krivotvorene oznake",
+    "authPlain": "Bob koristi tajni autentikacijski materijal za izračun očekivane oznake, poput tajnog kontrolnog koda poruke. Ako Mallory promijeni poruku, krivotvorena oznaka također mora proći tu provjeru. Broj 17 u eksperimentima u nastavku namjerno je malen primjer za učenje, a ne sigurnosni parametar ni izmjereni rezultat otpphonea.",
+    "authToy": "Samo model za učenje",
+    "authIdeal": "Primjer idealne 128-bitne oznake",
+    "authScale": "Ako je ispravna 128-bitna oznaka jednoliko nepredvidljiva, postoji 2¹²⁸ mogućih oznaka i jedan slijepi pokušaj uspijeva s vjerojatnošću 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Čak bi i hipotetskih bilijun neovisnih pokušaja u sekundi tijekom 13,8 milijardi godina dalo vjerojatnost uspjeha od samo oko 1 naprema 780 milijuna.",
+    "authCaveat": "128-bitni primjer nije usvojeni parametar otpphonea ni opće jamstvo protiv krivotvorenja konstrukcije Wegman–Carter. Stvarna granica ovisi o obitelji funkcija sažetka, kodiranju poruka, neovisnim tajnim maskama, dopuštenim pokušajima i implementaciji. Ti odabiri i njihova validacija ostaju predmet istraživanja."
+  },
+  "story": {
+    "boundary": "Dva različita sigurnosna cilja",
+    "goals": [
+      [
+        "Sadržaj",
+        "Savršena tajnost poruka protiv neograničene računalne snage."
+      ],
+      [
+        "Krajnji uređaj",
+        "Fizički odvojiti otvoreni tekst i ključeve od mrežnog računala."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Rezervacija ključeva i postupanje pri prekidima",
+    "intro": "Svako uparivanje ima odvojene rezerve za slanje i primanje. U ovom malom modelu postoji 12 ilustrativnih jedinica u svakom smjeru. Prije slanja trajno rezerviramo tri jedinice; ako nastane nesigurnost, nikada ih više ne koristimo.",
+    "direction": "Smjer komunikacije",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Odaberite događaj",
+    "scenarios": [
+      "Uobičajeni prijenos",
+      "Prekid napajanja",
+      "Obnovljeno staro stanje"
+    ],
+    "steps": [
+      "Spremno",
+      "Trajna rezervacija",
+      "Prijenos / događaj",
+      "Ponovno pokretanje"
+    ],
+    "legend": [
+      "Dostupno",
+      "Rezervirano",
+      "Potrošeno",
+      "Povučeno"
+    ],
+    "remaining": "Dostupne jedinice",
+    "cursor": "Trajni pokazatelj napretka",
+    "anchor": "Neovisno potvrđeni napredak",
+    "other": "Rezerva suprotnog smjera",
+    "prev": "Prethodni korak",
+    "next": "Sljedeći korak",
+    "status": [
+      "Spremno za novi prijenos.",
+      "Tri jedinice trajno su rezervirane prije prijenosa.",
+      "Prijenos dovršen; ove jedinice više se nikada neće koristiti.",
+      "Nakon ponovnog pokretanja nastavite od sljedećeg sigurnog raspona.",
+      "Ishod prijenosa nije siguran nakon prekida napajanja. Povucite rezervirane jedinice.",
+      "Nakon ponovnog pokretanja nikada se ne vraćajte na povučeni raspon.",
+      "Obnovljen je stari zapis: zaostaje za neovisnim pokazateljem napretka.",
+      "Otkrivena neusklađenost. Komunikacija s ovom rezervom zaustavljena je."
+    ],
+    "stopped": "Uporaba obustavljena",
+    "note": "Potrebni su trajni zapisi i neovisno otkrivanje povratka na starije stanje. Povlačenje rezerve ne podrazumijeva fizičko brisanje."
+  },
+  "detail": {
+    "xor": "Istražite bitovno šifriranje i matematički dokaz",
+    "reserve": "Upravljanje ključevima tijekom prekida",
+    "budget": "Izračunajte kapacitet komunikacije i ključeva",
+    "mask": "Istražite matematiku autentikacije",
+    "summary": "Povjerljivost, autentikacija i fizičko odvajanje djeluju zajedno."
+  },
+  "generation": {
+    "title": "Generiranje ključeva u uređaju",
+    "intro": "Jedan dodir pokreće generiranje. Prikupljanje entropije, ekstrakcija i pohrana odvijaju se unutar RED-a.",
+    "stages": [
+      [
+        "Fizički izvor",
+        "Elektronički šum ili kvantni događaji"
+      ],
+      [
+        "Testovi ispravnosti",
+        "Kontinuirano praćenje sirovih uzoraka"
+      ],
+      [
+        "Matematička ekstrakcija",
+        "Ograničeni izlaz iz dostatne entropije"
+      ],
+      [
+        "RED microSD",
+        "Lokalna rezerva koja još nije podijeljena"
+      ]
+    ],
+    "button": "Generiraj ključeve",
+    "fault": "Prikaži kvar izvora",
+    "reset": "Poništi",
+    "states": [
+      "Spremno za pokretanje",
+      "Lokalna rezerva spremna. Potrebno je fizičko uparivanje.",
+      "Pogreška izvora: generiranje zaustavljeno. Novi materijal nije odobren.",
+      "Pogreška pohrane: nova rezerva nije odobrena. Nesigurni materijal ne dodjeljuje se ponovno."
+    ],
+    "note": "Nakon kvara izvor i rezerva moraju se ponovno validirati.",
+    "calc": "Izračunajte vrijeme generiranja ključeva",
+    "capacity": "Materijal za generiranje (GB)",
+    "rate": "Neto brzina nakon ekstrakcije (Mbit/s, pretpostavka)",
+    "write": "Brzina pisanja na microSD (MB/s, pretpostavka)",
+    "link": "Brzina fizičkog prijenosa (Mbit/s, pretpostavka)",
+    "results": [
+      "Fizičko generiranje",
+      "Lokalno pisanje na microSD",
+      "Fizičko kopiranje (idealna veza)",
+      "Ukupno vrijeme uzastopnih koraka"
+    ],
+    "hours": "sati",
+    "minutes": "min",
+    "days": "dana",
+    "calcNote": "Decimalni GB. Brzina generiranja znači neto izlaz nakon ekstrakcije. Vrijeme pisanja na odredištu i režija protokola nisu uključeni.",
+    "deep": "Istražite matematiku slučajnosti",
+    "principles": [
+      "Fizička entropija",
+      "Bez determinističkog proširivanja ključeva",
+      "Bez ovisnosti o mreži",
+      "Zaustavljanje pri kvaru"
+    ],
+    "screenTitle": "Rezerva ključeva",
+    "screenSub": "Generiranje u uređaju",
+    "screenStates": [
+      "Spremno",
+      "Lokalna rezerva spremna",
+      "Pogreška izvora",
+      "Pogreška pohrane"
+    ],
+    "screenNotes": [
+      "Pokrenite jednim dodirom.",
+      "Za dijeljenje je potrebno fizičko uparivanje.",
+      "Generiranje novih ključeva obustavljeno.",
+      "Zapisani materijal nije aktiviran."
+    ],
+    "faultDetail": "Istražite scenarije kvara",
+    "storageFault": "Prikaži kvar pohrane",
+    "idle": "Čekanje",
+    "done": "Dovršeno",
+    "blocked": "Zaustavljeno"
+  },
+  "daily": {
+    "title": "Rezerve ključeva po kontaktu",
+    "intro": "Alice može odabrati Boba, Carol ili Davea kako bi poslala poruku ili započela poziv. Uređaj provjerava dvije smjerne rezerve ključeva tog uparivanja. Svako uparivanje ima neovisnu rezervu.",
+    "features": [
+      [
+        "Glasovni poziv",
+        "Prvi cilj prototipa"
+      ],
+      [
+        "Videopoziv",
+        "Budući cilj"
+      ],
+      [
+        "Poruke i snimke",
+        "Budući cilj"
+      ],
+      [
+        "Fotografije, videozapisi i datoteke",
+        "Budući cilj"
+      ]
+    ],
+    "open": "Istražite komunikacijsko sučelje",
+    "contacts": "Uparivanja",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Pošalji",
+    "in": "Primi",
+    "actions": [
+      "Pošalji jednu kratku poruku",
+      "Glasovni poziv od 10 min",
+      "Pošalji datoteku od 5 MB",
+      "Primi datoteku od 5 MB"
+    ],
+    "actionNames": [
+      "Kratka poruka",
+      "Glasovni poziv",
+      "Slanje datoteke",
+      "Primanje datoteke"
+    ],
+    "status": [
+      "Odaberite kontakt i operaciju.",
+      "Potrošnja ključeva oduzeta je od rezerve.",
+      "Nedovoljna rezerva ključeva. Operacija nije pokrenuta."
+    ],
+    "reset": "Poništi",
+    "note": "Izračun: poruke od 500 bajtova, glas 16 kbit/s po smjeru, okviri od 20 ms, 128-bitne maske i blokovi od 4096 bajtova. Režija protokola nije uključena.",
+    "detail": "Pratite okvir preko mreže",
+    "low": "Mala rezerva",
+    "ready": "Upareno",
+    "used": "Potrošnja posljednje operacije",
+    "none": "Još nema operacije"
+  },
+  "glossary": {
+    "metadata": [
+      "metapodaci",
+      "Vrijeme, veličina, adrese i druge informacije o komunikaciji, a ne njezinu sadržaju."
+    ],
+    "zero-day": [
+      "ranjivost nultog dana",
+      "Ranjivost koju branitelji još nisu imali učinkovitu priliku zakrpati."
+    ],
+    "zero-click": [
+      "napad bez klika",
+      "Napad koji ne zahtijeva nikakvu radnju žrtve, poput klika na poveznicu."
+    ],
+    "endpoint": [
+      "sigurnost krajnjih uređaja",
+      "Zaštita uređaja i okruženja koja obrađuju čitljive poruke ili zvuk."
+    ],
+    "e2ee": [
+      "šifriranje s kraja na kraj",
+      "Šifriranje pri kojem krajnji uređaji koji komuniciraju šifriraju i dešifriraju sadržaj. Sigurnost otvorenog teksta ovisi o integritetu tih uređaja."
+    ],
+    "pqc": [
+      "postkvantna kriptografija",
+      "Algoritmi projektirani protiv poznatih kvantnih i klasičnih napada, koji se i dalje temelje na računalnim pretpostavkama."
+    ],
+    "pnp": [
+      "P naspram NP",
+      "Otvoren problem o tome ima li svaki učinkovito provjerljiv problem odlučivanja učinkovito rješenje. P = NP asimptotski bi isključio standardne računalne jednosmjerne funkcije; samo P ≠ NP ne utvrđuje njihovo postojanje. Praktične posljedice ovise o troškovima algoritama."
+    ],
+    "asi": [
+      "umjetna superinteligencija",
+      "Hipotetski oblik umjetne inteligencije koji nadmašuje ljudske sposobnosti u širokom rasponu kognitivnih zadataka."
+    ],
+    "airgap": [
+      "fizička izolacija od mreže",
+      "Fizičko odspajanje osjetljivog sustava od mreža. otpphone primjenjuje taj princip hardverom RED bez radijskih sučelja, neovisnim napajanjem i optičkim vezama koje prenose autentificirane šifrirane podatke. Optička sučelja tvore kontrolirane podatkovne puteve."
+    ],
+    "otp": [
+      "jednokratni ključ",
+      "Jednoliko raspodijeljen, neovisan, tajan ključni materijal barem jednake duljine kao poruka, koji se nikada ponovno ne koristi."
+    ],
+    "its": [
+      "informacijsko-teorijska tajnost",
+      "Povjerljivost utemeljena na matematičkim granicama informacija dostupnih protivniku, neovisno o računalnoj snazi."
+    ],
+    "plaintext": [
+      "otvoreni tekst",
+      "Čitljiv sadržaj prije šifriranja ili nakon dešifriranja."
+    ]
+  },
+  "contextSources": {
+    "title": "Dokazi i izvori",
+    "more": "Istražite dokumentirane događaje i izvore",
+    "items": [
+      [
+        "PCLOB · Nadzor američkih programa praćenja",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · Smjernice za WannaCrypt (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kriptografske slabosti (srpanj 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Procjena postkvantnog istraživanja (1. prosinca 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P naspram NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Vremenski horizonti zadataka",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Pismo o pauzi (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Sigurnosni ciljevi",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Ograničenja",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Sigurna uporaba",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Savršena tajnost (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Forenzička potvrda Graphitea (lipanj 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen i sur. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Sigurnosna revizija i proces (21. studenoga 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27. rujna 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo i sur. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Ujedinjeni narodi · Rasprava Vijeća sigurnosti o umjetnoj inteligenciji (19. prosinca 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Neposredni prijelaz na postkvantnu kriptografiju",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA i CISA · Zajednička izjava o kriptografskoj sigurnosti",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Osam tehnoloških tvrtki · Zajednička izjava o prijelazu na PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
