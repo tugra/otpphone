@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Erasuhtluse tulevik",
+  "nav": [
+    "Miks?",
+    "Matemaatika",
+    "Riistvara",
+    "Võtmed",
+    "Uurimistöö"
+  ],
+  "language": "Saidi keel",
+  "theme": "Muuda kujundusteemat",
+  "skip": "Liigu sisu juurde",
+  "fallback": "See keel pole veel valmis. Loed ingliskeelset versiooni; katse tähestikku saab eraldi muuta.",
+  "eyebrow": "SÕLTUMATU INSENERIPROJEKT · UURIMISETAPP",
+  "hero": "Telefon, mis on kavandatud privaatseteks kõnedeks",
+  "lead": "otpphone on pealtkuulamisele vastupidavaks kavandatud telefoni kontseptsioon. Õigesti kasutatud ühekordsete võtmete korral ei suuda isegi superarvutid ega kvantarvutid krüpteeritud vestlust dekrüpteerida. Nuhkvarariskide vähendamiseks eraldab lahendus hääle ja salajased võtmed füüsiliselt internetiga ühendatud riistvarast.",
+  "start": "Vaata, kuidas see töötab",
+  "expert": "Tutvu uurimistööga",
+  "concept": "Seadme kontseptsioon · pole veel ehitatud",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "MIKS",
+      "title": "Digitaalne jälgimine ja tehisintellekt",
+      "paragraphs": [
+        "George Orwelli „1984” kirjeldab ühiskonda, kus pideva jälgimise võimalus muudab inimeste mõtlemist ja kõnet. Edward Snowdeni 2013. aasta paljastused tõid valitsuste jälgimisprogrammid avalikku arutellu. USA eraelu puutumatuse ja kodanikuvabaduste järelevalvenõukogu uuris telefonikõnede massandmeid ja muid jälgimisvolitusi. Isegi kõne [[metadata]] võivad paljastada suhteid ja harjumusi.",
+        "Kõige võimekamad rünnakud võivad aastaid saladuseks jääda. EternalBlue sai laialdaselt tuntuks 2017. aastal ning seda kasutati WannaCry rünnakus pärast Microsofti paranduse avaldamist. 2021. aastal dokumenteeris Citizen Lab FORCEDENTRY, iMessage'i [[zero-click]] ründe, mida kasutati nuhkvara paigaldamiseks. [[zero-day]] haavatavust võidakse ära kasutada ammu enne selle avastamise avalikuks saamist. Kuni sõltume võrguga ühendatud seadmetest, kuuluvad avastamata haavatavused meie ohumudelisse.",
+        "Tehisintellekt avab krüptoanalüüsis uusi võimalusi. 2026. aasta juulis teatas Anthropic edusammudest kandidaatallkirjaskeemi HAWK ja vähendatud voorude arvuga AES-i vastu. Novembri lõpu uurimistöö käsitles võrestruktuuridel põhinevaid eeldusi, millele tugineb [[pqc]]. Ühendkuningriigi NCSC hindas teoreetilist tulemust 1. detsembril ning säilitas usalduse kasutusel olevate ML-KEM-i ja ML-DSA vastu. Tulevased matemaatilised avastused võivad muuta finantssüsteemide ja erasuhtluse aluseks olevaid turvaeeldusi.",
+        "2. detsembril 2026 teatas NSA, et eesliini tehisintellektiettevõtted on avaldanud avastusi, mis mõjutavad mõningaid kasutusel olevaid krüptosüsteeme. NSA kutsus riikliku julgeoleku süsteemide käitajaid kiirendama üleminekut kvantjärgsele krüptograafiale. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ja Oracle toetasid ühiselt kiiremat üleminekut NIST-i standarditele. Matemaatiliste avastuste tempo on nüüd valitsuste ja tehnoloogiatööstuse konkreetne mure. Kuidas saab erasuhtlus jääda turvaliseks järjest võimsamate arvutusvahendite põlvkondades?",
+        "METR jälgib ülesannete kestust ja keerukust, millega tehisintellekti agendid toime tulevad. International AI Safety Report 2026 koondab tõendeid kasvava kübervõimekuse kohta ja erinevaid teaduslikke hinnanguid võimaliku tulevase kontrollikaotuse kohta. Ka Dario Amodei esseed ning Future of Life Institute'i 2023. aasta avalik kiri juhivad tähelepanu nende tehnoloogiate tagajärgedele. Kes kontrollib läbimurdeid, mida kiirendab laborite, ettevõtete ja riikide konkurents?",
+        "Kujutlegem, et tulevane [[asi]], riik või uurimislabor avastab palju tõhusama matemaatilise algoritmi. Sellist läbimurret võidakse strateegilise eelise nimel saladuses hoida. Lahendamata [[pnp]] probleem illustreerib arvutamise sügavamaid küsimusi; ka selle lahendamiseta võib avastus konkreetse krüptograafilise eelduse kehtetuks muuta. Erasuhtlus väärib alust, mis jääb kehtima ka vastase piiramatu arvutusvõimsuse korral."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "LÕPPSEADMETE TURVALISUS",
+      "title": "Lõppseadmete turvalisus",
+      "paragraphs": [
+        "Kui Alice helistab Bobile, salvestab tema telefon hääle, krüpteerib selle ja saadab üle võrgu. Bobi telefon dekrüpteerib andmed ja esitab heli. [[e2ee]] kaitseb sisu edastamise ajal. Mõlemad seadmed töötlevad [[plaintext]], mistõttu nende [[endpoint]] on ühtviisi oluline. Eve jälgib võrguliiklust passiivselt; Mallory on aktiivne vastane, kes võib sõnumeid muuta, blokeerida või taasesitada.",
+        "Android, iOS, Windows, macOS ja Linux pakuvad väärtuslikke turvamehhanisme. Signal, SimpleX ja Session kaitsevad sõnumeid, Qubes OS eraldab turvadomeene ning Tails ja Tor Browser parandavad privaatsust ja anonüümsust. Kõik need lähenemisviisid sõltuvad loetavaid andmeid töötlevate komponentide terviklusest. Seda keskkonda kontrolliv ründaja võib vestluse jäädvustada juba selle tekkekohas.",
+        "Kompromiteeritud mikrofon, püsivara komponent või kõrgendatud õigustega protsess võib vestluse jäädvustada enne krüpteerimist. Uuendused ja sektsioonideks jagamine vähendavad kokkupuudet teadaolevate rünnakutega. [[airgap]] põhimõttest inspireeritud füüsiline eraldamine võimaldab kõrvaldada tundliku riistvara otsese võrgujuurdepääsu.",
+        "Oluline on ka füüsiline keskkond. Läheduses olevad telefonid, kellad, sülearvutid ja mikrofonid võivad kõnet salvestada. Kompromiteeritud sisselülitatud seade võib salvestisi hoida võrguühenduseta ja edastada need taasühendumisel. Raadiosignaale varjestavad kotid käsitlevad raadiosignaale; akustiline privaatsus nõuab eraldi ettevaatusabinõusid, sealhulgas mittevajalike salvestusseadmete eemal hoidmist.",
+        "otpphone rakendab seda põhimõtet elektriliselt isoleeritud RED-domeeni abil, millel on oma protsessor, toide, heliliidesed ja salajane andmehoidla. BLACK tegeleb võrguga. Kaks eraldi suunatud optilist ühendust kannavad domeenide vahel autenditud krüpteeritud kaadreid. Vastuvõttev RED kontrollib kaadri struktuuri, värskust ja Wegman–Carteri autentimismärgendit enne avateksti vabastamist. Kombinatsioon on kavandatud piirama võrguarvuti juurdepääsu tundlikele toimingutele; parser, püsivara ja füüsiline piir on selged tehnilise kontrolli sihtmärgid."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "ÜHEKORDNE VÕTI",
+      "title": "Täiuslik salastatus ühekordse võtmega",
+      "paragraphs": [
+        "1949. aastal formaliseeris Claude Shannon omaduse, mida nimetatakse täiuslikuks salastatuseks. Õigesti kasutatav [[otp]] saavutab [[its]]: täpsete võtmeeelduste korral ei anna fikseeritud pikkusega sõnumi šifrotekst vastasele selle sisu kohta mingit lisateavet isegi piiramatu arvutusvõimsuse korral.",
+        "Proovi ilma arvutita. Vali tähestik ja nummerda kõik sümbolid alates nullist. Liida iga sõnumi arv vastava salajase võtme arvuga, alustades tähestiku lõpus uuesti algusest. Vastuvõtja lahutab needsamad võtme arvud.",
+        "Iga võrdse pikkusega sõnumi jaoks on täpselt üks sobiv võti. Kui ühekordne võti on ühtlaselt juhuslik, sõnumist sõltumatu, salajane ja seda ei taaskasutata kunagi, on vaadeldaval šifrotekstil iga võimaliku sõnumi korral sama tõenäosus. Ründaja ei saa saadetud sõnumi kohta midagi uut teada.",
+        "otpphone'i ülesanne on viia see matemaatiline omadus riistvarasse. Võrguühenduseta võtmete genereerimine, turvaline sidumine, infoteoreetiline autentimine ja füüsiline eraldamine moodustavad kavandatava seadme tehnilise aluse."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "SÕNUMI AUTENTIMINE",
+      "title": "Sõnumi autentimine",
+      "paragraphs": [
+        "Kui Mallory muudab osa Alice'i šifrotekstist, võib muutuda ka Bobi dekrüpteeritud sõnum. Bob peab kontrollima, et sõnum pärineb Alice'ilt ja seda ei ole muudetud. Sõnumi autentimine annab selle lisakaitse.",
+        "Wegman–Carteri lähenemisviis kasutab eraldi salajast autentimismaterjali. Saatja loob sõnumist ja salajasest materjalist märgendi. Vastuvõtja teeb vastava kontrolli ning lükkab kontrolli mitteläbinud andmed tagasi.",
+        "Wegman–Carteri autentimine kaitseb sõnumist tuletatud märgendit värske salajase maskiga. Kaadrit muutev ründaja peab looma ka kehtiva märgendi. Valitud räsifunktsioonide perekond, märgendi pikkus ja lubatud kontrollikatsed määravad võltsimise tõenäosuse piiri."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "RIISTVARAARHITEKTUUR",
+      "title": "RED- ja BLACK-riistvaradomeenid",
+      "paragraphs": [
+        "Kavandataval RED-domeenil puudub võrguliides ja juhtmeta side riistvara. Internetiühendus kuulub BLACK-domeenile. Piiri ületavad andmed on piiratud selleks ette nähtud optiliste liidestega.",
+        "RED haldab mikrofoni, juhtmega heliväljundit, ekraani ja salajaste võtmete hoidlat. Kui tulevikus arendatakse videosidet, kuuluks kaamera RED-domeenile. RED-il ja BLACK-il on sõltumatud protsessorid, mälu ja toiteallikad.",
+        "Igas suunas kasutatakse eraldi optilist saatjat ja vastuvõtjat, säilitades kahe arvuti elektrilise eraldatuse. RED krüpteerib kasuliku koormuse ja lisab autentimismärgendi. BLACK edastab saadud läbipaistmatu kaadri. Teises otsas jõustab RED kaadri suuruse ja vormingu piirangud, kontrollib värskust ja autentimist ning dekodeerib seejärel heli. Need kitsad optilised liidesed on tavalise side ajal ainsad ette nähtud andmeteed."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "VÕTME ELUTSÜKKEL",
+      "title": "Võrguühenduseta võtmete genereerimine ja sidumine",
+      "paragraphs": [
+        "Kavandatud töövoos vajutab Alice üht nuppu. RED-is olev füüsiline juhuslikkuse moodul genereerib võrguühenduseta salajast materjali ja kirjutab selle enda microSD-kaardile. Eesmärk on teha seda ilma eraldi arvutita.",
+        "Füüsiline allikas peab andma piisavalt salajast entroopiat. Kasutatakse allika terviseteste ja sobivat matemaatilist ekstraheerimist; lühikest seemet ei laiendata kunagi pikaks ühekordseks võtmeks. Allika rikke korral genereerimine peatub ilma arvutusliku krüptograafia varuvariandita.",
+        "Alice ja Bob kohtuvad isiklikult ning jagavad RED-ühenduse kaudu paaripõhiseid suunatud võtmevarusid ja eraldi autentimismaterjali. Kummalegi suunale eraldatud salajasi bitte kasutatakse vaid üks kord."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "KÕNE TEEKOND",
+      "title": "Erasuhtlus ja võtmekulu",
+      "paragraphs": [
+        "Pärast turvalist sidumist lähevad Alice ja Bob eri teed. Kui Alice räägib, kodeerib tema RED-domeen heli, krüpteerib selle värskete võtmebittidega ning lisab autentimismärgendi.",
+        "Alice'i BLACK-arvuti edastab kaadri üle võrgu Bobi BLACK-arvutisse. Bobi RED-domeen kontrollib kaadrit, dekrüpteerib selle sobiva võtmega ja esitab heli juhtmega kõrvaklappide kaudu. Bobilt Alice'ile liikuv side kasutab eraldi varu.",
+        "Eesmärk on sidearhitektuur, mis ei vaja usaldusväärset võrguteenuse pakkujat. Praktikas tähendab see lõplike salajaste varude hoolikat haldamist ja usaldatava riistvara kaitsmist.",
+        "Hääl on esimene riistvara eesmärk. Videokõned, tekstsõnumid, helisalvestised, fotod, videod ja failiedastus võivad kasutada sama OTP põhimõtet; need on järgmised liideste, salvestusruumi ja jõudluse eesmärgid."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "UURIMISTÖÖ",
+      "title": "Teadus- ja inseneriuuringud",
+      "paragraphs": [
+        "otpphone on uurimis- ja projekteerimisetapis. Võtmete genereerimist, füüsilist eraldamist ja autentimist arendatakse koos, et viia matemaatilised tulemused sideseadmesse.",
+        "Meie kontrolliprogramm keskendub usaldatavale riistvarale, võtmete elutsüklile, püsivarale, parserile, komponentide päritolule, füüsilistele ja elektromagnetilistele leketele ning liikluse metaandmetele. Kuus füüsilise kontrolli etappi määravad tõendid, mida on vaja enne kavandatud arhitektuuri kvalifitseerimist.",
+        "Uurimistöö raamatukogu koondab matemaatilisi tõestusi, kandidaatkomponente, protokolli kavandamist, tehnilisi vastumeetmeid ja nende hindamiseks vajalikke katseid."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alice'i telefon",
+    "Võrk",
+    "Bobi telefon",
+    "Avatekst",
+    "Šifrotekst",
+    "Avatekst",
+    "Kompromiteeritud telefon võib avateksti paljastada."
+  ],
+  "otp": {
+    "title": "Proovi pliiatsi ja paberiga",
+    "intro": "Sümbolite järjekord ja tähestiku suurus määravad arvutuse. See on ühine sümbolikogum, mitte füüsiline klaviatuuripaigutus. Kasuta oma klaviatuuri või vali teine kogum.",
+    "alphabet": "Krüpteerimistähestik",
+    "custom": "Minu sümbolikogum",
+    "follow": "Järgi saidi keelt",
+    "sample": "Selle kirjasüsteemi näitlik sümbolikogum, mitte täielik kiri. Vajaduse korral lisa oma sümbolid.",
+    "customLabel": "Sisesta sümbolid järjekorras (tühik on lubatud)",
+    "apply": "Rakenda tähestik",
+    "size": "Sümbolite arv",
+    "msg": "Sõnum",
+    "key": "Õppenäite võti",
+    "cipher": "Šifrotekst",
+    "decoded": "Taastatud sõnum",
+    "example": "Laadi näide uuesti",
+    "mode": "Toiming",
+    "encrypt": "Krüpteeri",
+    "decrypt": "Dekrüpteeri",
+    "alternative": "Anna samale šifrotekstile teine tähendus",
+    "alternativeInput": "Teine sama pikk sõnum",
+    "alternateKey": "Võti, mis annab selle sõnumi",
+    "formula": "Liida või lahuta igas veerus, alustades tähestiku suuruse piiril uuesti.",
+    "invalid": "Kasuta tähestiku sümboleid; sisend ja võti peavad olema sama pikad (1–64 sümbolit).",
+    "invalidAlphabet": "Kasuta 2–256 erinevat kehtivat sümbolit.",
+    "privacy": "Arvutatakse sinu brauseris. Ära sisesta päris salajasi võtmeid.",
+    "inputRow": "Sisend",
+    "keyRow": "Võti",
+    "outputRow": "Tulemus",
+    "prior": "Vaata, kuidas üks šifrotekst sobib kahe erineva sõnumiga. Eelteave selle kohta, kumb sõnum oli tõenäolisem, jääb muutumatuks; šifrotekst ei lisa uut teavet.",
+    "bitTitle": "Sama idee arvutis: XOR",
+    "bitText": "Kahendsüsteemis sisaldab tähestik ainult 0 ja 1. Liitmine mooduli 2 järgi on XOR. Sama võtme teistkordne rakendamine XOR-iga taastab sõnumi. Tegelik side vajab iga sõnumibiti jaoks värsket salajast bitti. Seetõttu kasutab tegelik seade tähtede asemel digitaalseid bitte.",
+    "cipherInput": "Šifrotekst",
+    "lengthHelp": "Sõnumi pikkuse muutumisel muutub ka õppenäite võtme ja alternatiivse sõnumi pikkus. Mõlemad jäävad muudetavaks."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofon, kõrvaklapid, ekraan",
+    "Füüsiline entroopia, salajased võtmed, protsessor",
+    "Sõltumatu aku",
+    "Võrguprotsessor",
+    "Wi-Fi / mobiilside",
+    "Sõltumatu aku",
+    "Kaks optilist suunda",
+    "Internet"
+  ],
+  "links": [
+    [
+      "Matemaatika ja tehniline valge raamat",
+      "whitepaper/"
+    ],
+    [
+      "Tehniline turvamudel",
+      "research/en/"
+    ],
+    [
+      "Võtmete ettevalmistus ja tulevikuarhitektuur",
+      "provisioning/en/"
+    ],
+    [
+      "Tehniline uurimisregister: 155 kirjet",
+      "technical-register/"
+    ],
+    [
+      "Kõik tehnilised katsed ja inseneritööriistad",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Sõltumatu, mitteäriline uurimistöö. Ei jälgimist ega kontosid.",
+  "bits": {
+    "title": "Muuda bitti ja jälgi tulemust",
+    "msg": "Sõnumi bitid",
+    "key": "Võtme bitid",
+    "cipher": "Šifroteksti bitid",
+    "decoded": "Taastatud bitid",
+    "click": "Puuduta kahe esimese rea bitte. XOR annab erinevate bittide korral 1 ja samade korral 0."
+  },
+  "auth": {
+    "title": "Kas ründaja suudab õige märgendi ära arvata?",
+    "intro": "Tahtlikult väike õppenäide, mitte tootmiskõlblik MAC: 17 väärtust, salajased a ja b, märgend t = (a × x + b) mod 17. Vali a ja b sõltumatult ja ühtlaselt juhuslikult. Ründaja näeb kehtivat paari x = 5, t = 8 ning proovib asendada x-i arvuga 9.",
+    "guess": "Ründaja pakutud märgend",
+    "pairs": "Vaatlusega kooskõlas olevad salajased võtmepaarid",
+    "match": "Pakutud märgendi vastu võtvad paarid",
+    "prob": "Üks pakkumine õppenäites",
+    "explain": "Kõik 17 võimalikku salajast paari on võrdselt tõenäolised. Olenemata pakutud märgendist võtab selle vastu täpselt üks paar. Kõigi paaride arvutamine ei ütle ründajale, millist kasutati.",
+    "detail": "Tulemus 1/17 kehtib ainult selle ühe vaatlusega afiinse mudeli korral. Tegelik Wegman–Carteri konstruktsioon vajab sobivat räsifunktsioonide perekonda, sõltumatuid maske ja kontrollikatsete koguarvu arvestavat piiri.",
+    "table": [
+      "Salajane a",
+      "Salajane b",
+      "Uus märgend",
+      "Pakkumine"
+    ],
+    "yes": "Võta vastu",
+    "no": "Lükka tagasi",
+    "tableToggle": "Vaata kõiki 17 võimalikku võtmepaari"
+  },
+  "method": {
+    "title": "Turvalisuse kavandamine ahelana",
+    "items": [
+      [
+        "Võtmed võidakse võrgu kaudu varastada",
+        "Genereerimine võrguühenduseta RED-is ja ainult usaldatud füüsiline ülekanne."
+      ],
+      [
+        "Juhuslikkus võib olla ennustatav",
+        "Füüsilise allika mudel, entroopia alampiir, sõltumatus, sobiv ekstraheerimine ja tervisetestid. Rikke korral peatumine; ei mingit deterministlikku laiendamist."
+      ],
+      [
+        "Võtit võidakse taaskasutada",
+        "Eraldi suuna- ja autentimisvarud; püsiv reserveerimine enne tarbimist, ebakindlate vahemike kõrvaldamine ja tuvastatud tagasikerimise korral peatumine."
+      ],
+      [
+        "Paketti muudetakse või taasesitatakse",
+        "Eraldi salajane autentimismaterjal, autenditud loendurid ja avateksti ei vabastata enne kontrolli."
+      ],
+      [
+        "Seade või võti kompromiteeritakse füüsiliselt",
+        "Füüsiline valdus, usaldatav salvestus, mõjutatud varude kasutuselt kõrvaldamine pärast intsidenti ja uute võtmete ettevalmistamine isiklikult kohtudes. Need meetmed vajavad kontrollimist."
+      ]
+    ],
+    "toggle": "Uuri riske ja tehnilisi vastumeetmeid"
+  },
+  "entropy": {
+    "title": "Kust tuleb juhuslikkus?",
+    "intro": "Kujutle kahte sõltumatut ausat kuuekülgset täringut. Neil on kokku 36 võrdtõenäolist tulemust. Nummerda need 0-st 35-ni; aktsepteeri väärtused 0–31 ja kirjuta need viie bitina, ülejäänud neli jäta kõrvale ning veereta uuesti.",
+    "dice1": "Esimene täring",
+    "dice2": "Teine täring",
+    "value": "Tulemuse number",
+    "bits": "Saadud viis bitti",
+    "discard": "Jäta see tulemus kõrvale ja veereta uuesti.",
+    "accept": "Iga 32 aktsepteeritud tulemusest vastab täpselt ühele erinevale viiebitisele jadale.",
+    "explain": "Sõltumatutel ausatel täringutel on 36 võrdtõenäolist tulemust. Esimesed 32 annavad viis ühtlaselt jaotunud bitti; ülejäänud neli jäetakse kõrvale.",
+    "tech": "Kuidas rakendada seda võtmete genereerimisel seadmes?",
+    "steps": [
+      [
+        "Vali füüsiline allikas",
+        "Elektrooniline laviinmüra või kvantsündmused on RED-i sisese allika kandidaadid. Kasutajatelt ei paluta keskkonnaheli koguda."
+      ],
+      [
+        "Iseloomusta entroopiat",
+        "Hinda toorproove, sõltuvusi ja ennustatavust; põhjenda alampiiri. Teegifunktsiooni väljakutse või juhuslikuna näiv väljund pole piisav tõend."
+      ],
+      [
+        "Töötle ja jälgi",
+        "Kasuta sobivat ekstraheerimist või konditsioneerimist koos selgete eelduste ja pidevate tervisetestidega. Lühikese seemne deterministlik laiendamine ei loo uut salajast entroopiat."
+      ],
+      [
+        "Valmista ette salajased varud",
+        "Põhjenda soovitud jaotust piisava allikaentroopiaga; valmista eraldi suuna- ja autentimisvarud ning jaga sobivad koopiad usaldatud füüsilise ülekandega."
+      ]
+    ],
+    "note": "Ausate täringute tulemus on täpne; tegelikud füüsilised allikad vajavad mõõtmisi, allikamudelit ja turvaanalüüsi, mitte eeldust ühtlase jaotuse kohta. Statistilised testid üksi ei tõesta täiuslikku salastatust.",
+    "source": "NIST SP 800-90B: Entroopiaallikad"
+  },
+  "budget": {
+    "title": "Kui palju võtmematerjali kõne tarbib?",
+    "intro": "OTP tarbib võtmematerjali vastavalt andmemahule. Näide kasutab seadme mõlema suuna ühismahtu ja eeldab eraldi autentimismaski iga kaadri kohta.",
+    "capacity": "Koguvaru seadme kohta",
+    "rate": "Hääle bitikiirus suuna kohta",
+    "frame": "Kaadri kestus",
+    "tag": "Näitlik salajane autentimismask kaadri kohta",
+    "payload": "Hääle tunnikulu",
+    "auth": "Autentimismaskide tunnikulu",
+    "hours": "Hinnanguline kahesuunalise kõne kestus",
+    "note": "Kümnendsüsteemi GB/MB; pidev kahesuunaline hääl, baidini ümardatud kasulik koormus. Ei hõlma räsivõtmete seadistust, täidet, kõrvaldatud varusid ega protokolli lisakulu."
+  },
+  "journey": {
+    "title": "Jälgi üht kaadrit kahe seadme vahel",
+    "intro": "Neli Alice'i häält tähistavat bitti krüpteeritakse RED-is. Jälgi kaadrit Bobini ja vaata, mis juhtub, kui Mallory seda muudab või taasesitab.",
+    "modes": [
+      "Tavaline edastus",
+      "Muudetud kaader",
+      "Taasesitatud kaader"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internet",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Heliproov ja värsked salajased bitid asuvad Alice'i RED-domeenis. Siin arvutatakse šifrotekst ja märgend.",
+      "Optiline kaader ei sisalda BLACK-ile loetavat avateksti kujul heli ega võtmeid.",
+      "Eve saab krüpteeritud kaadrit jälgida. Mallory saab seda muuta, viivitada või taasesitada.",
+      "Bobi BLACK-arvuti edastab kaadri RED-ile. Sissetulevaid andmeid käsitletakse ebausaldusväärsena.",
+      "RED kontrollib kaadri vormingut, märgendit ja taasesituse olekut; ainult edu korral taastab heliproovi."
+    ],
+    "normal": "Võrk edastab algse kaadri.",
+    "tamper": "Mallory pöörab ühe šifroteksti biti, säilitades algse märgendi.",
+    "replay": "Mallory saadab juba vastu võetud kaadri uuesti.",
+    "accepted": "Vastu võetud: avatekstina heli taastati RED-is.",
+    "rejected": "Märgend ei ühti: avatekstina heli ei vabastata.",
+    "duplicate": "Loendur on juba vastu võetud: taasesitus lükati tagasi.",
+    "plain": "Avateksti proov",
+    "key": "OTP näidisvõti",
+    "cipher": "Krüpteeritud proov",
+    "tag": "Märgend",
+    "counter": "Loendur",
+    "output": "Vastuvõtva RED-i avateksti väljund",
+    "none": "Puudub",
+    "prev": "Eelmine samm",
+    "next": "Järgmine samm",
+    "note": "Ainult õppenäide: neljabitine XOR, märgend mooduli 257 järgi ja loenduri kontroll. Ei 257 ega näidismärgend ole tootmiskeskkonna turvaparameeter."
+  },
+  "chapterMenu": "Peatükid",
+  "media": {
+    "title": "Mida saab võtmevaruga teha?",
+    "intro": "Hääl, video, tekst või failid: OTP jaoks on kõik bitid. Võtmekulu sõltub krüpteeritud andmemahust. Kõne kasutab mõlema suuna varu; failiedastus kasutab saatmissuuna varu.",
+    "modes": [
+      "Häälkõne",
+      "Videokõne",
+      "Tekstsõnum",
+      "Helisalvestis",
+      "Foto",
+      "Videofail",
+      "PDF / muu fail"
+    ],
+    "mode": "Side liik",
+    "gb": "microSD maht seadme kohta (GB)",
+    "peers": "Seotud kontaktide arv",
+    "reserve": "Võtmeteta / vaba ruum (%)",
+    "audio": "Heli bitikiirus (kbps / suund)",
+    "video": "Video täiendav bitikiirus (kbps / suund)",
+    "minutes": "Ühe kõne / salvestise kestus (min)",
+    "mb": "Ühe faili suurus (MB)",
+    "textBytes": "Ühe sõnumi UTF-8 suurus (baiti)",
+    "count": "Kõnede / edastuste arv",
+    "frame": "Näitlik reaalajakaadri intervall (ms)",
+    "tag": "Salajane mask kaadri / ploki kohta (bitti)",
+    "chunk": "Faili / sõnumi plokk (baiti)",
+    "advanced": "Kohanda arvutuse eeldusi",
+    "pair": "Ühele kontaktile eraldatud kahesuunaline varu",
+    "dir": "Varu kummaski suunas",
+    "used": "Valitud toimingute kogukulu",
+    "remaining": "Saatmissuuna järelejäänud varu",
+    "limit": "Täielike toimingute suurim arv seose kohta",
+    "hours": "Pideva kahesuunalise kõne maksimaalne kestus",
+    "fit": "Valitud toimingud mahuvad sellesse varusse.",
+    "over": "Valitud toimingud ületavad suunavaru; peatu enne ülekande alustamist.",
+    "payload": "Ühe suuna kasulik koormus toimingu kohta",
+    "auth": "Ühe suuna autentimismask toimingu kohta",
+    "copyRate": "Tegelik füüsilise ülekande kiirus (Mbps)",
+    "entropyRate": "Nõuetele vastavate salajaste bittide genereerimiskiirus (Mbps)",
+    "replenish": "Võtmete ettevalmistamine ja täiendamine",
+    "copyTime": "Ühe kontakti kahesuunalise varu kopeerimise aeg",
+    "generateTime": "Selle varu nullist genereerimise aeg",
+    "mesh": "Erinevate paaride arv, kui kõik seovad end kõigiga",
+    "note": "Maht jagatakse võrdselt kontaktide ja suundade vahel; GB/MB on kümnendsüsteemis. Autentimismaskid on arvestatud; räsivõtmete seadistus, kinnitused, täide ja muu protokolli lisakulu ei ole. Nullbitine mask näitab ainult krüpteerimiskulu.",
+    "invalid": "Sisesta kehtivasse vahemikku jääv arv.",
+    "powerTitle": "Võtmemaht ja aku tööaeg on erinevad",
+    "powerIntro": "Kahe sõltumatu aku hinnanguline tööaeg. Kohanda valitud side liigi keskmist koormust; tegelikku videotöötluse energiakulu tuleb mõõta.",
+    "redWh": "RED-i aku energia (Wh)",
+    "blackWh": "BLACK-i aku energia (Wh)",
+    "redW": "RED-i keskmine koormus (W)",
+    "blackW": "BLACK-i keskmine koormus (W)",
+    "eff": "Muundamise kasutegur (%)",
+    "powerReserve": "Aku energiavaru (%)",
+    "powerResult": "Hinnanguline tööaeg ühe laadimisega",
+    "powerNote": "Ainult keskmise koormuse mudel; mitte laadimisaja hinnang ega akusoovitus. Võtmete täiendamine ja aku laadimine on sõltumatud.",
+    "mixedTitle": "Erinevad toimingud ühe kontaktiga",
+    "mixedIntro": "Kujutle üht seost: kõned, saadetud ja saadud sõnumid ja failid kasutavad kaht sõltumatut suunavaru. Kohanda allpool näitlikke suurusi ja kestusi.",
+    "item": "Side liik",
+    "amount": "Kestus (min) / suurus (MB või baiti)",
+    "quantity": "Arv",
+    "direction": "Suund",
+    "directions": [
+      "Saadetud",
+      "Vastu võetud",
+      "Mõlemad suunad"
+    ],
+    "outgoing": "Alice → Bob kulu",
+    "incoming": "Bob → Alice kulu",
+    "outRemaining": "Alice → Bob alles",
+    "inRemaining": "Bob → Alice alles",
+    "mixedNote": "Reaalajakõned kasutavad mõlemas suunas sama kestust ja bitikiirust. Muude liikide korral kehtib arv iga valitud suuna kohta eraldi. Iga suurus on ühe toimingu kohta. Kehtivad samad bitikiiruse, kaadri ja maski eeldused. See planeerib ühe kontakti varu; teiste kontaktide võtmeid ei kasutata.",
+    "redCharge": "RED-i laadimise sisendvõimsus (W)",
+    "blackCharge": "BLACK-i laadimise sisendvõimsus (W)",
+    "chargeEff": "Näitlik laadimise kasutegur (%)",
+    "chargeResult": "Ideaalne aeg mõlema aku paralleelsel laadimisel",
+    "chargeNote": "Püsiv keskmine sisendvõimsus, eraldi laadimisallikad, ideaalne tühjast täis arvutus; ei hõlma laadimiskõveraid, soojust, aktiivse seadme tarbimist ega akuohutust. Ühist toiteühendust ei eeldata.",
+    "help": {
+      "mode": "Side liik määrab, millised andmed ja suunad võtmeid tarbivad.",
+      "gb": "Kaardi kogumaht. 1 GB = miljard baiti.",
+      "peers": "Igal kontaktil on eraldi võtmed. Kasutatav maht jagatakse võrdselt.",
+      "reserve": "Failisüsteemi ja muude vajaduste jaoks jäetav protsent.",
+      "audio": "Bitid ühes sekundis tihendatud helis. 16 kbps = 16 000 bitti ehk 2 000 baiti sekundis. Suurem kiirus tarbib üldiselt rohkem andmeid ja võtmeid. Reaalajakõned arvestavad iga suunda eraldi.",
+      "video": "Helile lisanduvad videoandmed. 1 000 kbps = 125 000 baiti sekundis; kvaliteet sõltub koodekist ja stseenist.",
+      "minutes": "Ühe kõne või salvestise kestus minutites.",
+      "mb": "Ühe foto, video või faili suurus. 1 MB = miljon baiti.",
+      "textBytes": "Sõnumi suurus UTF-8 baitides. Üks märk võib võtta mitu baiti.",
+      "count": "Määratud suuruse või kestusega toimingute arv.",
+      "frame": "Reaalajakaadrite vaheline intervall. 20 ms = 50 kaadrit sekundis.",
+      "tag": "Iga autentimismärgendi kohta tarbitav salajane mask. 128 bitti = 16 baiti. Null näitab ainult krüpteerimiskulu.",
+      "chunk": "Iga autenditud faili- või sõnumiploki suurus baitides. Väiksemad plokid vajavad rohkem märgendeid.",
+      "linkMbps": "Miljonites bittides ülekandekiirus sekundis. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Salajaste bittide netokiirus pärast ekstraheerimist, mitte toorproovide võtmise kiirus.",
+      "redWh": "RED-i aku energia. Ideaaljuhul toidab 15 Wh 1 W koormust 15 tundi.",
+      "blackWh": "BLACK-i aku energia. Ideaaljuhul toidab 15 Wh 1 W koormust 15 tundi.",
+      "redW": "RED-i keskmine energiatarve võimsusena.",
+      "blackW": "BLACK-i keskmine energiatarve võimsusena.",
+      "eff": "Kasutatavaks energiaks muundatav protsent.",
+      "powerReserve": "Kasutamata jäetav akuenergia protsent.",
+      "redCharge": "RED-i keskmine laadimise sisendvõimsus.",
+      "blackCharge": "BLACK-i keskmine laadimise sisendvõimsus.",
+      "chargeEff": "Akusse salvestatav sisendenergia protsent.",
+      "genGb": "Genereeritava kohaliku salajase materjali kogus kümnendsüsteemi GB-des.",
+      "genRate": "Miljonit salajast bitti sekundis pärast ekstraheerimist, mitte toorallika kiirus.",
+      "genWrite": "microSD-le sekundis kirjutatavad miljonid baidid.",
+      "genLink": "Füüsilise ühenduse kaudu sekundis edastatavad miljonid bitid."
+    },
+    "info": "Selgitus",
+    "close": "Sulge"
+  },
+  "pairing": {
+    "title": "Füüsiline sidumine iga kontaktiga",
+    "intro": "Kui sul on viisteist sõpra, saad igaühega eraldi kohtuda ja siduda seadmed. Ühele sõbrale eraldatud varu ei kasutata kunagi teisega suhtlemiseks. Igal seosel on oma kaks suunatud salajast varu ja eraldi autentimismaterjal.",
+    "you": "Sina",
+    "contact": "Kontakt",
+    "local": "Kohalikud seosed",
+    "independent": "Iga joon on sõltumatu võtmesuhe. Sõbrad, kes soovivad omavahel suhelda, vajavad oma seost.",
+    "cableTitle": "RED → RED füüsilisel kohtumisel",
+    "cableIntro": "Üks võimalus on spetsiaalne füüsiline ühendus, mis kinnitatakse võtmeülekandeks ainult mõlema seadme RED-domeenidele. Võrguarvutitel pole sellele juurdepääsu. Teine võimalus on sobivate ettevalmistatud eemaldatavate andmekandjate füüsiline üleandmine.",
+    "steps": [
+      [
+        "Kontrollige isiklikult",
+        "Mõlemad inimesed kontrollivad teise isikut ja seadet. RED-is avatakse eraldi kasutaja algatatud sidumisrežiim."
+      ],
+      [
+        "Valmistage ette salajane materjal",
+        "Paaripõhised suunavarud ja eraldi autentimismaterjal eraldatakse RED-is varem genereeritud piisavast salajasest materjalist."
+      ],
+      [
+        "Kandke üle RED-ist RED-i",
+        "Kandidaatühendus kinnitatakse ainult RED-ile. BLACK-i ühendust pole; eelistatud on elektrilist isolatsiooni säilitav spetsiaalne optiline ühendus. Vaskkaabli alternatiiv vajab isolatsiooni, toite ja rikketingimuste kontrolli."
+      ],
+      [
+        "Lõpetage sidumine",
+        "Mõlemad lõppseadmed kinnitavad kohapeal, et lõpule viidud ülekanne on seotud soovitud seosega; katkestatud või ebakindlaid ülekandeid ei aktiveerita. Eemaldage ühendus ja keelake sidumisport tavakasutuse ajal."
+      ]
+    ],
+    "note": "Ülekande terviklus, mõlema seadme kooskõlaline olek ja allesjäänud koopiate haldamine on sidumisprotokolli nõuded.",
+    "visual": {
+      "title": "Võtmete ülekanne RED-domeenide vahel",
+      "labels": [
+        "Genereerimine seadmes",
+        "Sobivad salajased varud",
+        "Isiklik kohtumine",
+        "Ainult RED-i ülekanne",
+        "Eraldi võrgudomeenid"
+      ],
+      "caption": "Mõlema suuna jaoks valmistatakse ette sobivad salajased varud. Kavandatav füüsiline ühendus kuulub ainult RED-ile; BLACK ei osale võtmete ülekandes."
+    }
+  },
+  "visual": {
+    "caption": "RED- ja BLACK-riistvaradomeenid",
+    "assembled": "Kokkupandud",
+    "exploded": "Kooste lahutatud vaade",
+    "slider": "Kooste eraldatus",
+    "layers": [
+      [
+        "Esipaneel",
+        "Puuteekraan, mikrofon ja usaldatud juhtnupud kuuluvad RED-ile; kaamera on tulevikuvalik."
+      ],
+      [
+        "RED",
+        "Võrguühenduseta arvuti töötleb häält, salajasi võtmeid ja füüsilist juhuslikkust; sellel on oma toide."
+      ],
+      [
+        "Optiline piir",
+        "Kaks eraldi valguspõhist andmeteed ühendavad domeene ilma ühise elektrilise andmeteeta."
+      ],
+      [
+        "BLACK",
+        "Võrguarvuti edastab krüpteeritud kaadreid ja sellel on oma toide. Avatekstina heli ei ole siia ette nähtud."
+      ]
+    ],
+    "note": "",
+    "scroll": "Tutvu uurimistööga",
+    "touch": {
+      "inside": "Vaata sisse",
+      "outside": "Väliskülg",
+      "screen": "Erasuhtlus",
+      "ready": "Ühenduseks valmis",
+      "contacts": "Kontaktid",
+      "messages": "Sõnumid",
+      "keys": "Võtmevaru",
+      "power": "Toide",
+      "emergency": "Hädaolukorra kaitse",
+      "ports": "Füüsilised liidesed",
+      "items": [
+        [
+          "Puutepind",
+          "Kaamera ning tundlik sisend ja väljund kuuluvad ainult RED-ile."
+        ],
+        [
+          "Hädaolukorra kaitse nupp",
+          "Kaitstud hädaolukorra juhtseadise eesmärk on side peatada, varud kasutuselt kõrvaldada ja võimaldada võtmekandjate kontrollitavat hävitamist. Füüsiline hävitamine on üks uuritavatest valikutest; kõigi kohalike võtmekoopiate taastamatus ja kasutaja ohutus tuleb valideerida."
+        ],
+        [
+          "microSD / SIM",
+          "RED-i võtmekandjad ja BLACK-i SIM-pesad on füüsiliselt eraldatud, ligipääsetavad ja kavandatud segiajamise vältimiseks."
+        ],
+        [
+          "Sidumisühendus",
+          "Ainult RED-ile mõeldud füüsiline ülekandeliides; optiline kandidaat. Sõltumatud laadimisteed."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Füüsilised ühendused ja kaardipesad",
+      "intro": "Salajaste võtmete domeeni ja võrgudomeeni kaardi-, sidumis- ning laadimisühendused peavad olema füüsiliselt eraldatud.",
+      "side": "Külgvaade · kontseptuaalne paigutus",
+      "labels": [
+        "Puuteekraan ja kaamera",
+        "Kaitstud hädaolukorra juhtseadis",
+        "RED microSD",
+        "RED sidumine",
+        "BLACK SIM",
+        "Sõltumatu RED / BLACK laadimine"
+      ],
+      "detail": ""
+    },
+    "rotation": "Pööra seadet"
+  },
+  "library": {
+    "title": "Uurimisdokumendid ja tehnilised kirjed",
+    "intro": "Pärast põhilugu vali teema, mida soovid lähemalt uurida.",
+    "cards": [
+      [
+        "Matemaatika ja tehniline valge raamat",
+        "Shannoni teoreem, autentimine ja tehnilised eeldused.",
+        "whitepaper/"
+      ],
+      [
+        "Turvamudel",
+        "Arhitektuur, uurimise eesmärgid ja kontrolli piirid.",
+        "research/en/"
+      ],
+      [
+        "Võtmete ettevalmistamine ja tulevikuseade",
+        "Füüsilised kohtumised, võrguühenduseta genereerimine ja nutitelefoni visioon.",
+        "provisioning/en/"
+      ],
+      [
+        "Tehnilised kirjed ja allikad",
+        "Riistvara, dokumenteeritud juhtumid, allikad ja kontrollinõuded.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Tutvu"
+  },
+  "learning": {
+    "endpointTitle": "Üks sõnum, kolm vaatluspunkti",
+    "endpointIntro": "Alice krüpteerib sõnumi ja Bob taastab selle nende ühise võtmega. Eve jälgib võrku läbivaid krüpteeritud andmeid. Võrdle kolme vaatluspunkti.",
+    "locations": [
+      "Alice'i lõppseade",
+      "Internet",
+      "Bobi lõppseade"
+    ],
+    "nodes": [
+      "Alice",
+      "Krüpteeritud edastus",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Vastasele kättesaadavad andmed",
+    "views": [
+      "GO ",
+      "Krüpteeritud andmed",
+      "GO "
+    ],
+    "outcomes": [
+      "Kui saatja avateksti töötlev keskkond on täielikult kompromiteeritud, saab sõnumit lugeda enne krüpteerimist.",
+      "Eve näeb šifroteksti ja vaadeldavat liiklusteavet. Järgmine osa selgitab, kuidas OTP sisu kaitseb.",
+      "Kui vastuvõtja avateksti töötlev keskkond on täielikult kompromiteeritud, saab sõnumit lugeda pärast dekrüpteerimist."
+    ],
+    "endpointTake": "Lahendus: kavanda krüpteerimine ja lõppseadmete eraldamine koos.",
+    "proofTitle": "Miks ei piisa piiramatust arvutusvõimsusest?",
+    "proofIntro": "Vaatleme fikseeritud neljabitist šifroteksti. Eve proovib kõiki 16 võtit. Iga võimalik neljabitine sõnum ilmub täpselt üks kord.",
+    "cipher": "Šifrotekst",
+    "message": "Võimalik sõnum",
+    "key": "Sobiv võti",
+    "proofResult": "16 võtit, 16 erinevat sõnumit. Šifrotekst ei muuda ühtki kandidaati varasemast tõenäolisemaks.",
+    "proofNote": "Sõnumite eelnevad tõenäosused jäävad muutumatuks; sõnumid ise ei pea olema võrdselt tõenäolised. Näide eeldab fikseeritud pikkusega sõltumatut ja ühtlaselt jaotunud OTP-võtit.",
+    "maskTitle": "Wegman–Carteri idee: räsi maskeerimine",
+    "maskIntro": "Ainult õppenäide: valime tahtlikult väikese algarvu 17, et kõiki võimalusi saaks ekraanil näidata. Väärtused on 0–16; moodul 17 tähendab jääki jagamisel 17-ga. hₐ(x)=a×x mod 17, märgend t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Salajane räsivõti",
+      "Sõnum / kaader",
+      "Räsi tulemus",
+      "Ühekordne salajane mask",
+      "Edastatud märgend"
+    ],
+    "maskFirst": "Esimene sõnum",
+    "maskSecond": "Teine sõnum",
+    "maskModes": [
+      "Kasuta värskeid maske",
+      "Taaskasuta sama maski"
+    ],
+    "maskObserve": "Vastane teab mõlemat sõnumit ja mõlemat märgendit.",
+    "maskPossible": "Vaatlustega kooskõlas olevad salajased räsivõtmed",
+    "maskConclusion": [
+      "Kõik 17 kandidaati jäävad võimalikuks. Selles väikeses õppenäites õnnestub muudetud sõnumi võltsmärgendi üks pakkumine tõenäosusega 1/17 (umbes 5,88%). See pole dekrüpteerimise tõenäosus ega otpphone'i turvalisuse hinnang.",
+      "Maski taaskasutamisel tühistub see märgendite vahes. 17 kandidaadist jääb alles vaid üks; ründaja saab räsivõtme teada."
+    ],
+    "maskNote": "Mooduli 17 katse illustreerib fikseeritud pikkusega ühesümbolilisi sõnumeid, mitte tegelikke märgendi suurusi. Tegeliku võltsimispiiri määravad räsifunktsioonide perekond, sõltumatud maskid ja kontrollikatsete koguarv.",
+    "advanced": "Matemaatiline detail: võltsmärgendi äraarvamine",
+    "authPlain": "Bob arvutab salajase autentimismaterjali abil oodatud märgendi, nagu sõnumi salajase kontrollkoodi. Kui Mallory muudab sõnumit, peab ka võltsitud märgend selle kontrolli läbima. Arv 17 allpool toodud katsetes on tahtlikult väike õppenäide, mitte otpphone'i turvaparameeter ega mõõdetud tulemus.",
+    "authToy": "Ainult õppenäide",
+    "authIdeal": "Ideaalse 128-bitise märgendi näide",
+    "authScale": "Kui õige 128-bitine märgend on ühtlaselt jaotunud ja ennustamatu, on 2¹²⁸ võimalikku märgendit ning üks pime pakkumine õnnestub tõenäosusega 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Isegi hüpoteetiline 10¹² sõltumatut pakkumist sekundis 13,8 miljardi aasta jooksul annaks vaid umbes ühe võimaluse 780 miljonist.",
+    "authCaveat": "128-bitine näide pole otpphone'i kasutusele võetud parameeter ega üldine Wegman–Carteri võltsimisgarantii. Tegelik piir sõltub räsifunktsioonide perekonnast, sõnumi kodeeringust, sõltumatutest salajastest maskidest, lubatud katsetest ja teostusest. Nende valik ja valideerimine on endiselt uurimistöö."
+  },
+  "story": {
+    "boundary": "Kaks erinevat turvaeesmärki",
+    "goals": [
+      [
+        "Sisu",
+        "Sõnumi täiuslik salastatus piiramatu arvutusvõimsuse vastu."
+      ],
+      [
+        "Lõppseade",
+        "Avateksti ja võtmete füüsiline eraldamine võrguarvutist."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Võtme reserveerimine ja katkestuste käsitlemine",
+    "intro": "Igal seosel on eraldi saatmis- ja vastuvõtuvarud. Selles väikeses mudelis on kummaski suunas 12 näitlikku ühikut. Enne saatmist reserveerime kolm ühikut püsivalt; ebakindluse tekkimisel ei kasuta me neid enam kunagi.",
+    "direction": "Side suund",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Vali sündmus",
+    "scenarios": [
+      "Tavaline edastus",
+      "Toitekatkestus",
+      "Vana oleku taastamine"
+    ],
+    "steps": [
+      "Valmis",
+      "Püsiv reserveerimine",
+      "Edastus / sündmus",
+      "Taaskäivitus"
+    ],
+    "legend": [
+      "Saadaval",
+      "Reserveeritud",
+      "Tarbitud",
+      "Kasutuselt kõrvaldatud"
+    ],
+    "remaining": "Saadaval ühikud",
+    "cursor": "Püsiv edenemismarker",
+    "anchor": "Sõltumatult kontrollitud edenemine",
+    "other": "Teise suuna varu",
+    "prev": "Eelmine samm",
+    "next": "Järgmine samm",
+    "status": [
+      "Uueks edastuseks valmis.",
+      "Kolm ühikut reserveeritakse enne edastust püsivalt.",
+      "Edastus lõpetatud; neid ühikuid ei kasutata enam kunagi.",
+      "Pärast taaskäivitust jätka järgmisest ohutust vahemikust.",
+      "Edastuse tulemus on pärast toitekatkestust ebakindel. Kõrvalda reserveeritud ühikud kasutuselt.",
+      "Pärast taaskäivitust ära naase kõrvaldatud vahemikku.",
+      "Taastati vana kirje: kirje jääb sõltumatust edenemismarkerist maha.",
+      "Tuvastati lahknevus. Side selle varuga peatatakse."
+    ],
+    "stopped": "Kasutamine peatatud",
+    "note": "Vajalikud on püsivad kirjed ja sõltumatu oleku tagasikerimise tuvastus. Varu kasutuselt kõrvaldamine ei tähenda füüsilist kustutamist."
+  },
+  "detail": {
+    "xor": "Uuri bitikrüpteerimist ja matemaatilist tõestust",
+    "reserve": "Võtmehaldus katkestuste ajal",
+    "budget": "Arvuta side ja võtmete mahtu",
+    "mask": "Uuri autentimise matemaatikat",
+    "summary": "Konfidentsiaalsus, autentimine ja füüsiline eraldamine toimivad koos."
+  },
+  "generation": {
+    "title": "Võtmete genereerimine seadmes",
+    "intro": "Üks puudutus käivitab genereerimise. Entroopia kogumine, ekstraheerimine ja salvestamine toimuvad RED-is.",
+    "stages": [
+      [
+        "Füüsiline allikas",
+        "Elektrooniline müra või kvantsündmused"
+      ],
+      [
+        "Tervisetestid",
+        "Toorproovide pidev jälgimine"
+      ],
+      [
+        "Matemaatiline ekstraheerimine",
+        "Piiratud väljund piisavast entroopiast"
+      ],
+      [
+        "RED microSD",
+        "Kohalik, veel jagamata varu"
+      ]
+    ],
+    "button": "Genereeri võtmed",
+    "fault": "Näita allika riket",
+    "reset": "Lähtesta",
+    "states": [
+      "Käivitamiseks valmis",
+      "Kohalik varu valmis. Vajalik on füüsiline sidumine.",
+      "Allika viga: genereerimine peatatud. Uut materjali ei kiideta heaks.",
+      "Salvestusviga: uut varu ei kiideta heaks. Ebakindlat materjali ei eraldata uuesti."
+    ],
+    "note": "Pärast riket tuleb allikas ja varu uuesti valideerida.",
+    "calc": "Arvuta võtmete genereerimise aeg",
+    "capacity": "Genereeritav materjal (GB)",
+    "rate": "Netokiirus pärast ekstraheerimist (Mbit/s, eeldus)",
+    "write": "microSD kirjutuskiirus (MB/s, eeldus)",
+    "link": "Füüsilise ülekande kiirus (Mbit/s, eeldus)",
+    "results": [
+      "Füüsiline genereerimine",
+      "Kohalik microSD kirjutamine",
+      "Füüsiline kopeerimine (ideaalne ühendus)",
+      "Kogu järjestikune aeg"
+    ],
+    "hours": "tundi",
+    "minutes": "min",
+    "days": "päeva",
+    "calcNote": "Kümnendsüsteemi GB. Genereerimiskiirus tähendab netoväljundit pärast ekstraheerimist. Sihtkoha kirjutusaeg ja protokolli lisakulu on välja jäetud.",
+    "deep": "Uuri juhuslikkuse matemaatikat",
+    "principles": [
+      "Füüsiline entroopia",
+      "Ei deterministlikule võtmelaiendusele",
+      "Ei võrgusõltuvusele",
+      "Peatumine rikke korral"
+    ],
+    "screenTitle": "Võtmevaru",
+    "screenSub": "Genereerimine seadmes",
+    "screenStates": [
+      "Valmis",
+      "Kohalik varu valmis",
+      "Allika viga",
+      "Salvestusviga"
+    ],
+    "screenNotes": [
+      "Alusta ühe puudutusega.",
+      "Jagamiseks on vaja füüsilist sidumist.",
+      "Uute võtmete genereerimine peatatud.",
+      "Kirjutatud materjali ei aktiveeritud."
+    ],
+    "faultDetail": "Uuri rikkestsenaariume",
+    "storageFault": "Näita salvestusviga",
+    "idle": "Ootel",
+    "done": "Lõpetatud",
+    "blocked": "Peatatud"
+  },
+  "daily": {
+    "title": "Kontaktipõhised võtmevarud",
+    "intro": "Alice saab valida Bobi, Caroli või Dave'i, et saata sõnum või alustada kõnet. Seade kontrollib selle seose kahte suunavaru. Igal seosel on sõltumatu varu.",
+    "features": [
+      [
+        "Häälkõne",
+        "Esimese prototüübi eesmärk"
+      ],
+      [
+        "Videokõne",
+        "Tulevikueesmärk"
+      ],
+      [
+        "Sõnumid ja salvestised",
+        "Tulevikueesmärk"
+      ],
+      [
+        "Fotod, video ja failid",
+        "Tulevikueesmärk"
+      ]
+    ],
+    "open": "Tutvu sideliidesega",
+    "contacts": "Seosed",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Saada",
+    "in": "Võta vastu",
+    "actions": [
+      "Saada üks lühisõnum",
+      "10 min häälkõne",
+      "Saada 5 MB fail",
+      "Võta vastu 5 MB fail"
+    ],
+    "actionNames": [
+      "Lühisõnum",
+      "Häälkõne",
+      "Faili saatmine",
+      "Faili vastuvõtt"
+    ],
+    "status": [
+      "Vali kontakt ja toiming.",
+      "Võtmekulu lahutati varust.",
+      "Võtmevaru ei piisa. Toimingut ei alustatud."
+    ],
+    "reset": "Lähtesta",
+    "note": "Arvutus: 500-baidised sõnumid, 16 kbps hääl suuna kohta, 20 ms kaadrid, 128-bitised maskid ja 4096-baidised plokid. Protokolli lisakulu on välja jäetud.",
+    "detail": "Jälgi kaadrit üle võrgu",
+    "low": "Väike varu",
+    "ready": "Seotud",
+    "used": "Viimase toimingu kulu",
+    "none": "Toiminguid pole veel tehtud"
+  },
+  "glossary": {
+    "metadata": [
+      "metaandmed",
+      "Aeg, suurus, aadressid ja muu teave side kohta, mitte selle sisu."
+    ],
+    "zero-day": [
+      "nullpäeva haavatavus",
+      "Haavatavus, mille parandamiseks pole kaitsjatel veel olnud tõhusat võimalust."
+    ],
+    "zero-click": [
+      "klõpsuta rünne",
+      "Rünne, mis ei nõua ohvrilt ühtegi toimingut, näiteks lingil klõpsamist."
+    ],
+    "endpoint": [
+      "lõppseadmete turvalisus",
+      "Loetavaid sõnumeid või heli töötlevate seadmete ja keskkondade kaitse."
+    ],
+    "e2ee": [
+      "otspunktkrüpteerimine",
+      "Krüpteerimine, mille korral suhtlevad lõppseadmed krüpteerivad ja dekrüpteerivad sisu. Avateksti turvalisus sõltub nende seadmete terviklusest."
+    ],
+    "pqc": [
+      "kvantjärgne krüptograafia",
+      "Teadaolevate kvant- ja klassikaliste rünnete vastu kavandatud algoritmid, mis tuginevad endiselt arvutuslikele eeldustele."
+    ],
+    "pnp": [
+      "P versus NP",
+      "Lahtine probleem, mis küsib, kas igal tõhusalt kontrollitaval otsustusprobleemil on tõhus lahendus. P = NP välistaks standardsed arvutuslikud ühesuunalised funktsioonid asümptootiliselt; P ≠ NP üksi ei tõesta nende olemasolu. Praktilised tagajärjed sõltuvad algoritmide kulust."
+    ],
+    "asi": [
+      "tehislik superintellekt",
+      "Hüpoteetiline tehisintellekti vorm, mis ületab inimese võimekust paljudes kognitiivsetes ülesannetes."
+    ],
+    "airgap": [
+      "füüsiline võrguvahe (air gap)",
+      "Tundliku süsteemi füüsiline eraldamine võrkudest. otpphone rakendab seda põhimõtet raadiosideta RED-riistvara, sõltumatu toite ja autenditud krüpteeritud andmeid kandvate optiliste ühenduste kaudu. Optilised liidesed moodustavad kontrollitud andmeteed."
+    ],
+    "otp": [
+      "ühekordne võti (one-time pad)",
+      "Ühtlaselt juhuslik, sõltumatu ja salajane võti, mis on vähemalt sama pikk kui sõnum ning mida ei taaskasutata kunagi."
+    ],
+    "its": [
+      "infoteoreetiline salastatus",
+      "Konfidentsiaalsus, mis tugineb vastasele kättesaadava teabe matemaatilistele piiridele, sõltumata arvutusvõimsusest."
+    ],
+    "plaintext": [
+      "avatekst",
+      "Loetav sisu enne krüpteerimist või pärast dekrüpteerimist."
+    ]
+  },
+  "contextSources": {
+    "title": "Tõendid ja allikad",
+    "more": "Tutvu dokumenteeritud sündmuste ja allikatega",
+    "items": [
+      [
+        "PCLOB · USA jälgimise järelevalve",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypti juhised (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Krüptograafilised nõrkused (juuli 2026)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Kvantjärgsete uuringute hinnang (1. detsember 2026)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P versus NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Ülesannete ajahorisondid",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Pausikiri (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Turvaeesmärgid",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Piirangud",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Ohutu kasutamine",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Täiuslik salastatus (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Graphite'i kohtuekspertiisi kinnitus (juuni 2025)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen jt · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Turvaaudit ja protsess (21. november 2026)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (27. september 2018)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo jt · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Ühinenud Rahvaste Organisatsioon · Julgeolekunõukogu arutelu tehisintellekti üle (19. detsember 2024)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Viivitamatu üleminek kvantjärgsele krüptograafiale",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA ja CISA · Ühisavaldus krüptograafilise turvalisuse kohta",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Kaheksa tehnoloogiaettevõtet · Ühisavaldus PQC-le ülemineku kohta",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
