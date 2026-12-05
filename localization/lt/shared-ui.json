@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Kodėl?",
+      "Matematika",
+      "Įrenginys",
+      "Raktai",
+      "Tyrimai"
+    ],
+    "menu": "Meniu",
+    "language": "Svetainės kalba",
+    "theme": "Keisti temą",
+    "system": "Naudoti sistemos temą",
+    "project": "Nepriklausomi tyrimai",
+    "description": "Tobulo slaptumo ir fiziškai atskirtos aparatinės įrangos tyrimai.",
+    "resources": "Tyrimai",
+    "paper": "Mokslinis straipsnis",
+    "security": "Saugumo modelis",
+    "provision": "Raktų parengimas",
+    "records": "Techninis registras",
+    "lab": "Tyrimų laboratorija",
+    "source": "Pirminis kodas",
+    "home": "Pagrindinis pasakojimas",
+    "top": "Grįžti į viršų",
+    "status": "Tyrimų ir projektavimo etapas",
+    "search": "Ieškoti techninių įrašų",
+    "filter": "Įrašo kategorija",
+    "all": "Visos kategorijos",
+    "count": "Atitinkantys įrašai",
+    "empty": "Nėra atitinkančių įrašų.",
+    "fallback": "Šis dokumentas dar neišverstas į pasirinktą kalbą. Rodoma angliška versija."
+  },
+  "overview": {
+    "paper": [
+      "Tobulas slaptumas ir aparatinės įrangos tyrimai",
+      "Idealaus OTP teorema ir siūlomo įrenginio patvirtinimas yra skirtingi klausimai.",
+      "Tobulas slaptumas · kai sąlyginė tikimybė apibrėžta",
+      [
+        [
+          "Įrodytas principas",
+          "Nepriklausomas, slaptas, tolygiai atsitiktinis vienkartinis raktas."
+        ],
+        [
+          "Protokolo tyrimai",
+          "Informacijos teorija grindžiamas autentifikavimas, atskira slapta medžiaga."
+        ],
+        [
+          "Aparatinės įrangos tyrimai",
+          "Fizinės ribos, entropija ir raktų gyvavimo ciklas."
+        ]
+      ]
+    ],
+    "security": [
+      "Grėsmė, projektavimo atsakas ir tikrinimas",
+      "Atakos paviršiaus mažinimas neįrodo viso įrenginio saugumo.",
+      "Siūlomas atsakas",
+      "Reikalingi įrodymai",
+      [
+        [
+          "Tinklo stebėjimas",
+          "OTP turinio konfidencialumas",
+          "Raktų prielaidos ir paskirstymas",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromituotas tinklo kompiuteris",
+          "RED / BLACK atskyrimas",
+          "Sąsajų ir izoliacijos patikra",
+          "red-black"
+        ],
+        [
+          "Suklastoti arba pakartotinai siunčiami kadrai",
+          "Autentifikavimas ir skaitiklių patikros",
+          "Protokolo ir gedimų testai",
+          "auth"
+        ],
+        [
+          "Silpna fizinė entropija",
+          "Šaltinio testai ir saugus sustabdymas gedimo atveju",
+          "Entropijos ribos ir ekstraktoriaus patikra",
+          "integrated-entropy"
+        ],
+        [
+          "RED arba fizinis kompromitavimas",
+          "Mažinti patikimą sritį",
+          "Fizinių ir šalutinių kanalų vertinimas",
+          "limitations"
+        ]
+      ],
+      "Ši architektūra savaime neapsaugo metaduomenų, pasiekiamumo ir kompromituotos RED srities."
+    ],
+    "provision": [
+      "Raktų generavimas, susiejimas ir papildymas",
+      "Slapta medžiaga parengiama įrenginyje; bendra atsarga atsiranda tik po patikimo fizinio perdavimo.",
+      [
+        [
+          "Generuoti",
+          "Fizinė entropija ir vietinė microSD RED viduje"
+        ],
+        [
+          "Paskirstyti",
+          "Nepriklausomos atsargos kiekvienam kontaktui ir krypčiai"
+        ],
+        [
+          "Susitikti",
+          "Tapatybės patikra ir fizinis perdavimas tik RED"
+        ],
+        [
+          "Naudoti / papildyti",
+          "Vienkartinis naudojimas; išsekus sustoti ir pasidalyti nauja medžiaga"
+        ]
+      ],
+      "Ateities vizija: kasdienė tinklo aplinka ir atskira patikima privataus ryšio sritis."
+    ],
+    "register": [
+      "Techninių įrašų kategorijos",
+      "Reikalavimai, komponentų kandidatai, sąsajos, dokumentuoti incidentai ir šaltiniai. Įrašų skaičiai nėra patvirtinimo rezultatai.",
+      "Įrašai",
+      "Kategorijos",
+      "Puslapyje",
+      "Išvalyti filtrus"
+    ],
+    "related": "Tęsti nagrinėjimą",
+    "contents": "Turinys"
+  },
+  "inline": {
+    "previous": "Ankstesnis",
+    "next": "Kitas",
+    "whitepaper": "Techninis dokumentas",
+    "research": "Tyrimai",
+    "provisioning": "Raktų parengimas",
+    "technical-register": "Techninis registras",
+    "back": "Atgal",
+    "contents": "Turinys",
+    "sections": "Skyriai",
+    "expand": "Išskleisti",
+    "collapse": "Suskleisti",
+    "navigation": "Naršymas"
+  }
+}

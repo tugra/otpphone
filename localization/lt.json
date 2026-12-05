@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Privačių ryšių ateitis",
+  "nav": [
+    "Kodėl?",
+    "Matematika",
+    "Aparatinė įranga",
+    "Raktai",
+    "Tyrimai"
+  ],
+  "language": "Svetainės kalba",
+  "theme": "Keisti temą",
+  "skip": "Pereiti prie turinio",
+  "fallback": "Ši kalba dar neparengta. Skaitai anglišką versiją; eksperimento abėcėlę galima keisti atskirai.",
+  "eyebrow": "NEPRIKLAUSOMAS INŽINERINIS PROJEKTAS · TYRIMŲ ETAPAS",
+  "hero": "Telefonas, sukurtas privatiems skambučiams",
+  "lead": "otpphone yra telefono koncepcija, skirta apsaugoti nuo pasiklausymo. Tinkamai naudojant vienkartinius raktus, net superkompiuteriai ir kvantiniai kompiuteriai negali iššifruoti užšifruoto pokalbio. Siekiant sumažinti šnipinėjimo programinės įrangos riziką, balsas ir slapti raktai fiziškai atskiriami nuo prie interneto prijungtos aparatinės įrangos.",
+  "start": "Sužinok, kaip tai veikia",
+  "expert": "Susipažink su tyrimais",
+  "concept": "Įrenginio koncepcija · dar nesukurtas",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "KODĖL",
+      "title": "Skaitmeninis sekimas ir dirbtinis intelektas",
+      "paragraphs": [
+        "George'o Orwello romane „1984“ vaizduojama visuomenė, kurioje nuolatinio stebėjimo galimybė keičia žmonių mąstymą ir kalbą. 2013 m. Edwardo Snowdeno atskleista informacija paskatino viešas diskusijas apie vyriausybių sekimo programas. JAV Privatumo ir pilietinių laisvių priežiūros taryba tyrė masinį telefoninių pokalbių duomenų rinkimą ir kitus sekimo įgaliojimus. Net skambučio [[metadata]] gali atskleisti ryšius ir įpročius.",
+        "Pajėgiausios atakos gali išlikti slaptos daugelį metų. EternalBlue tapo plačiai žinoma 2017 m. ir buvo panaudota WannaCry atakoje po to, kai Microsoft išleido pataisą. 2021 m. Citizen Lab dokumentavo FORCEDENTRY, iMessage [[zero-click]] išnaudojimo būdą, kuriuo buvo platinama šnipinėjimo programinė įranga. [[zero-day]] pažeidžiamumas gali būti išnaudojamas gerokai anksčiau, nei apie jo atradimą sužino visuomenė. Kol priklausome nuo prie tinklo prijungtų įrenginių, neatrasti pažeidžiamumai išlieka mūsų grėsmių modelio dalimi.",
+        "Dirbtinis intelektas atveria naujų kriptoanalizės galimybių. 2026 m. liepą Anthropic pranešė apie pažangą tiriant kandidatinę HAWK parašų schemą ir sumažinto raundų skaičiaus AES. Lapkričio pabaigos tyrime nagrinėtos gardelių prielaidos, kuriomis grindžiama [[pqc]]. Jungtinės Karalystės NCSC gruodžio 1 d. įvertino teorinį rezultatą ir išlaikė pasitikėjimą naudojamais ML-KEM ir ML-DSA. Būsimi matematiniai atradimai gali pakeisti saugumo prielaidas, kuriomis remiasi finansų sistemos ir privatūs ryšiai.",
+        "2026 m. gruodžio 2 d. NSA pranešė, kad pažangiausio dirbtinio intelekto bendrovės atskleidė atradimus, turinčius įtakos kai kurioms naudojamoms kriptografinėms sistemoms. Ji paragino nacionalinio saugumo sistemų operatorius paspartinti perėjimą prie postkvantinės kriptografijos. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ir Oracle bendrai pritarė spartesniam perėjimui prie NIST standartų. Matematinės pažangos tempas dabar yra konkretus vyriausybių ir technologijų sektoriaus rūpestis. Kaip privatūs ryšiai gali išlikti saugūs keičiantis skaičiavimo galios kartoms?",
+        "METR stebi dirbtinio intelekto agentų įvykdomų užduočių trukmę ir sudėtingumą. International AI Safety Report 2026 apibendrina įrodymus apie augančius kibernetinius gebėjimus ir skirtingus mokslinius galimo būsimo kontrolės praradimo vertinimus. Dario Amodei esė ir Future of Life Institute 2023 m. atviras laiškas taip pat atkreipia dėmesį į šių technologijų pasekmes. Kas kontroliuos proveržius, kuriuos spartina laboratorijų, įmonių ir valstybių konkurencija?",
+        "Įsivaizduokime, kad būsimas [[asi]], valstybė ar tyrimų laboratorija atranda daug efektyvesnį matematinį algoritmą. Toks proveržis gali būti laikomas paslaptyje dėl strateginio pranašumo. Neišspręsta [[pnp]] problema iliustruoja gilesnius skaičiavimo klausimus; net jos neišsprendus, atradimas gali paneigti konkrečią kriptografinę prielaidą. Privatiems ryšiams reikia pagrindo, kuris išliktų galiojantis net tada, kai priešininko skaičiavimo galia tampa neribota."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "GALINIŲ ĮRENGINIŲ SAUGUMAS",
+      "title": "Galinių įrenginių saugumas",
+      "paragraphs": [
+        "Kai Alice skambina Bob, jos telefonas fiksuoja balsą, jį užšifruoja ir siunčia tinklu. Bob telefonas iššifruoja duomenis ir atkuria garsą. [[e2ee]] saugo turinį perdavimo metu. Abu įrenginiai apdoroja [[plaintext]], todėl jų [[endpoint]] yra vienodai svarbus. Eve yra pasyvi tinklo srauto stebėtoja; Mallory yra aktyvus priešininkas, galintis pakeisti, blokuoti ar pakartotinai siųsti pranešimus.",
+        "Android, iOS, Windows, macOS ir Linux siūlo vertingus saugumo mechanizmus. Signal, SimpleX ir Session saugo pranešimus, Qubes OS atskiria saugumo sritis, o Tails ir Tor Browser gerina privatumą bei anonimiškumą. Visi šie metodai priklauso nuo skaitomus duomenis apdorojančių komponentų vientisumo. Šią aplinką valdantis užpuolikas gali užfiksuoti pokalbį pačiame jo šaltinyje.",
+        "Kompromituotas mikrofonas, programinės aparatinės įrangos komponentas ar privilegijuotas procesas gali užfiksuoti pokalbį prieš šifravimą. Naujinimai ir skaidymas į izoliuotus skyrius mažina žinomų atakų riziką. Fizinis atskyrimas, pagrįstas [[airgap]] principu, suteikia galimybę pašalinti tiesioginę tinklo prieigą prie jautrios aparatinės įrangos.",
+        "Svarbi ir fizinė aplinka. Netoliese esantys telefonai, laikrodžiai, nešiojamieji kompiuteriai ir mikrofonai gali įrašyti kalbą. Kompromituotas įjungtas įrenginys gali saugoti įrašus neprisijungęs prie tinklo ir perduoti juos vėl prisijungęs. Radijo signalus ekranuojantys krepšiai slopina radijo signalus; akustiniam privatumui reikia atskirų atsargumo priemonių, įskaitant nereikalingų įrašymo įrenginių laikymą atokiau.",
+        "otpphone taiko šį principą naudodamas elektriškai izoliuotą RED sritį su atskiru procesoriumi, maitinimo šaltiniu, garso sąsajomis ir slapta saugykla. BLACK rūpinasi tinklo ryšiu. Dvi specialios vienkryptės optinės jungtys perduoda autentifikuotus šifruotus kadrus tarp sričių. Priimanti RED sritis patikrina kadro struktūrą, naujumą ir Wegman–Carter autentifikavimo žymą prieš pateikdama atvirąjį tekstą. Šis derinys skirtas smarkiai apriboti tinklo kompiuterio prieigą prie jautrių operacijų; analizatorius, programinė aparatinė įranga ir fizinė riba yra konkretūs inžinerinio tikrinimo objektai."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "VIENKARTINIS RAKTAS",
+      "title": "Tobulas slaptumas naudojant vienkartinį raktą",
+      "paragraphs": [
+        "1949 m. Claude'as Shannonas formalizavo savybę, vadinamą tobulu slaptumu. Tinkamai naudojamas [[otp]] užtikrina [[its]]: esant tikslioms rakto prielaidoms, fiksuoto ilgio pranešimo šifruotasis tekstas nesuteikia priešininkui jokios papildomos informacijos apie jo turinį, net jei skaičiavimo galia neribota.",
+        "Išbandyk be kompiuterio. Pasirink abėcėlę ir sunumeruok kiekvieną simbolį nuo nulio. Prie kiekvieno pranešimo skaičiaus pridėk atitinkamą slapto rakto skaičių, abėcėlės pabaigoje grįždamas į pradžią. Gavėjas atima tuos pačius rakto skaičius.",
+        "Kiekvienam vienodo ilgio pranešimui yra tiksliai vienas atitinkamas raktas. Jei raktas yra tolygiai atsitiktinis, nepriklausomas nuo pranešimo, slaptas ir niekada nenaudojamas pakartotinai, stebimo šifruotojo teksto tikėtinumas yra vienodas kiekvienam galimam pranešimui. Užpuolikas nesužino nieko papildomo apie išsiųstą pranešimą.",
+        "otpphone užduotis yra įgyvendinti šią matematinę savybę aparatinėje įrangoje. Raktų generavimas neprisijungus prie tinklo, saugus susiejimas, informacijos teorija grindžiamas autentifikavimas ir fizinis atskyrimas sudaro siūlomo įrenginio inžinerinį pagrindą."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "PRANEŠIMŲ AUTENTIFIKAVIMAS",
+      "title": "Pranešimų autentifikavimas",
+      "paragraphs": [
+        "Jei Mallory pakeičia dalį Alice šifruotojo teksto, gali pasikeisti ir Bob iššifruotas pranešimas. Bob turi patikrinti, ar pranešimas gautas iš Alice ir nebuvo pakeistas. Pranešimų autentifikavimas suteikia šią papildomą apsaugą.",
+        "Wegman–Carter metodas naudoja atskirą slaptą autentifikavimo medžiagą. Siuntėjas iš pranešimo ir slaptos medžiagos sukuria žymą. Gavėjas atlieka atitinkamą patikrą ir atmeta jos nepraėjusius duomenis.",
+        "Wegman–Carter autentifikavimas apsaugo iš pranešimo gautą žymą nauja slapta kauke. Kadrą keičiantis užpuolikas taip pat turi sukurti galiojančią žymą. Pasirinkta maišos funkcijų šeima, žymos ilgis ir leidžiami tikrinimo bandymai lemia klastojimo tikimybės ribą."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "APARATINĖS ĮRANGOS ARCHITEKTŪRA",
+      "title": "RED ir BLACK aparatinės įrangos sritys",
+      "paragraphs": [
+        "Siūloma RED sritis neturi tinklo sąsajos ar belaidžio ryšio aparatinės įrangos. Interneto ryšys priklauso BLACK. Duomenų perdavimas per ribą apribotas specialiomis optinėmis sąsajomis.",
+        "RED valdo mikrofoną, laidinę garso išvestį, ekraną ir slaptų raktų saugyklą. Jei ateityje būtų plėtojamas vaizdo ryšys, kamera priklausytų RED. RED ir BLACK turi nepriklausomus procesorius, atmintį ir maitinimo šaltinius.",
+        "Kiekviena kryptimi naudojamas specialus optinis siųstuvas ir imtuvas, išlaikant elektrinį dviejų kompiuterių atskyrimą. RED užšifruoja naudingąją apkrovą ir prideda autentifikavimo žymą. BLACK perduoda gautą nepermatomą kadrą. Kitame gale RED užtikrina kadro dydžio ir formato apribojimus, tikrina naujumą ir autentifikavimą, tada dekoduoja garsą. Šios siauros optinės sąsajos yra vieninteliai numatyti duomenų keliai įprasto ryšio metu."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "RAKTŲ GYVAVIMO CIKLAS",
+      "title": "Raktų generavimas neprisijungus ir susiejimas",
+      "paragraphs": [
+        "Numatytoje darbo eigoje Alice paspaudžia vieną mygtuką. RED viduje esantis fizinio atsitiktinumo modulis neprisijungęs prie tinklo generuoja slaptą medžiagą ir įrašo ją į savo microSD kortelę. Siekiama atlikti šią operaciją be atskiro kompiuterio.",
+        "Fizinis šaltinis turi suteikti pakankamai slaptos entropijos. Taikomos šaltinio veikimo patikros ir tinkama matematinė ekstrakcija; trumpa pradinė reikšmė niekada deterministiškai neišplečiama į ilgą raktą. Sugedus šaltiniui, generavimas sustabdomas, nepereinama prie skaičiavimo saugumu grindžiamos kriptografijos.",
+        "Alice ir Bob susitinka asmeniškai ir per RED jungtį pasidalija konkrečiai porai skirtomis krypčių atsargomis bei atskira autentifikavimo medžiaga. Kiekvienai krypčiai skirti slapti bitai naudojami tik vieną kartą."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "SKAMBUČIO KELIAS",
+      "title": "Privatus ryšys ir raktų sąnaudos",
+      "paragraphs": [
+        "Po saugaus susiejimo Alice ir Bob išsiskiria. Kai Alice kalba, jos RED sritis koduoja garsą, užšifruoja jį naujais rakto bitais ir prideda autentifikavimo žymą.",
+        "Alice BLACK kompiuteris perduoda kadrą tinklu Bob BLACK kompiuteriui. Bob RED sritis patikrina kadrą, iššifruoja jį atitinkamu raktu ir atkuria garsą per laidines ausines. Srautui iš Bob į Alice naudojama atskira atsarga.",
+        "Siekiama ryšio architektūros, kuriai nereikia patikimo tinklo operatoriaus. Praktiškai tai reiškia kruopštų baigtinių slaptų atsargų valdymą ir patikimos aparatinės įrangos apsaugą.",
+        "Balsas yra pirmasis aparatinės įrangos tikslas. Vaizdo skambučiai, tekstiniai pranešimai, balso įrašai, nuotraukos, vaizdo įrašai ir failų perdavimas gali naudoti tą patį OTP principą; tai vėlesni sąsajų, saugyklos ir našumo tikslai."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "TYRIMAI",
+      "title": "Moksliniai ir inžineriniai tyrimai",
+      "paragraphs": [
+        "otpphone yra tyrimų ir projektavimo etape. Raktų generavimas, fizinis atskyrimas ir autentifikavimas plėtojami kartu siekiant matematinius rezultatus įgyvendinti ryšio įrenginyje.",
+        "Mūsų tikrinimo programa orientuota į patikimą aparatinę įrangą, raktų gyvavimo ciklą, programinę aparatinę įrangą, analizatorių, komponentų kilmę, fizinius ir elektromagnetinius nuotėkius bei srauto metaduomenis. Šeši fizinio tikrinimo etapai apibrėžia įrodymus, būtinus prieš kvalifikuojant siūlomą architektūrą.",
+        "Tyrimų biblioteka vienija matematinius įrodymus, komponentų kandidatus, protokolų projektavimą, inžinerines atsakomąsias priemones ir jų vertinimui reikalingus eksperimentus."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alice telefonas",
+    "Tinklas",
+    "Bob telefonas",
+    "Atvirasis tekstas",
+    "Šifruotasis tekstas",
+    "Atvirasis tekstas",
+    "Kompromituotas telefonas gali atskleisti nešifruotą turinį."
+  ],
+  "otp": {
+    "title": "Išbandyk su pieštuku ir popieriumi",
+    "intro": "Simbolių tvarka ir abėcėlės dydis lemia skaičiavimą. Tai bendra simbolių aibė, o ne fizinis klaviatūros išdėstymas. Naudok savo klaviatūrą arba pasirink kitą aibę.",
+    "alphabet": "Šifravimo abėcėlė",
+    "custom": "Mano simbolių aibė",
+    "follow": "Pagal svetainės kalbą",
+    "sample": "Iliustracinė šios rašto sistemos simbolių aibė, o ne visas raštas. Prireikus pridėk savo simbolius.",
+    "customLabel": "Įvesk simbolius iš eilės (galima įtraukti tarpą)",
+    "apply": "Taikyti abėcėlę",
+    "size": "Simbolių skaičius",
+    "msg": "Pranešimas",
+    "key": "Mokomasis raktas",
+    "cipher": "Šifruotasis tekstas",
+    "decoded": "Atkurtas pranešimas",
+    "example": "Atkurti pavyzdį",
+    "mode": "Operacija",
+    "encrypt": "Šifruoti",
+    "decrypt": "Iššifruoti",
+    "alternative": "Suteik tam pačiam šifruotajam tekstui kitą reikšmę",
+    "alternativeInput": "Kitas tokio paties ilgio pranešimas",
+    "alternateKey": "Raktas, sukuriantis šį pranešimą",
+    "formula": "Kiekviename stulpelyje sudėk arba atimk, ties abėcėlės dydžiu grįždamas į pradžią.",
+    "invalid": "Naudok abėcėlės simbolius; įvestis ir raktas turi būti vienodo ilgio (1–64 simboliai).",
+    "invalidAlphabet": "Naudok 2–256 skirtingus galiojančius simbolius.",
+    "privacy": "Skaičiuojama tavo naršyklėje. Neįvesk tikrų slaptų raktų.",
+    "inputRow": "Įvestis",
+    "keyRow": "Raktas",
+    "outputRow": "Rezultatas",
+    "prior": "Pažiūrėk, kaip vienas šifruotasis tekstas atitinka du skirtingus pranešimus. Išankstinės žinios, kuris pranešimas buvo labiau tikėtinas, nepasikeičia; šifruotasis tekstas nesuteikia naujos informacijos.",
+    "bitTitle": "Ta pati idėja kompiuteryje: XOR",
+    "bitText": "Dvejetainėje sistemoje abėcėlėje yra tik 0 ir 1. Sudėtis moduliu 2 yra XOR. Antrą kartą pritaikius tą patį raktą su XOR atkuriamas pranešimas. Tikram ryšiui kiekvienam pranešimo bitui reikia naujo slapto bito. Todėl tikras įrenginys naudoja skaitmeninius bitus, o ne raidžių abėcėlę.",
+    "cipherInput": "Šifruotasis tekstas",
+    "lengthHelp": "Pasikeitus pranešimo ilgiui, pasikeičia ir mokomojo rakto bei alternatyvaus pranešimo ilgis. Abu galima toliau redaguoti."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofonas, ausinės, ekranas",
+    "Fizinė entropija, slapti raktai, procesorius",
+    "Nepriklausomas akumuliatorius",
+    "Tinklo procesorius",
+    "Wi-Fi / mobilusis ryšys",
+    "Nepriklausomas akumuliatorius",
+    "Dvi optinės kryptys",
+    "Internetas"
+  ],
+  "links": [
+    [
+      "Matematika ir techninis dokumentas",
+      "whitepaper/"
+    ],
+    [
+      "Techninis saugumo modelis",
+      "research/en/"
+    ],
+    [
+      "Raktų parengimas ir būsima architektūra",
+      "provisioning/en/"
+    ],
+    [
+      "Techninis tyrimų registras: 155 įrašai",
+      "technical-register/"
+    ],
+    [
+      "Visi techniniai eksperimentai ir inžineriniai įrankiai",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Nepriklausomi, nekomerciniai tyrimai. Be sekimo. Be paskyrų.",
+  "bits": {
+    "title": "Pakeisk bitą ir stebėk rezultatą",
+    "msg": "Pranešimo bitai",
+    "key": "Rakto bitai",
+    "cipher": "Šifruotojo teksto bitai",
+    "decoded": "Atkurti bitai",
+    "click": "Paliesk pirmųjų dviejų eilučių bitus. XOR duoda 1 skirtingiems bitams ir 0 vienodiems."
+  },
+  "auth": {
+    "title": "Ar užpuolikas gali atspėti teisingą žymą?",
+    "intro": "Sąmoningai mažas mokomasis modelis, o ne gamybinis MAC: 17 reikšmių, slapti a ir b, žyma t = (a × x + b) mod 17. Pasirink a ir b nepriklausomai ir tolygiai atsitiktinai. Užpuolikas mato galiojančią porą x = 5, t = 8 ir bando pakeisti x į 9.",
+    "guess": "Užpuoliko spėjama žyma",
+    "pairs": "Slaptų raktų poros, atitinkančios stebėjimą",
+    "match": "Poros, priimančios spėjimą",
+    "prob": "Vienas spėjimas mokomajame modelyje",
+    "explain": "Visos 17 galimų slaptų porų yra vienodai tikėtinos. Kad ir kokia žyma atspėjama, ją priima tiksliai viena pora. Visų porų apskaičiavimas užpuolikui neatskleidžia, kuri buvo panaudota.",
+    "detail": "Rezultatas 1/17 taikomas tik šiam vieno stebėjimo afininiam modeliui. Tikrai Wegman–Carter konstrukcijai reikia tinkamos maišos funkcijų šeimos, nepriklausomų kaukių ir visų tikrinimo bandymų ribos.",
+    "table": [
+      "Slaptas a",
+      "Slaptas b",
+      "Nauja žyma",
+      "Spėjimas"
+    ],
+    "yes": "Priimti",
+    "no": "Atmesti",
+    "tableToggle": "Peržiūrėti visas 17 galimų raktų porų"
+  },
+  "method": {
+    "title": "Saugumo projektavimas kaip grandinė",
+    "items": [
+      [
+        "Raktai gali būti pavogti per tinklą",
+        "Generavimas RED viduje neprisijungus prie tinklo ir tik patikimas fizinis perdavimas."
+      ],
+      [
+        "Atsitiktinumas gali būti nuspėjamas",
+        "Fizinio šaltinio modelis, entropijos apatinė riba, nepriklausomumas, tinkama ekstrakcija ir veikimo patikros. Sutrikus veikimui sustabdyti; jokio deterministinio išplėtimo."
+      ],
+      [
+        "Raktas gali būti panaudotas pakartotinai",
+        "Atskiros krypčių ir autentifikavimo atsargos; patvari rezervacija prieš sunaudojimą, neaiškių intervalų atsisakymas ir sustabdymas aptikus būsenos atkūrimą."
+      ],
+      [
+        "Paketas pakeičiamas arba pakartotinai siunčiamas",
+        "Atskira slapta autentifikavimo medžiaga, autentifikuoti skaitikliai ir atvirasis tekstas nepateikiamas iki patikros."
+      ],
+      [
+        "Įrenginys ar raktas fiziškai kompromituojamas",
+        "Fizinė kontrolė, patikima saugykla, paveiktų atsargų pašalinimas iš apyvartos po incidento ir naujų raktų parengimas asmeniškai. Šias priemones reikia patikrinti."
+      ]
+    ],
+    "toggle": "Išnagrinėk rizikas ir inžinerines atsakomąsias priemones"
+  },
+  "entropy": {
+    "title": "Iš kur atsiranda atsitiktinumas?",
+    "intro": "Įsivaizduok du nepriklausomus sąžiningus šešiabriaunius kauliukus. Kartu jie turi 36 vienodai tikėtinus rezultatus. Sunumeruok juos nuo 0 iki 35; priimk reikšmes 0–31 ir užrašyk jas penkiais bitais, likusias keturias atmesk ir mesk dar kartą.",
+    "dice1": "Pirmasis kauliukas",
+    "dice2": "Antrasis kauliukas",
+    "value": "Rezultato numeris",
+    "bits": "Gauti penki bitai",
+    "discard": "Atmesk šį rezultatą ir mesk dar kartą.",
+    "accept": "Kiekvienas iš 32 priimtų rezultatų atitinka tiksliai vieną skirtingą penkių bitų seką.",
+    "explain": "Nepriklausomi sąžiningi kauliukai turi 36 vienodai tikėtinus rezultatus. Pirmieji 32 suteikia penkis tolygiai atsitiktinius bitus; likę keturi atmetami.",
+    "tech": "Kaip tai taikoma generavimui įrenginyje?",
+    "steps": [
+      [
+        "Pasirink fizinį šaltinį",
+        "Elektroninis lavininis triukšmas arba kvantiniai įvykiai yra galimi šaltiniai RED viduje. Naudotojų neprašoma rinkti aplinkos garso."
+      ],
+      [
+        "Apibūdink entropiją",
+        "Įvertink neapdorotus mėginius, priklausomybes ir nuspėjamumą; pagrįsk apatinę ribą. Bibliotekos funkcijos iškvietimas arba atsitiktinai atrodanti išvestis nėra pakankamas įrodymas."
+      ],
+      [
+        "Apdorok ir stebėk",
+        "Naudok tinkamą ekstrakciją arba kondicionavimą su nurodytomis prielaidomis ir nuolatinėmis veikimo patikromis. Deterministinis trumpos pradinės reikšmės išplėtimas nesukuria naujos slaptos entropijos."
+      ],
+      [
+        "Parenk slaptas atsargas",
+        "Pagrįsk tikslinį skirstinį pakankama šaltinio entropija; parenk atskiras krypčių ir autentifikavimo atsargas, atitinkamas kopijas paskirstydamas patikimu fiziniu perdavimu."
+      ]
+    ],
+    "note": "Sąžiningų kauliukų rezultatas yra tikslus; tikriems fiziniams šaltiniams reikia matavimų, šaltinio modelio ir saugumo analizės, o ne tolygumo prielaidos. Vien statistiniai testai neįrodo tobulo slaptumo.",
+    "source": "NIST SP 800-90B: entropijos šaltiniai"
+  },
+  "budget": {
+    "title": "Kiek rakto medžiagos sunaudojama skambinant?",
+    "intro": "OTP sunaudoja rakto medžiagą pagal duomenų apimtį. Šiame pavyzdyje naudojama bendra abiejų krypčių atsarga vienam įrenginiui ir daroma prielaida apie atskirą autentifikavimo kaukę kiekvienam kadrui.",
+    "capacity": "Bendra atsarga vienam įrenginiui",
+    "rate": "Balso bitų sparta viena kryptimi",
+    "frame": "Kadro trukmė",
+    "tag": "Iliustracinė slapta autentifikavimo kaukė vienam kadrui",
+    "payload": "Balso sąnaudos per valandą",
+    "auth": "Autentifikavimo kaukių sąnaudos per valandą",
+    "hours": "Numatoma dvikrypčio skambučio trukmė",
+    "note": "Dešimtainiai GB/MB; nepertraukiamas dvikryptis balso ryšys, naudingoji apkrova suapvalinta iki baito. Neįtraukti maišos raktų parengimas, užpildas, pašalintos atsargos ir protokolo pridėtinės sąnaudos."
+  },
+  "journey": {
+    "title": "Sek vieno kadro kelią tarp dviejų įrenginių",
+    "intro": "Keturi bitai, vaizduojantys Alice balsą, užšifruojami RED srityje. Sek kadrą iki Bob ir pažiūrėk, kas nutinka, kai Mallory jį pakeičia arba pakartotinai siunčia.",
+    "modes": [
+      "Įprastas perdavimas",
+      "Pakeistas kadras",
+      "Pakartotinai siųstas kadras"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internetas",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Garso mėginys ir nauji slapti bitai yra Alice RED srityje. Čia apskaičiuojami šifruotasis tekstas ir žyma.",
+      "Optiniame kadre nėra nei BLACK perskaitomo nešifruoto garso, nei raktų.",
+      "Eve gali stebėti užšifruotą kadrą. Mallory gali jį pakeisti, uždelsti arba pakartotinai siųsti.",
+      "Bob BLACK kompiuteris perduoda kadrą RED sričiai. Gaunami duomenys laikomi nepatikimais.",
+      "RED patikrina kadro formatą, žymą ir pakartotinio siuntimo būseną; tik sėkmingai patikrinus atkuriamas garso mėginys."
+    ],
+    "normal": "Tinklu perduodamas pradinis kadras.",
+    "tamper": "Mallory pakeičia vieną šifruotojo teksto bitą, palikdamas pradinę žymą.",
+    "replay": "Mallory pakartotinai siunčia jau priimtą kadrą.",
+    "accepted": "Priimta: nešifruotas garsas atkurtas RED viduje.",
+    "rejected": "Žyma nesutampa: nešifruotas garsas nepateikiamas.",
+    "duplicate": "Skaitiklio reikšmė jau priimta: pakartotinis siuntimas atmestas.",
+    "plain": "Nešifruotas mėginys",
+    "key": "Pavyzdinis OTP raktas",
+    "cipher": "Užšifruotas mėginys",
+    "tag": "Žyma",
+    "counter": "Skaitiklis",
+    "output": "Gavėjo RED nešifruota išvestis",
+    "none": "Nėra",
+    "prev": "Ankstesnis žingsnis",
+    "next": "Kitas žingsnis",
+    "note": "Tik mokomoji demonstracija: keturių bitų XOR, žyma moduliu 257 ir skaitiklio patikra. Nei 257, nei pavyzdinė žyma nėra gamybinis saugumo parametras."
+  },
+  "chapterMenu": "Skyriai",
+  "media": {
+    "title": "Ką galime daryti su raktų atsarga?",
+    "intro": "Balsas, vaizdas, tekstas ar failai: OTP atveju visa tai yra bitai. Raktų sąnaudos atitinka šifruojamų duomenų apimtį. Skambutis naudoja abiejų krypčių atsargas; failų perdavimas naudoja siuntimo krypties atsargą.",
+    "modes": [
+      "Balso skambutis",
+      "Vaizdo skambutis",
+      "Tekstinis pranešimas",
+      "Balso įrašas",
+      "Nuotrauka",
+      "Vaizdo failas",
+      "PDF / kitas failas"
+    ],
+    "mode": "Ryšio tipas",
+    "gb": "microSD talpa vienam įrenginiui (GB)",
+    "peers": "Susietų kontaktų skaičius",
+    "reserve": "Ne raktams skirta / laisva vieta (%)",
+    "audio": "Garso bitų sparta (kbps / kryptimi)",
+    "video": "Papildoma vaizdo bitų sparta (kbps / kryptimi)",
+    "minutes": "Vieno skambučio / įrašo trukmė (min)",
+    "mb": "Vieno failo dydis (MB)",
+    "textBytes": "Vieno pranešimo UTF-8 dydis (baitais)",
+    "count": "Skambučių / perdavimų skaičius",
+    "frame": "Iliustracinis realiojo laiko kadrų intervalas (ms)",
+    "tag": "Slapta kaukė vienam kadrui / blokui (bitais)",
+    "chunk": "Failo / pranešimo blokas (baitais)",
+    "advanced": "Keisti skaičiavimo prielaidas",
+    "pair": "Vienam kontaktui skirta dvikryptė atsarga",
+    "dir": "Atsarga kiekviena kryptimi",
+    "used": "Bendros pasirinktų operacijų sąnaudos",
+    "remaining": "Likusi siuntimo krypties atsarga",
+    "limit": "Didžiausias užbaigtų operacijų skaičius vienai porai",
+    "hours": "Didžiausia nepertraukiamo dvikrypčio skambučio trukmė",
+    "fit": "Pasirinktos operacijos telpa šioje atsargoje.",
+    "over": "Pasirinktos operacijos viršija krypties atsargą; sustabdyk prieš pradėdamas perdavimą.",
+    "payload": "Vienos krypties naudingoji apkrova vienai operacijai",
+    "auth": "Vienos krypties autentifikavimo kaukė vienai operacijai",
+    "copyRate": "Faktinė fizinio perdavimo sparta (Mbps)",
+    "entropyRate": "Kvalifikuotų slaptų bitų generavimo sparta (Mbps)",
+    "replenish": "Raktų parengimas ir papildymas",
+    "copyTime": "Vieno kontakto dvikryptės atsargos kopijavimo laikas",
+    "generateTime": "Šios atsargos generavimo nuo nulio laikas",
+    "mesh": "Skirtingų porų skaičius, jei kiekvienas susiejamas su kiekvienu",
+    "note": "Talpa dalijama po lygiai pagal kontaktus ir kryptis; GB/MB yra dešimtainiai. Įtrauktos autentifikavimo kaukės; neįtrauktas maišos raktų parengimas, patvirtinimai, užpildas ir kitos protokolo pridėtinės sąnaudos. Nulinio ilgio kaukė rodo tik šifravimo sąnaudas.",
+    "invalid": "Įvesk skaičių iš galimo intervalo.",
+    "powerTitle": "Raktų talpa ir akumuliatoriaus veikimo laikas skiriasi",
+    "powerIntro": "Numatoma dviejų nepriklausomų akumuliatorių veikimo trukmė. Pritaikyk vidutines apkrovas pasirinktam ryšio tipui; tikras vaizdo apdorojimo energijos sąnaudas reikia išmatuoti.",
+    "redWh": "RED akumuliatoriaus energija (Wh)",
+    "blackWh": "BLACK akumuliatoriaus energija (Wh)",
+    "redW": "RED vidutinė apkrova (W)",
+    "blackW": "BLACK vidutinė apkrova (W)",
+    "eff": "Energijos keitimo efektyvumas (%)",
+    "powerReserve": "Akumuliatoriaus energijos atsarga (%)",
+    "powerResult": "Numatoma veikimo trukmė vienu įkrovimu",
+    "powerNote": "Tik vidutinės apkrovos modelis; ne įkrovimo laiko įvertis ar akumuliatoriaus rekomendacija. Raktų papildymas ir akumuliatorių įkrovimas yra nepriklausomi.",
+    "mixedTitle": "Mišrus naudojimas su vienu kontaktu",
+    "mixedIntro": "Įsivaizduok vieną susiejimą: skambučiai, siunčiami ir gaunami pranešimai bei failai naudoja dvi nepriklausomas krypčių atsargas. Pritaikyk toliau pateiktus iliustracinius dydžius ir trukmes.",
+    "item": "Ryšio tipas",
+    "amount": "Trukmė (min) / dydis (MB arba baitais)",
+    "quantity": "Skaičius",
+    "direction": "Kryptis",
+    "directions": [
+      "Išsiųsta",
+      "Gauta",
+      "Abi kryptys"
+    ],
+    "outgoing": "Alice → Bob sąnaudos",
+    "incoming": "Bob → Alice sąnaudos",
+    "outRemaining": "Alice → Bob likutis",
+    "inRemaining": "Bob → Alice likutis",
+    "mixedNote": "Realaus laiko skambučiai naudoja tą pačią trukmę ir bitų spartą abiem kryptimis. Kitų tipų operacijų skaičius taikomas kiekvienai pasirinktai krypčiai atskirai. Kiekvienas dydis nurodytas vienai operacijai. Taikomos tos pačios spartos, kadrų ir kaukių prielaidos. Planuojama vieno kontakto atsarga; kitų kontaktų raktai nenaudojami.",
+    "redCharge": "RED įkrovimo įvesties galia (W)",
+    "blackCharge": "BLACK įkrovimo įvesties galia (W)",
+    "chargeEff": "Iliustracinis įkrovimo efektyvumas (%)",
+    "chargeResult": "Ideali trukmė, jei abu akumuliatoriai kraunami lygiagrečiai",
+    "chargeNote": "Pastovi vidutinė įvesties galia, atskiri įkrovimo šaltiniai, idealus skaičiavimas nuo tuščio iki pilno; neįtrauktos įkrovimo kreivės, šiluma, aktyvaus įrenginio sąnaudos ir akumuliatoriaus sauga. Bendra maitinimo jungtis nenumatyta.",
+    "help": {
+      "mode": "Ryšio tipas lemia, kurie duomenys ir kryptys naudoja raktus.",
+      "gb": "Bendra kortelės talpa. 1 GB = milijardas baitų.",
+      "peers": "Kiekvienas kontaktas turi atskirus raktus. Naudojama talpa dalijama po lygiai.",
+      "reserve": "Failų sistemai ir kitoms reikmėms paliekama procentinė dalis.",
+      "audio": "Suspausto garso bitai per sekundę. 16 kbps = 16 000 bitų arba 2 000 baitų per sekundę. Didesnė sparta paprastai sunaudoja daugiau duomenų ir raktų. Realaus laiko skambučiuose kiekviena kryptis skaičiuojama atskirai.",
+      "video": "Prie garso pridedami vaizdo duomenys. 1 000 kbps = 125 000 baitų per sekundę; kokybė priklauso nuo kodeko ir scenos.",
+      "minutes": "Vieno skambučio ar įrašo trukmė minutėmis.",
+      "mb": "Vienos nuotraukos, vaizdo įrašo ar failo dydis. 1 MB = milijonas baitų.",
+      "textBytes": "Pranešimo dydis UTF-8 baitais. Vienas simbolis gali užimti kelis baitus.",
+      "count": "Nurodyto dydžio ar trukmės operacijų skaičius.",
+      "frame": "Intervalas tarp realiojo laiko kadrų. 20 ms = 50 kadrų per sekundę.",
+      "tag": "Slapta kaukė, sunaudojama vienai autentifikavimo žymai. 128 bitai = 16 baitų. Nulis rodo tik šifravimo sąnaudas.",
+      "chunk": "Kiekvieno autentifikuoto failo ar pranešimo bloko dydis baitais. Mažesniems blokams reikia daugiau žymų.",
+      "linkMbps": "Per sekundę perduodamų bitų milijonai. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Grynoji slaptų bitų sparta po ekstrakcijos, o ne neapdorotų mėginių ėmimo sparta.",
+      "redWh": "RED akumuliatoriaus energija. Idealiu atveju 15 Wh maitina 1 W apkrovą 15 valandų.",
+      "blackWh": "BLACK akumuliatoriaus energija. Idealiu atveju 15 Wh maitina 1 W apkrovą 15 valandų.",
+      "redW": "Vidutinė RED vartojama galia.",
+      "blackW": "Vidutinė BLACK vartojama galia.",
+      "eff": "Į naudojamą energiją paverčiama procentinė dalis.",
+      "powerReserve": "Nenaudojama akumuliatoriaus energijos procentinė dalis.",
+      "redCharge": "Vidutinė RED įkrovimo įvesties galia.",
+      "blackCharge": "Vidutinė BLACK įkrovimo įvesties galia.",
+      "chargeEff": "Akumuliatoriuje sukaupta įvesties energijos procentinė dalis.",
+      "genGb": "Generuojamos vietinės slaptos medžiagos kiekis dešimtainiais GB.",
+      "genRate": "Slaptų bitų milijonai per sekundę po ekstrakcijos, o ne neapdoroto šaltinio sparta.",
+      "genWrite": "Į microSD per sekundę įrašomų baitų milijonai.",
+      "genLink": "Fizine jungtimi per sekundę perduodamų bitų milijonai."
+    },
+    "info": "Paaiškinimas",
+    "close": "Užverti"
+  },
+  "pairing": {
+    "title": "Fizinis susiejimas su kiekvienu kontaktu",
+    "intro": "Jei turi penkiolika draugų, gali su kiekvienu atskirai susitikti ir susieti įrenginius. Vienam draugui skirta atsarga niekada nenaudojama bendrauti su kitu. Kiekviena pora turi dvi savo krypčių slaptas atsargas ir atskirą autentifikavimo medžiagą.",
+    "you": "Tu",
+    "contact": "Kontaktas",
+    "local": "Vietiniai susiejimai",
+    "independent": "Kiekviena linija yra nepriklausomas raktų ryšys. Draugams, norintiems bendrauti tarpusavyje, reikia savo susiejimo.",
+    "cableTitle": "RED → RED asmeninio susitikimo metu",
+    "cableIntro": "Viena galimybė yra speciali fizinė jungtis, raktams perduoti prijungiama tik prie abiejų įrenginių RED sričių. Tinklo kompiuteriai neturi prieigos prie šios jungties. Kita galimybė yra fiziškai perduoti atitinkamas parengtas išimamąsias laikmenas.",
+    "steps": [
+      [
+        "Patikrinkite asmeniškai",
+        "Abu žmonės patikrina vienas kito tapatybę ir įrenginį. RED atidaromas atskiras naudotojo inicijuotas susiejimo režimas."
+      ],
+      [
+        "Parenkite slaptą medžiagą",
+        "Konkrečiai porai skirtos krypčių atsargos ir atskira autentifikavimo medžiaga paskirstomos iš pakankamos anksčiau RED viduje sugeneruotos slaptos medžiagos."
+      ],
+      [
+        "Perduokite iš RED į RED",
+        "Specialios jungties kandidatas prijungiamas tik prie RED. Nėra BLACK jungties; pirmenybė teikiama specialiai optinei jungčiai, išlaikančiai elektrinę izoliaciją. Varinio kabelio alternatyvai reikia izoliacijos, maitinimo ir gedimo sąlygų patikros."
+      ],
+      [
+        "Užbaikite susiejimą",
+        "Abu galiniai įrenginiai vietoje patvirtina, kad užbaigtas perdavimas susietas su numatyta pora; nutraukti ar neaiškūs perdavimai neaktyvuojami. Atjunkite jungtį ir įprastai veikiant išjunkite susiejimo prievadą."
+      ]
+    ],
+    "note": "Perdavimo vientisumas, suderinta abiejų įrenginių būsena ir likusių kopijų valdymas yra susiejimo protokolo reikalavimai.",
+    "visual": {
+      "title": "Raktų perdavimas tarp RED sričių",
+      "labels": [
+        "Generavimas įrenginyje",
+        "Atitinkančios slaptos atsargos",
+        "Asmeninis susitikimas",
+        "Perdavimas tik RED",
+        "Atskiros tinklo sritys"
+      ],
+      "caption": "Atitinkančios slaptos atsargos parengiamos abiem kryptimis. Siūloma fizinė jungtis priklauso tik RED; BLACK nedalyvauja perduodant raktus."
+    }
+  },
+  "visual": {
+    "caption": "RED ir BLACK aparatinės įrangos sritys",
+    "assembled": "Surinktas",
+    "exploded": "Išskaidytas vaizdas",
+    "slider": "Surinkimo dalių atskyrimas",
+    "layers": [
+      [
+        "Priekinis skydelis",
+        "Jutiklinis ekranas, mikrofonas ir patikimi valdikliai priklauso RED; kamera yra būsima galimybė."
+      ],
+      [
+        "RED",
+        "Nuo tinklo atjungtas kompiuteris apdoroja balsą, slaptus raktus ir fizinį atsitiktinumą; turi savo maitinimo šaltinį."
+      ],
+      [
+        "Optinė riba",
+        "Du atskiri šviesos duomenų keliai jungia sritis be bendro elektrinio duomenų kelio."
+      ],
+      [
+        "BLACK",
+        "Tinklo kompiuteris perduoda užšifruotus kadrus ir turi savo maitinimo šaltinį. Nešifruotas balsas čia nenumatytas."
+      ]
+    ],
+    "note": "",
+    "scroll": "Susipažink su tyrimais",
+    "touch": {
+      "inside": "Pažvelgti į vidų",
+      "outside": "Išorė",
+      "screen": "Privatus ryšys",
+      "ready": "Parengta prisijungti",
+      "contacts": "Kontaktai",
+      "messages": "Pranešimai",
+      "keys": "Raktų atsarga",
+      "power": "Maitinimas",
+      "emergency": "Avarinė apsauga",
+      "ports": "Fizinės sąsajos",
+      "items": [
+        [
+          "Jutiklinis paviršius",
+          "Kamera ir jautri įvestis/išvestis priklauso tik RED."
+        ],
+        [
+          "Avarinės apsaugos mygtukas",
+          "Apsaugoto avarinio valdiklio tikslas yra sustabdyti ryšį, pašalinti atsargas iš apyvartos ir sudaryti sąlygas patikrinamam raktų laikmenų sunaikinimui. Fizinis sunaikinimas yra viena tiriamų galimybių; būtina patvirtinti visų vietinių raktų kopijų neatkuriamumą ir naudotojo saugą."
+        ],
+        [
+          "microSD / SIM",
+          "RED raktų laikmenos ir BLACK SIM lizdai fiziškai atskirti, pasiekiami ir suprojektuoti taip, kad nebūtų supainioti."
+        ],
+        [
+          "Susiejimo jungtis",
+          "Speciali fizinio perdavimo sąsaja tik RED; optinis kandidatas. Nepriklausomi įkrovimo keliai."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fizinės jungtys ir kortelių lizdai",
+      "intro": "Slaptų raktų srities ir tinklo srities kortelių, susiejimo bei įkrovimo jungtys turi būti fiziškai atskirtos.",
+      "side": "Vaizdas iš šono · koncepcinis išdėstymas",
+      "labels": [
+        "Jutiklinis ekranas ir kamera",
+        "Apsaugotas avarinis valdiklis",
+        "RED microSD",
+        "RED susiejimas",
+        "BLACK SIM",
+        "Nepriklausomas RED / BLACK įkrovimas"
+      ],
+      "detail": ""
+    },
+    "rotation": "Pasukti įrenginį"
+  },
+  "library": {
+    "title": "Tyrimų dokumentai ir techniniai įrašai",
+    "intro": "Perskaitęs pagrindinį pasakojimą, pasirink norimą išnagrinėti temą.",
+    "cards": [
+      [
+        "Matematika ir techninis dokumentas",
+        "Shannono teorema, autentifikavimas ir inžinerinės prielaidos.",
+        "whitepaper/"
+      ],
+      [
+        "Saugumo modelis",
+        "Architektūra, tyrimų tikslai ir tikrinimo ribos.",
+        "research/en/"
+      ],
+      [
+        "Raktų parengimas ir būsimas įrenginys",
+        "Asmeniniai susitikimai, generavimas neprisijungus ir išmaniojo telefono vizija.",
+        "provisioning/en/"
+      ],
+      [
+        "Techniniai įrašai ir šaltiniai",
+        "Aparatinė įranga, dokumentuoti atvejai, šaltiniai ir tikrinimo reikalavimai.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Nagrinėti"
+  },
+  "learning": {
+    "endpointTitle": "Vienas pranešimas, trys stebėjimo taškai",
+    "endpointIntro": "Alice užšifruoja pranešimą, o Bob jį atkuria naudodamas jų bendrą raktą. Eve stebi šifruotus duomenis, perduodamus tinklu. Palygink tris stebėjimo taškus.",
+    "locations": [
+      "Alice galinis įrenginys",
+      "Internetas",
+      "Bob galinis įrenginys"
+    ],
+    "nodes": [
+      "Alice",
+      "Šifruotas perdavimas",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Priešininkui prieinami duomenys",
+    "views": [
+      "GO ",
+      "Šifruoti duomenys",
+      "GO "
+    ],
+    "outcomes": [
+      "Jei siuntėjo atvirojo teksto apdorojimo aplinka visiškai kompromituota, pranešimą galima perskaityti prieš šifravimą.",
+      "Eve mato šifruotąjį tekstą ir stebimus srauto duomenis. Kitame skyriuje aiškinama, kaip OTP apsaugo turinį.",
+      "Jei gavėjo atvirojo teksto apdorojimo aplinka visiškai kompromituota, pranešimą galima perskaityti po iššifravimo."
+    ],
+    "endpointTake": "Sprendimas: projektuoti šifravimą ir galinių įrenginių atskyrimą kartu.",
+    "proofTitle": "Kodėl neribotos skaičiavimo galios nepakanka?",
+    "proofIntro": "Nagrinėkime fiksuotą keturių bitų šifruotąjį tekstą. Tegul Eve išbando visus 16 raktų. Kiekvienas galimas keturių bitų pranešimas pasirodo tiksliai vieną kartą.",
+    "cipher": "Šifruotasis tekstas",
+    "message": "Galimas pranešimas",
+    "key": "Atitinkantis raktas",
+    "proofResult": "16 raktų, 16 skirtingų pranešimų. Šifruotasis tekstas nepadidina nė vieno kandidato tikimybės.",
+    "proofNote": "Apriorinės pranešimų tikimybės nekinta; patys pranešimai neprivalo būti vienodai tikėtini. Šiame pavyzdyje daroma prielaida apie fiksuoto ilgio, nepriklausomą, tolygiai pasiskirsčiusį OTP raktą.",
+    "maskTitle": "Wegman–Carter idėja: maskuoti maišos reikšmę",
+    "maskIntro": "Tik mokomasis modelis: sąmoningai pasirenkame mažą pirminį skaičių 17, kad ekrane galėtume parodyti visas galimybes. Reikšmės yra nuo 0 iki 16; operacija moduliu 17 grąžina dalybos iš 17 liekaną. hₐ(x)=a×x mod 17, žyma t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Slaptas maišos raktas",
+      "Pranešimas / kadras",
+      "Maišos reikšmė",
+      "Vienkartinė slapta kaukė",
+      "Perduodama žyma"
+    ],
+    "maskFirst": "Pirmasis pranešimas",
+    "maskSecond": "Antrasis pranešimas",
+    "maskModes": [
+      "Naudoti naujas kaukes",
+      "Pakartotinai naudoti tą pačią kaukę"
+    ],
+    "maskObserve": "Priešininkas žino abu pranešimus ir abi žymas.",
+    "maskPossible": "Stebėjimus atitinkantys slapti maišos raktai",
+    "maskConclusion": [
+      "Visi 17 kandidatų išlieka galimi. Šiame mažame mokomajame modelyje vienas pakeisto pranešimo suklastotos žymos spėjimas pavyksta su tikimybe 1/17 (apie 5,88 %). Tai nėra nei iššifravimo tikimybė, nei otpphone saugumo įvertis.",
+      "Pakartotinai naudojama kaukė išnyksta apskaičiuojant žymų skirtumą. Iš 17 kandidatų lieka tik vienas; užpuolikas sužino maišos raktą."
+    ],
+    "maskNote": "Eksperimentas moduliu 17 iliustruoja fiksuoto ilgio vieno simbolio pranešimus, o ne tikrus žymų dydžius. Tikrąją klastojimo ribą lemia maišos funkcijų šeima, nepriklausomos kaukės ir bendras tikrinimo bandymų skaičius.",
+    "advanced": "Matematinė informacija: suklastotos žymos spėjimas",
+    "authPlain": "Bob naudoja slaptą autentifikavimo medžiagą, kad apskaičiuotų laukiamą žymą, panašią į slaptą pranešimo patikros kodą. Jei Mallory pakeičia pranešimą, suklastota žyma taip pat turi atitikti šią patikrą. Skaičius 17 toliau pateiktuose eksperimentuose yra sąmoningai mažas mokomasis pavyzdys, o ne otpphone saugumo parametras ar išmatuotas rezultatas.",
+    "authToy": "Tik mokomasis modelis",
+    "authIdeal": "Idealios 128 bitų žymos pavyzdys",
+    "authScale": "Jei teisinga 128 bitų žyma yra tolygiai pasiskirsčiusi ir nenuspėjama, yra 2¹²⁸ galimų žymų, o vienas aklas spėjimas pavyksta su tikimybe 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Net hipotetiškai atliekant 10¹² nepriklausomų spėjimų per sekundę 13,8 milijardo metų, sėkmės tikimybė būtų tik apie 1 iš 780 milijonų.",
+    "authCaveat": "128 bitų pavyzdys nėra pasirinktas otpphone parametras ar bendra Wegman–Carter apsaugos nuo klastojimo garantija. Tikroji riba priklauso nuo maišos funkcijų šeimos, pranešimų kodavimo, nepriklausomų slaptų kaukių, leidžiamų bandymų ir realizacijos. Šių sprendimų parinkimas ir patvirtinimas tebėra tyrimų uždaviniai."
+  },
+  "story": {
+    "boundary": "Du skirtingi saugumo tikslai",
+    "goals": [
+      [
+        "Turinys",
+        "Tobulas pranešimo slaptumas net esant neribotai skaičiavimo galiai."
+      ],
+      [
+        "Galinis įrenginys",
+        "Fiziškai atskirti atvirąjį tekstą ir raktus nuo tinklo kompiuterio."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Raktų rezervavimas ir veiksmų pertrūkių valdymas",
+    "intro": "Kiekvienas susiejimas turi atskiras siuntimo ir gavimo atsargas. Šiame mažame modelyje kiekviena kryptis turi 12 iliustracinių vienetų. Prieš siųsdami patvariai rezervuojame tris vienetus; kilus neapibrėžtumui, šių vienetų daugiau niekada nenaudojame.",
+    "direction": "Ryšio kryptis",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Pasirink įvykį",
+    "scenarios": [
+      "Įprastas perdavimas",
+      "Maitinimo pertrūkis",
+      "Atkurta sena būsena"
+    ],
+    "steps": [
+      "Parengta",
+      "Patvarus rezervavimas",
+      "Perdavimas / įvykis",
+      "Paleidimas iš naujo"
+    ],
+    "legend": [
+      "Prieinama",
+      "Rezervuota",
+      "Sunaudota",
+      "Pašalinta iš apyvartos"
+    ],
+    "remaining": "Prieinami vienetai",
+    "cursor": "Patvarus pažangos žymuo",
+    "anchor": "Nepriklausomai patikrinta pažanga",
+    "other": "Kitos krypties atsarga",
+    "prev": "Ankstesnis žingsnis",
+    "next": "Kitas žingsnis",
+    "status": [
+      "Parengta naujam perdavimui.",
+      "Prieš perdavimą patvariai rezervuojami trys vienetai.",
+      "Perdavimas baigtas; šie vienetai niekada nebus naudojami dar kartą.",
+      "Paleidus iš naujo, tęsiama nuo kito saugaus intervalo.",
+      "Nutrūkus maitinimui perdavimo rezultatas neaiškus. Rezervuoti vienetai pašalinami iš apyvartos.",
+      "Paleidus iš naujo, niekada negrįžtama į pašalintą intervalą.",
+      "Atkurtas senas įrašas: jis atsilieka nuo nepriklausomo pažangos žymens.",
+      "Aptiktas neatitikimas. Ryšys naudojant šią atsargą sustabdytas."
+    ],
+    "stopped": "Naudojimas sustabdytas",
+    "note": "Reikalingi patvarūs įrašai ir nepriklausomas būsenos grąžinimo aptikimas. Atsargos pašalinimas iš apyvartos savaime nereiškia fizinio ištrynimo."
+  },
+  "detail": {
+    "xor": "Išnagrinėk bitų šifravimą ir matematinį įrodymą",
+    "reserve": "Raktų valdymas nutrūkus veikimui",
+    "budget": "Apskaičiuok ryšio ir raktų talpą",
+    "mask": "Išnagrinėk autentifikavimo matematiką",
+    "summary": "Konfidencialumas, autentifikavimas ir fizinis atskyrimas veikia kartu."
+  },
+  "generation": {
+    "title": "Raktų generavimas įrenginyje",
+    "intro": "Vienu prisilietimu pradedamas generavimas. Entropijos rinkimas, ekstrakcija ir saugojimas vyksta RED viduje.",
+    "stages": [
+      [
+        "Fizinis šaltinis",
+        "Elektroninis triukšmas arba kvantiniai įvykiai"
+      ],
+      [
+        "Veikimo patikros",
+        "Nuolatinis neapdorotų mėginių stebėjimas"
+      ],
+      [
+        "Matematinė ekstrakcija",
+        "Apribota išvestis iš pakankamos entropijos"
+      ],
+      [
+        "RED microSD",
+        "Vietinė, dar nepasidalyta atsarga"
+      ]
+    ],
+    "button": "Generuoti raktus",
+    "fault": "Parodyti šaltinio gedimą",
+    "reset": "Atkurti pradinę būseną",
+    "states": [
+      "Parengta pradėti",
+      "Vietinė atsarga parengta. Reikalingas fizinis susiejimas.",
+      "Šaltinio klaida: generavimas sustabdytas. Nauja medžiaga nepatvirtinta.",
+      "Saugyklos klaida: nauja atsarga nepatvirtinta. Neaiški medžiaga nepaskirstoma iš naujo."
+    ],
+    "note": "Po gedimo šaltinį ir atsargą reikia iš naujo patvirtinti.",
+    "calc": "Apskaičiuok raktų generavimo laiką",
+    "capacity": "Generuojama medžiaga (GB)",
+    "rate": "Grynoji sparta po ekstrakcijos (Mbit/s, prielaida)",
+    "write": "microSD įrašymo sparta (MB/s, prielaida)",
+    "link": "Fizinio perdavimo sparta (Mbit/s, prielaida)",
+    "results": [
+      "Fizinis generavimas",
+      "Vietinis įrašymas į microSD",
+      "Fizinis kopijavimas (ideali jungtis)",
+      "Bendra nuoseklių veiksmų trukmė"
+    ],
+    "hours": "val.",
+    "minutes": "min.",
+    "days": "d.",
+    "calcNote": "Dešimtainiai GB. Generavimo sparta reiškia grynąją išvestį po ekstrakcijos. Neįtrauktas įrašymo į gavėjo laikmeną laikas ir protokolo pridėtinės sąnaudos.",
+    "deep": "Išnagrinėk atsitiktinumo matematiką",
+    "principles": [
+      "Fizinė entropija",
+      "Jokio deterministinio raktų išplėtimo",
+      "Jokios priklausomybės nuo tinklo",
+      "Sustabdymas gedimo atveju"
+    ],
+    "screenTitle": "Raktų atsarga",
+    "screenSub": "Generavimas įrenginyje",
+    "screenStates": [
+      "Parengta",
+      "Vietinė atsarga parengta",
+      "Šaltinio klaida",
+      "Saugyklos klaida"
+    ],
+    "screenNotes": [
+      "Pradėk vienu prisilietimu.",
+      "Norint pasidalyti, reikia fizinio susiejimo.",
+      "Naujų raktų generavimas sustabdytas.",
+      "Įrašyta medžiaga nebuvo aktyvuota."
+    ],
+    "faultDetail": "Išnagrinėk gedimų scenarijus",
+    "storageFault": "Parodyti saugyklos gedimą",
+    "idle": "Laukiama",
+    "done": "Baigta",
+    "blocked": "Sustabdyta"
+  },
+  "daily": {
+    "title": "Atskiros raktų atsargos kiekvienam kontaktui",
+    "intro": "Alice gali pasirinkti Bob, Carol arba Dave, kad išsiųstų pranešimą ar pradėtų skambutį. Įrenginys patikrina dvi to susiejimo krypčių raktų atsargas. Kiekvienas susiejimas turi nepriklausomą atsargą.",
+    "features": [
+      [
+        "Balso skambutis",
+        "Pirmojo prototipo tikslas"
+      ],
+      [
+        "Vaizdo skambutis",
+        "Ateities tikslas"
+      ],
+      [
+        "Pranešimai ir įrašai",
+        "Ateities tikslas"
+      ],
+      [
+        "Nuotraukos, vaizdo įrašai ir failai",
+        "Ateities tikslas"
+      ]
+    ],
+    "open": "Išnagrinėk ryšio sąsają",
+    "contacts": "Susiejimai",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Siųsti",
+    "in": "Gauti",
+    "actions": [
+      "Išsiųsti vieną trumpą pranešimą",
+      "10 min. balso skambutis",
+      "Išsiųsti 5 MB failą",
+      "Gauti 5 MB failą"
+    ],
+    "actionNames": [
+      "Trumpas pranešimas",
+      "Balso skambutis",
+      "Failo siuntimas",
+      "Failo gavimas"
+    ],
+    "status": [
+      "Pasirink kontaktą ir operaciją.",
+      "Raktų sąnaudos išskaičiuotos iš atsargos.",
+      "Raktų atsargos nepakanka. Operacija nepradėta."
+    ],
+    "reset": "Atkurti pradinę būseną",
+    "note": "Skaičiavimas: 500 baitų pranešimai, 16 kbps balso sparta kiekviena kryptimi, 20 ms kadrai, 128 bitų kaukės ir 4096 baitų blokai. Protokolo pridėtinės sąnaudos neįtrauktos.",
+    "detail": "Sek kadro kelią tinklu",
+    "low": "Maža atsarga",
+    "ready": "Susieta",
+    "used": "Paskutinės operacijos sąnaudos",
+    "none": "Dar nėra operacijų"
+  },
+  "glossary": {
+    "metadata": [
+      "metaduomenys",
+      "Laikas, dydis, adresai ir kita informacija apie ryšį, o ne jo turinį."
+    ],
+    "zero-day": [
+      "nulinės dienos pažeidžiamumas",
+      "Pažeidžiamumas, kurio gynėjai dar neturėjo veiksmingos galimybės ištaisyti."
+    ],
+    "zero-click": [
+      "ataka be naudotojo veiksmų",
+      "Ataka, kuriai nereikia jokio aukos veiksmo, pavyzdžiui, nuorodos paspaudimo."
+    ],
+    "endpoint": [
+      "galinių įrenginių saugumas",
+      "Įrenginių ir aplinkų, apdorojančių skaitomus pranešimus ar garsą, apsauga."
+    ],
+    "e2ee": [
+      "ištisinis šifravimas",
+      "Šifravimas, kai ryšio galiniai įrenginiai užšifruoja ir iššifruoja turinį. Atvirojo teksto saugumas priklauso nuo šių įrenginių vientisumo."
+    ],
+    "pqc": [
+      "postkvantinė kriptografija",
+      "Algoritmai, sukurti atlaikyti žinomas kvantines ir klasikines atakas, tačiau vis dar grindžiami skaičiavimo sudėtingumo prielaidomis."
+    ],
+    "pnp": [
+      "P ir NP problema",
+      "Atvira problema, ar kiekviena efektyviai patikrinama sprendimo problema turi efektyvų sprendimą. P = NP asimptotiškai paneigtų standartinių skaičiavimu grindžiamų vienkrypčių funkcijų egzistavimą; vien P ≠ NP jų egzistavimo neįrodo. Praktinės pasekmės priklauso nuo algoritmų sąnaudų."
+    ],
+    "asi": [
+      "dirbtinis superintelektas",
+      "Hipotetinė DI forma, pranokstanti žmogaus gebėjimus įvairiose pažintinėse užduotyse."
+    ],
+    "airgap": [
+      "fizinė tinklo izoliacija",
+      "Fizinis jautrios sistemos atjungimas nuo tinklų. otpphone taiko šį principą naudodamas RED aparatinę įrangą be radijo ryšio, nepriklausomą maitinimą ir optines jungtis, perduodančias autentifikuotus šifruotus duomenis. Optinės sąsajos sudaro kontroliuojamus duomenų kelius."
+    ],
+    "otp": [
+      "vienkartinis raktas",
+      "Tolygiai pasiskirstęs, nepriklausomas, slaptas raktas, ne trumpesnis už pranešimą, niekada nenaudojamas pakartotinai."
+    ],
+    "its": [
+      "informacijos teorija grindžiamas slaptumas",
+      "Konfidencialumas, grindžiamas matematinėmis priešininkui prieinamos informacijos ribomis, nepriklausomai nuo skaičiavimo galios."
+    ],
+    "plaintext": [
+      "atvirasis tekstas",
+      "Skaitomas turinys prieš šifravimą arba po iššifravimo."
+    ]
+  },
+  "contextSources": {
+    "title": "Įrodymai ir šaltiniai",
+    "more": "Išnagrinėk dokumentuotus įvykius ir šaltinius",
+    "items": [
+      [
+        "PCLOB · JAV sekimo priežiūra",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypt rekomendacijos (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kriptografinės silpnybės (2026 m. liepa)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Postkvantinių tyrimų vertinimas (2026 m. gruodžio 1 d.)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P ir NP problema",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Užduočių trukmės horizontai",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · Technologijų paauglystė",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Laiškas dėl tyrimų pristabdymo (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Saugumo tikslai",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Apribojimai",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Saugus naudojimas",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Tobulas slaptumas (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Graphite ekspertizės patvirtinimas (2025 m. birželis)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen ir kt. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Saugumo auditas ir procesas (2026 m. lapkričio 21 d.)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (2018 m. rugsėjo 27 d.)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo ir kt. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "Jungtinės Tautos · Saugumo Tarybos diskusija apie DI (2024 m. gruodžio 19 d.)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Neatidėliotinas perėjimas prie postkvantinės kriptografijos",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA ir CISA · Bendras pareiškimas dėl kriptografinio saugumo",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Aštuonios technologijų bendrovės · Bendras pareiškimas dėl perėjimo prie postkvantinės kriptografijos",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}

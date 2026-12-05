@@ -1,0 +1,141 @@
+{
+  "source": "R3.34",
+  "labels": {
+    "nav": [
+      "Kāpēc?",
+      "Matemātika",
+      "Ierīce",
+      "Atslēgas",
+      "Pētniecība"
+    ],
+    "menu": "Izvēlne",
+    "language": "Vietnes valoda",
+    "theme": "Mainīt tēmu",
+    "system": "Izmantot sistēmas tēmu",
+    "project": "Neatkarīga pētniecība",
+    "description": "Pilnīgas slepenības un fiziski nodalītas aparatūras izpēte.",
+    "resources": "Pētniecība",
+    "paper": "Zinātniskais raksts",
+    "security": "Drošības modelis",
+    "provision": "Atslēgu sagatavošana",
+    "records": "Tehniskais reģistrs",
+    "lab": "Pētniecības laboratorija",
+    "source": "Pirmkods",
+    "home": "Galvenais stāsts",
+    "top": "Atpakaļ uz augšu",
+    "status": "Pētniecības un projektēšanas stadija",
+    "search": "Meklēt tehniskos ierakstus",
+    "filter": "Ieraksta kategorija",
+    "all": "Visas kategorijas",
+    "count": "Atbilstošie ieraksti",
+    "empty": "Nav atbilstošu ierakstu.",
+    "fallback": "Šis dokuments vēl nav tulkots izvēlētajā valodā. Tiek rādīta angļu valodas versija."
+  },
+  "overview": {
+    "paper": [
+      "Pilnīga slepenība un aparatūras pētniecība",
+      "Ideālā OTP teorēma un piedāvātās ierīces validēšana ir atšķirīgi jautājumi.",
+      "Pilnīga slepenība · ja nosacītā varbūtība ir definēta",
+      [
+        [
+          "Pierādīts princips",
+          "Neatkarīga, slepena, vienmērīgi nejauša, vienreizlietojama atslēga."
+        ],
+        [
+          "Protokola pētniecība",
+          "Informācijas teorijā balstīta autentifikācija, atsevišķs slepenais materiāls."
+        ],
+        [
+          "Aparatūras pētniecība",
+          "Fiziskās robežas, entropija un atslēgu dzīves cikls."
+        ]
+      ]
+    ],
+    "security": [
+      "Apdraudējums, projektētais pretpasākums un pārbaude",
+      "Uzbrukuma virsmas samazināšana nepierāda visas ierīces drošību.",
+      "Piedāvātais pretpasākums",
+      "Nepieciešamie pierādījumi",
+      [
+        [
+          "Tīkla novērošana",
+          "OTP satura konfidencialitāte",
+          "Atslēgu pieņēmumi un izplatīšana",
+          "perfect-secrecy"
+        ],
+        [
+          "Kompromitēts tīkla dators",
+          "RED / BLACK nodalīšana",
+          "Saskarņu un izolācijas pārbaude",
+          "red-black"
+        ],
+        [
+          "Viltoti vai atkārtoti pārraidīti kadri",
+          "Autentifikācija un skaitītāju pārbaude",
+          "Protokola un atteices testi",
+          "auth"
+        ],
+        [
+          "Vāja fiziskā entropija",
+          "Avota testi un droša apturēšana atteices gadījumā",
+          "Entropijas robežas un ekstraktora pārbaude",
+          "integrated-entropy"
+        ],
+        [
+          "RED vai fiziska kompromitēšana",
+          "Uzticamā domēna samazināšana",
+          "Fiziskais un blakuskanālu novērtējums",
+          "limitations"
+        ]
+      ],
+      "Šī arhitektūra automātiski neaizsargā metadatus, pieejamību un kompromitētu RED domēnu."
+    ],
+    "provision": [
+      "Atslēgu ģenerēšana, savienošana pārī un papildināšana",
+      "Slepeno materiālu sagatavo ierīcē; kopīga rezerve pastāv tikai pēc uzticamas fiziskas pārsūtīšanas.",
+      [
+        [
+          "Ģenerēt",
+          "Fiziskā entropija un vietējā microSD RED iekšienē"
+        ],
+        [
+          "Piešķirt",
+          "Neatkarīgas rezerves katram kontaktam un virzienam"
+        ],
+        [
+          "Satikties",
+          "Identitātes pārbaude un fiziska pārsūtīšana tikai RED"
+        ],
+        [
+          "Izmantot / papildināt",
+          "Vienreizēja lietošana; apturēt izsīkuma gadījumā un koplietot jaunu materiālu"
+        ]
+      ],
+      "Nākotnes vīzija: ikdienas tīkla vide un atsevišķs uzticams privātas saziņas domēns."
+    ],
+    "register": [
+      "Tehnisko ierakstu kategorijas",
+      "Prasības, komponentu kandidāti, saskarnes, dokumentētie incidenti un avoti. Ierakstu skaits nav validēšanas rezultāts.",
+      "Ieraksti",
+      "Kategorijas",
+      "Lapā",
+      "Notīrīt filtrus"
+    ],
+    "related": "Turpināt izpēti",
+    "contents": "Saturs"
+  },
+  "inline": {
+    "previous": "Iepriekšējais",
+    "next": "Nākamais",
+    "whitepaper": "Tehniskais dokuments",
+    "research": "Pētniecība",
+    "provisioning": "Atslēgu sagatavošana",
+    "technical-register": "Tehniskais reģistrs",
+    "back": "Atpakaļ",
+    "contents": "Saturs",
+    "sections": "Sadaļas",
+    "expand": "Izvērst",
+    "collapse": "Sakļaut",
+    "navigation": "Navigācija"
+  }
+}

@@ -1,0 +1,978 @@
+{
+  "title": "otpphone | Privātas saziņas nākotne",
+  "nav": [
+    "Kāpēc?",
+    "Matemātika",
+    "Aparatūra",
+    "Atslēgas",
+    "Pētniecība"
+  ],
+  "language": "Vietnes valoda",
+  "theme": "Mainīt tēmu",
+  "skip": "Pāriet uz saturu",
+  "fallback": "Šī valoda vēl nav gatava. Tu lasi angļu versiju; eksperimenta alfabētu var mainīt atsevišķi.",
+  "eyebrow": "NEATKARĪGS INŽENIERTEHNISKS PROJEKTS · PĒTNIECĪBAS STADIJA",
+  "hero": "Tālrunis, kas paredzēts privātiem zvaniem",
+  "lead": "otpphone ir tālruņa koncepcija, kas paredzēta aizsardzībai pret noklausīšanos. Pareizi lietojot vienreizlietojamas atslēgas, pat superdatori un kvantu datori nespēj atšifrēt šifrēto sarunu. Lai mazinātu spiegprogrammatūras risku, risinājums fiziski nodala balsi un slepenās atslēgas no internetam pieslēgtās aparatūras.",
+  "start": "Uzzini, kā tas darbojas",
+  "expert": "Iepazīsti pētījumu",
+  "concept": "Ierīces koncepcija · vēl nav uzbūvēta",
+  "chapters": [
+    {
+      "n": "01",
+      "id": "why",
+      "label": "KĀPĒC",
+      "title": "Digitālā novērošana un mākslīgais intelekts",
+      "paragraphs": [
+        "Džordža Orvela romānā „1984” aprakstīta sabiedrība, kurā pastāvīgas novērošanas iespēja maina cilvēku domāšanu un runu. Edvarda Snoudena 2013. gada atklājumi izraisīja publiskas debates par valdību novērošanas programmām. ASV Privātuma un pilsonisko brīvību uzraudzības padome izmeklēja tālruņu sarunu ierakstu masveida vākšanu un citas novērošanas pilnvaras. Pat zvana [[metadata]] var atklāt attiecības un ieradumus.",
+        "Spēcīgākie uzbrukumi var palikt slepeni gadiem. EternalBlue kļuva plaši pazīstams 2017. gadā un tika izmantots WannaCry uzbrukumā pēc Microsoft labojuma publicēšanas. 2021. gadā Citizen Lab dokumentēja FORCEDENTRY, iMessage [[zero-click]] ekspluatācijas paņēmienu spiegprogrammatūras piegādei. [[zero-day]] ievainojamību var izmantot ilgi pirms tās atklāšanas publiskošanas. Kamēr paļaujamies uz tīklam pieslēgtām ierīcēm, neatklātas ievainojamības ir daļa no mūsu apdraudējuma modeļa.",
+        "Mākslīgais intelekts paver jaunas iespējas kriptoanalīzē. 2026. gada jūlijā Anthropic ziņoja par progresu attiecībā uz HAWK paraksta shēmas kandidātu un AES ar samazinātu kārtu skaitu. Novembra beigās publicētajā pētījumā aplūkoti režģu pieņēmumi, uz kuriem balstās [[pqc]]. Apvienotās Karalistes NCSC 1. decembrī novērtēja teorētisko rezultātu un saglabāja uzticību izmantotajiem ML-KEM un ML-DSA. Turpmāki matemātiskie atklājumi varētu mainīt finanšu sistēmu un privātas saziņas drošības pieņēmumus.",
+        "2026. gada 2. decembrī NSA ziņoja, ka vadošie mākslīgā intelekta uzņēmumi ir atklājuši atklājumus, kas ietekmē dažas izmantotās kriptogrāfiskās sistēmas. Tā mudināja valsts drošības sistēmu operatorus paātrināt pāreju uz pēckvantu kriptogrāfiju. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI un Oracle kopīgi atbalstīja ātrāku pāreju uz NIST standartiem. Matemātisko atklājumu temps tagad ir konkrēts valdību un tehnoloģiju nozares bažu avots. Kā saglabāt privātas saziņas drošību vairākās skaitļošanas jaudas paaudzēs?",
+        "METR pēta mākslīgā intelekta aģentu izpildāmo uzdevumu ilgumu un sarežģītību. International AI Safety Report 2026 apkopo pierādījumus par kiberspēju pieaugumu un atšķirīgus zinātniskos vērtējumus par iespējamu kontroles zaudēšanu nākotnē. Arī Dario Amodei esejas un Future of Life Institute 2023. gada atklātā vēstule pievērš uzmanību šo tehnoloģiju sekām. Kas kontrolēs atklājumus, kurus paātrina laboratoriju, uzņēmumu un valstu konkurence?",
+        "Iztēlosimies, ka nākotnes [[asi]], valsts vai pētniecības laboratorija atklāj daudz efektīvāku matemātisku algoritmu. Šādu atklājumu varētu paturēt slepenībā stratēģiskas priekšrocības dēļ. Neatrisinātā [[pnp]] problēma ilustrē dziļākus skaitļošanas jautājumus; arī bez tās atrisināšanas atklājums var atspēkot konkrētu kriptogrāfisku pieņēmumu. Privātai saziņai ir vajadzīgs pamats, kas paliek spēkā arī tad, ja pretinieka skaitļošanas jauda kļūst neierobežota."
+      ]
+    },
+    {
+      "n": "02",
+      "id": "endpoint",
+      "label": "GALAIERĪČU DROŠĪBA",
+      "title": "Galiekārtu drošība",
+      "paragraphs": [
+        "Kad Alice zvana Bob, viņas tālrunis uztver balsi, šifrē to un nosūta pa tīklu. Bob tālrunis atšifrē datus un atskaņo skaņu. [[e2ee]] aizsargā saturu pārraides laikā. Abas ierīces apstrādā [[plaintext]], tāpēc to [[endpoint]] ir vienlīdz svarīga. Eve ir pasīva tīkla datplūsmas novērotāja; Mallory ir aktīvs pretinieks, kurš var mainīt, bloķēt vai atkārtoti nosūtīt ziņojumus.",
+        "Android, iOS, Windows, macOS un Linux piedāvā vērtīgus drošības mehānismus. Signal, SimpleX un Session aizsargā ziņojumus, Qubes OS nodala drošības domēnus, savukārt Tails un Tor Browser uzlabo privātumu un anonimitāti. Visas šīs pieejas ir atkarīgas no lasāmus datus apstrādājošo komponentu integritātes. Uzbrucējs, kas kontrolē šo vidi, var pārtvert sarunu tās avotā.",
+        "Kompromitēts mikrofons, aparātprogrammatūras komponents vai privileģēts process var ierakstīt sarunu pirms šifrēšanas. Atjauninājumi un sadalīšana izolētos nodalījumos mazina pakļautību zināmiem uzbrukumiem. Fiziska nodalīšana, kas balstīta uz [[airgap]] principu, ļauj novērst tiešu tīkla piekļuvi sensitīvajai aparatūrai.",
+        "Svarīga ir arī fiziskā vide. Tuvumā esošie tālruņi, pulksteņi, klēpjdatori un mikrofoni var ierakstīt runu. Kompromitēta, ieslēgta ierīce var saglabāt ierakstus bezsaistē un nosūtīt tos pēc atkārtotas pieslēgšanās. Radioekranēšanas somas aiztur radiosignālus; akustiskais privātums prasa atsevišķus piesardzības pasākumus, tostarp nevajadzīgu ierakstīšanas ierīču novietošanu tālāk.",
+        "otpphone īsteno šo principu ar elektriski izolētu RED domēnu, kam ir savs procesors, barošanas avots, audio saskarnes un slepenā krātuve. BLACK nodrošina tīkla darbību. Divi īpaši vienvirziena optiskie savienojumi pārraida autentificētus šifrētus kadrus starp domēniem. Saņemošais RED pārbauda kadra struktūru, svaigumu un Wegman–Carter autentifikācijas birku pirms atklātā teksta izdošanas. Šī kombinācija paredzēta, lai stingri ierobežotu tīkla datora piekļuvi sensitīvām darbībām; parsētājs, aparātprogrammatūra un fiziskā robeža ir konkrēti tehniskās pārbaudes mērķi."
+      ]
+    },
+    {
+      "n": "03",
+      "id": "math",
+      "label": "VIENREIZLIETOJAMĀ ATSLĒGA",
+      "title": "Pilnīga slepenība ar vienreizlietojamo atslēgu",
+      "paragraphs": [
+        "1949. gadā Klods Šenons formalizēja īpašību, ko sauc par pilnīgu slepenību. Pareizi lietota [[otp]] nodrošina [[its]]: pie precīziem atslēgas nosacījumiem fiksēta garuma ziņojuma šifrteksts pretiniekam nesniedz nekādu papildu informāciju par saturu pat ar neierobežotu skaitļošanas jaudu.",
+        "Izmēģini bez datora. Izvēlies alfabētu un numurē katru simbolu, sākot ar nulli. Saskaiti katra ziņojuma simbola numuru ar atbilstošo slepenās atslēgas numuru, alfabēta beigās atgriežoties sākumā. Saņēmējs atņem tos pašus atslēgas skaitļus.",
+        "Katram vienāda garuma ziņojumam ir tieši viena atbilstoša atslēga. Ja atslēga ir vienmērīgi nejauša, neatkarīga no ziņojuma, slepena un nekad netiek lietota atkārtoti, novērotā šifrteksta varbūtība ir vienāda katram iespējamajam ziņojumam. Uzbrucējs neuzzina neko jaunu par nosūtīto ziņojumu.",
+        "otpphone uzdevums ir īstenot šo matemātisko īpašību aparatūrā. Bezsaistes atslēgu ģenerēšana, droša savienošana pārī, informācijas teorijā balstīta autentifikācija un fiziska nodalīšana veido piedāvātās ierīces tehnisko pamatu."
+      ]
+    },
+    {
+      "n": "04",
+      "id": "authentication",
+      "label": "ZIŅOJUMU AUTENTIFIKĀCIJA",
+      "title": "Ziņojumu autentifikācija",
+      "paragraphs": [
+        "Ja Mallory maina daļu Alice šifrteksta, var mainīties arī Bob atšifrētais ziņojums. Bob jāpārbauda, vai ziņojums ir no Alice un nav mainīts. Ziņojumu autentifikācija nodrošina šo papildu aizsardzību.",
+        "Wegman–Carter pieeja izmanto atsevišķu slepenu autentifikācijas materiālu. Sūtītājs izveido birku no ziņojuma un slepenā materiāla. Saņēmējs veic atbilstošu pārbaudi un noraida datus, kas to neiztur.",
+        "Wegman–Carter autentifikācija aizsargā no ziņojuma atvasinātu birku ar jaunu slepenu masku. Uzbrucējam, kas maina kadru, jāizveido arī derīga birka. Izvēlētā jaucējfunkciju saime, birkas garums un atļauto pārbaužu mēģinājumi nosaka viltojuma varbūtības robežu."
+      ]
+    },
+    {
+      "n": "05",
+      "id": "device",
+      "label": "APARATŪRAS ARHITEKTŪRA",
+      "title": "RED un BLACK aparatūras domēni",
+      "paragraphs": [
+        "Piedāvātajam RED domēnam nav tīkla saskarnes vai bezvadu sakaru aparatūras. Interneta savienojums pieder BLACK. Datu pārraide pāri robežai ir ierobežota līdz īpaši paredzētām optiskajām saskarnēm.",
+        "RED pārvalda mikrofonu, vadu audio izvadi, displeju un slepeno atslēgu krātuvi. Kamera piederētu RED, ja nākotnē tiktu izstrādāta videosaziņa. RED un BLACK ir neatkarīgi procesori, atmiņa un barošanas avoti.",
+        "Katrā virzienā izmanto atsevišķu optisko raidītāju un uztvērēju, saglabājot abu datoru elektrisko izolāciju. RED šifrē lietderīgo slodzi un pievieno autentifikācijas birku. BLACK pārsūta iegūto necaurskatāmo kadru. Otrā galā RED nodrošina kadra izmēra un formāta ierobežojumus, pārbauda svaigumu un autentifikāciju, pēc tam dekodē audio. Šīs šaurās optiskās saskarnes ir vienīgie paredzētie datu ceļi parastas saziņas laikā."
+      ]
+    },
+    {
+      "n": "06",
+      "id": "keys",
+      "label": "ATSLĒGU DZĪVES CIKLS",
+      "title": "Bezsaistes atslēgu ģenerēšana un savienošana pārī",
+      "paragraphs": [
+        "Paredzētajā darba plūsmā Alice nospiež vienu pogu. RED iekšējais fiziskās nejaušības modulis bezsaistē ģenerē slepeno materiālu un ieraksta to savā microSD kartē. Mērķis ir veikt šo darbību bez atsevišķa datora.",
+        "Fiziskajam avotam jānodrošina pietiekama slepenā entropija. Tiek izmantotas avota darbspējas pārbaudes un piemērota matemātiska ekstrakcija; īsa sākumvērtība nekad netiek deterministiski paplašināta par garu atslēgu. Avota atteices gadījumā ģenerēšana tiek apturēta, nepārejot uz skaitļošanas drošībā balstītu kriptogrāfiju.",
+        "Alice un Bob satiekas klātienē un pa RED savienojumu apmainās ar konkrētajam pārim paredzētām virzienu rezervēm un atsevišķu autentifikācijas materiālu. Katram virzienam piešķirtie slepenie biti tiek izmantoti tikai vienu reizi."
+      ]
+    },
+    {
+      "n": "07",
+      "id": "call",
+      "label": "ZVANA CEĻŠ",
+      "title": "Privāta saziņa un atslēgu patēriņš",
+      "paragraphs": [
+        "Pēc drošas savienošanas pārī Alice un Bob dodas katrs savu ceļu. Kad Alice runā, viņas RED domēns kodē audio, šifrē to ar jauniem atslēgas bitiem un pievieno autentifikācijas birku.",
+        "Alice BLACK dators pārraida kadru pa tīklu uz Bob BLACK datoru. Bob RED domēns pārbauda kadru, atšifrē ar atbilstošo atslēgu un atskaņo audio vadu austiņās. Datplūsma no Bob uz Alice izmanto atsevišķu rezervi.",
+        "Mērķis ir saziņas arhitektūra, kurai nav vajadzīgs uzticams tīkla operators. Praksē tas nozīmē rūpīgi pārvaldīt galīgas slepenās rezerves un aizsargāt uzticamo aparatūru.",
+        "Balss ir pirmais aparatūras mērķis. Videozvani, īsziņas, balss ieraksti, fotogrāfijas, video un failu pārsūtīšana var izmantot to pašu OTP principu; tie ir turpmākie saskarņu, krātuves un veiktspējas mērķi."
+      ]
+    },
+    {
+      "n": "08",
+      "id": "research",
+      "label": "PĒTNIECĪBA",
+      "title": "Zinātniskā un inženiertehniskā pētniecība",
+      "paragraphs": [
+        "otpphone ir pētniecības un projektēšanas stadijā. Atslēgu ģenerēšana, fiziska nodalīšana un autentifikācija tiek izstrādātas kopā, lai matemātiskos rezultātus īstenotu saziņas ierīcē.",
+        "Mūsu pārbaudes programma koncentrējas uz uzticamo aparatūru, atslēgu dzīves ciklu, aparātprogrammatūru, parsētāju, komponentu izcelsmi, fiziskajām un elektromagnētiskajām noplūdēm un datplūsmas metadatiem. Seši fiziskās pārbaudes posmi nosaka pierādījumus, kas nepieciešami piedāvātās arhitektūras kvalificēšanai.",
+        "Pētniecības bibliotēka apkopo matemātiskos pierādījumus, komponentu kandidātus, protokola izstrādi, tehniskos pretpasākumus un to novērtēšanai nepieciešamos eksperimentus."
+      ]
+    }
+  ],
+  "endpointLabels": [
+    "Alice tālrunis",
+    "Tīkls",
+    "Bob tālrunis",
+    "Atklātais teksts",
+    "Šifrteksts",
+    "Atklātais teksts",
+    "Kompromitēts tālrunis var atklāt nešifrētu saturu."
+  ],
+  "otp": {
+    "title": "Izmēģini ar zīmuli un papīru",
+    "intro": "Simbolu secība un alfabēta lielums nosaka aprēķinu. Tā ir kopīga simbolu kopa, nevis fiziska tastatūras izkārtojuma shēma. Izmanto savu tastatūru vai izvēlies citu kopu.",
+    "alphabet": "Šifrēšanas alfabēts",
+    "custom": "Mana simbolu kopa",
+    "follow": "Atbilstoši vietnes valodai",
+    "sample": "Ilustratīva šīs rakstības sistēmas simbolu kopa, nevis pilnīgs alfabēts. Vajadzības gadījumā pievieno savus simbolus.",
+    "customLabel": "Ievadi simbolus secībā (atstarpe ir atļauta)",
+    "apply": "Lietot alfabētu",
+    "size": "Simbolu skaits",
+    "msg": "Ziņojums",
+    "key": "Mācību atslēga",
+    "cipher": "Šifrteksts",
+    "decoded": "Atjaunotais ziņojums",
+    "example": "Atjaunot piemēru",
+    "mode": "Darbība",
+    "encrypt": "Šifrēt",
+    "decrypt": "Atšifrēt",
+    "alternative": "Piešķir tam pašam šifrtekstam citu nozīmi",
+    "alternativeInput": "Cits tāda paša garuma ziņojums",
+    "alternateKey": "Atslēga, kas rada šo ziņojumu",
+    "formula": "Saskaiti vai atņem katrā kolonnā, sasniedzot alfabēta lielumu, atgriezies sākumā.",
+    "invalid": "Izmanto alfabēta simbolus; ievadei un atslēgai jābūt vienāda garuma (1–64 simboli).",
+    "invalidAlphabet": "Izmanto 2–256 atšķirīgus derīgus simbolus.",
+    "privacy": "Aprēķins notiek tavā pārlūkprogrammā. Neievadi īstas slepenās atslēgas.",
+    "inputRow": "Ievade",
+    "keyRow": "Atslēga",
+    "outputRow": "Rezultāts",
+    "prior": "Aplūko, kā viens šifrteksts atbilst diviem dažādiem ziņojumiem. Iepriekšējās zināšanas par to, kurš ziņojums bija ticamāks, nemainās; šifrteksts nesniedz jaunu informāciju.",
+    "bitTitle": "Tā pati ideja datorā: XOR",
+    "bitText": "Binārajā sistēmā alfabēts satur tikai 0 un 1. Saskaitīšana pēc moduļa 2 ir XOR. Atkārtoti piemērojot to pašu atslēgu ar XOR, tiek atjaunots ziņojums. Īstai saziņai katram ziņojuma bitam vajadzīgs jauns slepenais bits. Tāpēc īstā ierīce burtu alfabēta vietā izmanto digitālus bitus.",
+    "cipherInput": "Šifrteksts",
+    "lengthHelp": "Mainoties ziņojuma garumam, mainās arī mācību atslēgas un alternatīvā ziņojuma garums. Abus joprojām var rediģēt."
+  },
+  "archLabels": [
+    "RED",
+    "BLACK",
+    "Mikrofons, austiņas, displejs",
+    "Fiziskā entropija, slepenās atslēgas, procesors",
+    "Neatkarīgs akumulators",
+    "Tīkla procesors",
+    "Wi-Fi / mobilie sakari",
+    "Neatkarīgs akumulators",
+    "Divi optiskie virzieni",
+    "Internets"
+  ],
+  "links": [
+    [
+      "Matemātika un tehniskais dokuments",
+      "whitepaper/"
+    ],
+    [
+      "Tehniskais drošības modelis",
+      "research/en/"
+    ],
+    [
+      "Atslēgu sagatavošana un nākotnes arhitektūra",
+      "provisioning/en/"
+    ],
+    [
+      "Tehniskais pētniecības reģistrs: 155 ieraksti",
+      "technical-register/"
+    ],
+    [
+      "Visi tehniskie eksperimenti un inženiertehniskie rīki",
+      "?lang=en#topic-guide"
+    ]
+  ],
+  "footer": "Neatkarīga, nekomerciāla pētniecība. Bez izsekošanas. Bez kontiem.",
+  "bits": {
+    "title": "Maini bitu un vēro rezultātu",
+    "msg": "Ziņojuma biti",
+    "key": "Atslēgas biti",
+    "cipher": "Šifrteksta biti",
+    "decoded": "Atjaunotie biti",
+    "click": "Pieskaries bitiem pirmajās divās rindās. XOR dod 1 atšķirīgiem bitiem un 0 vienādiem."
+  },
+  "auth": {
+    "title": "Vai uzbrucējs var uzminēt pareizo birku?",
+    "intro": "Apzināti mazs mācību modelis, nevis ražošanas MAC: 17 vērtības, slepeni a un b, birka t = (a × x + b) mod 17. Izvēlies a un b neatkarīgi un vienmērīgi nejauši. Uzbrucējs redz derīgu pāri x = 5, t = 8 un mēģina aizstāt x ar 9.",
+    "guess": "Uzbrucēja minētā birka",
+    "pairs": "Slepeno atslēgu pāri, kas atbilst novērojumam",
+    "match": "Pāri, kas pieņem minējumu",
+    "prob": "Viens minējums mācību modelī",
+    "explain": "Visi 17 iespējamie slepenie pāri ir vienādi ticami. Lai kādu birku uzminētu, to pieņem tieši viens pāris. Visu pāru aprēķināšana neatklāj uzbrucējam, kurš tika izmantots.",
+    "detail": "Rezultāts 1/17 attiecas tikai uz šo afīno modeli ar vienu novērojumu. Īstai Wegman–Carter konstrukcijai nepieciešama piemērota jaucējfunkciju saime, neatkarīgas maskas un robeža visiem pārbaudes mēģinājumiem.",
+    "table": [
+      "Slepenais a",
+      "Slepenais b",
+      "Jaunā birka",
+      "Minējums"
+    ],
+    "yes": "Pieņemt",
+    "no": "Noraidīt",
+    "tableToggle": "Aplūkot visus 17 iespējamos atslēgu pārus"
+  },
+  "method": {
+    "title": "Drošības projektēšana kā ķēde",
+    "items": [
+      [
+        "Atslēgas var nozagt tīklā",
+        "Ģenerēšana bezsaistē RED iekšienē un tikai uzticama fiziska pārsūtīšana."
+      ],
+      [
+        "Nejaušība var būt paredzama",
+        "Fiziskā avota modelis, entropijas apakšējā robeža, neatkarība, piemērota ekstrakcija un darbspējas pārbaudes. Apturēt atteices gadījumā; bez deterministiskas paplašināšanas."
+      ],
+      [
+        "Atslēgu var izmantot atkārtoti",
+        "Atsevišķas virzienu un autentifikācijas rezerves; pastāvīga rezervēšana pirms patēriņa, nenoteiktu diapazonu norakstīšana un apturēšana, konstatējot stāvokļa atriti."
+      ],
+      [
+        "Pakete tiek mainīta vai atkārtoti pārraidīta",
+        "Atsevišķs slepens autentifikācijas materiāls, autentificēti skaitītāji un atklātais teksts netiek izdots pirms pārbaudes."
+      ],
+      [
+        "Ierīce vai atslēga tiek fiziski kompromitēta",
+        "Fiziska kontrole, uzticama krātuve, skarto rezervju izņemšana no aprites pēc incidenta un jaunu atslēgu sagatavošana klātienē. Šie pasākumi jāpārbauda."
+      ]
+    ],
+    "toggle": "Izpēti riskus un tehniskos pretpasākumus"
+  },
+  "entropy": {
+    "title": "No kurienes rodas nejaušība?",
+    "intro": "Iztēlojies divus neatkarīgus, godīgus sešskaldņu metamos kauliņus. Kopā tiem ir 36 vienādi ticami iznākumi. Numurē tos no 0 līdz 35; pieņem vērtības 0–31 un pieraksti tās piecos bitos, atlikušās četras atmet un met vēlreiz.",
+    "dice1": "Pirmais kauliņš",
+    "dice2": "Otrais kauliņš",
+    "value": "Iznākuma numurs",
+    "bits": "Iegūtie pieci biti",
+    "discard": "Atmet šo iznākumu un met vēlreiz.",
+    "accept": "Katrs no 32 pieņemtajiem iznākumiem apzīmē tieši vienu atšķirīgu piecu bitu virkni.",
+    "explain": "Neatkarīgiem godīgiem kauliņiem ir 36 vienādi ticami iznākumi. Pirmie 32 dod piecus vienmērīgi sadalītus bitus; atlikušos četrus atmet.",
+    "tech": "Kā to izmantot ģenerēšanai pašā ierīcē?",
+    "steps": [
+      [
+        "Izvēlies fizisku avotu",
+        "Elektroniskais lavīnas troksnis vai kvantu notikumi ir iespējamie RED iekšējie avoti. Lietotājiem netiek prasīts ierakstīt apkārtējās vides skaņu."
+      ],
+      [
+        "Raksturo entropiju",
+        "Novērtē neapstrādātus paraugus, atkarības un paredzamību; pamato apakšējo robežu. Bibliotēkas funkcijas izsaukums vai šķietami nejauša izvade nav pietiekams pierādījums."
+      ],
+      [
+        "Apstrādā un uzraugi",
+        "Izmanto piemērotu ekstrakciju vai kondicionēšanu ar norādītiem pieņēmumiem un nepārtrauktām darbspējas pārbaudēm. Īsas sākumvērtības deterministiska paplašināšana nerada jaunu slepenu entropiju."
+      ],
+      [
+        "Sagatavo slepenās rezerves",
+        "Pamato mērķa sadalījumu ar pietiekamu avota entropiju; sagatavo atsevišķas virzienu un autentifikācijas rezerves, izplatot atbilstošās kopijas ar uzticamu fizisku pārsūtīšanu."
+      ]
+    ],
+    "note": "Godīgu kauliņu rezultāts ir precīzs; īstiem fiziskajiem avotiem vajadzīgi mērījumi, avota modelis un drošības analīze, nevis pieņēmums par vienmērīgu sadalījumu. Statistiskās pārbaudes vien nepierāda pilnīgu slepenību.",
+    "source": "NIST SP 800-90B: entropijas avoti"
+  },
+  "budget": {
+    "title": "Cik daudz atslēgas materiāla patērē zvans?",
+    "intro": "OTP patērē atslēgas materiālu atbilstoši datu apjomam. Šajā piemērā izmanto abu virzienu kopējo rezervi katrai ierīcei un pieņem atsevišķu autentifikācijas masku katram kadram.",
+    "capacity": "Kopējā rezerve katrai ierīcei",
+    "rate": "Balss bitu pārraides ātrums katrā virzienā",
+    "frame": "Kadra ilgums",
+    "tag": "Ilustratīva slepenā autentifikācijas maska katram kadram",
+    "payload": "Balss patēriņš stundā",
+    "auth": "Autentifikācijas masku patēriņš stundā",
+    "hours": "Aptuvenais divvirzienu zvana ilgums",
+    "note": "Decimālie GB/MB; nepārtraukta divvirzienu balss saziņa, līdz baitam noapaļota lietderīgā slodze. Nav iekļauta jaucējatslēgu sagatavošana, aizpildījums, norakstītās rezerves un protokola pieskaitāmās izmaksas."
+  },
+  "journey": {
+    "title": "Izseko viena kadra ceļam starp divām ierīcēm",
+    "intro": "Četri biti, kas attēlo Alice balsi, tiek šifrēti RED iekšienē. Izseko kadram līdz Bob un aplūko, kas notiek, kad Mallory to maina vai atkārtoti pārraida.",
+    "modes": [
+      "Parasta pārraide",
+      "Mainīts kadrs",
+      "Atkārtoti pārraidīts kadrs"
+    ],
+    "steps": [
+      "Alice · RED",
+      "Alice · BLACK",
+      "Internets",
+      "Bob · BLACK",
+      "Bob · RED"
+    ],
+    "details": [
+      "Skaņas paraugs un jaunie slepenie biti atrodas Alice RED domēnā. Šeit aprēķina šifrtekstu un birku.",
+      "Optiskais kadrs nesatur ne BLACK lasāmu nešifrētu audio, ne atslēgas.",
+      "Eve var novērot šifrēto kadru. Mallory var to mainīt, aizkavēt vai atkārtoti pārraidīt.",
+      "Bob BLACK dators pārsūta kadru uz RED. Ienākošie dati tiek uzskatīti par neuzticamiem.",
+      "RED pārbauda kadra formātu, birku un atkārtotas pārraides stāvokli; tikai veiksmīgas pārbaudes gadījumā tas atjauno audio paraugu."
+    ],
+    "normal": "Tīkls pārsūta sākotnējo kadru.",
+    "tamper": "Mallory maina vienu šifrteksta bitu, saglabājot sākotnējo birku.",
+    "replay": "Mallory atkārtoti nosūta jau pieņemtu kadru.",
+    "accepted": "Pieņemts: nešifrēts audio atjaunots RED iekšienē.",
+    "rejected": "Birka neatbilst: nešifrēts audio netiek izdots.",
+    "duplicate": "Skaitītāja vērtība jau pieņemta: atkārtota pārraide noraidīta.",
+    "plain": "Nešifrēts paraugs",
+    "key": "OTP piemēra atslēga",
+    "cipher": "Šifrēts paraugs",
+    "tag": "Birka",
+    "counter": "Skaitītājs",
+    "output": "Saņēmēja RED nešifrētā izvade",
+    "none": "Nav",
+    "prev": "Iepriekšējais solis",
+    "next": "Nākamais solis",
+    "note": "Tikai mācību demonstrācija: četru bitu XOR, birka pēc moduļa 257 un skaitītāja pārbaude. Ne 257, ne piemēra birka nav ražošanas drošības parametrs."
+  },
+  "chapterMenu": "Nodaļas",
+  "media": {
+    "title": "Ko varam darīt ar atslēgu rezervi?",
+    "intro": "Balss, video, teksts vai faili: OTP gadījumā tie visi ir biti. Atslēgu patēriņš atbilst šifrēto datu apjomam. Zvans izmanto abu virzienu rezerves; faila pārsūtīšana izmanto sūtīšanas virziena rezervi.",
+    "modes": [
+      "Balss zvans",
+      "Videozvans",
+      "Teksta ziņojums",
+      "Balss ieraksts",
+      "Fotoattēls",
+      "Video fails",
+      "PDF / cits fails"
+    ],
+    "mode": "Saziņas veids",
+    "gb": "microSD ietilpība katrai ierīcei (GB)",
+    "peers": "Pārī savienoto kontaktu skaits",
+    "reserve": "Atslēgām neparedzētā / brīvā vieta (%)",
+    "audio": "Audio bitu pārraides ātrums (kbps / virzienā)",
+    "video": "Papildu video bitu pārraides ātrums (kbps / virzienā)",
+    "minutes": "Viena zvana / ieraksta ilgums (min)",
+    "mb": "Viena faila lielums (MB)",
+    "textBytes": "Viena ziņojuma UTF-8 lielums (baiti)",
+    "count": "Zvanu / pārsūtīšanu skaits",
+    "frame": "Ilustratīvs reāllaika kadru intervāls (ms)",
+    "tag": "Slepenā maska katram kadram / blokam (biti)",
+    "chunk": "Faila / ziņojuma bloks (baiti)",
+    "advanced": "Pielāgot aprēķina pieņēmumus",
+    "pair": "Vienam kontaktam piešķirtā divvirzienu rezerve",
+    "dir": "Rezerve katrā virzienā",
+    "used": "Izvēlēto darbību kopējais patēriņš",
+    "remaining": "Atlikusī sūtīšanas virziena rezerve",
+    "limit": "Maksimālais pilno darbību skaits vienam pārim",
+    "hours": "Maksimālais nepārtrauktas divvirzienu sarunas ilgums",
+    "fit": "Izvēlētās darbības ietilpst šajā rezervē.",
+    "over": "Izvēlētās darbības pārsniedz virziena rezervi; apturi pirms pārraides sākšanas.",
+    "payload": "Viena virziena lietderīgā slodze katrai darbībai",
+    "auth": "Viena virziena autentifikācijas maska katrai darbībai",
+    "copyRate": "Faktiskais fiziskās pārsūtīšanas ātrums (Mbps)",
+    "entropyRate": "Kvalificētu slepeno bitu ģenerēšanas ātrums (Mbps)",
+    "replenish": "Atslēgu sagatavošana un papildināšana",
+    "copyTime": "Viena kontakta divvirzienu rezerves kopēšanas laiks",
+    "generateTime": "Šīs rezerves ģenerēšanas laiks no nulles",
+    "mesh": "Atšķirīgo pāru skaits, ja visi savienojas pārī ar visiem",
+    "note": "Ietilpība sadalīta vienādi pa kontaktiem un virzieniem; GB/MB ir decimāli. Iekļautas autentifikācijas maskas; nav iekļauta jaucējatslēgu sagatavošana, apstiprinājumi, aizpildījums un citi protokola papilddati. Nulles bitu maska rāda tikai šifrēšanas izmaksas.",
+    "invalid": "Ievadi skaitli derīgajā diapazonā.",
+    "powerTitle": "Atslēgu ietilpība un akumulatora darbības laiks atšķiras",
+    "powerIntro": "Divu neatkarīgu akumulatoru aptuvenais darbības laiks. Pielāgo vidējo slodzi izvēlētajam saziņas veidam; īstais video apstrādes enerģijas patēriņš jāizmēra.",
+    "redWh": "RED akumulatora enerģija (Wh)",
+    "blackWh": "BLACK akumulatora enerģija (Wh)",
+    "redW": "RED vidējā slodze (W)",
+    "blackW": "BLACK vidējā slodze (W)",
+    "eff": "Pārveidošanas lietderības koeficients (%)",
+    "powerReserve": "Akumulatora enerģijas rezerve (%)",
+    "powerResult": "Aptuvenais darbības laiks ar vienu uzlādi",
+    "powerNote": "Tikai vidējās slodzes modelis, nevis uzlādes laika aprēķins vai akumulatora ieteikums. Atslēgu papildināšana un akumulatora uzlāde ir neatkarīgas.",
+    "mixedTitle": "Jaukta lietošana ar vienu kontaktu",
+    "mixedIntro": "Iztēlojies vienu pāri: zvani, nosūtītie un saņemtie ziņojumi un faili patērē abas neatkarīgās virzienu rezerves. Pielāgo tālāk norādītos ilustratīvos lielumus un ilgumus.",
+    "item": "Saziņas veids",
+    "amount": "Ilgums (min) / lielums (MB vai baiti)",
+    "quantity": "Skaits",
+    "direction": "Virziens",
+    "directions": [
+      "Nosūtīts",
+      "Saņemts",
+      "Abi virzieni"
+    ],
+    "outgoing": "Alice → Bob patēriņš",
+    "incoming": "Bob → Alice patēriņš",
+    "outRemaining": "Alice → Bob atlikums",
+    "inRemaining": "Bob → Alice atlikums",
+    "mixedNote": "Reāllaika zvani izmanto vienādu ilgumu un bitu pārraides ātrumu abos virzienos. Citiem veidiem skaits attiecas uz katru izvēlēto virzienu atsevišķi. Katrs lielums attiecas uz vienu darbību. Spēkā tie paši ātruma, kadra un maskas pieņēmumi. Tas plāno viena kontakta rezervi; citu kontaktu atslēgas netiek izmantotas.",
+    "redCharge": "RED uzlādes ieejas jauda (W)",
+    "blackCharge": "BLACK uzlādes ieejas jauda (W)",
+    "chargeEff": "Ilustratīva uzlādes efektivitāte (%)",
+    "chargeResult": "Ideālais laiks, uzlādējot abus akumulatorus paralēli",
+    "chargeNote": "Pastāvīga vidējā ieejas jauda, atsevišķi uzlādes avoti, ideāls aprēķins no tukša līdz pilnam; nav iekļautas uzlādes līknes, siltums, aktīvās ierīces patēriņš un akumulatoru drošība. Kopīgs barošanas savienojums netiek pieņemts.",
+    "help": {
+      "mode": "Saziņas veids nosaka, kuri dati un virzieni patērē atslēgas.",
+      "gb": "Kartes kopējā ietilpība. 1 GB = viens miljards baitu.",
+      "peers": "Katram kontaktam ir atsevišķas atslēgas. Izmantojamā ietilpība sadalīta vienādi.",
+      "reserve": "Procentuālā daļa, ko atstāj failu sistēmai un citām vajadzībām.",
+      "audio": "Biti vienā sekundē saspiesta audio. 16 kbps = 16 000 bitu jeb 2 000 baitu sekundē. Lielāks ātrums parasti patērē vairāk datu un atslēgu. Reāllaika zvanos katru virzienu skaita atsevišķi.",
+      "video": "Audio papildinošie video dati. 1 000 kbps = 125 000 baitu sekundē; kvalitāte atkarīga no kodeka un ainas.",
+      "minutes": "Viena zvana vai ieraksta ilgums minūtēs.",
+      "mb": "Viena fotoattēla, video vai faila lielums. 1 MB = viens miljons baitu.",
+      "textBytes": "Ziņojuma lielums UTF-8 baitos. Rakstzīme var aizņemt vairākus baitus.",
+      "count": "Noteiktā lieluma vai ilguma darbību skaits.",
+      "frame": "Intervāls starp reāllaika kadriem. 20 ms = 50 kadri sekundē.",
+      "tag": "Slepenā maska, ko patērē katra autentifikācijas birka. 128 biti = 16 baiti. Nulle rāda tikai šifrēšanas izmaksas.",
+      "chunk": "Katra autentificēta faila vai ziņojuma bloka lielums baitos. Mazākiem blokiem vajadzīgs vairāk birku.",
+      "linkMbps": "Pārsūtīto bitu miljoni sekundē. 10 Mbps = 1,25 MB/s.",
+      "entropyMbps": "Slepeno bitu neto ātrums pēc ekstrakcijas, nevis neapstrādāto paraugu iegūšanas ātrums.",
+      "redWh": "RED akumulatora enerģija. Ideālā gadījumā 15 Wh nodrošina 1 W 15 stundas.",
+      "blackWh": "BLACK akumulatora enerģija. Ideālā gadījumā 15 Wh nodrošina 1 W 15 stundas.",
+      "redW": "RED vidējais jaudas patēriņš.",
+      "blackW": "BLACK vidējais jaudas patēriņš.",
+      "eff": "Izmantojamā enerģijā pārveidotā procentuālā daļa.",
+      "powerReserve": "Neizmantotā akumulatora enerģijas procentuālā daļa.",
+      "redCharge": "RED vidējā uzlādes ieejas jauda.",
+      "blackCharge": "BLACK vidējā uzlādes ieejas jauda.",
+      "chargeEff": "Akumulatorā uzkrātās ieejas enerģijas procentuālā daļa.",
+      "genGb": "Ģenerējamā vietējā slepenā materiāla apjoms decimālajos GB.",
+      "genRate": "Slepeno bitu miljoni sekundē pēc ekstrakcijas, nevis neapstrādātā avota ātrums.",
+      "genWrite": "microSD ierakstīto baitu miljoni sekundē.",
+      "genLink": "Pa fizisko savienojumu pārsūtīto bitu miljoni sekundē."
+    },
+    "info": "Skaidrojums",
+    "close": "Aizvērt"
+  },
+  "pairing": {
+    "title": "Fiziska savienošana pārī ar katru kontaktu",
+    "intro": "Ja tev ir piecpadsmit draugu, vari satikties un savienoties pārī ar katru atsevišķi. Vienam draugam piešķirtā rezerve nekad netiek izmantota saziņai ar citu. Katram pārim ir divas savas virzienu slepenās rezerves un atsevišķs autentifikācijas materiāls.",
+    "you": "Tu",
+    "contact": "Kontakts",
+    "local": "Vietējie pāri",
+    "independent": "Katra līnija ir neatkarīga atslēgu saikne. Draugiem, kuri vēlas sazināties savā starpā, vajadzīgs savs pāris.",
+    "cableTitle": "RED → RED klātienes tikšanās laikā",
+    "cableIntro": "Viena iespēja ir īpašs fizisks savienojums, kas atslēgu pārsūtīšanai pievienots tikai abu ierīču RED domēniem. Tīkla datoriem nav piekļuves šim savienojumam. Otra iespēja ir fiziski nodot atbilstošus sagatavotus noņemamus datu nesējus.",
+    "steps": [
+      [
+        "Pārbaudiet klātienē",
+        "Abi cilvēki pārbauda otra identitāti un ierīci. RED tiek atvērts atsevišķs lietotāja ierosināts savienošanas režīms."
+      ],
+      [
+        "Sagatavojiet slepeno materiālu",
+        "No iepriekš RED iekšienē ģenerēta pietiekama slepenā materiāla piešķir konkrētajam pārim paredzētās virzienu rezerves un atsevišķu autentifikācijas materiālu."
+      ],
+      [
+        "Pārsūtiet no RED uz RED",
+        "Īpašais savienotāja kandidāts tiek pievienots tikai RED. Nav BLACK savienojuma; priekšroka ir īpašam optiskam savienojumam, kas saglabā elektrisko izolāciju. Vara kabeļa alternatīvai jāpārbauda izolācija, barošana un atteices apstākļi."
+      ],
+      [
+        "Pabeidziet savienošanu pārī",
+        "Abas galiekārtas lokāli apstiprina, ka pabeigtā pārsūtīšana ir saistīta ar paredzēto pāri; pārtrauktas vai nenoteiktas pārsūtīšanas netiek aktivizētas. Atvienojiet savienojumu un atspējojiet savienošanas portu parastas darbības laikā."
+      ]
+    ],
+    "note": "Pārsūtīšanas integritāte, saskaņots stāvoklis abās ierīcēs un atlikušo kopiju pārvaldība ir savienošanas protokola prasības.",
+    "visual": {
+      "title": "Atslēgu pārsūtīšana starp RED domēniem",
+      "labels": [
+        "Ģenerēšana ierīcē",
+        "Atbilstošās slepenās rezerves",
+        "Klātienes tikšanās",
+        "Pārsūtīšana tikai RED",
+        "Atsevišķi tīkla domēni"
+      ],
+      "caption": "Abiem virzieniem sagatavo atbilstošas slepenās rezerves. Piedāvātais fiziskais savienojums pieder tikai RED; BLACK nepiedalās atslēgu pārsūtīšanā."
+    }
+  },
+  "visual": {
+    "caption": "RED un BLACK aparatūras domēni",
+    "assembled": "Samontēts",
+    "exploded": "Izvērsts skats",
+    "slider": "Montāžas daļu atdalījums",
+    "layers": [
+      [
+        "Priekšējais panelis",
+        "Skārienekrāns, mikrofons un uzticamās vadības ierīces pieder RED; kamera ir nākotnes iespēja."
+      ],
+      [
+        "RED",
+        "Bezsaistes dators apstrādā balsi, slepenās atslēgas un fizisko nejaušību; tam ir savs barošanas avots."
+      ],
+      [
+        "Optiskā robeža",
+        "Divi atsevišķi uz gaismu balstīti datu ceļi savieno domēnus bez kopīga elektriska datu ceļa."
+      ],
+      [
+        "BLACK",
+        "Tīkla dators pārsūta šifrētus kadrus, un tam ir savs barošanas avots. Nešifrēta balss šeit nav paredzēta."
+      ]
+    ],
+    "note": "",
+    "scroll": "Iepazīsti pētījumu",
+    "touch": {
+      "inside": "Aplūkot iekšpusi",
+      "outside": "Ārpuse",
+      "screen": "Privāta saziņa",
+      "ready": "Gatavs savienojumam",
+      "contacts": "Kontakti",
+      "messages": "Ziņojumi",
+      "keys": "Atslēgu rezerve",
+      "power": "Barošana",
+      "emergency": "Ārkārtas aizsardzība",
+      "ports": "Fiziskās saskarnes",
+      "items": [
+        [
+          "Skārienvirsma",
+          "Kamera un sensitīvā ievade/izvade pieder tikai RED."
+        ],
+        [
+          "Ārkārtas aizsardzības poga",
+          "Aizsargātas ārkārtas vadības ierīces mērķis ir apturēt saziņu, izņemt rezerves no aprites un nodrošināt pārbaudāmu atslēgu nesēju iznīcināšanu. Fiziska iznīcināšana ir viena no izpētāmajām iespējām; visu vietējo atslēgu kopiju neatjaunojamība un lietotāja drošība jāvalidē."
+        ],
+        [
+          "microSD / SIM",
+          "RED atslēgu nesēji un BLACK SIM ligzdas ir fiziski nodalītas, pieejamas un izstrādātas, lai novērstu sajaukšanu."
+        ],
+        [
+          "Savienošanas saskarne",
+          "Īpaša fiziskās pārsūtīšanas saskarne tikai RED; optiskais kandidāts. Neatkarīgi uzlādes ceļi."
+        ]
+      ],
+      "note": ""
+    },
+    "interfaces": {
+      "title": "Fiziskie savienojumi un karšu ligzdas",
+      "intro": "Slepeno atslēgu domēna un tīkla domēna karšu, savienošanas un uzlādes savienojumiem jābūt fiziski nodalītiem.",
+      "side": "Skats no sāniem · konceptuāls izkārtojums",
+      "labels": [
+        "Skārienekrāns un kamera",
+        "Aizsargāta ārkārtas vadības ierīce",
+        "RED microSD",
+        "RED savienošana pārī",
+        "BLACK SIM",
+        "Neatkarīga RED / BLACK uzlāde"
+      ],
+      "detail": ""
+    },
+    "rotation": "Pagriezt ierīci"
+  },
+  "library": {
+    "title": "Pētniecības dokumenti un tehniskie ieraksti",
+    "intro": "Pēc galvenā stāsta izvēlies tēmu, kuru vēlies izpētīt.",
+    "cards": [
+      [
+        "Matemātika un tehniskais dokuments",
+        "Šenona teorēma, autentifikācija un tehniskie pieņēmumi.",
+        "whitepaper/"
+      ],
+      [
+        "Drošības modelis",
+        "Arhitektūra, pētniecības mērķi un pārbaudes robežas.",
+        "research/en/"
+      ],
+      [
+        "Atslēgu sagatavošana un nākotnes ierīce",
+        "Klātienes tikšanās, bezsaistes ģenerēšana un viedtālruņa vīzija.",
+        "provisioning/en/"
+      ],
+      [
+        "Tehniskie ieraksti un avoti",
+        "Aparatūra, dokumentētie gadījumi, avoti un pārbaudes prasības.",
+        "technical-register/"
+      ]
+    ],
+    "open": "Izpētīt"
+  },
+  "learning": {
+    "endpointTitle": "Viens ziņojums, trīs novērošanas punkti",
+    "endpointIntro": "Alice šifrē ziņojumu, un Bob to atjauno, izmantojot kopīgo atslēgu. Eve novēro šifrētos datus, kas šķērso tīklu. Salīdzini trīs novērošanas punktus.",
+    "locations": [
+      "Alice galaiekārta",
+      "Internets",
+      "Bob galaiekārta"
+    ],
+    "nodes": [
+      "Alice",
+      "Šifrēta pārraide",
+      "Bob"
+    ],
+    "sample": "GO ",
+    "visible": "Pretiniekam pieejamie dati",
+    "views": [
+      "GO ",
+      "Šifrēti dati",
+      "GO "
+    ],
+    "outcomes": [
+      "Ja sūtītāja nešifrētā satura apstrādes vide ir pilnībā kompromitēta, ziņojumu var izlasīt pirms šifrēšanas.",
+      "Eve redz šifrtekstu un novērojamo datplūsmas informāciju. Nākamajā sadaļā paskaidrots, kā OTP aizsargā saturu.",
+      "Ja saņēmēja nešifrētā satura apstrādes vide ir pilnībā kompromitēta, ziņojumu var izlasīt pēc atšifrēšanas."
+    ],
+    "endpointTake": "Risinājums: projektēt šifrēšanu un galaiekārtu izolāciju kopā.",
+    "proofTitle": "Kāpēc nepietiek ar neierobežotu skaitļošanas jaudu?",
+    "proofIntro": "Aplūkosim fiksētu četru bitu šifrtekstu. Ļausim Eve izmēģināt visas 16 atslēgas. Katrs iespējamais četru bitu ziņojums parādās tieši vienu reizi.",
+    "cipher": "Šifrteksts",
+    "message": "Iespējamais ziņojums",
+    "key": "Atbilstošā atslēga",
+    "proofResult": "16 atslēgas, 16 dažādi ziņojumi. Šifrteksts nevienu kandidātu nepadara ticamāku nekā iepriekš.",
+    "proofNote": "Ziņojumu sākotnējās varbūtības nemainās; pašiem ziņojumiem nav jābūt vienādi ticamiem. Piemērā pieņemta fiksēta garuma, neatkarīga, vienmērīgi nejauša OTP atslēga.",
+    "maskTitle": "Wegman–Carter ideja: maskēt jaucējvērtību",
+    "maskIntro": "Tikai mācību modelis: apzināti izvēlamies mazu pirmskaitli 17, lai ekrānā varētu parādīt visas iespējas. Vērtības ir no 0 līdz 16; modulis 17 ir atlikums, dalot ar 17. hₐ(x)=a×x mod 17, birka t=(hₐ(x)+r) mod 17.",
+    "maskSteps": [
+      "Slepenā jaucējatslēga",
+      "Ziņojums / kadrs",
+      "Jaucējvērtība",
+      "Vienreizlietojama slepenā maska",
+      "Pārraidītā birka"
+    ],
+    "maskFirst": "Pirmais ziņojums",
+    "maskSecond": "Otrais ziņojums",
+    "maskModes": [
+      "Izmantot jaunas maskas",
+      "Atkārtoti izmantot to pašu masku"
+    ],
+    "maskObserve": "Pretinieks zina abus ziņojumus un abas birkas.",
+    "maskPossible": "Slepenās jaucējatslēgas, kas atbilst novērojumiem",
+    "maskConclusion": [
+      "Visi 17 kandidāti joprojām ir iespējami. Šajā mazajā mācību modelī viens viltotas birkas minējums mainītam ziņojumam ir veiksmīgs ar varbūtību 1/17 (aptuveni 5,88 %). Tā nav ne atšifrēšanas varbūtība, ne otpphone drošības novērtējums.",
+      "Atkārtoti izmantojot masku, tā birku starpībā atceļas. No 17 kandidātiem paliek tikai viens; uzbrucējs uzzina jaucējatslēgu."
+    ],
+    "maskNote": "Eksperiments ar moduli 17 ilustrē fiksēta garuma viena simbola ziņojumus, nevis īstos birku izmērus. Faktisko viltojuma robežu nosaka jaucējfunkciju saime, neatkarīgās maskas un kopējais pārbaudes mēģinājumu skaits.",
+    "advanced": "Matemātiskā informācija: viltotas birkas minēšana",
+    "authPlain": "Bob izmanto slepenu autentifikācijas materiālu, lai aprēķinātu gaidīto birku, kas līdzinās ziņojuma slepenam pārbaudes kodam. Ja Mallory maina ziņojumu, viltotajai birkai arī jāiztur šī pārbaude. Skaitlis 17 tālākajos eksperimentos ir apzināti mazs mācību piemērs, nevis otpphone drošības parametrs vai mērījumu rezultāts.",
+    "authToy": "Tikai mācību modelis",
+    "authIdeal": "Ideālas 128 bitu birkas piemērs",
+    "authScale": "Ja pareizā 128 bitu birka ir vienmērīgi neparedzama, pastāv 2¹²⁸ iespējamās birkas, un viens akls minējums ir veiksmīgs ar varbūtību 1/2¹²⁸ ≈ 2,94 × 10⁻³⁹. Pat hipotētiski 10¹² neatkarīgi minējumi sekundē 13,8 miljardu gadu laikā dotu tikai aptuveni vienu iespēju no 780 miljoniem.",
+    "authCaveat": "128 bitu piemērs nav pieņemts otpphone parametrs vai vispārēja Wegman–Carter viltojumu garantija. Faktiskā robeža ir atkarīga no jaucējfunkciju saimes, ziņojuma kodējuma, neatkarīgām slepenām maskām, atļautajiem mēģinājumiem un īstenojuma. Šīs izvēles un to validēšana joprojām ir pētniecības uzdevumi."
+  },
+  "story": {
+    "boundary": "Divi atšķirīgi drošības mērķi",
+    "goals": [
+      [
+        "Saturs",
+        "Pilnīga ziņojumu slepenība pret neierobežotu skaitļošanas jaudu."
+      ],
+      [
+        "Galaiekārta",
+        "Fiziski nodalīt nešifrēto saturu un atslēgas no tīkla datora."
+      ]
+    ]
+  },
+  "reserveLesson": {
+    "title": "Atslēgu rezervēšana un pārtraukumu apstrāde",
+    "intro": "Katram pārim ir atsevišķas sūtīšanas un saņemšanas rezerves. Šajā mazajā modelī katrā virzienā ir 12 ilustratīvas vienības. Pirms sūtīšanas pastāvīgi rezervējam trīs vienības; ja rodas nenoteiktība, tās nekad vairs neizmantojam.",
+    "direction": "Saziņas virziens",
+    "directions": [
+      "Alice → Bob",
+      "Bob → Alice"
+    ],
+    "scenario": "Izvēlies notikumu",
+    "scenarios": [
+      "Parasta pārraide",
+      "Barošanas pārtraukums",
+      "Atjaunots vecs stāvoklis"
+    ],
+    "steps": [
+      "Gatavs",
+      "Pastāvīga rezervēšana",
+      "Pārraide / notikums",
+      "Restartēšana"
+    ],
+    "legend": [
+      "Pieejams",
+      "Rezervēts",
+      "Patērēts",
+      "Izņemts no aprites"
+    ],
+    "remaining": "Pieejamās vienības",
+    "cursor": "Pastāvīgs progresa marķieris",
+    "anchor": "Neatkarīgi pārbaudīts progress",
+    "other": "Otra virziena rezerve",
+    "prev": "Iepriekšējais solis",
+    "next": "Nākamais solis",
+    "status": [
+      "Gatavs jaunai pārraidei.",
+      "Pirms pārraides pastāvīgi rezervē trīs vienības.",
+      "Pārraide pabeigta; šīs vienības nekad vairs neizmantos.",
+      "Pēc restartēšanas turpini ar nākamo drošo diapazonu.",
+      "Pēc barošanas zuduma pārraides iznākums nav zināms. Izņem rezervētās vienības no aprites.",
+      "Pēc restartēšanas nekad neatgriezies izņemtajā diapazonā.",
+      "Atjaunots vecs ieraksts: tas atpaliek no neatkarīgā progresa marķiera.",
+      "Konstatēta neatbilstība. Saziņa ar šo rezervi ir apturēta."
+    ],
+    "stopped": "Lietošana apturēta",
+    "note": "Nepieciešami pastāvīgi ieraksti un neatkarīga stāvokļa atrites noteikšana. Rezerves izņemšana no aprites nenozīmē fizisku dzēšanu."
+  },
+  "detail": {
+    "xor": "Izpēti bitu šifrēšanu un matemātisko pierādījumu",
+    "reserve": "Atslēgu pārvaldība pārtraukumu laikā",
+    "budget": "Aprēķini saziņas un atslēgu ietilpību",
+    "mask": "Izpēti autentifikācijas matemātiku",
+    "summary": "Konfidencialitāte, autentifikācija un fiziska nodalīšana darbojas kopā."
+  },
+  "generation": {
+    "title": "Atslēgu ģenerēšana pašā ierīcē",
+    "intro": "Viens pieskāriens sāk ģenerēšanu. Entropijas iegūšana, ekstrakcija un glabāšana notiek RED iekšienē.",
+    "stages": [
+      [
+        "Fiziskais avots",
+        "Elektroniskais troksnis vai kvantu notikumi"
+      ],
+      [
+        "Darbspējas pārbaudes",
+        "Nepārtraukta neapstrādāto paraugu uzraudzība"
+      ],
+      [
+        "Matemātiskā ekstrakcija",
+        "Ierobežota izvade no pietiekamas entropijas"
+      ],
+      [
+        "RED microSD",
+        "Vietējā, vēl nekoplietotā rezerve"
+      ]
+    ],
+    "button": "Ģenerēt atslēgas",
+    "fault": "Parādīt avota atteici",
+    "reset": "Atiestatīt",
+    "states": [
+      "Gatavs sākt",
+      "Vietējā rezerve gatava. Vajadzīga fiziska savienošana pārī.",
+      "Avota kļūda: ģenerēšana apturēta. Jauns materiāls nav apstiprināts.",
+      "Krātuves kļūda: jauna rezerve nav apstiprināta. Nenoteikts materiāls netiek piešķirts atkārtoti."
+    ],
+    "note": "Pēc atteices avots un rezerve jāvalidē atkārtoti.",
+    "calc": "Aprēķini atslēgu ģenerēšanas laiku",
+    "capacity": "Ģenerējamais materiāls (GB)",
+    "rate": "Neto ātrums pēc ekstrakcijas (Mbit/s, pieņēmums)",
+    "write": "microSD rakstīšanas ātrums (MB/s, pieņēmums)",
+    "link": "Fiziskās pārsūtīšanas ātrums (Mbit/s, pieņēmums)",
+    "results": [
+      "Fiziskā ģenerēšana",
+      "Vietējā ierakstīšana microSD",
+      "Fiziskā kopēšana (ideāls savienojums)",
+      "Kopējais secīgo darbību laiks"
+    ],
+    "hours": "stundas",
+    "minutes": "min",
+    "days": "dienas",
+    "calcNote": "Decimālie GB. Ģenerēšanas ātrums nozīmē neto izvadi pēc ekstrakcijas. Nav iekļauts rakstīšanas laiks mērķī un protokola papilddati.",
+    "deep": "Izpēti nejaušības matemātiku",
+    "principles": [
+      "Fiziskā entropija",
+      "Bez deterministiskas atslēgu paplašināšanas",
+      "Bez atkarības no tīkla",
+      "Apturēšana atteices gadījumā"
+    ],
+    "screenTitle": "Atslēgu rezerve",
+    "screenSub": "Ģenerēšana ierīcē",
+    "screenStates": [
+      "Gatavs",
+      "Vietējā rezerve gatava",
+      "Avota kļūda",
+      "Krātuves kļūda"
+    ],
+    "screenNotes": [
+      "Sāc ar vienu pieskārienu.",
+      "Koplietošanai nepieciešama fiziska savienošana pārī.",
+      "Jaunu atslēgu ģenerēšana apturēta.",
+      "Ierakstītais materiāls netika aktivizēts."
+    ],
+    "faultDetail": "Izpēti atteices scenārijus",
+    "storageFault": "Parādīt krātuves atteici",
+    "idle": "Gaida",
+    "done": "Pabeigts",
+    "blocked": "Apturēts"
+  },
+  "daily": {
+    "title": "Katra kontakta atslēgu rezerves",
+    "intro": "Alice var izvēlēties Bob, Carol vai Dave, lai nosūtītu ziņojumu vai sāktu zvanu. Ierīce pārbauda attiecīgā pāra divas virzienu atslēgu rezerves. Katram pārim ir neatkarīga rezerve.",
+    "features": [
+      [
+        "Balss zvans",
+        "Pirmā prototipa mērķis"
+      ],
+      [
+        "Videozvans",
+        "Nākotnes mērķis"
+      ],
+      [
+        "Ziņojumi un ieraksti",
+        "Nākotnes mērķis"
+      ],
+      [
+        "Fotoattēli, video un faili",
+        "Nākotnes mērķis"
+      ]
+    ],
+    "open": "Izpēti saziņas saskarni",
+    "contacts": "Pāri",
+    "names": [
+      "Bob",
+      "Carol",
+      "Dave"
+    ],
+    "out": "Sūtīt",
+    "in": "Saņemt",
+    "actions": [
+      "Nosūtīt vienu īsu ziņojumu",
+      "10 min balss zvans",
+      "Nosūtīt 5 MB failu",
+      "Saņemt 5 MB failu"
+    ],
+    "actionNames": [
+      "Īss ziņojums",
+      "Balss zvans",
+      "Faila nosūtīšana",
+      "Faila saņemšana"
+    ],
+    "status": [
+      "Izvēlies kontaktu un darbību.",
+      "Atslēgu patēriņš atskaitīts no rezerves.",
+      "Nepietiekama atslēgu rezerve. Darbība nav sākta."
+    ],
+    "reset": "Atiestatīt",
+    "note": "Aprēķins: 500 baitu ziņojumi, 16 kbps balss katrā virzienā, 20 ms kadri, 128 bitu maskas un 4096 baitu bloki. Protokola papilddati nav iekļauti.",
+    "detail": "Izseko kadram tīklā",
+    "low": "Maza rezerve",
+    "ready": "Savienots pārī",
+    "used": "Pēdējās darbības patēriņš",
+    "none": "Vēl nav darbību"
+  },
+  "glossary": {
+    "metadata": [
+      "metadati",
+      "Laiks, lielums, adreses un cita informācija par saziņu, nevis tās saturu."
+    ],
+    "zero-day": [
+      "nulles dienas ievainojamība",
+      "Ievainojamība, kuras novēršanai aizstāvjiem vēl nav bijusi reāla iespēja."
+    ],
+    "zero-click": [
+      "bezklikšķa uzbrukums",
+      "Uzbrukums, kas neprasa nekādu upura darbību, piemēram, noklikšķināšanu uz saites."
+    ],
+    "endpoint": [
+      "galaiekārtu drošība",
+      "To ierīču un vižu aizsardzība, kas apstrādā lasāmus ziņojumus vai audio."
+    ],
+    "e2ee": [
+      "pilnīga galšifrēšana",
+      "Šifrēšana, kurā saziņas galaiekārtas šifrē un atšifrē saturu. Nešifrētā satura drošība ir atkarīga no šo ierīču integritātes."
+    ],
+    "pqc": [
+      "pēckvantu kriptogrāfija",
+      "Algoritmi, kas izstrādāti aizsardzībai pret zināmiem kvantu un klasiskajiem uzbrukumiem, joprojām balstoties uz skaitļošanas pieņēmumiem."
+    ],
+    "pnp": [
+      "P pret NP",
+      "Atklāta problēma, kas jautā, vai katrai efektīvi pārbaudāmai lēmuma problēmai ir efektīvs risinājums. P = NP asimptotiski izslēgtu standarta skaitļošanas vienvirziena funkcijas; P ≠ NP vien nepierāda to esamību. Praktiskās sekas ir atkarīgas no algoritmu izmaksām."
+    ],
+    "asi": [
+      "mākslīgais superintelekts",
+      "Hipotētiska mākslīgā intelekta forma, kas pārspēj cilvēka spējas plašā kognitīvo uzdevumu klāstā."
+    ],
+    "airgap": [
+      "fiziska tīkla izolācija (air gap)",
+      "Sensitīvas sistēmas fiziska atvienošana no tīkliem. otpphone piemēro šo principu ar RED aparatūru bez radiosakariem, neatkarīgu barošanu un optiskiem savienojumiem autentificētu šifrētu datu pārraidei. Optiskās saskarnes veido kontrolētus datu ceļus."
+    ],
+    "otp": [
+      "vienreizlietojamā atslēga (one-time pad)",
+      "Vienmērīgi nejauša, neatkarīga, slepena atslēga, kas ir vismaz tikpat gara kā ziņojums un nekad netiek lietota atkārtoti."
+    ],
+    "its": [
+      "informācijas teorijā balstīta slepenība",
+      "Konfidencialitāte, kas balstās uz pretiniekam pieejamās informācijas matemātiskām robežām neatkarīgi no skaitļošanas jaudas."
+    ],
+    "plaintext": [
+      "atklātais teksts",
+      "Lasāms saturs pirms šifrēšanas vai pēc atšifrēšanas."
+    ]
+  },
+  "contextSources": {
+    "title": "Pierādījumi un avoti",
+    "more": "Izpēti dokumentētos notikumus un avotus",
+    "items": [
+      [
+        "PCLOB · ASV novērošanas uzraudzība",
+        "https://www.pclob.gov/Oversight"
+      ],
+      [
+        "Citizen Lab · FORCEDENTRY (2021)",
+        "https://citizenlab.ca/research/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/"
+      ],
+      [
+        "Microsoft · WannaCrypt norādījumi (2017)",
+        "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks"
+      ],
+      [
+        "Anthropic · Kriptogrāfiskās nepilnības (2026. gada jūlijs)",
+        "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
+      ],
+      [
+        "NCSC · Pēckvantu pētījuma vērtējums (2026. gada 1. decembris)",
+        "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+      ],
+      [
+        "Clay Mathematics Institute · P pret NP",
+        "https://www.claymath.org/millennium/p-vs-np/"
+      ],
+      [
+        "METR · Uzdevumu laika horizonti",
+        "https://metr.org/time-horizons/"
+      ],
+      [
+        "Dario Amodei · The Adolescence of Technology",
+        "https://darioamodei.com/essay/the-adolescence-of-technology"
+      ],
+      [
+        "Future of Life Institute · Vēstule par pauzi (2023)",
+        "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+      ],
+      [
+        "Qubes OS · Drošības mērķi",
+        "https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html"
+      ],
+      [
+        "Tails · Ierobežojumi",
+        "https://tails.net/doc/about/warnings/index.en.html"
+      ],
+      [
+        "Tor Project · Droša lietošana",
+        "https://support.torproject.org/tor-browser/security/using-tb-safely/"
+      ],
+      [
+        "Shannon · Pilnīga slepenība (1949)",
+        "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x"
+      ],
+      [
+        "Citizen Lab · Graphite digitālās ekspertīzes apstiprinājums (2025. gada jūnijs)",
+        "https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/"
+      ],
+      [
+        "Classen u.c. · Evil Never Sleeps (2022)",
+        "https://arxiv.org/abs/2205.06114"
+      ],
+      [
+        "SimpleX · Drošības audits un process (2026. gada 21. novembris)",
+        "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
+      ],
+      [
+        "ESET · LoJax (2018. gada 27. septembris)",
+        "https://www.eset.com/us/about/newsroom/corporate-blog/what-you-need-to-know-about-lojax-the-new-stealthy-malware-from-fancy-bear-1/"
+      ],
+      [
+        "Kokotajlo u.c. · AI 2027 (2025)",
+        "https://ai-2027.com/"
+      ],
+      [
+        "ANO · Drošības padomes debates par mākslīgo intelektu (2024. gada 19. decembris)",
+        "https://www.un.org/sg/en/content/sg/statements/2024-12-19/secretary-generals-remarks-the-security-council-artificial-intelligence-bilingual-delivered"
+      ],
+      [
+        "NSA · Tūlītēja pāreja uz pēckvantu kriptogrāfiju",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      ],
+      [
+        "ONCD, NSA un CISA · Kopīgs paziņojums par kriptogrāfijas drošību",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+      ],
+      [
+        "Astoņi tehnoloģiju uzņēmumi · Kopīgs paziņojums par pāreju uz PQC",
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ]
+    ]
+  }
+}
