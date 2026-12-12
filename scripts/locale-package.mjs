@@ -72,12 +72,16 @@ export function injectLocaleRuntime(html,root,review){
 export function v2Catalog(read,review=false){
  const release=releaseCodes(read,review),manifest=parse(read,'localization/v2/releases.json'),done=manifest.completed;
  if(!Array.isArray(done)||new Set(done).size!==done.length||done.some(c=>!release.includes(c))||!done.includes('en')||!done.includes('tr'))throw Error('Invalid V2 completion manifest');
- if(!review&&release.some(c=>!done.includes(c)))throw Error('V2 release blocked: missing locales '+release.filter(c=>!done.includes(c)).join(', '));
+ // Explicit phased activation: preserve V1 for every language not admitted to V2.
+ // Completion and activation are independent. Review may exercise all completed translations.
+ const active=manifest.active;
+ if(active!==undefined&&(!Array.isArray(active)||new Set(active).size!==active.length||active.some(c=>!done.includes(c))||!active.includes('en')||!active.includes('tr')))throw Error('Invalid V2 activation manifest');
+ if(active===undefined&&!review&&release.some(c=>!done.includes(c)))throw Error('V2 release blocked: missing locales '+release.filter(c=>!done.includes(c)).join(', '));
  const source=parse(read,'localization/v2/en.json'),result={};
  const tokens=s=>[...s.matchAll(/\{([a-z]+)\}/g)].map(m=>m[1]).sort().join(',');
  const validate=(a,b,k)=>{if(typeof a==='string'){if(typeof b!=='string'||!b.trim()||tokens(a)!==tokens(b)||/[<>]/.test(b))throw Error('Invalid V2 copy '+k);return}if(!b||JSON.stringify(Object.keys(a).sort())!==JSON.stringify(Object.keys(b).sort()))throw Error('V2 shape '+k);for(const key of Object.keys(a))validate(a[key],b[key],k+'.'+key)};
  for(const code of done){const pack=parse(read,'localization/v2/'+code+'.json');validate(source,pack,code);result[code]=pack}
- return result;
+ return review||active===undefined?result:Object.fromEntries(active.map(c=>[c,result[c]]));
 }
 export function v2CopyRuntime(read,review=false){
  const source=read('v2-copy.js'),marker='/*OTP_V2_COPY*/{}';if(source.split(marker).length!==2)throw Error('Missing V2 copy marker');
