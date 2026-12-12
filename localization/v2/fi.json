@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "otpphone | Yksityisyys laskentatehon tuolla puolen",
-    "headline": "Rajaton laskentateho. Silti yksityinen.",
+    "headline": "Yksityisyyden ei pitäisi riippua hyökkääjän voimasta.",
     "lead": "Oikein käytetty kertakäyttösalain (One-Time Pad) ei paljasta salatun keskustelun sisältöä edes tekoälysuperälyn aikakaudella. otpphone on riippumatonta tutkimusta, jossa tämä matemaattinen periaate yhdistyy fyysisesti eroteltuun laitteistoon.",
     "eyebrow": "RIIPPUMATONTA TUTKIMUSTA · AVOINTA TIETOA KAIKILLE",
     "start": "Tutustu yksityisyyden matematiikkaan",

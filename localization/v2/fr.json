@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "otpphone | La confidentialité au-delà de la puissance de calcul",
-    "headline": "Puissance de calcul illimitée. Confidentialité préservée.",
+    "headline": "La vie privée ne devrait pas dépendre de la puissance d’un adversaire.",
     "lead": "Même à l'ère de la superintelligence artificielle, un masque jetable (One-Time Pad) correctement utilisé ne révèle rien du contenu d'une conversation chiffrée. otpphone est un projet de recherche indépendant qui associe ce principe mathématique à des composants matériels physiquement séparés.",
     "eyebrow": "RECHERCHE INDÉPENDANTE · SAVOIR OUVERT À TOUS",
     "start": "Découvrir les mathématiques de la confidentialité",

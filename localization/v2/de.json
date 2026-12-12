@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "otpphone | Privatsphäre jenseits der Rechenleistung",
-    "headline": "Unbegrenzte Rechenleistung. Trotzdem privat.",
+    "headline": "Privatsphäre sollte nicht von der Macht eines Angreifers abhängen.",
     "lead": "Selbst im Zeitalter künstlicher Superintelligenz verrät ein korrekt eingesetztes One-Time Pad nichts über den Inhalt eines verschlüsselten Gesprächs. otpphone ist ein unabhängiges Forschungsprojekt, das dieses mathematische Prinzip mit physisch getrennter Hardware verbindet.",
     "eyebrow": "UNABHÄNGIGE FORSCHUNG · OFFENES WISSEN FÜR ALLE",
     "start": "Die Mathematik der Privatsphäre entdecken",

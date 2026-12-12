@@ -258,3 +258,18 @@ html[data-v2] #main .hero-art figcaption{font-size:.7rem;padding-block-start:8px
  html[data-v2] #main .hero-art .device-rotation{grid-template-columns:minmax(0,1fr) 40px}
  html[data-v2] #main .hero-art .device-rotation label{grid-column:1/-1;max-inline-size:none}
 }
+
+/* Keep the hardware illustration and its controls on a single visual rail. */
+html[data-v2] #main .hero-art{max-inline-size:440px;justify-self:center;gap:8px}
+html[data-v2] #main .hero-art-top{border-block-end:0;padding:0;text-align:center;justify-content:center;gap:10px}
+html[data-v2] #main .hero-art .touch-stage{margin-block:0}
+html[data-v2] #main .hero-art .touch-art{height:clamp(300px,36vw,382px)}
+html[data-v2] #main .hero-art .device-view-actions{gap:6px;justify-content:center}
+html[data-v2] #main .hero-art .device-view-actions button{background:var(--surface);font-size:.74rem;padding:7px 10px}
+html[data-v2] #main .hero-art .device-rotation{margin:0 auto;inline-size:min(100%,340px);padding:0}
+html[data-v2] #main .hero-art .v2-hero-signal{inline-size:min(100%,340px);margin:4px auto 0;text-align:center;justify-items:center;gap:5px 10px;padding-block-start:9px}
+html[data-v2] #main .hero-art .v2-hero-signal span{align-items:center;justify-content:center;flex-wrap:wrap}
+html[data-v2] #main .hero-art p.v2-hero-signal-note{text-align:center}
+html[data-v2] #main .hero-art figcaption{text-align:center;border:0;padding:0;margin:0}
+@media(max-width:760px){html[data-v2] #main .hero-art{max-inline-size:100%;gap:8px}html[data-v2] #main .hero-art .touch-art{height:clamp(278px,86vw,380px)}}
+@media(min-width:761px) and (max-height:710px){html[data-v2] #main .hero-art .touch-art{height:clamp(275px,45svh,330px)}}

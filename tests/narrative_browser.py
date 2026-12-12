@@ -43,11 +43,12 @@ with sync_playwright() as p:
                     assert page.locator('.hero h1').inner_text()==v2['hero']['headline']
                     assert page.locator('.library-card').count()==7
                     assert page.locator('#nav').get_attribute('aria-label')==page.evaluate('c=>window.OTPShared.inline(c).navigation',lang)
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
+                    assert page.locator('#hero-inside').get_attribute('aria-pressed')=='false'
+                    page.locator('#hero-inside').click()
                     assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
                     page.locator('#hero-inside').click()
                     assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
-                    page.locator('#hero-inside').click()
-                    assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
                     page.locator('#hero-side').click()
                     assert page.locator('#hero-device').get_attribute('data-view')=='side'
                     assert page.locator('#hero-device .device-side-legend li:visible').count()==6

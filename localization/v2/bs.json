@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "otpphone | Privatnost iznad računarske snage",
-    "headline": "Neograničena računarska snaga. I dalje privatno.",
+    "headline": "Privatnost ne bi trebala zavisiti od moći napadača.",
     "lead": "Čak ni u doba vještačke superinteligencije, pravilno korišten One-Time Pad ne otkriva sadržaj šifriranog razgovora. otpphone je nezavisno istraživanje koje povezuje ovaj matematički princip s fizički odvojenim hardverom.",
     "eyebrow": "NEZAVISNO ISTRAŽIVANJE · OTVORENO ZNANJE ZA SVE",
     "start": "Istražite matematiku privatnosti",

@@ -74,6 +74,10 @@ with sync_playwright() as p:
             assert art.bounding_box()["height"]>=270,(code,w,h,"device too small")
             assert page.locator("#hero-device").evaluate("e=>getComputedStyle(e).backgroundImage")=="none",(code,w,h,"decorative background")
             assert page.locator("#hero-inside").bounding_box()["height"]>=44
+            theme=page.locator("#theme").bounding_box()
+            assert abs(theme["width"]-theme["height"])<1,(code,w,h,"theme not circular")
+            assert page.locator("#language").evaluate("e=>getComputedStyle(e).appearance")=="none"
+            assert page.evaluate("getComputedStyle(document.documentElement).overscrollBehavior")=="none"
         page.set_viewport_size({"width":1280,"height":800})
 
         # Both themes and each V2 view must remain available for every language.

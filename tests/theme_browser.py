@@ -18,6 +18,11 @@ def palette(page,mode):
         surface:root.getPropertyValue('--surface').trim(),
         meta:document.querySelector('meta[name="color-scheme"]').content};
     }""")
+    toggle=page.locator('#theme').bounding_box()
+    assert abs(toggle['width']-toggle['height'])<1,('theme shape',toggle)
+    assert page.locator('#theme').evaluate("e=>getComputedStyle(e,'::before').maskImage")!='none'
+    assert page.locator('#language').evaluate("e=>getComputedStyle(e).appearance")=='none'
+    assert page.evaluate("getComputedStyle(document.documentElement).overscrollBehavior")=='none'
     light=mode=='light'
     assert result['bg']==('rgb(244, 244, 242)' if light else 'rgb(21, 23, 26)'),result
     assert result['header']==result['bg'],result
