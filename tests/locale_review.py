@@ -49,10 +49,11 @@ with sync_playwright() as p:
                     v2=json.loads((root/'localization/v2'/f'{code}.json').read_text())
                     assert page.locator('html').get_attribute('data-v2')=='true'
                     assert page.locator('.hero h1').inner_text()==v2['hero']['headline']
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
+                    page.locator('#hero-inside').click()
                     assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
                     page.locator('#hero-inside').click()
                     assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
-                    page.locator('#hero-inside').click()
                     page.locator('#hero-side').click()
                     assert page.locator('#hero-device').get_attribute('data-view')=='side'
                     page.locator('#hero-side').click()

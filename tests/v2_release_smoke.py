@@ -58,6 +58,15 @@ with sync_playwright() as p:
         expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
         assert page.locator(".chapter").evaluate_all("xs=>xs.map(x=>x.id)")==["why","security","math","endpoint","device","call","research"]
         assert page.locator(".library-card").count()==7
+        assert page.locator(".hero-art .v2-device-dock").count()==1
+        assert page.locator(".hero-art .v2-hero-signal").count()==0
+        assert page.locator("#math .v2-otp-invariant").count()==1
+        assert page.locator("#security .v2-search-keys>span").count()==12
+        assert page.locator("#security .v2-otp-option").count()==3
+        for row in page.locator("#security .v2-otp-option").all():
+            key,msg=row.locator("code").all_text_contents()
+            assert int(key,2)^int(msg,2)==12
+
         assert page.locator("#v2-cipher").inner_text().strip()
         page.locator("#v2-leak").click()
         expect(page.locator("#v2-leak-result [data-leaked]")).to_have_attribute("data-leaked","true")
