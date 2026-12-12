@@ -67,11 +67,28 @@ export function injectLocaleRuntime(html,root,review){
  return out;
 }
 
+
+// The V2 overlay is deliberately a separate catalog; legacy text and references stay unchanged.
+export function v2Catalog(read,review=false){
+ const release=releaseCodes(read,review),manifest=parse(read,'localization/v2/releases.json'),done=manifest.completed;
+ if(!Array.isArray(done)||new Set(done).size!==done.length||done.some(c=>!release.includes(c))||!done.includes('en')||!done.includes('tr'))throw Error('Invalid V2 completion manifest');
+ if(!review&&release.some(c=>!done.includes(c)))throw Error('V2 release blocked: missing locales '+release.filter(c=>!done.includes(c)).join(', '));
+ const source=parse(read,'localization/v2/en.json'),result={};
+ const tokens=s=>[...s.matchAll(/\{([a-z]+)\}/g)].map(m=>m[1]).sort().join(',');
+ const validate=(a,b,k)=>{if(typeof a==='string'){if(typeof b!=='string'||!b.trim()||tokens(a)!==tokens(b)||/[<>]/.test(b))throw Error('Invalid V2 copy '+k);return}if(!b||JSON.stringify(Object.keys(a).sort())!==JSON.stringify(Object.keys(b).sort()))throw Error('V2 shape '+k);for(const key of Object.keys(a))validate(a[key],b[key],k+'.'+key)};
+ for(const code of done){const pack=parse(read,'localization/v2/'+code+'.json');validate(source,pack,code);result[code]=pack}
+ return result;
+}
+export function v2CopyRuntime(read,review=false){
+ const source=read('v2-copy.js'),marker='/*OTP_V2_COPY*/{}';if(source.split(marker).length!==2)throw Error('Missing V2 copy marker');
+ return source.replace(marker,()=>json(v2Catalog(read,review)));
+}
+
 // Build only first-screen copy, not full dictionaries. The same manifest drives the app.
 export function firstPaintRuntime(read,review=false){
  const w={};new Function('window',read('narrative.js'))(w);new Function('window',read('otp-model.js'))(w);new Function('window',read('shared-ui.js'))(w);
  const labels=Object.fromEntries(w.OTPLearning.locales.map(x=>[x.code,x.label]));
- const catalog={};
+ const catalog={},v2=v2Catalog(read,review);
  for(const code of releaseCodes(read,review)){
   const x=w.OTPNarrative[code]||parse(read,'localization/'+code+'.json');
   const navigation=['en','tr'].includes(code)?w.OTPShared.inline(code).navigation:parse(read,'localization/'+code+'/shared-ui.json').inline.navigation;
@@ -80,6 +97,7 @@ export function firstPaintRuntime(read,review=false){
    if(typeof x[key]!=='string'||!x[key])throw Error('Missing first-screen '+code+'/'+key);
    entry[key]=x[key];
   }
+  if(v2[code])Object.assign(entry,{title:v2[code].hero.title,hero:v2[code].hero.headline,lead:v2[code].hero.lead,v2:true});
   if(!entry.label||!navigation||x.links.length<4)throw Error('Invalid first-screen '+code);
   entry.links=['whitepaper','research','provisioning','technical-register'].map((kind,i)=>[x.links[i][0],route(kind,code)]);
   catalog[code]=entry;
