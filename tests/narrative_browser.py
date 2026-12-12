@@ -38,20 +38,25 @@ with sync_playwright() as p:
                     page.locator('.chapter').first.wait_for()
                     assert page.locator('html').get_attribute('lang')==lang,(name,'browser language')
                     assert page.locator('html').get_attribute('data-theme')==theme,(name,'theme')
-                    assert page.locator('#nav').get_attribute('aria-label')==('Menü' if lang=='tr' else 'Navigation')
+                    assert page.locator('html').get_attribute('data-v2')=='true'
+                    v2=page.evaluate('c=>window.OTPV2Copy[c]',lang)
+                    assert page.locator('.hero h1').inner_text()==v2['hero']['headline']
+                    assert page.locator('.library-card').count()==7
+                    assert page.locator('#nav').get_attribute('aria-label')==page.evaluate('c=>window.OTPShared.inline(c).navigation',lang)
                     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
+                    screenshot(page,name+'-v2-home')
                     page.locator('#skip').focus()
                     page.keyboard.press('Enter')
                     assert page.locator('#main').evaluate('(e)=>e===document.activeElement')
                     for w,h in sizes:
                         page.set_viewport_size({'width':w,'height':h})
-                        page.goto(base+'?lang='+lang,wait_until='domcontentloaded')
+                        page.goto(base+'?lang='+lang+'&view=engineering',wait_until='domcontentloaded')
                         page.locator('.chapter').first.wait_for()
                         check_geometry(page,(name,w,h))
                         result=page.evaluate("""() => [...document.querySelectorAll('.chapter')].every(c=>{const left=c.getBoundingClientRect().left; return [...c.querySelectorAll('.chapter-heading,.chapter-body>h2,.chapter-body>p,.chapter-body>.instrument,.chapter-body>.device-explorer,.chapter-body>.flow,.chapter-body>.library')].filter(e=>e.getClientRects().length).every(e=>Math.abs(e.getBoundingClientRect().left-left)<2)})""")
                         assert result,(name,w,'rail mismatch')
                         assert page.locator('#footer .site-footer-grid').count()==1
-                        assert page.locator('.library-card').count()==4
+                        assert page.locator('.library-card').count()==7
                         assert page.locator('#authentication .auth-comparison').is_visible()
                         assert page.locator('#authentication .auth-comparison strong').all_text_contents()==['1/17','1/2¹²⁸']
                         assert '10⁻³⁹' in page.locator('#authentication .auth-comparison').inner_text()
@@ -73,7 +78,7 @@ with sync_playwright() as p:
                         page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
                         assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
                         page.locator('#hero-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
-                        assert page.locator('.hero h1').is_visible()
+                        assert page.locator('.v2-page-title h1').is_visible()
                         assert page.locator('#symbols').evaluate("""e=>{const a=e.getBoundingClientRect();return e.scrollHeight<=e.clientHeight+1 && [...e.children].every(b=>b.getBoundingClientRect().bottom<=a.bottom+1)}"""),(name,w,'alphabet clipped')
                         if (w,h) in [(390,844),(1280,720),(768,1024)]:
                             page.evaluate('scrollTo(0,0)')

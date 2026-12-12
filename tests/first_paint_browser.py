@@ -17,6 +17,11 @@ manifest=json.loads((root/'localization/releases.json').read_text())
 codes=['en','tr',*manifest['active'],*([] if args.production else manifest['review'])]
 headings={'en':'A phone designed for private calls','tr':'Dinlenmeye karşı tasarlanan telefon'}
 headings.update({c:json.loads((root/'localization'/f'{c}.json').read_text())['hero'] for c in codes[2:]})
+v2_manifest=json.loads((root/'localization/v2/releases.json').read_text())
+v2_codes=set(v2_manifest['active'] if args.production else v2_manifest['completed'])
+v2_copy={c:json.loads((root/'localization/v2'/f'{c}.json').read_text()) for c in v2_codes}
+for code in v2_codes:
+    headings[code]=v2_copy[code]['hero']['headline']
 
 async def check(browser,locale,expected,query='',stored=None,blocked_storage=False,fail=None):
     context=await browser.new_context(locale=locale,color_scheme='dark',reduced_motion='reduce',
@@ -79,6 +84,7 @@ async def check(browser,locale,expected,query='',stored=None,blocked_storage=Fal
             await expect(page.locator('#theme')).to_be_enabled()
             await expect(page.locator('#language')).to_have_value(expected)
             assert await page.locator('main .hero h1').inner_text()==heading
+            assert (await page.locator('html').get_attribute('data-v2')=='true') == (expected in v2_codes)
         assert all(x=={'lang':expected,'hero':heading} for x in await page.evaluate('window.otpFirstFrames'))
         if not fail: assert not errors,errors
         print(f'first paint: {locale} -> {expected}, query={query!r}, stored={stored!r}, fail={fail!r}',flush=True)

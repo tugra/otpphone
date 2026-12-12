@@ -14,8 +14,10 @@ args=parser.parse_args()
 engines=args.engine or ['chromium','firefox','webkit']
 base=args.url.rstrip('/')+'/'
 manifest=json.loads((Path(__file__).resolve().parent.parent/'localization/releases.json').read_text())
+v2_manifest=json.loads((Path(__file__).resolve().parent.parent/'localization/v2/releases.json').read_text())
 review=not args.production
 expected_codes={'en','tr',*manifest['active'],*(manifest['review'] if review else [])}
+v2_codes=set(v2_manifest['active'] if args.production else v2_manifest['completed'])
 tested_codes=sorted(expected_codes-{'en','tr'})
 root=Path(__file__).resolve().parent.parent
 def check_geometry(page, context):
@@ -42,9 +44,15 @@ with sync_playwright() as p:
                 page.on('pageerror',lambda e: errors.append(str(e)))
                 for width,height in [(320,568),(390,844),(1280,720)]:
                     page.set_viewport_size({'width':width,'height':height})
-                    page.goto(base+'?lang='+code,wait_until='domcontentloaded')
+                    view='&view=engineering' if code in v2_codes else ''
+                    page.goto(base+'?lang='+code+view,wait_until='domcontentloaded')
                     assert page.locator('html').get_attribute('lang')==code
-                    assert page.locator('.hero h1').inner_text()==narrative['hero']
+                    if code in v2_codes:
+                        v2=json.loads((root/'localization/v2'/f'{code}.json').read_text())
+                        assert page.locator('html').get_attribute('data-v2')=='true'
+                        assert page.locator('.v2-page-title h1').inner_text()==v2['lab']['title']
+                    else:
+                        assert page.locator('.hero h1').inner_text()==narrative['hero']
                     assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                     assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
                     assert page.locator('#alphabet-select option').count()==43
