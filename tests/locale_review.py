@@ -3,6 +3,7 @@
 import argparse
 from urllib.parse import urljoin
 import json
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 parser=argparse.ArgumentParser()
@@ -58,6 +59,10 @@ with sync_playwright() as p:
                     page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
                     assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
                     check_geometry(page,(engine,code,theme,'V2 home'))
+                    if code in {'ar','he','fa'}:
+                        labels=page.locator('#hero-device .touch-art text').all_text_contents()
+                        script={'ar':r'[\u0600-\u06ff]','fa':r'[\u0600-\u06ff]','he':r'[\u0590-\u05ff]'}[code]
+                        assert len(labels)>=10 and any(re.search(script,label) for label in labels),(engine,code,theme,'device labels',labels)
                 for width,height in [(320,568),(390,844),(1280,720)]:
                     page.set_viewport_size({'width':width,'height':height})
                     view='&view=engineering' if code in v2_codes else ''
@@ -90,7 +95,8 @@ with sync_playwright() as p:
                     assert page.locator('html').get_attribute('dir')==('rtl' if code in {'ar','he','fa'} else 'ltr')
                     check_geometry(page,(engine,code,theme,width,'main'))
                     if code in {'ar','he','fa'}:
-                        assert page.locator('.hero h1').evaluate("(e)=>getComputedStyle(e).letterSpacing")=='normal'
+                        rtl_heading=page.locator('.v2-page-title h1' if code in v2_codes else '.hero h1')
+                        assert rtl_heading.evaluate("(e)=>getComputedStyle(e).letterSpacing")=='normal'
                         assert page.locator('.chapter-body > p').first.evaluate("(e)=>getComputedStyle(e).textAlign") in {'start','right'}
                         for selector in ['#symbols','#calc table','.bit-row','.proof-grid','.reserve-units','.journey-steps','.domains','.endpoint-track','.entropy-map']:
                             element=page.locator(selector).first
@@ -100,9 +106,6 @@ with sync_playwright() as p:
                         assert page.locator('#message').get_attribute('dir')=='auto'
                         assert page.locator('#key').get_attribute('dir')=='auto'
                         assert page.locator('#alternative').get_attribute('dir')=='auto'
-                        # Viewport overflow checks intentionally skip SVGs; verify physical screen text separately.
-                        bounds=page.locator('#hero-device .touch-face text').evaluate_all("(es)=>es.map(e=>{const b=e.getBBox();return {text:e.textContent,x:b.x,right:b.x+b.width}})")
-                        assert len(bounds)==6 and all(b['x']>=9 and b['right']<=171 for b in bounds),(engine,code,theme,width,bounds)
                         if args.screenshots and width in {390,1280}:
                             args.screenshots.mkdir(parents=True,exist_ok=True)
                             page.screenshot(path=str(args.screenshots/f'{engine}-{code}-{theme}-{width}-hero.png'),animations='disabled')

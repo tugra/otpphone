@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 """Full-locale production smoke against the exact packaged site assets."""
 import argparse
+import json
+from pathlib import Path
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright, expect
 
 parser=argparse.ArgumentParser()
 parser.add_argument("url")
 parser.add_argument("--engine",choices=["chromium","firefox","webkit"],default="chromium")
+parser.add_argument("--review",action="store_true",help="expect the complete review package, including unactivated locales")
 args=parser.parse_args()
 base=args.url.rstrip("/")+"/"
 sizes=[(320,568),(390,844),(768,1024),(1280,720),(1440,900),(1920,1080)]
+root=Path(__file__).resolve().parent.parent
+release=json.loads((root/"localization/releases.json").read_text())
+v2_release=json.loads((root/"localization/v2/releases.json").read_text())
+expected_locales=["en","tr",*release["active"],*(release["review"] if args.review else [])]
+expected_v2=(v2_release["completed"] if args.review else v2_release.get("active",[]))
 
 with sync_playwright() as p:
     browser=getattr(p,args.engine).launch()
@@ -26,14 +34,13 @@ with sync_playwright() as p:
     def geometry():
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),("overflow",page.url,page.viewport_size)
 
-    # Runtime copy keys must match the complete site selector: every selectable
-    # locale is an admitted V2 edition in this production candidate.
+    # Derive expectations from the same release manifests used by packaging.
     go("?lang=en")
     codes=page.evaluate("Object.keys(window.OTPV2Copy)")
     selector=page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)")
-    assert len(codes)==41 and len(set(codes))==41,("V2 locale count",codes)
-    assert set(codes)==set(selector),("selector/V2 mismatch",set(selector)-set(codes),set(codes)-set(selector))
-    assert len(selector)==41
+    assert set(codes)==set(expected_v2),("V2 manifest mismatch",set(expected_v2)-set(codes),set(codes)-set(expected_v2))
+    assert set(selector)==set(expected_locales),("selector/locale manifest mismatch",set(expected_locales)-set(selector),set(selector)-set(expected_locales))
+    assert set(codes)<=set(selector),("selector/V2 mismatch",set(codes)-set(selector))
 
     for code in codes:
         go("?lang="+code)
@@ -76,7 +83,7 @@ with sync_playwright() as p:
             assert response and response.ok,(code,route,response.status if response else None)
             expect(page.locator("html")).to_have_attribute("lang",code)
             assert page.locator("html").get_attribute("data-v2")=="true",(code,route,"V2 not mounted")
-            assert page.locator("#language option").count()==41
+            assert set(page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)"))==set(expected_locales)
             geometry()
         print("V2 locale and reference routes passed:",code,flush=True)
 
