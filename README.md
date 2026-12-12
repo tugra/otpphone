@@ -106,7 +106,8 @@ node tests/verify.mjs
 node tests/verify-narrative.mjs
 node scripts/localization-audit.mjs
 node scripts/generate-register.mjs --check
-python3 -m http.server 8080
+node scripts/package-preview.mjs "$PWD" ../otpphone-local-preview local
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../otpphone-local-preview
 ```
 
 Open [localhost:8080](http://localhost:8080/). The [GitHub Actions workflow](.github/workflows/verify-website.yml) also checks the packaged runtime in Chromium, Firefox and WebKit, without deployment.
