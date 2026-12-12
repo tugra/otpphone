@@ -111,7 +111,7 @@ python3 -m http.server 8080
 
 Open [localhost:8080](http://localhost:8080/). The [GitHub Actions workflow](.github/workflows/verify-website.yml) also checks the packaged runtime in Chromium, Firefox and WebKit, without deployment.
 
-The production package supports all 41 language editions, including English and Turkish, with localized reference pages. The final release candidate passed automated Chromium, Firefox and WebKit checks. Independent human translation review has not been completed. See [changelog](CHANGELOG.md) for development history.
+The production package supports all 41 language editions, including English and Turkish, with localized reference pages. Automated tests check the website and packaged references; they do not establish hardware security or independent human translation quality. See [changelog](CHANGELOG.md) for development history.
 
 ## Visual identity
 
