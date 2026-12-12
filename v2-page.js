@@ -1,0 +1,69 @@
+'use strict';
+window.OTPV2=(()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p=s=>'<p>'+esc(s)+'</p>',htmlP=s=>'<p>'+s+'</p>',strong=s=>'<p class="v2-callout">'+esc(s)+'</p>',a=(url,s)=>'<a href="'+esc(url)+'">'+esc(s)+' ↗</a>';
+const interpolate=(s,values)=>esc(s).replace(/\{([a-z]+)\}/g,(_,k)=>Object.hasOwn(values,k)?values[k]:'{'+k+'}');
+function section(id,n,label,title,body){const el=document.createElement('section');el.className='chapter';el.id=id;el.innerHTML='<div class="chapter-heading"><span class="chapter-number">'+esc(n)+'</span><span class="eyebrow">'+esc(label)+'</span></div><div class="chapter-body"><h2>'+esc(title)+'</h2>'+body+'</div>';return el}
+function nav(items){$('nav').innerHTML=items.map(([s,u])=>'<a href="'+esc(u)+'">'+esc(s)+'</a>').join('')}
+function page(home,label,title,desc){const el=document.createElement('section');el.className='v2-page-title';el.id='top';el.innerHTML='<a href="'+esc(home)+'">← '+esc(label)+'</a><h1>'+esc(title)+'</h1>'+p(desc);return el}
+function flow(labels,arrows){return '<div class="v2-flow">'+labels.map((s,i)=>(i?'<b aria-hidden="true">'+esc(arrows?.[i-1]||'→')+'</b>':'')+'<span>'+esc(s)+'</span>').join('')+'</div>'}
+function comparison(items){return '<div class="v2-cols v2-comparison">'+items.map(([mark,index,title,desc,note])=>'<div class="v2-cell">'+(mark?modelMark(mark):'')+(index?'<span class="v2-model-index">'+esc(index)+'</span>':'')+'<h3>'+esc(title)+'</h3>'+p(desc)+(note?'<span class="v2-model-note">'+esc(note)+'</span>':'')+'</div>').join('')+'</div>'}
+function primer(rows){return '<div class="v2-primer">'+rows.map(([label,body],i)=>(i?'<span aria-hidden="true">→</span>':'')+'<div><small>'+esc(label)+'</small><strong>'+esc(body)+'</strong></div>').join('')+'</div>'}
+function modelMark(kind){return kind==='hard'?'<svg class="v2-model-mark" viewBox="0 0 300 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 85 H292 M8 85 V8" opacity=".35"/><path d="M20 80 C75 80 104 73 143 53 S217 15 284 10" stroke-dasharray="5 4"/><path d="M20 76 H50 V68 H82 V58 H115 V46 H148 V34 H180 V22 H216 V12 H280"/><circle cx="148" cy="46" r="4" fill="currentColor"/></g></svg>':'<svg class="v2-model-mark" viewBox="0 0 300 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25">'+Array.from({length:7},(_,i)=>'<path d="M12 '+(10+i*13)+' Q120 '+(10+i*13)+' 150 50 T288 '+(10+i*13)+'" opacity=".65"/><circle cx="12" cy="'+(10+i*13)+'" r="3"/><circle cx="288" cy="'+(10+i*13)+'" r="3"/>').join('')+'<circle cx="150" cy="50" r="9" fill="var(--surface)" stroke-width="2"/></g></svg>'}
+function panopticon(d){const rays=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,x=150+112*Math.sin(a),y=150+112*Math.cos(a);return '<path d="M150 150 L'+x.toFixed(2)+' '+y.toFixed(2)+'" stroke="#c28d94" stroke-opacity=".22"/><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="4" fill="#dce0e5" opacity=".75"/>'}).join('');return '<figure class="v2-panopticon"><svg class="v2-pan-svg" viewBox="0 0 300 300" role="img" aria-label="'+esc(d.panAlt)+'"><g fill="none" stroke="#8e99a8"><circle cx="150" cy="150" r="139" opacity=".35"/><circle cx="150" cy="150" r="121" stroke-dasharray="2 5"/><circle cx="150" cy="150" r="92" opacity=".3"/><circle cx="150" cy="150" r="42" opacity=".5"/>'+rays+'<circle cx="150" cy="150" r="18" fill="#15191f" stroke="#e59aa4" stroke-width="2"/><path d="M138 150 Q150 138 162 150 Q150 162 138 150Z" stroke="#e59aa4"/><circle cx="150" cy="150" r="3" fill="#e59aa4"/></g></svg><figcaption><span class="v2-step">'+esc(d.panLabel)+' / 01</span><h3>'+esc(d.panTitle)+'</h3><p>'+esc(d.panText)+'</p><p class="v2-pan-caption">'+esc(d.panCaption)+'</p></figcaption></figure>'}
+
+const NEWS_URLS=["https://www.cyber.gov.au/blog/ai-and-the-future-of-cryptography","https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/","https://blog.cloudflare.com/pq-is-still-safe/","https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614","https://openai.com/index/joint-statement-recent-advances-cryptography/","https://www.reuters.com/legal/litigation/anthropic-bars-claude-use-new-methods-break-encryption-2026-12-08/","https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/"];
+const NEWS_DATES=['2026-11-30','2026-12-02','2026-12-03','2026-12-03','2026-12-05','2026-12-08','2026-12-11'];
+function mount(x,locale){
+ const d=window.OTPV2Copy?.[locale];if(!d)return false;
+ const main=$('main'),home='?lang='+encodeURIComponent(locale),eng=home+'&view=engineering',qr=home+'&view=qr',sources=home+'&view=sources',view=new URL(location.href).searchParams.get('view')||'home',R=kind=>window.OTPShared.route(kind,locale),ui=window.OTPLocaleRuntime?.packs?.[locale]?.ui?.labels||window.OTPShared.labels[locale]||window.OTPShared.labels.en;
+ const hero=$('top'),device=$('device'),endpoint=$('endpoint'),research=$('research'),math=$('math'),auth=$('authentication'),keys=$('keys'),call=$('call'),why=$('why'),dialog=$('field-help');
+ if(!hero||!device||!math||!auth||!keys||!call||!why||!endpoint||!research)throw Error('Missing base narrative');
+ const c=id=>x.chapters.find(v=>v.id===id),join=nodes=>{main.replaceChildren(...nodes.filter(Boolean),...(dialog?[dialog]:[]))};
+ const cardData=[...x.library.cards.map(([h,desc],i)=>[h,desc,R(['whitepaper','research','provisioning','technical-register'][i])]),[d.lab.title,d.lab.card,eng],[d.qr.cardTitle,d.qr.card,qr],[d.news.cardTitle,d.news.card,sources]];
+ const cards=()=>'<div class="library-grid">'+cardData.map(([h,desc,u],i)=>'<a class="library-card" href="'+esc(u)+'"><span class="library-index">0'+(i+1)+'</span><strong>'+esc(h)+'</strong><span>'+esc(desc)+'</span><b>'+esc(x.library.open)+' ↗</b></a>').join('')+'</div>';
+ const more=()=>section('research','08',c('research').label,d.finish.more,cards());
+ document.documentElement.dataset.v2='true';
+ document.querySelector('#site-header .brand').href=home;
+ $('language').hidden=false;document.querySelector('label[for=language]')?.removeAttribute('hidden');
+ const header=items=>nav(items);
+ const setTitle=title=>{document.title='otpphone | '+title;document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title)};
+ if(view==='engineering'){
+  setTitle(d.lab.title);header([[ui.home,home],[x.nav[1],'#math'],[d.lab.auth,'#authentication'],[x.nav[3],'#keys'],[d.lab.call,'#call']]);
+  const lab=page(home,ui.home,d.lab.title,d.lab.desc),items=[[x.nav[1],d.lab.math,'#math'],[d.lab.auth,d.lab.authDesc,'#authentication'],[x.nav[3],d.lab.keys,'#keys'],[d.lab.call,d.lab.callDesc,'#call']];
+  lab.insertAdjacentHTML('beforeend','<div class="v2-lab-index">'+items.map(([h,desc,u])=>'<a href="'+u+'"><strong>'+esc(h)+' ↗</strong><small>'+esc(desc)+'</small></a>').join('')+'</div>');
+  // Keep the entire original technical narrative and all bound experiments, without duplicating IDs.
+  const sections=[math,auth,keys,call,why,endpoint,device];sections.forEach((s,i)=>s.querySelector('.chapter-number').textContent=String(i+1).padStart(2,'0'));
+  join([lab,...sections,more()]);
+ }else if(view==='sources'){
+  setTitle(d.news.title);header([[ui.home,home],[ui.security,R('research')]]);
+  const date=v=>new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(v+'T00:00:00Z'));
+  const list='<div class="v2-news-grid">'+NEWS_URLS.map((url,i)=>'<article class="v2-cell"><small>'+esc(date(NEWS_DATES[i]))+'</small>'+p(d.news['n'+(i+1)])+a(url,d.news.read)+'</article>').join('')+'</div>';
+  join([page(home,ui.home,d.news.title,d.news.intro),section('timeline','01',d.news.label,d.news.latest,list),more()]);
+ }else if(view==='qr'){
+  const q=d.qr;setTitle(q.title);header([[ui.home,home],[d.lab.title,eng],[ui.security,R('research')]]);
+  const steps='<ol class="v2-qr-steps">'+[1,2,3,4,5].map(i=>'<li><b>0'+i+'</b><div><strong>'+esc(q['step'+i])+'</strong>'+p(q['step'+i+'d'])+'</div></li>').join('')+'</ol>';
+  join([page(home,ui.home,q.title,q.intro),section('qr-how','01',q.howLabel,q.howTitle,p(q.how)+flow([q.aliceIso,q.alicePhone,q.bobPhone,q.bobIso],['→ QR →','→ '+x.archLabels[9]+' →','→ QR →'])+p(q.walk)+steps),section('qr-transport','02',q.transportLabel,q.transportTitle,p(q.transport)+p(q.transport2)+htmlP(a('https://simplex.chat/docs/simplex.html',q.simplex))),section('qr-keys','03',c('keys').label,q.keysTitle,p(q.keys)+p(q.budget)+htmlP(a(R('provisioning'),ui.provision))),section('qr-limits','04',q.limitsLabel,q.limitsTitle,p(q.limits)+p(q.limits2)+comparison([[null,null,q.compare1,q.compare1d],[null,null,q.compare2,q.compare2d]])),more()]);
+ }else{
+  document.title=d.hero.title;document.querySelector('meta[name="description"]')?.setAttribute('content',d.hero.lead);document.querySelector('meta[property="og:title"]')?.setAttribute('content',d.hero.title);document.querySelector('meta[property="og:description"]')?.setAttribute('content',d.hero.lead);
+  hero.querySelector('h1').textContent=d.hero.headline;hero.querySelector('p').textContent=d.hero.lead;hero.querySelector('.eyebrow').textContent=d.hero.eyebrow;
+  hero.querySelector('.actions .primary').textContent=d.hero.start;hero.querySelector('.actions .primary').href='#security';hero.querySelector('.hero-scroll').textContent=x.visual.scroll+' ↓';
+  hero.querySelector('.hero-art figcaption').insertAdjacentHTML('beforebegin','<div class="v2-hero-signal"><span><b>∞</b> '+esc(d.hero.power)+'</span><span><b>0</b> '+esc(d.hero.zero)+'</span></div><p class="v2-hero-signal-note">'+esc(d.hero.condition)+'</p>');
+  header([[x.nav[0],'#why'],['One-Time Pad','#math'],[d.endpoint.nav,'#endpoint'],[x.nav[2],'#device'],[x.nav[4],'#research']]);
+  const y=d.why,s=d.security,o=d.otp,e=d.endpoint,k=d.pair,f=d.finish;
+  const whyNew=section('why','01',c('why').label,y.title,p(y.intro)+strong(y.callout)+p(y.pan)+htmlP(interpolate(y.history,{commit:a('https://github.com/tugra/otpphone/commit/dde45d72a62a3a50d14893d7c7f2d6a7be61a675',y.commit)}))+htmlP(a(sources,y.sources)));
+  const compare=section('security','02',s.label,s.title,p(s.intro)+comparison([['hard','01 / '+s.index1,s.name1,s.desc1,s.assurance1],['secret','02 / '+s.index2,s.name2,s.desc2,s.assurance2]])+strong(s.callout));
+  const otp=section('math','03','ONE-TIME PAD',o.title,p(o.intro)+p(o.principle)+primer([['01 / ALICE',o.alice],['02 / '+o.network,x.otp.cipher],['03 / BOB',o.recover]])+htmlP(interpolate(o.shannon,{paper:a('https://doi.org/10.1002/j.1538-7305.1949.tb00928.x','Communication Theory of Secrecy Systems')}))+window.OTPV2Lesson.markup(x,d,locale,eng)+htmlP(esc(o.auth)+' '+a(eng+'#authentication',o.authLink)));
+  const endpointNew=section('endpoint','04',e.label,e.title,p(e.intro)+panopticon(e)+p(e.cases)+strong(e.callout)+p(e.network)+htmlP(a(R('research')+'#surveillance-evidence',e.sourceLink)));
+  const oldFlow=endpoint.querySelector('.learning-instrument');if(oldFlow)endpointNew.querySelector('.chapter-body').append(oldFlow);
+  const db=device.querySelector('.chapter-body'),heading=db.querySelector('h2');device.querySelector('.chapter-number').textContent='05';heading.textContent=d.device.title;
+  for(const child of [...db.children])if(child.tagName==='P')child.remove();heading.after(Object.assign(document.createElement('p'),{textContent:d.device.intro}));
+  const domains=db.querySelector('.domains'),network=db.querySelector('.flow');if(domains&&network){const arch=document.createElement('div');arch.className='v2-architecture';arch.setAttribute('aria-label',d.device.aria);domains.before(arch);arch.append(...domains.children);const net=document.createElement('div');net.className='v2-network-link';net.innerHTML='<span aria-hidden="true">↕</span><b>'+esc(x.archLabels[9])+'</b>';arch.append(net);domains.remove();network.remove()}
+  const pair=section('call','06',k.label,k.title,p(k.intro)+flow([k.meet,k.keys,k.remote])+p(k.scale)+htmlP(a(R('provisioning'),k.link)));const alias=document.createElement('span');alias.id='keys';pair.prepend(alias);
+  const finish=section('research','07',f.label,f.title,p(f.intro)+p(f.status)+htmlP(a('https://github.com/tugra/otpphone',ui.source))+cards());
+  join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);$('hero-inside').click();window.OTPV2Lesson.bind(x,d,locale);
+ }
+ return true;
+}
+return {mount};
+})();
