@@ -28,7 +28,7 @@
  const finish=()=>{delete root.dataset.otpBoot};
  root.dataset.otpBoot='pending';
  root.dataset.theme=mode;root.style.colorScheme=mode==='light'?'only light':'dark';
- if(x){root.lang=requested;root.dir=direction(requested);document.title=x.title}
+ if(x){root.lang=requested;root.dir=direction(requested);document.title=x.title;if(x.v2)root.dataset.v2='true'}
  const mountShell=()=>{
   if(!x||root.dataset.otpBoot!=='pending')return;
   const $=id=>document.getElementById(id),hero=document.querySelector('main .hero'),h=hero?.querySelector('h1'),p=hero?.querySelectorAll('p');
