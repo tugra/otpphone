@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Om avsändarens klartextbearbetande miljö är helt komprometterad kan meddelandet läsas före kryptering.",
-      "Eve ser kryptotexten och observerbara trafikuppgifter. Nästa avsnitt förklarar hur OTP skyddar innehållet.",
+      "Eve ser kryptotexten och observerbara trafikuppgifter.",
       "Om mottagarens klartextbearbetande miljö är helt komprometterad kan meddelandet läsas efter dekryptering."
     ],
     "endpointTake": "Lösningen: utforma kryptering och ändpunktsseparation tillsammans.",

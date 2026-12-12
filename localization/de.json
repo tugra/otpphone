@@ -648,7 +648,7 @@
     ],
     "outcomes": [
       "Ist die Klartextumgebung des Senders vollständig kompromittiert, kann die Nachricht vor der Verschlüsselung gelesen werden.",
-      "Eve sieht das Chiffrat und beobachtbare Verkehrsinformationen. Der nächste Abschnitt erklärt, wie OTP den Inhalt schützt.",
+      "Eve sieht das Chiffrat und beobachtbare Verkehrsinformationen.",
       "Ist die Klartextumgebung des Empfängers vollständig kompromittiert, kann die Nachricht nach der Entschlüsselung gelesen werden."
     ],
     "endpointTake": "Die Lösung: Verschlüsselung und Endgerätetrennung gemeinsam entwerfen.",

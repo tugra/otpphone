@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Si l'entorn de l'emissor que tracta el text en clar està completament compromès, el missatge es pot llegir abans del xifratge.",
-      "L'Eve veu el text xifrat i la informació de trànsit observable. L'apartat següent explica com l'OTP protegeix el contingut.",
+      "L'Eve veu el text xifrat i la informació de trànsit observable.",
       "Si l'entorn del receptor que tracta el text en clar està completament compromès, el missatge es pot llegir després del desxifratge."
     ],
     "endpointTake": "La solució: dissenyar conjuntament el xifratge i la separació dels extrems.",

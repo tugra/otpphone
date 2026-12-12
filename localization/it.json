@@ -351,7 +351,7 @@
     ],
     "outcomes": [
       "Se l'ambiente che elabora il testo in chiaro del mittente è completamente compromesso, il messaggio può essere letto prima della cifratura.",
-      "Eve vede il testo cifrato e le informazioni osservabili sul traffico. La sezione successiva spiega come OTP protegge il contenuto.",
+      "Eve vede il testo cifrato e le informazioni osservabili sul traffico.",
       "Se l'ambiente che elabora il testo in chiaro del destinatario è completamente compromesso, il messaggio può essere letto dopo la decifratura."
     ],
     "endpointTake": "La soluzione: progettare insieme cifratura e separazione dei terminali.",

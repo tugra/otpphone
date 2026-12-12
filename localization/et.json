@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Kui saatja avateksti töötlev keskkond on täielikult kompromiteeritud, saab sõnumit lugeda enne krüpteerimist.",
-      "Eve näeb šifroteksti ja vaadeldavat liiklusteavet. Järgmine osa selgitab, kuidas OTP sisu kaitseb.",
+      "Eve näeb šifroteksti ja vaadeldavat liiklusteavet.",
       "Kui vastuvõtja avateksti töötlev keskkond on täielikult kompromiteeritud, saab sõnumit lugeda pärast dekrüpteerimist."
     ],
     "endpointTake": "Lahendus: kavanda krüpteerimine ja lõppseadmete eraldamine koos.",

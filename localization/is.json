@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Ef vinnsluumhverfi ódulkóðaðra gagna hjá sendanda hefur verið tekið alfarið yfir er hægt að lesa skilaboðin fyrir dulkóðun.",
-      "Eve sér dulmálið og sýnilegar upplýsingar um umferð. Næsti kafli útskýrir hvernig OTP ver innihaldið.",
+      "Eve sér dulmálið og sýnilegar upplýsingar um umferð.",
       "Ef vinnsluumhverfi ódulkóðaðra gagna hjá móttakanda hefur verið tekið alfarið yfir er hægt að lesa skilaboðin eftir afkóðun."
     ],
     "endpointTake": "Lausnin: hanna dulkóðun og aðskilnað endastöðva saman.",

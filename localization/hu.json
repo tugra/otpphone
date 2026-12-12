@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Ha a küldő nyílt szöveget feldolgozó környezete teljesen kompromittált, az üzenet a titkosítás előtt olvasható.",
-      "Eve a titkosított szöveget és a megfigyelhető forgalmi információt látja. A következő rész bemutatja, hogyan védi az OTP a tartalmat.",
+      "Eve a titkosított szöveget és a megfigyelhető forgalmi információt látja.",
       "Ha a fogadó nyílt szöveget feldolgozó környezete teljesen kompromittált, az üzenet a visszafejtés után olvasható."
     ],
     "endpointTake": "A megoldás: a titkosítás és a végpontok elkülönítésének közös megtervezése.",

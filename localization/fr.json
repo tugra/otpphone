@@ -648,7 +648,7 @@
     ],
     "outcomes": [
       "Si l'environnement de traitement du texte en clair de l'expéditeur est entièrement compromis, le message peut être lu avant chiffrement.",
-      "Eve voit le texte chiffré et les informations observables du trafic. La section suivante explique comment le masque jetable protège le contenu.",
+      "Eve voit le texte chiffré et les informations observables du trafic.",
       "Si l'environnement de traitement du texte en clair du destinataire est entièrement compromis, le message peut être lu après déchiffrement."
     ],
     "endpointTake": "La solution : concevoir conjointement le chiffrement et la séparation des terminaux.",

@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Jika lingkungan pemrosesan teks terang pengirim sepenuhnya disusupi, pesan dapat dibaca sebelum enkripsi.",
-      "Eve melihat teks sandi dan informasi lalu lintas yang dapat diamati. Bagian berikutnya menjelaskan bagaimana OTP melindungi isi.",
+      "Eve melihat teks sandi dan informasi lalu lintas yang dapat diamati.",
       "Jika lingkungan pemrosesan teks terang penerima sepenuhnya disusupi, pesan dapat dibaca setelah dekripsi."
     ],
     "endpointTake": "Solusi: rancang enkripsi dan pemisahan titik akhir secara bersamaan.",

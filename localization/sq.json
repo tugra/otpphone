@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Nëse mjedisi i dërguesit që përpunon tekstin e pashifruar është plotësisht i komprometuar, mesazhi mund të lexohet përpara shifrimit.",
-      "Eve sheh tekstin e shifruar dhe informacionin e vëzhgueshëm të trafikut. Seksioni tjetër shpjegon si OTP mbron përmbajtjen.",
+      "Eve sheh tekstin e shifruar dhe informacionin e vëzhgueshëm të trafikut.",
       "Nëse mjedisi i marrësit që përpunon tekstin e pashifruar është plotësisht i komprometuar, mesazhi mund të lexohet pas deshifrimit."
     ],
     "endpointTake": "Zgjidhja: projektoni së bashku shifrimin dhe ndarjen e pajisjeve fundore.",

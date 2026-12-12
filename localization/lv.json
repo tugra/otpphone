@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Ja sūtītāja nešifrētā satura apstrādes vide ir pilnībā kompromitēta, ziņojumu var izlasīt pirms šifrēšanas.",
-      "Eve redz šifrtekstu un novērojamo datplūsmas informāciju. Nākamajā sadaļā paskaidrots, kā OTP aizsargā saturu.",
+      "Eve redz šifrtekstu un novērojamo datplūsmas informāciju.",
       "Ja saņēmēja nešifrētā satura apstrādes vide ir pilnībā kompromitēta, ziņojumu var izlasīt pēc atšifrēšanas."
     ],
     "endpointTake": "Risinājums: projektēt šifrēšanu un galaiekārtu izolāciju kopā.",

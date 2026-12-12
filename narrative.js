@@ -600,7 +600,7 @@ window.OTPNarrative={
       ],
       "outcomes": [
         "Göndericinin açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj şifrelenmeden önce okunabilir.",
-        "Eve şifreli veriyi ve gözlemlenebilir trafik bilgilerini görür. Sonraki bölümde OTP'nin içerik gizliliğini nasıl sağladığını inceleyeceğiz.",
+        "Eve şifreli veriyi ve gözlemlenebilir trafik bilgilerini görür.",
         "Alıcının açık veriyi işleyen ortamı tamamen ele geçirilirse mesaj çözüldükten sonra okunabilir."
       ],
       "endpointTake": "Çözüm: şifreleme ile uç nokta ayrımını birlikte tasarlamak.",
@@ -1578,7 +1578,7 @@ window.OTPNarrative={
       ],
       "outcomes": [
         "If the sender's plaintext-processing environment is fully compromised, the message can be read before encryption.",
-        "Eve sees the ciphertext and observable traffic information. The next section explains how OTP protects the content.",
+        "Eve sees the ciphertext and observable traffic information.",
         "If the recipient's plaintext-processing environment is fully compromised, the message can be read after decryption."
       ],
       "endpointTake": "The solution: design encryption and endpoint separation together.",

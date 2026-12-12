@@ -351,7 +351,7 @@
     ],
     "outcomes": [
       "Si el entorno de procesamiento del texto en claro del emisor está totalmente comprometido, el mensaje puede leerse antes del cifrado.",
-      "Eve ve el texto cifrado y la información observable del tráfico. La siguiente sección explica cómo OTP protege el contenido.",
+      "Eve ve el texto cifrado y la información observable del tráfico.",
       "Si el entorno de procesamiento del texto en claro del receptor está totalmente comprometido, el mensaje puede leerse después del descifrado."
     ],
     "endpointTake": "La solución: diseñar conjuntamente el cifrado y la separación de los terminales.",

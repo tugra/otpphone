@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Ak je prostredie odosielateľa spracúvajúce otvorený text úplne kompromitované, správu možno čítať pred šifrovaním.",
-      "Eve vidí šifrový text a pozorovateľné informácie o prevádzke. Ďalšia časť vysvetľuje, ako OTP chráni obsah.",
+      "Eve vidí šifrový text a pozorovateľné informácie o prevádzke.",
       "Ak je prostredie príjemcu spracúvajúce otvorený text úplne kompromitované, správu možno čítať po dešifrovaní."
     ],
     "endpointTake": "Riešenie: navrhovať šifrovanie a oddelenie koncových bodov spoločne.",

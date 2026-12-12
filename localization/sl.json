@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Če je okolje pošiljatelja za obdelavo odprtega besedila popolnoma kompromitirano, je sporočilo mogoče prebrati pred šifriranjem.",
-      "Eve vidi šifrirano besedilo in opazne podatke o prometu. Naslednji razdelek pojasnjuje, kako OTP ščiti vsebino.",
+      "Eve vidi šifrirano besedilo in opazne podatke o prometu.",
       "Če je okolje prejemnika za obdelavo odprtega besedila popolnoma kompromitirano, je sporočilo mogoče prebrati po dešifriranju."
     ],
     "endpointTake": "Rešitev: šifriranje in ločevanje končnih naprav zasnujemo skupaj.",

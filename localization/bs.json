@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Ako je okruženje pošiljaoca za obradu otvorenog teksta potpuno kompromitovano, poruka se može pročitati prije šifriranja.",
-      "Eve vidi šifrat i informacije o saobraćaju koje se mogu posmatrati. Sljedeći odjeljak objašnjava kako OTP štiti sadržaj.",
+      "Eve vidi šifrat i informacije o saobraćaju koje se mogu posmatrati.",
       "Ako je okruženje primaoca za obradu otvorenog teksta potpuno kompromitovano, poruka se može pročitati nakon dešifriranja."
     ],
     "endpointTake": "Rješenje: zajedno projektovati šifriranje i razdvajanje krajnjih uređaja.",

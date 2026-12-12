@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Dacă mediul expeditorului care procesează text clar este complet compromis, mesajul poate fi citit înainte de criptare.",
-      "Eve vede textul cifrat și informațiile de trafic observabile. Secțiunea următoare explică modul în care OTP protejează conținutul.",
+      "Eve vede textul cifrat și informațiile de trafic observabile.",
       "Dacă mediul receptorului care procesează text clar este complet compromis, mesajul poate fi citit după decriptare."
     ],
     "endpointTake": "Soluția: proiectează împreună criptarea și separarea terminalelor.",

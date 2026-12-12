@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Jei siuntėjo atvirojo teksto apdorojimo aplinka visiškai kompromituota, pranešimą galima perskaityti prieš šifravimą.",
-      "Eve mato šifruotąjį tekstą ir stebimus srauto duomenis. Kitame skyriuje aiškinama, kaip OTP apsaugo turinį.",
+      "Eve mato šifruotąjį tekstą ir stebimus srauto duomenis.",
       "Jei gavėjo atvirojo teksto apdorojimo aplinka visiškai kompromituota, pranešimą galima perskaityti po iššifravimo."
     ],
     "endpointTake": "Sprendimas: projektuoti šifravimą ir galinių įrenginių atskyrimą kartu.",

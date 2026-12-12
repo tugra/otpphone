@@ -351,7 +351,7 @@
     ],
     "outcomes": [
       "Als de omgeving waarin de afzender platte tekst verwerkt volledig is gecompromitteerd, kan het bericht vóór versleuteling worden gelezen.",
-      "Eve ziet de cijfertekst en waarneembare verkeersinformatie. Het volgende onderdeel legt uit hoe OTP de inhoud beschermt.",
+      "Eve ziet de cijfertekst en waarneembare verkeersinformatie.",
       "Als de omgeving waarin de ontvanger platte tekst verwerkt volledig is gecompromitteerd, kan het bericht na ontsleuteling worden gelezen."
     ],
     "endpointTake": "De oplossing: ontwerp versleuteling en eindpuntscheiding samen.",

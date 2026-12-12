@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Hvis avsenderens klartekstbehandlende miljø er fullstendig kompromittert, kan meldingen leses før kryptering.",
-      "Eve ser chifferteksten og observerbar trafikkinformasjon. Neste avsnitt forklarer hvordan OTP beskytter innholdet.",
+      "Eve ser chifferteksten og observerbar trafikkinformasjon.",
       "Hvis mottakerens klartekstbehandlende miljø er fullstendig kompromittert, kan meldingen leses etter dekryptering."
     ],
     "endpointTake": "Løsningen: utform kryptering og endepunktsseparasjon sammen.",

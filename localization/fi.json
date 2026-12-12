@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Jos lähettäjän selvätekstiä käsittelevä ympäristö on täysin vaarantunut, viesti voidaan lukea ennen salausta.",
-      "Eve näkee salatekstin ja havaittavat liikennetiedot. Seuraava osio selittää, miten OTP suojaa sisältöä.",
+      "Eve näkee salatekstin ja havaittavat liikennetiedot.",
       "Jos vastaanottajan selvätekstiä käsittelevä ympäristö on täysin vaarantunut, viesti voidaan lukea salauksen purkamisen jälkeen."
     ],
     "endpointTake": "Ratkaisu: suunnittele salaus ja päätelaitteiden erottaminen yhdessä.",

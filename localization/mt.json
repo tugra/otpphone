@@ -598,7 +598,7 @@
     ],
     "outcomes": [
       "Jekk l-ambjent tal-mittent li jipproċessa t-test mhux ikkriptat ikun kompletament kompromess, il-messaġġ jista' jinqara qabel il-kriptar.",
-      "Eve tara t-test ikkriptat u l-informazzjoni osservabbli dwar it-traffiku. It-taqsima li jmiss tispjega kif OTP jipproteġi l-kontenut.",
+      "Eve tara t-test ikkriptat u l-informazzjoni osservabbli dwar it-traffiku.",
       "Jekk l-ambjent tar-riċevitur li jipproċessa t-test mhux ikkriptat ikun kompletament kompromess, il-messaġġ jista' jinqara wara d-dekriptar."
     ],
     "endpointTake": "Is-soluzzjoni: iddisinja l-kriptar u s-separazzjoni tal-punti finali flimkien.",
