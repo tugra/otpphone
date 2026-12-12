@@ -2,7 +2,7 @@
 // Package only the public runtime from a committed snapshot. Never copy research docs or .git.
 import {readFileSync, statSync, copyFileSync, mkdirSync, existsSync, writeFileSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
-import {localeFiles,injectLocaleRuntime,referenceAlternates,firstPaintRuntime} from './locale-package.mjs';
+import {localeFiles,injectLocaleRuntime,referenceAlternates,firstPaintRuntime,v2Catalog,v2CopyRuntime} from './locale-package.mjs';
 const [source,destination,release='preview',mode]=process.argv.slice(2);
 if(mode&&mode!=='--review')throw Error('Unknown packaging mode');
 const review=mode==='--review';
@@ -23,9 +23,9 @@ for(const asset of ['assets/wordmark.svg','assets/wordmark-dark.svg'])names.add(
 for(const name of names){const file=join(src,name);if(!existsSync(file)||!statSync(file).isFile())throw Error('Missing runtime asset: '+name)}
 if(existsSync(dest))throw Error('Refusing to overwrite existing preview destination: '+dest);
 const read=path=>readFileSync(join(src,path),'utf8');
-const localized=localeFiles(read,review);
-const pageHTML=(html,name,root)=>{let out=referenceAlternates(html,name,read);if(!out.includes('name="color-scheme"'))out=out.replace('</head>','<meta name="color-scheme" content="light dark"></head>');if(!/<link\b[^>]*\brel="icon"/i.test(out))out=out.replace('</head>','<link rel="icon" type="image/svg+xml" href="'+root+'assets/icon.svg"></head>');if(localized['locale-runtime.js'])out=injectLocaleRuntime(out,root,review);return out;};
-for(const name of names){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});if(name.endsWith('.html')){const root=name==='index.html'?'': '../'.repeat(name.split('/').length-1);writeFileSync(target,pageHTML(read(name),name,root));}else if(name==='first-paint.js')writeFileSync(target,firstPaintRuntime(read,review));else copyFileSync(join(src,name),target)}
+const localized=localeFiles(read,review),v2=v2Catalog(read,review);
+const pageHTML=(html,name,root)=>{let out=referenceAlternates(html,name,read);const code=out.match(/<html\b[^>]*\blang="([^"]+)"/)?.[1];if(name!=='index.html'&&v2[code])out=out.replace(/<html\b/,'<html data-v2="true"').replace('</head>','<link rel="stylesheet" href="'+root+'v2-layout.css"></head>');if(!out.includes('name="color-scheme"'))out=out.replace('</head>','<meta name="color-scheme" content="light dark"></head>');if(!/<link\b[^>]*\brel="icon"/i.test(out))out=out.replace('</head>','<link rel="icon" type="image/svg+xml" href="'+root+'assets/icon.svg"></head>');if(localized['locale-runtime.js'])out=injectLocaleRuntime(out,root,review);return out;};
+for(const name of names){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});if(name.endsWith('.html')){const root=name==='index.html'?'': '../'.repeat(name.split('/').length-1);writeFileSync(target,pageHTML(read(name),name,root));}else if(name==='first-paint.js')writeFileSync(target,firstPaintRuntime(read,review));else if(name==='v2-copy.js')writeFileSync(target,v2CopyRuntime(read,review));else copyFileSync(join(src,name),target)}
 for(const [name,content] of Object.entries(localized)){const target=join(dest,name);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,name.endsWith('.html')?pageHTML(content,name,'../../'):content);}
 writeFileSync(join(dest,'research-explorer.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://tugrateng.com/otpphone/"><meta http-equiv="refresh" content="0;url=./#research"><title>otpphone</title></head><body><a href="./#research">otpphone</a></body></html>');
 writeFileSync(join(dest,'preview-release.txt'),release+'\n');
