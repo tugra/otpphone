@@ -64,11 +64,23 @@ with sync_playwright() as p:
 
         assert page.locator(".hero-art .v2-hero-signal").count()==0
         assert page.locator("#math .v2-otp-invariant").count()==1
-        assert page.locator("#security .v2-search-keys>span").count()==12
-        assert page.locator("#security .v2-otp-option").count()==3
-        for row in page.locator("#security .v2-otp-option").all():
-            key,msg=row.locator("code").all_text_contents()
-            assert int(key,2)^int(msg,2)==12
+        demo=page.locator("#security .v2-security-demo")
+        expect(demo).to_have_attribute("data-power","0")
+        assert demo.locator(".v2-search-keys>i").count()==12
+        assert demo.locator(".v2-otp-option").count()==3
+        assert demo.locator(".v2-short-secret>i").count()==1
+        assert demo.locator(".v2-fresh-secret").first.locator("i").count()==8
+        assert demo.locator(".v2-model-search .v2-derived-stream>i").count()==8
+        invariant=demo.locator(".v2-model-secret").inner_text()
+        for level,key in enumerate(["limited","more","exhaustive"]):
+            choice=demo.locator('[data-power-choice="'+str(level)+'"]')
+            choice.click()
+            expect(demo).to_have_attribute("data-power",str(level))
+            expect(choice).to_have_attribute("aria-pressed","true")
+            expect(demo.locator("[data-search-status]")).to_have_text(copy["diagram"][key])
+            assert demo.locator(".v2-model-secret").inner_text()==invariant
+            assert demo.locator('[aria-pressed="true"]').count()==1
+        demo.locator('[data-power-choice="0"]').click()
 
         assert page.locator("#v2-cipher").inner_text().strip()
         page.locator("#v2-leak").click()
@@ -82,6 +94,12 @@ with sync_playwright() as p:
         for w,h in sizes:
             page.set_viewport_size({"width":w,"height":h})
             geometry()
+            rects=demo.locator(".v2-security-models>.v2-cell").evaluate_all("es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}))")
+            if w>760:
+                assert abs(rects[0]["y"]-rects[1]["y"])<1 and abs(rects[0]["w"]-rects[1]["w"])<1 and abs(rects[0]["h"]-rects[1]["h"])<1,(code,w,rects)
+            else:
+                assert rects[1]["y"]>rects[0]["y"] and abs(rects[0]["w"]-rects[1]["w"])<1,(code,w,rects)
+            assert demo.evaluate("e=>e.scrollWidth<=e.clientWidth+1"),(code,w,"diagram overflow")
             art=page.locator("#hero-device > .touch-art")
             assert art.bounding_box()["height"]>=270,(code,w,h,"device too small")
             assert page.locator("#hero-device").evaluate("e=>getComputedStyle(e).backgroundImage")=="none",(code,w,h,"decorative background")

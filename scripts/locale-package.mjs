@@ -80,7 +80,9 @@ export function v2Catalog(read,review=false){
  const source=parse(read,'localization/v2/en.json'),result={};
  const tokens=s=>[...s.matchAll(/\{([a-z]+)\}/g)].map(m=>m[1]).sort().join(',');
  const validate=(a,b,k)=>{if(typeof a==='string'){if(typeof b!=='string'||!b.trim()||tokens(a)!==tokens(b)||/[<>]/.test(b))throw Error('Invalid V2 copy '+k);return}if(!b||JSON.stringify(Object.keys(a).sort())!==JSON.stringify(Object.keys(b).sort()))throw Error('V2 shape '+k);for(const key of Object.keys(a))validate(a[key],b[key],k+'.'+key)};
- for(const code of done){const pack=parse(read,'localization/v2/'+code+'.json');validate(source,pack,code);result[code]=pack}
+ const diagrams=parse(read,'localization/v2/security-diagram.json'),diagramKeys=["power","today","strong","unlimited","shortKey","algorithm","stream","randomness","fresh","data","search","limited","more","exhaustive","schematic"];
+ if(Object.keys(diagrams).length!==release.length||release.some(c=>!Object.hasOwn(diagrams,c)))throw Error('Security diagram locale coverage');
+ for(const code of done){const pack=parse(read,'localization/v2/'+code+'.json');validate(source,pack,code);const diagram=diagrams[code];if(Object.keys(diagram).sort().join(',')!==[...diagramKeys].sort().join(','))throw Error('Security diagram shape '+code);for(const key of diagramKeys)validate(diagrams.en[key],diagram[key],code+'.diagram.'+key);result[code]={...pack,diagram}}
  return review||active===undefined?result:Object.fromEntries(active.map(c=>[c,result[c]]));
 }
 export function v2CopyRuntime(read,review=false){

@@ -7,23 +7,34 @@ function section(id,n,label,title,body){const el=document.createElement('section
 function nav(items){$('nav').innerHTML=items.map(([s,u])=>'<a href="'+esc(u)+'">'+esc(s)+'</a>').join('')}
 function page(home,label,title,desc){const el=document.createElement('section');el.className='v2-page-title';el.id='top';el.innerHTML='<a href="'+esc(home)+'">← '+esc(label)+'</a><h1>'+esc(title)+'</h1>'+p(desc);return el}
 function flow(labels,arrows){return '<div class="v2-flow">'+labels.map((s,i)=>(i?'<b aria-hidden="true">'+esc(arrows?.[i-1]||'→')+'</b>':'')+'<span>'+esc(s)+'</span>').join('')+'</div>'}
-function comparison(items,labels){return '<div class="v2-cols v2-comparison">'+items.map(([mark,index,title,desc,note])=>'<div class="v2-cell">'+(mark?modelMark(mark,labels,desc):'')+(index?'<span class="v2-model-index">'+esc(index)+'</span>':'')+'<h3>'+esc(title)+'</h3>'+p(desc)+(note?'<span class="v2-model-note">'+esc(note)+'</span>':'')+'</div>').join('')+'</div>'}
+function comparison(items,labels,diagram,hero){
+ const cards='<div class="v2-cols v2-comparison'+(diagram?' v2-security-models':'')+'">'+items.map(([mark,index,title,desc,note])=>'<div class="v2-cell">'+(mark?modelMark(mark,labels,diagram,hero,desc):'')+(index?'<span class="v2-model-index">'+esc(index)+'</span>':'')+'<h3>'+esc(title)+'</h3>'+p(desc)+(note?'<span class="v2-model-note">'+esc(note)+'</span>':'')+'</div>').join('')+'</div>';
+ if(!diagram)return cards;
+ return '<div class="v2-security-demo" data-power="0"><div class="v2-power-controls"><strong id="v2-power-label">'+esc(diagram.power)+'</strong><div class="v2-power-options" role="group" aria-labelledby="v2-power-label">'+[diagram.today,diagram.strong,diagram.unlimited].map((s,i)=>'<button type="button" data-power-choice="'+i+'" aria-pressed="'+(i===0)+'">'+esc(s)+'</button>').join('')+'</div></div>'+cards+'<p class="v2-diagram-caveat">'+esc(diagram.schematic)+'</p></div>';
+}
 function primer(rows){return '<div class="v2-primer">'+rows.map(([label,body],i)=>(i?'<span aria-hidden="true">→</span>':'')+'<div><small>'+esc(label)+'</small><strong>'+esc(body)+'</strong></div>').join('')+'</div>'}
-function modelMark(kind,labels,desc){
+function modelMark(kind,labels,d,hero,desc){
+ const hard=kind==='hard';
  const label=s=>'<span class="v2-diagram-label">'+esc(s)+'</span>';
- const bit=s=>'<code dir="ltr">'+s+'</code>';
- const head='<div class="v2-diagram-input">'+label(labels.cipher)+bit('1100')+'</div>';
- if(kind==='hard'){
-  const candidates=['0000','0001','0010','0011','0100','0101','0110','0111','1000','1001','1010','1011'];
-  return '<div class="v2-model-mark v2-model-search" role="img" aria-label="'+esc(desc)+'">'+head+
-   '<div class="v2-diagram-arrow" aria-hidden="true">↓</div>'+
-   '<div class="v2-search-field">'+label(labels.keyRow)+'<div class="v2-search-keys" dir="ltr">'+candidates.map((k,i)=>'<span class="'+(i<6?'v2-key-tried':i===6?'v2-key-current':'v2-key-pending')+'">'+bit(k)+(i===6?'<span aria-hidden="true">?</span>':'')+'</span>').join('')+'</div></div></div>';
- }
- const alternatives=[['1100','0000'],['0110','1010'],['0011','1111']];
- if(alternatives.some(([k,m])=>(parseInt(k,2)^parseInt(m,2))!==12))throw Error('Invalid OTP illustration');
- return '<div class="v2-model-mark v2-model-secret" role="img" aria-label="'+esc(desc)+'">'+head+
-  '<svg class="v2-diagram-branches" viewBox="0 0 300 27" aria-hidden="true"><path d="M150 1V9M50 25V9H250V25M150 9V25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M46 20l4 5 4-5m92 0 4 5 4-5m92 0 4 5 4-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'+
-  '<div class="v2-otp-alternatives" dir="ltr">'+alternatives.map(([k,m])=>'<div class="v2-otp-option">'+label(labels.keyRow)+bit(k)+'<span class="v2-otp-equals" aria-hidden="true">⊕ ↓</span>'+label(labels.msg)+bit(m)+'</div>').join('')+'</div></div>';
+ const tiles=(style,count=8)=>'<div class="v2-diagram-tiles '+style+'" aria-hidden="true" dir="ltr">'+Array.from({length:count},()=>'<i></i>').join('')+'</div>';
+ const arrow='<span class="v2-diagram-arrow" aria-hidden="true">↓</span>';
+ const stage=(name,body)=>'<div class="v2-diagram-stage">'+label(name)+body+'</div>';
+ const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+ const process='<div class="v2-diagram-process">'+lock+'<span>'+esc(hard?d.algorithm:'One-Time Pad')+'</span></div>';
+ const top='<div class="v2-diagram-flow">'+stage(hard?d.shortKey:d.randomness,tiles(hard?'v2-short-secret':'v2-fresh-secret',hard?1:8))+arrow+process+arrow+stage(hard?d.stream:d.fresh,tiles(hard?'v2-derived-stream':'v2-fresh-secret'))+arrow+stage(d.data,tiles('v2-protected-data'))+'</div>';
+ const bottom=hard?'<div class="v2-diagram-attack"><svg class="v2-attacker-icon" viewBox="0 0 62 62" aria-hidden="true"><rect x="4" y="8" width="54" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 18l7 6-7 6m14 0h16M31 44v8M16 52h30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="v2-attack-arrow" aria-hidden="true">→</span><div class="v2-search-field">'+label(d.search)+'<div class="v2-search-keys" aria-hidden="true" dir="ltr">'+Array.from({length:12},(_,i)=>'<i data-candidate="'+i+'"></i>').join('')+'</div></div></div>':
+ '<div class="v2-diagram-ambiguity"><div class="v2-diagram-cipher">'+esc(labels.cipher)+'</div><svg class="v2-diagram-branches" viewBox="0 0 300 27" aria-hidden="true"><path d="M150 1V9M50 25V9H250V25M150 9V25M46 20l4 5 4-5m92 0 4 5 4-5m92 0 4 5 4-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div class="v2-otp-alternatives">'+['A','B','C'].map(c=>'<div class="v2-otp-option"><span>'+esc(labels.msg)+' <bdi>'+c+'</bdi></span><b aria-hidden="true">?</b></div>').join('')+'</div></div>';
+ const status=hard?'<strong class="v2-model-state" data-search-status role="status" aria-live="polite">'+esc(d.limited)+'</strong>':'<strong class="v2-model-state"><bdi>0</bdi> '+esc(hero.zero)+'</strong>';
+ return '<div class="v2-model-mark '+(hard?'v2-model-search':'v2-model-secret')+'">'+top+'<div class="v2-model-outcome">'+bottom+status+(hard?'':'<small class="v2-diagram-condition">'+esc(hero.condition)+'</small>')+'</div></div>';
+}
+function bindSecurity(section,d){
+ const demo=section.querySelector('.v2-security-demo');
+ if(!demo)return;
+ const buttons=[...demo.querySelectorAll('[data-power-choice]')],status=demo.querySelector('[data-search-status]');
+ const states=[d.limited,d.more,d.exhaustive];
+ const choose=i=>{demo.dataset.power=String(i);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));status.textContent=states[i]};
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+ choose(0);
 }
 function panopticon(d){const rays=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,x=150+112*Math.sin(a),y=150+112*Math.cos(a);return '<path d="M150 150 L'+x.toFixed(2)+' '+y.toFixed(2)+'" stroke="#c28d94" stroke-opacity=".22"/><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="4" fill="#dce0e5" opacity=".75"/>'}).join('');return '<figure class="v2-panopticon"><svg class="v2-pan-svg" viewBox="0 0 300 300" role="img" aria-label="'+esc(d.panAlt)+'"><g fill="none" stroke="#8e99a8"><circle cx="150" cy="150" r="139" opacity=".35"/><circle cx="150" cy="150" r="121" stroke-dasharray="2 5"/><circle cx="150" cy="150" r="92" opacity=".3"/><circle cx="150" cy="150" r="42" opacity=".5"/>'+rays+'<circle cx="150" cy="150" r="18" fill="#15191f" stroke="#e59aa4" stroke-width="2"/><path d="M138 150 Q150 138 162 150 Q150 162 138 150Z" stroke="#e59aa4"/><circle cx="150" cy="150" r="3" fill="#e59aa4"/></g></svg><figcaption><span class="v2-step">'+esc(d.panLabel)+' / 01</span><h3>'+esc(d.panTitle)+'</h3><p>'+esc(d.panText)+'</p><p class="v2-pan-caption">'+esc(d.panCaption)+'</p></figcaption></figure>'}
 
@@ -69,7 +80,7 @@ function mount(x,locale){
   header([[x.nav[0],'#why'],['One-Time Pad','#math'],[d.endpoint.nav,'#endpoint'],[x.nav[2],'#device'],[x.nav[4],'#research']]);
   const y=d.why,s=d.security,o=d.otp,e=d.endpoint,k=d.pair,f=d.finish;
   const whyNew=section('why','01',c('why').label,y.title,p(y.intro)+strong(y.callout)+p(y.pan)+htmlP(interpolate(y.history,{commit:a('https://github.com/tugra/otpphone/commit/dde45d72a62a3a50d14893d7c7f2d6a7be61a675',y.commit)}))+htmlP(a(sources,y.sources)));
-  const compare=section('security','02',s.label,s.title,p(s.intro)+comparison([['hard','01 / '+s.index1,s.name1,s.desc1,s.assurance1],['secret','02 / '+s.index2,s.name2,s.desc2,s.assurance2]],x.otp)+strong(s.callout));
+  const compare=section('security','02',s.label,s.title,p(s.intro)+comparison([['hard','01 / '+s.index1,s.name1,s.desc1,s.assurance1],['secret','02 / '+s.index2,s.name2,s.desc2,s.assurance2]],x.otp,d.diagram,d.hero)+strong(s.callout));
   const otp=section('math','03','ONE-TIME PAD',o.title,p(o.intro)+p(o.principle)+invariant+primer([['01 / ALICE',o.alice],['02 / '+o.network,x.otp.cipher],['03 / BOB',o.recover]])+htmlP(interpolate(o.shannon,{paper:a('https://doi.org/10.1002/j.1538-7305.1949.tb00928.x','Communication Theory of Secrecy Systems')}))+window.OTPV2Lesson.markup(x,d,locale,eng)+htmlP(esc(o.auth)+' '+a(eng+'#authentication',o.authLink)));
   const endpointNew=section('endpoint','04',e.label,e.title,p(e.intro)+panopticon(e)+p(e.cases)+strong(e.callout)+p(e.network)+htmlP(a(R('research')+'#surveillance-evidence',e.sourceLink)));
   const oldFlow=endpoint.querySelector('.learning-instrument');if(oldFlow)endpointNew.querySelector('.chapter-body').append(oldFlow);
@@ -78,7 +89,7 @@ function mount(x,locale){
   const domains=db.querySelector('.domains'),network=db.querySelector('.flow');if(domains&&network){const arch=document.createElement('div');arch.className='v2-architecture';arch.setAttribute('aria-label',d.device.aria);domains.before(arch);arch.append(...domains.children);const net=document.createElement('div');net.className='v2-network-link';net.innerHTML='<span aria-hidden="true">↕</span><b>'+esc(x.archLabels[9])+'</b>';arch.append(net);domains.remove();network.remove()}
   const pair=section('call','06',k.label,k.title,p(k.intro)+flow([k.meet,k.keys,k.remote])+p(k.scale)+htmlP(a(R('provisioning'),k.link)));const alias=document.createElement('span');alias.id='keys';pair.prepend(alias);
   const finish=section('research','07',f.label,f.title,p(f.intro)+p(f.status)+htmlP(a('https://github.com/tugra/otpphone',ui.source))+cards());
-  join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);window.OTPV2Lesson.bind(x,d,locale);
+  join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);bindSecurity(compare,d.diagram);window.OTPV2Lesson.bind(x,d,locale);
  }
  return true;
 }

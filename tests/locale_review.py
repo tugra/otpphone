@@ -60,6 +60,17 @@ with sync_playwright() as p:
                     page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
                     assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
                     check_geometry(page,(engine,code,theme,'V2 home'))
+                    demo=page.locator('#security .v2-security-demo')
+                    assert demo.get_attribute('data-power')=='0'
+                    stable=demo.locator('.v2-model-secret').inner_text()
+                    for level in range(3):
+                        choice=demo.locator('[data-power-choice="'+str(level)+'"]')
+                        choice.click()
+                        assert choice.get_attribute('aria-pressed')=='true'
+                        assert demo.get_attribute('data-power')==str(level)
+                        assert demo.locator('.v2-model-secret').inner_text()==stable
+                    assert demo.evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(engine,code,theme,'diagram overflow')
+
                     for card in ['.hero-art','#hero-device','.v2-panopticon']:
                         assert page.locator(card).evaluate("e=>{const s=getComputedStyle(e);return s.overscrollBehavior==='auto' && s.overflowY==='clip' && s.touchAction.includes('pan-y')}"),(engine,code,theme,card,'scroll boundary')
 
