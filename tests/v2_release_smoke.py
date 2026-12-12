@@ -59,6 +59,9 @@ with sync_playwright() as p:
         assert page.locator(".chapter").evaluate_all("xs=>xs.map(x=>x.id)")==["why","security","math","endpoint","device","call","research"]
         assert page.locator(".library-card").count()==7
         assert page.locator(".hero-art .v2-device-dock").count()==1
+        for card in [".hero-art","#hero-device",".v2-panopticon"]:
+            assert page.locator(card).evaluate("e=>{const s=getComputedStyle(e);return s.overscrollBehavior==='auto' && s.overflowY==='clip' && s.touchAction.includes('pan-y')}"),(code,card,"card traps scroll")
+
         assert page.locator(".hero-art .v2-hero-signal").count()==0
         assert page.locator("#math .v2-otp-invariant").count()==1
         assert page.locator("#security .v2-search-keys>span").count()==12
@@ -104,6 +107,10 @@ with sync_playwright() as p:
             response=page.goto(urljoin(base,route),wait_until="load")
             assert response and response.ok,(code,route,response.status if response else None)
             expect(page.locator("html")).to_have_attribute("lang",code)
+            for w,h in [(320,568),(390,844),(1280,800)]:
+                page.set_viewport_size({"width":w,"height":h})
+                geometry()
+
             assert page.locator("html").get_attribute("data-v2")=="true",(code,route,"V2 not mounted")
             assert set(page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)"))==set(expected_locales)
             geometry()
@@ -120,5 +127,33 @@ with sync_playwright() as p:
     expect(page.locator("html")).to_have_attribute("lang","tr")
     expect(page.locator("h1")).to_have_text(page.evaluate("window.OTPV2Copy.tr.hero.headline"))
     assert not errors,errors
+    # Chromium CDP dispatches native touch gestures instead of synthetic DOM events.
+    if args.engine=="chromium":
+        mobile=browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,reduced_motion="reduce")
+        touch=mobile.new_page()
+        touch.goto(base+"?lang=tr",wait_until="load")
+        session=mobile.new_cdp_session(touch)
+        for selector in ["#hero-device > .touch-art",".v2-panopticon .v2-pan-svg"]:
+            target=touch.locator(selector)
+            target.scroll_into_view_if_needed()
+            touch.evaluate("(e)=>{const b=e.getBoundingClientRect();window.scrollBy(0,b.top+b.height/2-innerHeight/2)}",target.element_handle())
+            b=target.bounding_box()
+            x=round(b["x"]+b["width"]/2)
+            y=round(b["y"]+b["height"]/2)
+            for direction in [-1,1]:
+                before=touch.evaluate("scrollY")
+                session.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x,"y":y}]})
+                for step in range(1,9):
+                    session.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":x,"y":y+direction*step*14}]})
+                    touch.wait_for_timeout(20)
+                session.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+                touch.wait_for_function("([before,direction])=>direction*(before-scrollY)>30",arg=[before,direction])
+                touch.wait_for_timeout(250)
+                touch.evaluate("(e)=>{const b=e.getBoundingClientRect();window.scrollBy(0,b.top+b.height/2-innerHeight/2)}",target.element_handle())
+                b=target.bounding_box()
+                x=round(b["x"]+b["width"]/2)
+                y=round(b["y"]+b["height"]/2)
+        mobile.close()
+        print("Native bidirectional touch scrolling over device and panopticon passed",flush=True)
     browser.close()
 print("V2 all-language production browser smoke passed:",args.engine,flush=True)

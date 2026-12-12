@@ -27,7 +27,6 @@
 
 /* Shared navigation controls and native scroll boundaries. */
 html,body{overscroll-behavior:none}
-*,*::before,*::after{overscroll-behavior:none}
 #site-header.site-chrome #language{
  appearance:none;-webkit-appearance:none;-moz-appearance:none;
  padding-inline:10px 30px;

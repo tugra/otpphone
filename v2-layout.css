@@ -321,3 +321,11 @@ html[data-v2][dir=rtl] #main .v2-otp-option .v2-diagram-label{direction:rtl}
 @media(max-width:480px){html[data-v2] #main .hero-art{border-radius:12px}html[data-v2] #main .hero-art-top{padding:12px 14px 0}html[data-v2] #main .hero-art .v2-device-dock{padding:10px 12px 8px}html[data-v2] #main .hero-art figcaption{padding:0 12px 12px}html[data-v2] #main #security .v2-model-mark{padding:9px;min-height:220px}html[data-v2] #main #security .v2-model-mark code{font-size:.83rem}html[data-v2] #main .v2-diagram-label{font-size:.65rem}}
 @media(min-width:901px) and (max-height:710px){html[data-v2] #main .hero-art .touch-art{height:clamp(280px,46svh,340px)}}
 @media(max-width:360px){html[data-v2] #main .hero-art .device-rotation{grid-template-columns:minmax(0,1fr) 34px}html[data-v2] #main .hero-art .device-rotation label{grid-column:1/-1;max-inline-size:none}}
+
+/* Only the viewport suppresses rubber-banding. Decorative clipping must not
+   create nested scroll containers or prevent a vertical swipe on the page. */
+html[data-v2] #main :is(.hero-art,.hero-art .touch-stage,.v2-panopticon){overflow:clip;overscroll-behavior:auto;touch-action:pan-y pinch-zoom}
+html[data-v2] #main :is(.hero-art .touch-art,.v2-pan-svg){touch-action:pan-y pinch-zoom}
+html[data-v2] #main .hero-art input[type=range]{touch-action:auto}
+/* Permit emergency wrapping of long localized compounds, without hyphenation. */
+html[data-v2] .reference-page main :is(h1,h2,h3,h4){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;word-break:normal;hyphens:none;-webkit-hyphens:none}

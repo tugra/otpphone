@@ -60,6 +60,9 @@ with sync_playwright() as p:
                     page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
                     assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
                     check_geometry(page,(engine,code,theme,'V2 home'))
+                    for card in ['.hero-art','#hero-device','.v2-panopticon']:
+                        assert page.locator(card).evaluate("e=>{const s=getComputedStyle(e);return s.overscrollBehavior==='auto' && s.overflowY==='clip' && s.touchAction.includes('pan-y')}"),(engine,code,theme,card,'scroll boundary')
+
                     if code in {'ar','he','fa'}:
                         labels=page.locator('#hero-device .touch-art text').all_text_contents()
                         script={'ar':r'[\u0600-\u06ff]','fa':r'[\u0600-\u06ff]','he':r'[\u0590-\u05ff]'}[code]
