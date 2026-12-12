@@ -43,6 +43,19 @@ with sync_playwright() as p:
                     assert page.locator('.hero h1').inner_text()==v2['hero']['headline']
                     assert page.locator('.library-card').count()==7
                     assert page.locator('#nav').get_attribute('aria-label')==page.evaluate('c=>window.OTPShared.inline(c).navigation',lang)
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
+                    page.locator('#hero-inside').click()
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
+                    page.locator('#hero-inside').click()
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
+                    page.locator('#hero-side').click()
+                    assert page.locator('#hero-device').get_attribute('data-view')=='side'
+                    assert page.locator('#hero-device .device-side-legend li:visible').count()==6
+                    page.locator('#hero-side').click()
+                    assert page.locator('#hero-device').get_attribute('data-view')=='exterior'
+                    page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
+                    assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
+                    page.locator('#hero-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
                     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")=='auto'
                     screenshot(page,name+'-v2-home')
                     page.locator('#skip').focus()
@@ -63,21 +76,6 @@ with sync_playwright() as p:
                         assert page.locator('a[href*="research-explorer.html"]').count()==0
                         assert page.locator('.interface-labels li').count()==6
                         assert page.locator('.pairing-art').count()==1
-                        page.locator('#hero-inside').click()
-                        assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
-                        page.locator('#hero-inside').click()
-                        assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
-                        page.locator('#hero-side').click()
-                        assert page.locator('#hero-device').get_attribute('data-view')=='side'
-                        assert page.locator('#hero-device .device-side-legend li:visible').count()==6
-                        assert not page.locator('#hero-device > .touch-art').is_visible()
-                        check_geometry(page,(name,w,h,'hero side'))
-                        page.locator('#hero-side').click()
-                        assert page.locator('#hero-device').get_attribute('data-view')=='exterior'
-                        assert page.locator('#hero-device > .touch-art').is_visible()
-                        page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
-                        assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
-                        page.locator('#hero-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
                         assert page.locator('.v2-page-title h1').is_visible()
                         assert page.locator('#symbols').evaluate("""e=>{const a=e.getBoundingClientRect();return e.scrollHeight<=e.clientHeight+1 && [...e.children].every(b=>b.getBoundingClientRect().bottom<=a.bottom+1)}"""),(name,w,'alphabet clipped')
                         if (w,h) in [(390,844),(1280,720),(768,1024)]:

@@ -19,10 +19,10 @@ def palette(page,mode):
         meta:document.querySelector('meta[name="color-scheme"]').content};
     }""")
     light=mode=='light'
-    assert result['bg']==('rgb(232, 233, 235)' if light else 'rgb(44, 46, 51)'),result
+    assert result['bg']==('rgb(244, 244, 242)' if light else 'rgb(21, 23, 26)'),result
     assert result['header']==result['bg'],result
-    assert result['text']==('rgb(41, 43, 48)' if light else 'rgb(222, 223, 228)'),result
-    assert result['surface']==('#eff0f2' if light else '#35383e'),result
+    assert result['text']==('rgb(36, 39, 43)' if light else 'rgb(231, 232, 233)'),result
+    assert result['surface']==('#eceef0' if light else '#202327'),result
     assert ('light' in result['scheme'] and 'dark' not in result['scheme']) if light else result['scheme']=='dark',result
     assert result['meta']==('only light' if light else 'dark'),result
     assert page.locator('#theme').get_attribute('aria-pressed')==('false' if light else 'true')

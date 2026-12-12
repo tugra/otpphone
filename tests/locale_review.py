@@ -42,6 +42,22 @@ with sync_playwright() as p:
                 page=ctx.new_page()
                 errors=[]
                 page.on('pageerror',lambda e: errors.append(str(e)))
+                if code in v2_codes:
+                    page.set_viewport_size({'width':390,'height':844})
+                    page.goto(base+'?lang='+code,wait_until='domcontentloaded')
+                    v2=json.loads((root/'localization/v2'/f'{code}.json').read_text())
+                    assert page.locator('html').get_attribute('data-v2')=='true'
+                    assert page.locator('.hero h1').inner_text()==v2['hero']['headline']
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
+                    page.locator('#hero-inside').click()
+                    assert page.locator('#hero-device').get_attribute('data-expanded')=='false'
+                    page.locator('#hero-inside').click()
+                    page.locator('#hero-side').click()
+                    assert page.locator('#hero-device').get_attribute('data-view')=='side'
+                    page.locator('#hero-side').click()
+                    page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
+                    assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
+                    check_geometry(page,(engine,code,theme,'V2 home'))
                 for width,height in [(320,568),(390,844),(1280,720)]:
                     page.set_viewport_size({'width':width,'height':height})
                     view='&view=engineering' if code in v2_codes else ''
@@ -51,8 +67,14 @@ with sync_playwright() as p:
                         v2=json.loads((root/'localization/v2'/f'{code}.json').read_text())
                         assert page.locator('html').get_attribute('data-v2')=='true'
                         assert page.locator('.v2-page-title h1').inner_text()==v2['lab']['title']
+                        palette={'light':('rgb(244, 244, 242)','rgb(36, 39, 43)','#eceef0'),
+                                 'dark':('rgb(21, 23, 26)','rgb(231, 232, 233)','#202327')}[theme]
                     else:
                         assert page.locator('.hero h1').inner_text()==narrative['hero']
+                        palette={'light':('rgb(232, 233, 235)','rgb(41, 43, 48)','#eff0f2'),
+                                 'dark':('rgb(44, 46, 51)','rgb(222, 223, 228)','#35383e')}[theme]
+                    colors=page.evaluate("""() => {const r=getComputedStyle(document.documentElement),b=getComputedStyle(document.body);return [b.backgroundColor,b.color,r.getPropertyValue('--surface').trim()]}""")
+                    assert tuple(colors)==palette,(code,theme,colors,palette)
                     assert set(page.locator('#language option').evaluate_all('(es)=>es.map(e=>e.value)'))==expected_codes
                     assert page.locator('meta[name=robots][content="noindex,nofollow"]').count()==int(review)
                     assert page.locator('#alphabet-select option').count()==43
@@ -63,7 +85,8 @@ with sync_playwright() as p:
                     assert page.locator('#authentication .auth-comparison strong').all_text_contents()==['1/17','1/2¹²⁸']
                     assert '10⁻³⁹' in page.locator('#authentication .auth-comparison').inner_text()
                     assert narrative['learning']['authCaveat'] in page.locator('#authentication .auth-comparison').inner_text()
-                    assert 'OPTICAL' not in page.locator('#hero-device svg').first.text_content()
+                    device_svg='#assembly-device svg' if code in v2_codes else '#hero-device svg'
+                    assert 'OPTICAL' not in page.locator(device_svg).first.text_content()
                     assert page.locator('html').get_attribute('dir')==('rtl' if code in {'ar','he','fa'} else 'ltr')
                     check_geometry(page,(engine,code,theme,width,'main'))
                     if code in {'ar','he','fa'}:
@@ -83,16 +106,17 @@ with sync_playwright() as p:
                         if args.screenshots and width in {390,1280}:
                             args.screenshots.mkdir(parents=True,exist_ok=True)
                             page.screenshot(path=str(args.screenshots/f'{engine}-{code}-{theme}-{width}-hero.png'),animations='disabled')
-                    page.locator('#hero-inside').click()
-                    assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
-                    page.locator('#hero-inside').click()
-                    page.locator('#hero-side').click()
-                    assert page.locator('#hero-device').get_attribute('data-view')=='side'
-                    check_geometry(page,(engine,code,theme,width,'side'))
-                    page.locator('#hero-side').click()
-                    page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
-                    assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
-                    page.locator('#hero-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
+                    if code not in v2_codes:
+                        page.locator('#hero-inside').click()
+                        assert page.locator('#hero-device').get_attribute('data-expanded')=='true'
+                        page.locator('#hero-inside').click()
+                        page.locator('#hero-side').click()
+                        assert page.locator('#hero-device').get_attribute('data-view')=='side'
+                        check_geometry(page,(engine,code,theme,width,'side'))
+                        page.locator('#hero-side').click()
+                        page.locator('#hero-rotation').evaluate("(e)=>{e.value=-90;e.dispatchEvent(new Event('input'))}")
+                        assert page.locator('#hero-device').get_attribute('data-angle')=='-90'
+                        page.locator('#hero-rotation').evaluate("(e)=>{e.value=32;e.dispatchEvent(new Event('input'))}")
                     page.locator('#alphabet-select').select_option('en')
                     page.locator('#message').fill('ABCDEF')
                     assert len(page.locator('#key').input_value())==6
