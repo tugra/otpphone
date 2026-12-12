@@ -61,7 +61,7 @@ function mount(x,locale){
   const domains=db.querySelector('.domains'),network=db.querySelector('.flow');if(domains&&network){const arch=document.createElement('div');arch.className='v2-architecture';arch.setAttribute('aria-label',d.device.aria);domains.before(arch);arch.append(...domains.children);const net=document.createElement('div');net.className='v2-network-link';net.innerHTML='<span aria-hidden="true">↕</span><b>'+esc(x.archLabels[9])+'</b>';arch.append(net);domains.remove();network.remove()}
   const pair=section('call','06',k.label,k.title,p(k.intro)+flow([k.meet,k.keys,k.remote])+p(k.scale)+htmlP(a(R('provisioning'),k.link)));const alias=document.createElement('span');alias.id='keys';pair.prepend(alias);
   const finish=section('research','07',f.label,f.title,p(f.intro)+p(f.status)+htmlP(a('https://github.com/tugra/otpphone',ui.source))+cards());
-  join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);$('hero-inside').click();window.OTPV2Lesson.bind(x,d,locale);
+  join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);window.OTPV2Lesson.bind(x,d,locale);
  }
  return true;
 }
