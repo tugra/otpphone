@@ -50,7 +50,12 @@ with sync_playwright() as p:
         expect(page.locator("html")).to_have_attribute("dir","rtl" if code in {"ar","he","fa"} else "ltr")
         expect(page.locator("#language")).to_have_value(code)
         expect(page.locator("h1")).to_have_text(copy["hero"]["headline"])
+        expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
+        expect(page.locator("#hero-inside")).to_have_attribute("aria-pressed","false")
+        page.locator("#hero-inside").click()
         expect(page.locator("#hero-device")).to_have_attribute("data-expanded","true")
+        page.locator("#hero-inside").click()
+        expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
         assert page.locator(".chapter").evaluate_all("xs=>xs.map(x=>x.id)")==["why","security","math","endpoint","device","call","research"]
         assert page.locator(".library-card").count()==7
         assert page.locator("#v2-cipher").inner_text().strip()
@@ -65,6 +70,10 @@ with sync_playwright() as p:
         for w,h in sizes:
             page.set_viewport_size({"width":w,"height":h})
             geometry()
+            art=page.locator("#hero-device > .touch-art")
+            assert art.bounding_box()["height"]>=270,(code,w,h,"device too small")
+            assert page.locator("#hero-device").evaluate("e=>getComputedStyle(e).backgroundImage")=="none",(code,w,h,"decorative background")
+            assert page.locator("#hero-inside").bounding_box()["height"]>=44
         page.set_viewport_size({"width":1280,"height":800})
 
         # Both themes and each V2 view must remain available for every language.
