@@ -14,7 +14,7 @@
     "intro": "Bir görüşmenin kaydedilmesi ile içeriğinin anlaşılması aynı şey değildir. Fakat bugün çözülemeyen şifreli bir görüşme, gelecekte daha güçlü bir yapay zeka, kuantum bilgisayar veya yeni matematiksel yöntemle çözülebilir. Saldırganın yalnızca bugünkü gücünü değil, yarın ne yapabileceğini de düşünmek zorundayız.",
     "callout": "Gözetim kapasitesi artarken özgürce konuşabilmek, teknoloji yarışının sonucuna bağlı kalmamalı.",
     "pan": "Panoptikon çağında sürekli izlenmek gerekmez; izlenip izlenmediğini bilememek bile davranışlarımızı değiştirir. Mahremiyet, özgürce düşünmenin ve iletişim kurmanın temelidir.",
-    "history": "25 Kasım 2026 tarihli ilk araştırma metnimizden sonra bu soru daha da güncel hale geldi. 2 Aralık’ta {commit} oluşturuldu. Aralık başında NSA ve teknoloji şirketleri yeni kriptografik bulgular nedeniyle kuantum sonrası standartlara geçişi hızlandırma çağrısı yaptı. 5 Aralık’ta OpenAI ve Anthropic temel matematikte zayıflıklar keşfettiklerini açıkladı.",
+    "history": "25 Kasım 2026 tarihli ilk araştırma metnimizden sonra bu soru daha da güncel hale geldi. 2 Aralık’ta {commit} oluşturduk. Aralık başında NSA ve teknoloji şirketleri yeni kriptografik bulgular nedeniyle kuantum sonrası standartlara geçişi hızlandırma çağrısı yaptı. 5 Aralık’ta OpenAI ve Anthropic temel matematikte zayıflıklar keşfettiklerini açıkladı.",
     "commit": "kamusal araştırma deposu ve whitepaper düzeni",
     "sources": "Güncel araştırmaları ve kaynakları incele"
   },

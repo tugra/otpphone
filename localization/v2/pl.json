@@ -14,7 +14,7 @@
     "intro": "Nagrywanie rozmowy nie oznacza zrozumienia jej treści. Zaszyfrowana rozmowa, której dziś nie da się odszyfrować, może jednak zostać odszyfrowana w przyszłości przez potężniejszą AI, komputer kwantowy lub nową metodę matematyczną. Musimy brać pod uwagę nie tylko to, co napastnik może zrobić dziś, lecz także to, do czego może być zdolny jutro.",
     "callout": "Wraz ze wzrostem możliwości inwigilacji swoboda wypowiedzi nie powinna zależeć od wyniku technologicznego wyścigu.",
     "pan": "W epoce panoptykonu ciągła obserwacja nie jest konieczna: sama niepewność, czy ktoś nas obserwuje, zmienia nasze zachowanie. Prywatność jest podstawą swobodnego myślenia i komunikacji.",
-    "history": "Pytanie to stało się jeszcze istotniejsze po opublikowaniu naszego pierwotnego tekstu badawczego z 25 listopada 2026 roku. 2 grudnia powstało {commit}. Na początku grudnia NSA i firmy technologiczne zaapelowały o szybsze przejście na standardy postkwantowe po nowych odkryciach kryptograficznych. 5 grudnia OpenAI i Anthropic ogłosiły odkrycie słabości w matematycznych podstawach.",
+    "history": "Pytanie to stało się jeszcze istotniejsze po opublikowaniu naszego pierwotnego tekstu badawczego z 25 listopada 2026 roku. 2 grudnia utworzyliśmy {commit}. Na początku grudnia NSA i firmy technologiczne zaapelowały o szybsze przejście na standardy postkwantowe po nowych odkryciach kryptograficznych. 5 grudnia OpenAI i Anthropic ogłosiły odkrycie słabości w matematycznych podstawach.",
     "commit": "publiczne repozytorium badań i struktura opracowania",
     "sources": "Poznaj najnowsze badania i źródła"
   },

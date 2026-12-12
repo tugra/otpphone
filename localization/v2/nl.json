@@ -14,7 +14,7 @@
     "intro": "Een gesprek opnemen is niet hetzelfde als de inhoud ervan begrijpen. Maar een versleuteld gesprek dat vandaag niet kan worden ontcijferd, kan in de toekomst misschien wel worden ontcijferd door krachtigere AI, een kwantumcomputer of een nieuwe wiskundige methode. We moeten niet alleen kijken naar wat een aanvaller vandaag kan doen, maar ook naar wat die morgen zou kunnen.",
     "callout": "Naarmate de mogelijkheden voor toezicht groeien, mag de vrijheid om te spreken niet afhangen van de uitkomst van een technologische wedloop.",
     "pan": "In het tijdperk van het panopticum is voortdurend toezicht niet nodig: zelfs onzekerheid over de vraag of we worden bekeken, verandert ons gedrag. Privacy is fundamenteel om vrij te kunnen denken en communiceren.",
-    "history": "Deze vraag werd nog relevanter na onze eerste onderzoekstekst van 25 november 2026. Op 2 december werd {commit} opgericht. Begin december riepen de NSA en technologiebedrijven na nieuwe cryptografische bevindingen op tot een snellere overstap naar postkwantumstandaarden. Op 5 december maakten OpenAI en Anthropic bekend zwakheden in de onderliggende wiskunde te hebben ontdekt.",
+    "history": "Deze vraag werd nog relevanter na onze eerste onderzoekstekst van 25 november 2026. Op 2 december hebben we {commit} opgezet. Begin december riepen de NSA en technologiebedrijven na nieuwe cryptografische bevindingen op tot een snellere overstap naar postkwantumstandaarden. Op 5 december maakten OpenAI en Anthropic bekend zwakheden in de onderliggende wiskunde te hebben ontdekt.",
     "commit": "de openbare onderzoeksrepository en de structuur van de whitepaper",
     "sources": "Bekijk recent onderzoek en bronnen"
   },

@@ -14,7 +14,7 @@
     "intro": "Recording a conversation is not the same as understanding its content. But an encrypted conversation that cannot be deciphered today might be deciphered in the future by more powerful AI, a quantum computer or a new mathematical method. We must consider not only what an attacker can do today, but what they may be able to do tomorrow.",
     "callout": "As surveillance capabilities grow, the freedom to speak should not depend on the outcome of a technological race.",
     "pan": "In the age of the panopticon, constant observation is unnecessary: even uncertainty about being watched changes our behavior. Privacy is fundamental to thinking and communicating freely.",
-    "history": "This question became even more relevant after our initial research text dated 25 November 2026. On 2 December, {commit} was established. In early December, the NSA and technology companies called for faster migration to post-quantum standards following new cryptographic findings. On 5 December, OpenAI and Anthropic announced discoveries of weaknesses in underlying mathematics.",
+    "history": "This question became even more relevant after our initial research text dated 25 November 2026. On 2 December, we established {commit}. In early December, the NSA and technology companies called for faster migration to post-quantum standards following new cryptographic findings. On 5 December, OpenAI and Anthropic announced discoveries of weaknesses in underlying mathematics.",
     "commit": "the public research repository and whitepaper structure",
     "sources": "Explore recent research and sources"
   },

@@ -14,7 +14,7 @@
     "intro": "Gravar uma conversa não é o mesmo que compreender seu conteúdo. Mas uma conversa cifrada que não pode ser decifrada hoje talvez possa ser decifrada no futuro por uma IA mais poderosa, um computador quântico ou um novo método matemático. Devemos considerar não só o que um atacante pode fazer hoje, mas também o que poderá fazer amanhã.",
     "callout": "À medida que os recursos de vigilância crescem, a liberdade de expressão não deve depender do resultado de uma corrida tecnológica.",
     "pan": "Na era do panóptico, a observação constante é desnecessária: até a incerteza sobre estar sendo observado muda nosso comportamento. A privacidade é fundamental para pensar e comunicar livremente.",
-    "history": "Esta questão ganhou ainda mais relevância após nosso texto inicial de pesquisa, datado de 25 de novembro de 2026. Em 2 de dezembro, foi estabelecido {commit}. No início de dezembro, a NSA e empresas de tecnologia defenderam uma migração mais rápida para padrões pós-quânticos após novas descobertas criptográficas. Em 5 de dezembro, OpenAI e Anthropic anunciaram a descoberta de fragilidades na matemática subjacente.",
+    "history": "Esta questão ganhou ainda mais relevância após nosso texto inicial de pesquisa, datado de 25 de novembro de 2026. Em 2 de dezembro, estabelecemos {commit}. No início de dezembro, a NSA e empresas de tecnologia defenderam uma migração mais rápida para padrões pós-quânticos após novas descobertas criptográficas. Em 5 de dezembro, OpenAI e Anthropic anunciaram a descoberta de fragilidades na matemática subjacente.",
     "commit": "o repositório público de pesquisa e a estrutura do artigo técnico",
     "sources": "Explore pesquisas e fontes recentes"
   },
