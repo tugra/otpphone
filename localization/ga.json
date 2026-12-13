@@ -39,7 +39,7 @@
       "title": "Slándáil na gcríochphointí",
       "paragraphs": [
         "Nuair a ghlaonn Alice ar Bob, gabhann a fón a guth, criptíonn sé é agus seolann sé thar an líonra é. Díchriptíonn fón Bob na sonraí agus seinneann sé an fhuaim. Cosnaíonn [[e2ee]] an t-ábhar le linn tarchurtha. Láimhseálann an dá ghléas [[plaintext]], mar sin tá a [[endpoint]] chomh tábhachtach céanna. Breathnóir éighníomhach ar thrácht líonra is ea Eve; is freasúra gníomhach é Mallory atá in ann teachtaireachtaí a athrú, a bhac nó a athsheoladh.",
-        "Cuireann Android, iOS, Windows, macOS agus Linux meicníochtaí luachmhara slándála ar fáil. Cosnaíonn Signal, SimpleX agus Session teachtaireachtaí, scarann Qubes OS fearainn slándála, agus feabhsaíonn Tails agus Tor Browser príobháideachas agus anaithnideacht. Braitheann na modhanna seo ar fad ar shláine na gcomhpháirteanna a láimhseálann sonraí inléite. Is féidir le hionsaitheoir a rialaíonn an timpeallacht sin comhrá a ghabháil ag a fhoinse.",
+        "Cuireann Android, iOS, Windows, macOS agus Linux meicníochtaí luachmhara slándála ar fáil. Cosnaíonn Signal, SimpleX, Session, Threema, Element, Briar agus Delta Chat teachtaireachtaí, scarann Qubes OS fearainn slándála, agus feabhsaíonn Tails agus Tor Browser príobháideachas agus anaithnideacht. Braitheann na modhanna seo ar fad ar shláine na gcomhpháirteanna a láimhseálann sonraí inléite. Is féidir le hionsaitheoir a rialaíonn an timpeallacht sin comhrá a ghabháil ag a fhoinse.",
         "D'fhéadfadh micreafón, comhpháirt dochtearraí nó próiseas pribhléideach atá curtha i mbaol comhrá a ghabháil roimh an gcriptiú. Laghdaíonn nuashonruithe agus deighilt ina urranna an nochtadh d'ionsaithe aitheanta. Cuireann scaradh fisiciúil, spreagtha ag prionsabal [[airgap]], bealach ar fáil chun rochtain dhíreach líonra a bhaint den chrua-earra íogair féin.",
         "Tá an timpeallacht fhisiciúil tábhachtach freisin. Is féidir le fóin, uaireadóirí, ríomhairí glúine agus micreafóin in aice láimhe caint a thaifeadadh. D'fhéadfadh gléas cumhachtaithe atá curtha i mbaol taifeadtaí a stóráil as líne agus iad a tharchur nuair a athnascann sé. Tugann málaí sciathaithe raidió aghaidh ar chomharthaí raidió; teastaíonn réamhchúraimí ar leith don phríobháideachas fuaimiúil, lena n-áirítear gléasanna taifeadta nach bhfuil gá leo a choinneáil ar shiúl.",
         "Cuireann otpphone an prionsabal seo i bhfeidhm trí fhearann RED atá aonraithe go leictreach, lena phróiseálaí, soláthar cumhachta, comhéadain fuaime agus stóras rúnda féin. Láimhseálann BLACK an líonrú. Iompraíonn dhá nasc optúla tiomnaithe aontreo frámaí criptithe fíordheimhnithe idir na fearainn. Fíoraíonn RED an ghlacadóra struchtúr an fhráma, úire agus clib fhíordheimhnithe Wegman–Carter sula scaoiltear gnáth-théacs. Ceaptar an teaglaim seo chun rochtain an ríomhaire líonra ar oibríochtaí íogaire a theorannú go géar; is spriocanna soiléire fíoraithe innealtóireachta iad an parsálaí, na dochtearraí agus an teorainn fhisiciúil."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Clár taighde teicniúil: 155 taifead",
+      "Clár taighde teicniúil: 174 taifead",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Iniúchadh agus próiseas slándála (21 Samhain 2026)",
+        "SimpleX · Iniúchadh agus próiseas slándála (24 Samhain 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

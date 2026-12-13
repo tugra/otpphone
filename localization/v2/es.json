@@ -56,7 +56,8 @@
     "cases": "No siempre podemos saber con certeza si un teléfono ha sido comprometido. Ataques sin clic documentados, como FORCEDENTRY y BLASTPASS, demostraron que es posible comprometer un dispositivo sin que el usuario pulse un enlace. Las vulnerabilidades desconocidas y las puertas traseras no reveladas agravan este problema de confianza.",
     "callout": "Si un atacante puede leer directamente la clave o el texto claro, no necesita romper el cifrado.",
     "network": "Desactivar el Wi-Fi o activar el modo avión depende del software; retirar una tarjeta SIM no elimina el resto del hardware de red. Si ese hardware sigue disponible, un sistema comprometido podría reactivarlo o almacenar datos para transmitirlos más tarde. Un icono en la pantalla no basta para establecer que esa posibilidad sea nula.",
-    "sourceLink": "Casos documentados y fuentes"
+    "sourceLink": "Casos documentados y fuentes",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar y Delta Chat ofrecen comunicación cifrada práctica, pero sigue siendo necesario confiar en los dispositivos que procesan el texto en claro. La confidencialidad del OTP ideal es independiente de la capacidad de cálculo; el aislamiento físico busca reducir la confianza en el dominio de red. Bajo los supuestos indicados puede ofrecer mayor confidencialidad del contenido, pero la seguridad global del dispositivo requiere validación experimental independiente."
   },
   "device": {
     "title": "Los secretos e Internet no tienen por qué compartir ordenador.",

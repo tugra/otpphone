@@ -183,7 +183,7 @@ with sync_playwright() as p:
                         assert page.locator('.reference-related a').count()==3
                         assert all('/'+code+'/' in href for href in page.locator('.reference-related a').evaluate_all('(es)=>es.map(e=>e.getAttribute("href"))'))
                         if kind=='technical-register':
-                            assert page.locator('section[id^="register-"] article').count()==155
+                            assert page.locator('section[id^="register-"] article').count()==174
                             assert 'Original documentation ↗' not in page.locator('section[id^="register-"] article a').all_text_contents()
                             assert page.locator('main nav').first.get_attribute('aria-label')==ui['inline']['sections']
                             assert page.locator('#record-next').inner_text()==ui['inline']['next']

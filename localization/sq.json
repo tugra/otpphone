@@ -39,7 +39,7 @@
       "title": "Siguria e pajisjeve fundore",
       "paragraphs": [
         "Kur Alice telefonon Bob, telefoni i saj regjistron zërin, e shifron dhe e dërgon nëpërmjet rrjetit. Telefoni i Bob deshifron të dhënat dhe riprodhon tingullin. [[e2ee]] mbron përmbajtjen gjatë transmetimit. Të dyja pajisjet përpunojnë [[plaintext]], ndaj [[endpoint]] e tyre është po aq e rëndësishme. Eve është vëzhguese pasive e trafikut të rrjetit; Mallory është kundërshtar aktiv që mund të ndryshojë, bllokojë ose ritransmetojë mesazhe.",
-        "Android, iOS, Windows, macOS dhe Linux ofrojnë mekanizma të vlefshëm sigurie. Signal, SimpleX dhe Session mbrojnë mesazhet, Qubes OS ndan domenet e sigurisë, ndërsa Tails dhe Tor Browser përmirësojnë privatësinë dhe anonimitetin. Të gjitha këto qasje varen nga integriteti i komponentëve që përpunojnë të dhëna të lexueshme. Një sulmues që kontrollon atë mjedis mund ta regjistrojë bisedën në burim.",
+        "Android, iOS, Windows, macOS dhe Linux ofrojnë mekanizma të vlefshëm sigurie. Signal, SimpleX, Session, Threema, Element, Briar dhe Delta Chat mbrojnë mesazhet, Qubes OS ndan domenet e sigurisë, ndërsa Tails dhe Tor Browser përmirësojnë privatësinë dhe anonimitetin. Të gjitha këto qasje varen nga integriteti i komponentëve që përpunojnë të dhëna të lexueshme. Një sulmues që kontrollon atë mjedis mund ta regjistrojë bisedën në burim.",
         "Një mikrofon, komponent firmueri ose proces me privilegje i komprometuar mund të regjistrojë bisedën përpara shifrimit. Përditësimet dhe ndarja në domene zvogëlojnë ekspozimin ndaj sulmeve të njohura. Ndarja fizike, e frymëzuar nga parimi [[airgap]], ofron një mënyrë për të hequr qasjen e drejtpërdrejtë në rrjet nga vetë pajisja elektronike e ndjeshme.",
         "Mjedisi fizik ka gjithashtu rëndësi. Telefonat, orët, laptopët dhe mikrofonat pranë mund të regjistrojnë të folurën. Një pajisje e komprometuar dhe e furnizuar me energji mund të ruajë regjistrime jashtë rrjetit dhe t'i transmetojë kur rilidhet. Çantat mbrojtëse nga sinjalet radio trajtojnë sinjalet radio; privatësia akustike kërkon masa të veçanta, duke përfshirë largimin e pajisjeve të panevojshme regjistruese.",
         "otpphone zbaton këtë parim nëpërmjet një domeni RED të izoluar elektrikisht, me procesorin, furnizimin me energji, ndërfaqet audio dhe ruajtjen sekrete të vetat. BLACK menaxhon rrjetin. Dy lidhje optike të posaçme me drejtime të veçanta transportojnë korniza të shifruara dhe të autentikuara mes domeneve. RED marrës verifikon strukturën e kornizës, freskinë dhe etiketën e autentikimit Wegman–Carter përpara se të lëshojë tekstin e pashifruar. Ky kombinim është projektuar të kufizojë ndjeshëm qasjen e kompjuterit të rrjetit në operacionet e ndjeshme; analizuesi sintaksor, firmueri dhe kufiri fizik janë objektiva të qarta të verifikimit inxhinierik."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Regjistri teknik kërkimor: 155 regjistrime",
+      "Regjistri teknik kërkimor: 174 regjistrime",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · auditimi dhe procesi i sigurisë (21 nëntor 2026)",
+        "SimpleX · auditimi dhe procesi i sigurisë (24 nëntor 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

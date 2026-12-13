@@ -39,7 +39,7 @@
       "title": "Varnost končnih naprav",
       "paragraphs": [
         "Ko Alice pokliče Boba, njen telefon zajame glas, ga šifrira in pošlje po omrežju. Bobov telefon dešifrira podatke in predvaja zvok. [[e2ee]] ščiti vsebino med prenosom. Obe napravi obdelujeta [[plaintext]], zato je njuna [[endpoint]] enako pomembna. Eve je pasivna opazovalka omrežnega prometa; Mallory je dejaven nasprotnik, ki lahko spreminja, blokira ali ponovno pošilja sporočila.",
-        "Android, iOS, Windows, macOS in Linux ponujajo dragocene varnostne mehanizme. Signal, SimpleX in Session ščitijo sporočila, Qubes OS ločuje varnostna področja, Tails in Tor Browser pa izboljšujeta zasebnost in anonimnost. Vsi ti pristopi so odvisni od celovitosti komponent, ki obdelujejo berljive podatke. Napadalec, ki nadzoruje to okolje, lahko zajame pogovor pri izvoru.",
+        "Android, iOS, Windows, macOS in Linux ponujajo dragocene varnostne mehanizme. Signal, SimpleX, Session, Threema, Element, Briar in Delta Chat ščitijo sporočila, Qubes OS ločuje varnostna področja, Tails in Tor Browser pa izboljšujeta zasebnost in anonimnost. Vsi ti pristopi so odvisni od celovitosti komponent, ki obdelujejo berljive podatke. Napadalec, ki nadzoruje to okolje, lahko zajame pogovor pri izvoru.",
         "Kompromitiran mikrofon, komponenta vdelane programske opreme ali privilegiran proces lahko zajame pogovor pred šifriranjem. Posodobitve in ločevanje v varnostne razdelke zmanjšujejo izpostavljenost znanim napadom. Fizično ločevanje, navdihnjeno z načelom [[airgap]], omogoča odstranitev neposrednega omrežnega dostopa iz same občutljive strojne opreme.",
         "Pomembno je tudi fizično okolje. Telefoni, ure, prenosniki in mikrofoni v bližini lahko snemajo govor. Kompromitirana naprava z napajanjem bi lahko shranila posnetke brez povezave in jih poslala ob ponovni povezavi. Vrečke za radijsko zaščito obravnavajo radijske signale; akustična zasebnost zahteva ločene previdnostne ukrepe, vključno z odstranitvijo nepotrebnih snemalnih naprav iz bližine.",
         "otpphone uporablja to načelo prek električno izoliranega področja RED z lastnim procesorjem, napajanjem, zvočnimi vmesniki in tajno shrambo. BLACK skrbi za omrežje. Dve namenski enosmerni optični povezavi prenašata overjene šifrirane okvirje med področjema. Sprejemni RED pred razkritjem odprtega besedila preveri strukturo okvirja, svežost in oznako overjanja Wegman–Carter. Ta kombinacija je zasnovana tako, da močno omeji dostop omrežnega računalnika do občutljivih operacij; razčlenjevalnik, vdelana programska oprema in fizična meja so izrecni cilji inženirskega preverjanja."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tehnični raziskovalni register: 155 zapisov",
+      "Tehnični raziskovalni register: 174 zapisov",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Varnostni pregled in postopek (21. november 2026)",
+        "SimpleX · Varnostni pregled in postopek (24. november 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

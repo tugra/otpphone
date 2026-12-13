@@ -39,7 +39,7 @@
       "title": "Öryggi endastöðva",
       "paragraphs": [
         "Þegar Alice hringir í Bob nemur sími hennar röddina, dulkóðar hana og sendir um netið. Sími Bobs afkóðar gögnin og spilar hljóðið. [[e2ee]] verndar efnið í flutningi. Bæði tækin vinna með [[plaintext]] og því er [[endpoint]] þeirra jafn mikilvægt. Eve fylgist óvirkt með netumferð; Mallory er virkur andstæðingur sem getur breytt, stöðvað eða endursent skilaboð.",
-        "Android, iOS, Windows, macOS og Linux bjóða upp á gagnlegar öryggisráðstafanir. Signal, SimpleX og Session verja skilaboð, Qubes OS aðskilur öryggissvæði og Tails og Tor Browser bæta friðhelgi og nafnleynd. Allar þessar aðferðir reiða sig á heilleika þeirra íhluta sem vinna með læsileg gögn. Árásaraðili sem ræður því umhverfi getur tekið samtal upp við upptökin.",
+        "Android, iOS, Windows, macOS og Linux bjóða upp á gagnlegar öryggisráðstafanir. Signal, SimpleX, Session, Threema, Element, Briar og Delta Chat verja skilaboð, Qubes OS aðskilur öryggissvæði og Tails og Tor Browser bæta friðhelgi og nafnleynd. Allar þessar aðferðir reiða sig á heilleika þeirra íhluta sem vinna með læsileg gögn. Árásaraðili sem ræður því umhverfi getur tekið samtal upp við upptökin.",
         "Hljóðnemi, fastbúnaðarhluti eða forréttindaferli sem hefur verið tekið yfir getur tekið samtal upp fyrir dulkóðun. Uppfærslur og hólfaskipting draga úr útsetningu fyrir þekktum árásum. Efnislegur aðskilnaður, innblásinn af meginreglunni um [[airgap]], býður upp á leið til að fjarlægja beinan netaðgang úr viðkvæma vélbúnaðinum sjálfum.",
         "Umhverfið skiptir líka máli. Símar, úr, fartölvur og hljóðnemar í nágrenninu geta tekið upp tal. Tæki sem hefur verið tekið yfir og er í gangi gæti geymt upptökur án nettengingar og sent þær þegar það tengist aftur. Töskur sem skýla útvarpsmerkjum taka á útvarpsmerkjum; hljóðræn friðhelgi krefst sérstakra varúðarráðstafana, meðal annars að óþarfa upptökutækjum sé haldið fjarri.",
         "otpphone beitir þessari meginreglu með rafmagnslega einangruðu RED-svæði með eigin örgjörva, aflgjafa, hljóðviðmótum og leynigeymslu. BLACK sér um nettengingu. Tvær sérhæfðar einstefnu ljóstengingar flytja sannvottaða dulkóðaða ramma á milli svæðanna. RED á móttökustað sannreynir rammagerð, ferskleika og Wegman–Carter sannvottunarmerkið áður en ódulkóðuð gögn eru afhent. Þessi samsetning er hönnuð til að takmarka verulega aðgang nettölvunnar að viðkvæmum aðgerðum; þáttari, fastbúnaður og efnisleg mörk eru skýr viðfangsefni verkfræðilegrar sannprófunar."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tæknileg rannsóknarskrá: 155 færslur",
+      "Tæknileg rannsóknarskrá: 174 færslur",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Öryggisúttekt og ferli (21. nóvember 2026)",
+        "SimpleX · Öryggisúttekt og ferli (24. nóvember 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

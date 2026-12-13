@@ -56,7 +56,8 @@
     "cases": "Nemůžeme vždy s jistotou vědět, zda byl telefon napaden. Dokumentované útoky zero-click, například FORCEDENTRY a BLASTPASS, ukázaly, že zařízení může být napadeno, aniž by uživatel klikl na odkaz. Neznámé zranitelnosti a nezveřejněná zadní vrátka tento problém důvěry prohlubují.",
     "callout": "Pokud útočník dokáže přímo přečíst klíč nebo otevřený text, nemusí šifrování prolomit.",
     "network": "Vypnutí Wi-Fi nebo zapnutí režimu letadlo závisí na softwaru; vyjmutí SIM karty neodstraní ostatní síťový hardware. Pokud je síťový hardware stále dostupný, napadený systém ho může znovu aktivovat nebo uložit data k pozdějšímu odeslání. Ikona na displeji nemůže dokázat, že tato možnost neexistuje.",
-    "sourceLink": "Dokumentované případy a zdroje"
+    "sourceLink": "Dokumentované případy a zdroje",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar a Delta Chat nabízejí praktickou šifrovanou komunikaci, ale koncová zařízení zpracovávající otevřený text musí být nadále důvěryhodná. Důvěrnost ideálního OTP nezávisí na výpočetním výkonu; fyzická izolace má omezit důvěru v síťovou doménu. Za uvedených předpokladů může zajistit silnější důvěrnost obsahu, ale celková bezpečnost zařízení vyžaduje nezávislé experimentální ověření."
   },
   "device": {
     "title": "Tajemství a internet nemusí sdílet jeden počítač.",

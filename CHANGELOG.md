@@ -2,6 +2,10 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Communication security references
+
+- Expanded the existing-system comparison to Threema, Element / Matrix, Briar and Delta Chat; indexed 19 protocol, research and security-review references, clarified the conditional confidentiality claim and synchronized all 41 language editions (174 records).
+
 ## December 2026 — Current multilingual research website
 
 - Seven-part introductory narrative covering the research motivation, computational versus information-theoretic security, One-Time Pad, endpoint security, separated RED/BLACK hardware, provisioning and research resources.

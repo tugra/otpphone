@@ -56,7 +56,8 @@
     "cases": "No sempre podem saber del cert si un telèfon ha estat compromès. Atacs documentats sense cap clic, com FORCEDENTRY i BLASTPASS, han demostrat que es pot comprometre un dispositiu sense que l’usuari faci clic en cap enllaç. Les vulnerabilitats desconegudes i les portes del darrere no revelades agreugen aquest problema de confiança.",
     "callout": "Si un atacant pot llegir directament la clau o el text en clar, no cal que trenqui el xifratge.",
     "network": "Apagar el Wi‑Fi o activar el mode avió depèn del programari; treure la targeta SIM no elimina la resta del maquinari de xarxa. Si aquest maquinari continua disponible, un sistema compromès podria reactivar-lo o desar-hi dades per transmetre-les més endavant. Una icona a la pantalla no demostra, per si sola, que aquesta possibilitat sigui nul·la.",
-    "sourceLink": "Casos i fonts documentats"
+    "sourceLink": "Casos i fonts documentats",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat ofereixen comunicació xifrada pràctica, però continua sent necessari confiar en els dispositius que processen text en clar. La confidencialitat de l’OTP ideal és independent de la potència de càlcul; l’aïllament físic pretén reduir la confiança en el domini de xarxa. Sota els supòsits indicats, pot oferir una confidencialitat del contingut més forta, però la seguretat global del dispositiu requereix validació experimental independent."
   },
   "device": {
     "title": "Els secrets i Internet no han de compartir ordinador.",

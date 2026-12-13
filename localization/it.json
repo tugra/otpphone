@@ -39,7 +39,7 @@
       "title": "Sicurezza dei terminali",
       "paragraphs": [
         "Quando Alice chiama Bob, il suo telefono acquisisce la voce, la cifra e la invia attraverso la rete. Il telefono di Bob decifra i dati e riproduce il suono. La [[e2ee]] protegge il contenuto durante il transito. Entrambi i dispositivi gestiscono [[plaintext]], quindi la loro [[endpoint]] è altrettanto importante. Eve osserva passivamente il traffico di rete; Mallory è un avversario attivo che può alterare, bloccare o ritrasmettere messaggi.",
-        "Android, iOS, Windows, macOS e Linux offrono validi meccanismi di sicurezza. Signal, SimpleX e Session proteggono i messaggi, Qubes OS separa i domini di sicurezza, mentre Tails e Tor Browser migliorano riservatezza e anonimato. Tutti questi approcci dipendono dall'integrità dei componenti che gestiscono dati leggibili. Un attaccante che controlla tale ambiente può acquisire una conversazione alla fonte.",
+        "Android, iOS, Windows, macOS e Linux offrono validi meccanismi di sicurezza. Signal, SimpleX, Session, Threema, Element, Briar e Delta Chat proteggono i messaggi, Qubes OS separa i domini di sicurezza, mentre Tails e Tor Browser migliorano riservatezza e anonimato. Tutti questi approcci dipendono dall'integrità dei componenti che gestiscono dati leggibili. Un attaccante che controlla tale ambiente può acquisire una conversazione alla fonte.",
         "Un microfono compromesso, un componente del firmware o un processo privilegiato può acquisire una conversazione prima della cifratura. Aggiornamenti e compartimentazione riducono l'esposizione agli attacchi noti. La separazione fisica, ispirata al principio di [[airgap]], permette di eliminare l'accesso diretto alla rete dall'hardware sensibile stesso.",
         "Anche l'ambiente fisico conta. Telefoni, orologi, portatili e microfoni nelle vicinanze possono registrare la voce. Un dispositivo compromesso e alimentato potrebbe conservare registrazioni offline e trasmetterle quando si riconnette. Le custodie schermate dalle radiofrequenze agiscono sui segnali radio; la riservatezza acustica richiede precauzioni distinte, tra cui allontanare dispositivi di registrazione non necessari.",
         "otpphone applica questo principio mediante un dominio RED elettricamente isolato con processore, alimentazione, interfacce audio e memoria segreta propri. BLACK gestisce la rete. Due collegamenti ottici direzionali dedicati trasportano frame cifrati e autenticati tra i domini. Il RED ricevente verifica struttura, freschezza e tag di autenticazione Wegman–Carter del frame prima di rilasciare il testo in chiaro. Questa combinazione mira a limitare fortemente l'accesso del computer di rete alle operazioni sensibili; parser, firmware e confine fisico sono obiettivi espliciti di verifica ingegneristica."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Registro tecnico di ricerca: 155 voci",
+      "Registro tecnico di ricerca: 174 voci",
       "technical-register/"
     ],
     [
@@ -726,7 +726,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Audit e processo di sicurezza (21 novembre 2026)",
+        "SimpleX · Audit e processo di sicurezza (24 novembre 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

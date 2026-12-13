@@ -56,7 +56,8 @@
     "cases": "Wir können nicht immer mit Gewissheit wissen, ob ein Telefon kompromittiert wurde. Dokumentierte Zero-Click-Angriffe wie FORCEDENTRY und BLASTPASS zeigten, dass ein Gerät kompromittiert werden kann, ohne dass der Nutzer auf einen Link klickt. Unbekannte Schwachstellen und nicht offengelegte Hintertüren verschärfen dieses Vertrauensproblem.",
     "callout": "Kann ein Angreifer Schlüssel oder Klartext direkt lesen, muss er die Verschlüsselung nicht brechen.",
     "network": "WLAN abzuschalten oder den Flugmodus einzuschalten beruht auf Software; das Entfernen einer SIM-Karte beseitigt keine andere Netzwerkhardware. Solange Netzwerkhardware vorhanden ist, könnte ein kompromittiertes System sie wieder aktivieren oder Daten zur späteren Übertragung speichern. Ein Bildschirmsymbol allein kann nicht beweisen, dass diese Möglichkeit ausgeschlossen ist.",
-    "sourceLink": "Dokumentierte Fälle und Quellen"
+    "sourceLink": "Dokumentierte Fälle und Quellen",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar und Delta Chat bieten praktische verschlüsselte Kommunikation, doch die Klartext verarbeitenden Endgeräte müssen weiterhin vertrauenswürdig sein. Ideale OTP-Vertraulichkeit ist unabhängig von Rechenleistung; physische Isolation soll das Vertrauen in die Netzwerkdomäne reduzieren. Unter den genannten Annahmen kann dies stärkere Inhaltsvertraulichkeit bieten, doch die Gesamtsicherheit des Geräts erfordert unabhängige experimentelle Verifikation."
   },
   "device": {
     "title": "Geheimnisse und Internet müssen nicht denselben Computer teilen.",

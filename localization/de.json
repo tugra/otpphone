@@ -41,7 +41,7 @@
       "title": "Sicherheit der Endgeräte",
       "paragraphs": [
         "Wenn Alice Bob anruft, erfasst ihr Telefon ihre Stimme, verschlüsselt sie und sendet sie über das Netz. Bobs Telefon entschlüsselt die Daten und gibt den Ton wieder. [[e2ee]] schützt den Inhalt während der Übertragung. Da beide Geräte [[plaintext]] verarbeiten, ist ihre [[endpoint]] ebenso wichtig. Eve beobachtet den Netzwerkverkehr passiv; Mallory ist ein aktiver Angreifer, der Nachrichten verändern, blockieren oder erneut senden kann.",
-        "Android, iOS, Windows, macOS und Linux bieten wertvolle Sicherheitsmechanismen. Signal, SimpleX und Session schützen Nachrichten, Qubes OS trennt Sicherheitsdomänen, Tails und Tor Browser verbessern Privatsphäre und Anonymität. All diese Ansätze hängen von der Integrität der Komponenten ab, die lesbare Daten verarbeiten. Wer diese Umgebung kontrolliert, kann ein Gespräch an seiner Quelle erfassen.",
+        "Android, iOS, Windows, macOS und Linux bieten wertvolle Sicherheitsmechanismen. Signal, SimpleX, Session, Threema, Element, Briar und Delta Chat schützen Nachrichten, Qubes OS trennt Sicherheitsdomänen, Tails und Tor Browser verbessern Privatsphäre und Anonymität. All diese Ansätze hängen von der Integrität der Komponenten ab, die lesbare Daten verarbeiten. Wer diese Umgebung kontrolliert, kann ein Gespräch an seiner Quelle erfassen.",
         "Ein kompromittiertes Mikrofon, eine Firmware-Komponente oder ein privilegierter Prozess kann ein Gespräch vor der Verschlüsselung erfassen. Updates und Kompartimentierung verringern die Angriffsfläche für bekannte Angriffe. Eine vom Prinzip des [[airgap]] inspirierte physische Trennung kann den direkten Netzwerkzugang der sensiblen Hardware beseitigen.",
         "Auch die physische Umgebung spielt eine Rolle. Telefone, Uhren, Laptops und Mikrofone in der Nähe können Sprache aufzeichnen. Ein kompromittiertes Gerät mit Stromversorgung könnte Aufnahmen offline speichern und nach erneuter Verbindung übertragen. Abschirmtaschen wirken gegen Funksignale; akustische Vertraulichkeit erfordert zusätzliche Vorkehrungen, etwa das Entfernen unnötiger Aufnahmegeräte.",
         "otpphone setzt dieses Prinzip mit einer elektrisch isolierten RED-Domäne um, die einen eigenen Prozessor, eine eigene Stromversorgung, Audioschnittstellen und einen geheimen Speicher besitzt. BLACK übernimmt die Netzwerkkommunikation. Zwei dedizierte gerichtete optische Verbindungen übertragen authentifizierte verschlüsselte Rahmen zwischen den Domänen. Die empfangende RED-Domäne prüft Struktur, Aktualität und das Wegman–Carter-Authentifizierungstag, bevor sie Klartext freigibt. Diese Kombination soll den Zugriff des Netzwerkcomputers auf sensible Vorgänge stark einschränken; Parser, Firmware und physische Grenze sind ausdrücklich Gegenstand technischer Verifikation."
@@ -216,7 +216,7 @@
       "provisioning/en/"
     ],
     [
-      "Technisches Forschungsregister: 155 Einträge",
+      "Technisches Forschungsregister: 174 Einträge",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Sicherheitsaudit und -prozess (21. November 2026)",
+        "SimpleX · Sicherheitsaudit und -prozess (24. November 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

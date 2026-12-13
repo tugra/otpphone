@@ -39,7 +39,7 @@
       "title": "Bezpieczeństwo urządzeń końcowych",
       "paragraphs": [
         "Gdy Alice dzwoni do Boba, jej telefon rejestruje głos, szyfruje go i wysyła dane przez sieć. Telefon Boba odszyfrowuje dane i odtwarza dźwięk. [[e2ee]] chroni treść podczas przesyłania. Oba urządzenia przetwarzają [[plaintext]], dlatego ich [[endpoint]] ma równie duże znaczenie. Eve jest biernym obserwatorem ruchu sieciowego; Mallory jest aktywnym przeciwnikiem, który może zmieniać, blokować lub ponownie przesyłać wiadomości.",
-        "Android, iOS, Windows, macOS i Linux oferują wartościowe mechanizmy bezpieczeństwa. Signal, SimpleX i Session chronią wiadomości, Qubes OS rozdziela domeny bezpieczeństwa, a Tails i Tor Browser zwiększają prywatność i anonimowość. Wszystkie te podejścia zależą od integralności komponentów przetwarzających czytelne dane. Atakujący kontrolujący to środowisko może przechwycić rozmowę u źródła.",
+        "Android, iOS, Windows, macOS i Linux oferują wartościowe mechanizmy bezpieczeństwa. Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat chronią wiadomości, Qubes OS rozdziela domeny bezpieczeństwa, a Tails i Tor Browser zwiększają prywatność i anonimowość. Wszystkie te podejścia zależą od integralności komponentów przetwarzających czytelne dane. Atakujący kontrolujący to środowisko może przechwycić rozmowę u źródła.",
         "Przejęty mikrofon, komponent oprogramowania układowego lub proces z podwyższonymi uprawnieniami może przechwycić rozmowę przed szyfrowaniem. Aktualizacje i izolacja domen ograniczają narażenie na znane ataki. Fizyczne rozdzielenie, inspirowane zasadą [[airgap]], pozwala usunąć bezpośredni dostęp do sieci z samego wrażliwego sprzętu.",
         "Znaczenie ma również środowisko fizyczne. Znajdujące się w pobliżu telefony, zegarki, laptopy i mikrofony mogą nagrywać mowę. Przejęte urządzenie pozostające pod zasilaniem może przechować nagrania offline i przesłać je po ponownym połączeniu z siecią. Torby ekranujące fale radiowe ograniczają sygnały radiowe; prywatność akustyczna wymaga odrębnych środków ostrożności, w tym odsunięcia zbędnych urządzeń nagrywających.",
         "otpphone stosuje tę zasadę poprzez elektrycznie odizolowaną domenę RED z własnym procesorem, zasilaniem, interfejsami audio i pamięcią tajnych danych. BLACK obsługuje sieć. Dwa dedykowane kierunkowe łącza optyczne przenoszą uwierzytelnione zaszyfrowane ramki między domenami. Odbiorcza domena RED sprawdza strukturę ramki, jej świeżość i znacznik uwierzytelniający Wegmana–Cartera przed udostępnieniem tekstu jawnego. Połączenie tych mechanizmów ma zdecydowanie ograniczyć dostęp komputera sieciowego do wrażliwych operacji; parser, oprogramowanie układowe i granica fizyczna są wyraźnie określonymi przedmiotami weryfikacji inżynierskiej."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Techniczny rejestr badań: 155 pozycji",
+      "Techniczny rejestr badań: 174 pozycji",
       "technical-register/"
     ],
     [
@@ -726,7 +726,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Audyt i proces bezpieczeństwa (21 listopada 2026)",
+        "SimpleX · Audyt i proces bezpieczeństwa (24 listopada 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

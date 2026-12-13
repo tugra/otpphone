@@ -56,7 +56,8 @@
     "cases": "Me ei saa alati kindlalt teada, kas telefon on kompromiteeritud. Dokumenteeritud zero-click-ründed, nagu FORCEDENTRY ja BLASTPASS, näitasid, et seadme saab kompromiteerida ilma, et kasutaja lingil klõpsaks. Tundmatud haavatavused ja avalikustamata tagauksed süvendavad usaldusprobleemi.",
     "callout": "Kui ründaja saab võtit või avateksti otse lugeda, pole tal vaja krüptimist murda.",
     "network": "Wi-Fi väljalülitamine või lennurežiimi sisselülitamine sõltub tarkvarast; SIM-kaardi eemaldamine ei kõrvalda muud võrguriistvara. Kui võrguriistvara on endiselt kättesaadav, võib kompromiteeritud süsteem selle uuesti aktiveerida või hilisemaks edastuseks andmeid talletada. Ekraaniikoon ei tõesta, et see võimalus on null.",
-    "sourceLink": "Dokumenteeritud juhtumid ja allikad"
+    "sourceLink": "Dokumenteeritud juhtumid ja allikad",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar ja Delta Chat pakuvad praktilist krüpteeritud sidet, kuid avateksti töötlevaid otspunkte tuleb endiselt usaldada. Ideaalse OTP konfidentsiaalsus ei sõltu arvutusvõimsusest; füüsilise isolatsiooni eesmärk on vähendada usaldust võrgudomeeni vastu. Esitatud eeldustel võib see pakkuda tugevamat sisu konfidentsiaalsust, kuid seadme üldine turvalisus nõuab sõltumatut katselist valideerimist."
   },
   "device": {
     "title": "Saladused ja internet ei pea jagama sama arvutit.",

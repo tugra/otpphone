@@ -26,7 +26,7 @@ Imagine a future artificial superintelligence, a state or a research laboratory 
 
 When Alice calls Bob, her phone captures her voice, encrypts it and sends it across the network. Bob's phone decrypts the data and plays the sound. End-to-end encryption protects content in transit. Both devices handle plaintext, so their endpoint security matters equally. Eve observes traffic; Mallory can also alter or block it.
 
-Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX and Session protect messages, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source.
+Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer encrypted communication, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source.
 
 A compromised microphone, firmware component or privileged process can capture a conversation before encryption. Updates and compartmentalization reduce exposure to known attacks. Physical separation, inspired by the air gap principle, offers a way to remove direct network access from the sensitive hardware itself.
 
@@ -59,7 +59,7 @@ Sources reviewed 3 December 2026. Scope and limitations:
 - [Shannon · Perfect secrecy (1949)](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x): Mathematical foundation for perfect secrecy under specified key assumptions.
 - [Citizen Lab · Graphite forensic confirmation (June 2025)](https://citizenlab.ca/research/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/): Independent forensic documentation of Graphite infection on a journalist's device.
 - [Classen et al. · Evil Never Sleeps (2022)](https://arxiv.org/abs/2205.06114): Research on low-power wireless chip behavior in selected iPhones after user shutdown.
-- [SimpleX · Security audit and process (21 November 2026)](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Vendor report on an external audit; review does not prove absence of future flaws.
+- [SimpleX · Security audit and process (24 November 2026)](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Vendor report on an external audit; review does not prove absence of future flaws.
 
 ### Firmware, future scenarios and human control
 
@@ -69,16 +69,22 @@ Sources reviewed 3 December 2026. Scope and limitations:
 
 ## Communication tools: scope and trust boundaries
 
-Reviewed 3 December 2026. This is not a ranking or an independent audit of deployed clients.
+Reviewed 3–13 December 2026. This is not a ranking or an independent audit of deployed clients.
 
 - [Signal](https://signal.org/blog/spqr/): Personal messaging: end-to-end encryption; PQXDH and SPQR describe hybrid quantum-resistant key establishment and ongoing key evolution. The protocol's computational guarantees depend on trustworthy plaintext processing.
 - [SimpleX](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html): Quantum-resistant ratcheting and privacy-oriented routing; November 2026 vendor report describes an external audit covering multiple protocol areas. The audit addresses specific versions and components. A compromised phone can expose content at the endpoint.
 - [Session](https://sessionapp.zendesk.com/hc/en-us/articles/4416528570265-What-type-of-encryption-does-Session-use): End-to-end encryption; the project's documentation describes post-quantum support as a V2 development objective. Endpoint trust remains necessary.
+- [Threema](https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf): Open-source clients, end-to-end encryption and identity without a mandatory phone number. Ibex targets forward secrecy and has undergone formal security analysis. The IBM Research collaboration aims to integrate post-quantum cryptography; this is not evidence of deployment in every client. Trust in the endpoints processing plaintext remains necessary.
+- [Element / Matrix](https://matrix.org/docs/matrix-concepts/end-to-end-encryption/): Federated Matrix communication with Element clients, self-hosting and Olm/Megolm end-to-end encryption in encrypted rooms. Independent cryptographic and implementation analyses concern the evaluated protocols and versions, not all future releases. Trust in the endpoints processing plaintext remains necessary.
+- [Briar](https://briarproject.org/how-it-works/): Peer-to-peer encrypted messaging over Tor or local Bluetooth and Wi-Fi, without a mandatory central server. Security reviews and subsequent fixes concern specific Briar protocols and client versions. The project announced maintenance mode in July 2026, focusing on essential fixes. Trust in the endpoints processing plaintext remains necessary.
+- [Delta Chat](https://delta.chat/en/help): OpenPGP encryption, SecureJoin contact verification and decentralized chatmail relays. Research on SecureJoin and related implementations identified security issues; the project reported fixes. In November 2026 the project reported PQC support but not yet active sending with it. Trust in the endpoints processing plaintext remains necessary.
 - [WhatsApp](https://www.whatsapp.com/privacy?lang=en): Default end-to-end encryption for personal messages and calls; encrypted cloud backups are a separate setting. Published protocol information does not make the entire client independently inspectable. Backups, recipients and compromised endpoints require separate assessment.
 - [Telegram](https://core.telegram.org/techfaq): Ordinary cloud chats use client-server encryption; one-to-one Secret Chats use end-to-end encryption. Open client code and published protocol do not turn cloud chats into end-to-end encrypted conversations.
 - [Instagram](https://www.theregister.com/security/2026/05/08/meta-u-turns-on-encryption-push-for-instagram-dms-go-plaintext/5235705): Contemporaneous reporting of Meta's removal of optional encrypted direct messaging on 8 May 2026. Transport encryption is distinct from end-to-end encryption. Source: contemporaneous news reporting.
 - [Qubes OS](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html): Compartmentalization reduces exposure between security domains. Isolation has assumptions and implementation boundaries; it is not a messaging encryption algorithm.
 - [Tails / Tor Browser](https://support.torproject.org/tor-browser/security/using-tb-safely/): Privacy and network anonymity tools with specific usage assumptions. Anonymity does not prevent a compromised endpoint or nearby microphone from capturing plaintext.
+
+Ideal OTP confidentiality is independent of computational power; physical isolation aims to reduce trust in the network domain. Under the stated assumptions this may offer stronger content confidentiality, but overall device security requires independent experimental validation.
 
 ## 2 December 2026: cryptographic infrastructure transition
 

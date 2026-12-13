@@ -1068,10 +1068,10 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Description:** Research on low-power wireless chip behavior in selected iPhones after user shutdown.
 - [Original documentation](https://arxiv.org/abs/2205.06114)
 
-### SimpleX · Security audit and process (21 November 2026)
+### SimpleX · Security audit and process (24 November 2026)
 
 - **Category:** Vendor audit report
-- **Date:** 2026-11-21
+- **Date:** 2026-11-24
 - **Description:** Vendor report on an external audit; review does not prove absence of future flaws.
 - [Original documentation](https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html)
 
@@ -1207,3 +1207,136 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2023-05-30
 - **Description:** Signatories including Geoffrey Hinton and Yoshua Bengio call for mitigating AI extinction risk as a global priority. A statement of concern and priorities.
 - [Original documentation](https://safe.ai/work/statement-on-ai-extinction-risk)
+
+### Three Lessons From Threema: Analysis of a Secure Messenger
+
+- **Category:** Peer-reviewed research
+- **Date:** 2023
+- **Description:** Peer-reviewed analysis of seven attacks against the earlier protocol under three threat models; secure primitives alone do not establish protocol security.
+- [Original documentation](https://www.usenix.org/conference/usenixsecurity23/presentation/paterson)
+
+### Threema · Security of Ibex
+
+- **Category:** Protocol documentation
+- **Date:** 2023-07
+- **Description:** Ibex targets forward secrecy and has undergone formal security analysis.
+- [Original documentation](https://threema.com/en/blog/security-proof-ibex)
+
+### Threema and IBM Research: Collaboration for a Quantum-Secure Future
+
+- **Category:** Vendor documentation
+- **Date:** 2026-02-24
+- **Description:** The IBM Research collaboration aims to integrate post-quantum cryptography; this is not evidence of deployment in every client.
+- [Original documentation](https://threema.com/en/blog/quantum-secure-future)
+
+### Threema Apps Shine in External Audit
+
+- **Category:** Vendor audit report
+- **Date:** 2026-11-20
+- **Description:** External Android and iOS application audit by Assured Security Consultants; findings are limited to the reviewed scope and versions.
+- [Original documentation](https://threema.com/en/blog/app-audit-2026)
+
+### Threema · Cryptography Whitepaper
+
+- **Category:** Protocol documentation
+- **Date:** 2026-06-26
+- **Description:** Documentation of cryptographic algorithms, protocol design and security assumptions.
+- [Original documentation](https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf)
+
+### Threema · Open Source
+
+- **Category:** Vendor documentation
+- **Date:** n.d.
+- **Description:** Open-source clients, end-to-end encryption and identity without a mandatory phone number.
+- [Original documentation](https://threema.com/en/why-threema/open-source)
+
+### Matrix · End-to-End Encryption implementation guide
+
+- **Category:** Protocol documentation
+- **Date:** n.d.
+- **Description:** Federated Matrix communication with Element clients, self-hosting and Olm/Megolm end-to-end encryption in encrypted rooms.
+- [Original documentation](https://matrix.org/docs/matrix-concepts/end-to-end-encryption/)
+
+### Matrix · Server-Server API (v1.19)
+
+- **Category:** Protocol documentation
+- **Date:** n.d.
+- **Description:** Federated Matrix communication with Element clients, self-hosting and Olm/Megolm end-to-end encryption in encrypted rooms.
+- [Original documentation](https://spec.matrix.org/v1.19/server-server-api/)
+
+### Matrix · Independent public audit of Vodozemac
+
+- **Category:** Vendor audit report
+- **Date:** 2022-05-16
+- **Description:** Independent cryptographic and implementation analyses concern the evaluated protocols and versions, not all future releases.
+- [Original documentation](https://matrix.org/blog/2022/05/16/independent-public-audit-of-vodozemac-a-native-rust-reference-implementation-of-matrix-end-to-end-encryption/)
+
+### Practically-exploitable Cryptographic Vulnerabilities in Matrix
+
+- **Category:** Peer-reviewed research
+- **Date:** 2023
+- **Description:** Independent cryptographic and implementation analyses concern the evaluated protocols and versions, not all future releases.
+- [Original documentation](https://kclpure.kcl.ac.uk/portal/en/publications/practically-exploitable-cryptographic-vulnerabilities-in-matrix/)
+
+### Briar · How it works and threat model
+
+- **Category:** Security documentation
+- **Date:** n.d.
+- **Description:** Peer-to-peer encrypted messaging over Tor or local Bluetooth and Wi-Fi, without a mandatory central server.
+- [Original documentation](https://briarproject.org/how-it-works/)
+
+### OTF · Briar Security Audit
+
+- **Category:** Security documentation
+- **Date:** 2024
+- **Description:** Security reviews and subsequent fixes concern specific Briar protocols and client versions.
+- [Original documentation](https://www.opentech.fund/security-safety-audits/briar-security-audit/)
+
+### Briar · Three security issues found and fixed
+
+- **Category:** Vendor incident response
+- **Date:** 2023-05-24
+- **Description:** Security reviews and subsequent fixes concern specific Briar protocols and client versions.
+- [Original documentation](https://briarproject.org/news/2023-three-security-issues-found-and-fixed/)
+
+### Briar · Maintenance mode
+
+- **Category:** Vendor documentation
+- **Date:** 2026-07-09
+- **Description:** The project announced maintenance mode in July 2026, focusing on essential fixes.
+- [Original documentation](https://www.briarproject.org/news/2026-maintenance-mode/)
+
+### Delta Chat · Technical FAQ
+
+- **Category:** Vendor documentation
+- **Date:** n.d.
+- **Description:** OpenPGP encryption, SecureJoin contact verification and decentralized chatmail relays.
+- [Original documentation](https://delta.chat/en/help)
+
+### SecureJoin · Protecting chat messaging against network adversaries
+
+- **Category:** Protocol documentation
+- **Date:** n.d.
+- **Description:** OpenPGP encryption, SecureJoin contact verification and decentralized chatmail relays.
+- [Original documentation](https://securejoin.delta.chat/en/latest/index.html)
+
+### Cryptographic Analysis of Delta Chat
+
+- **Category:** Peer-reviewed research
+- **Date:** 2024
+- **Description:** Research on SecureJoin and related implementations identified security issues; the project reported fixes.
+- [Original documentation](https://www.usenix.org/conference/usenixsecurity24/presentation/song-yuanming)
+
+### Delta Chat · Hardening Guaranteed End-to-End encryption
+
+- **Category:** Vendor incident response
+- **Date:** 2024-03-25
+- **Description:** Research on SecureJoin and related implementations identified security issues; the project reported fixes.
+- [Original documentation](https://delta.chat/en/2024-03-25-crypto-analysis-securejoin)
+
+### Delta Chat · Security hardening and Autocrypt v2
+
+- **Category:** Vendor documentation
+- **Date:** 2026-11-07
+- **Description:** In November 2026 the project reported PQC support but not yet active sending with it.
+- [Original documentation](https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding)

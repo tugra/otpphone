@@ -56,7 +56,8 @@
     "cases": "Non sempre possiamo sapere con certezza se un telefono è stato compromesso. Attacchi zero-click documentati, come FORCEDENTRY e BLASTPASS, hanno dimostrato che un dispositivo può essere compromesso senza che l'utente faccia clic su un collegamento. Vulnerabilità sconosciute e backdoor non dichiarate aggravano questo problema di fiducia.",
     "callout": "Se un avversario può leggere direttamente la chiave o il testo in chiaro, non ha bisogno di violare la cifratura.",
     "network": "Disattivare il Wi-Fi o attivare la modalità aereo dipende dal software; rimuovere la SIM non elimina gli altri componenti di rete. Se l'hardware di rete resta disponibile, un sistema compromesso potrebbe riattivarlo o conservare dati per trasmetterli in seguito. L'icona sullo schermo non basta a dimostrare che questa possibilità sia nulla.",
-    "sourceLink": "Casi documentati e fonti"
+    "sourceLink": "Casi documentati e fonti",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar e Delta Chat offrono comunicazioni cifrate pratiche, ma resta necessario fidarsi degli endpoint che elaborano il testo in chiaro. La riservatezza dell’OTP ideale è indipendente dalla potenza di calcolo; l’isolamento fisico mira a ridurre la fiducia nel dominio di rete. Date le ipotesi dichiarate, ciò può offrire maggiore riservatezza del contenuto, ma la sicurezza complessiva del dispositivo richiede una validazione sperimentale indipendente."
   },
   "device": {
     "title": "I segreti e internet non devono condividere lo stesso computer.",

@@ -56,7 +56,8 @@
     "cases": "Ne vienmēr varam droši zināt, vai tālrunis ir kompromitēts. Dokumentēti zero-click uzbrukumi, piemēram, FORCEDENTRY un BLASTPASS, parādīja, ka ierīci var kompromitēt, lietotājam nenoklikšķinot uz saites. Nezināmas ievainojamības un neizpaustas aizmugures durvis padziļina uzticēšanās problēmu.",
     "callout": "Ja uzbrucējs var tieši nolasīt atslēgu vai atklāto tekstu, viņam nav jāuzlauž šifrēšana.",
     "network": "Wi-Fi izslēgšana vai lidojuma režīma ieslēgšana ir atkarīga no programmatūras; SIM kartes izņemšana neizņem citu tīkla aparatūru. Ja tīkla aparatūra joprojām ir pieejama, kompromitēta sistēma var to aktivizēt no jauna vai saglabāt datus vēlākai pārsūtīšanai. Ekrāna ikona nevar pierādīt, ka šī iespēja ir nulle.",
-    "sourceLink": "Dokumentēti gadījumi un avoti"
+    "sourceLink": "Dokumentēti gadījumi un avoti",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar un Delta Chat piedāvā praktisku šifrētu saziņu, taču joprojām jāuzticas galapunktiem, kas apstrādā atklātu tekstu. Ideāla OTP konfidencialitāte nav atkarīga no skaitļošanas jaudas; fiziskās izolācijas mērķis ir mazināt uzticību tīkla domēnam. Pie norādītajiem pieņēmumiem tā var nodrošināt spēcīgāku satura konfidencialitāti, bet ierīces kopējai drošībai nepieciešama neatkarīga eksperimentāla validācija."
   },
   "device": {
     "title": "Noslēpumiem un internetam nav jāizmanto viens dators.",

@@ -50,6 +50,8 @@ with sync_playwright() as p:
         expect(page.locator("html")).to_have_attribute("dir","rtl" if code in {"ar","he","fa"} else "ltr")
         expect(page.locator("#language")).to_have_value(code)
         expect(page.locator("h1")).to_have_text(copy["hero"]["headline"])
+        expect(page.locator("#endpoint")).to_contain_text(copy["endpoint"]["comparison"])
+        assert all(name in copy["endpoint"]["comparison"] for name in ("Signal","SimpleX","Session","Threema","Element","Briar","Delta Chat")),code
         expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
         expect(page.locator("#hero-inside")).to_have_attribute("aria-pressed","false")
         page.locator("#hero-inside").click()
@@ -130,6 +132,22 @@ with sync_playwright() as p:
                 geometry()
 
             assert page.locator("html").get_attribute("data-v2")=="true",(code,route,"V2 not mounted")
+            if kind=="research":
+                comparison=page.locator("#comparison")
+                rows=comparison.locator(".protocol-row")
+                assert rows.count()==12,(code,route,"comparison row count")
+                # The reference UI collapses all but the first document section.
+                # Exercise its public TOC link before checking visible content.
+                page.locator('.document-toc a[href="#comparison"]').click()
+                expect(comparison.locator(":scope > details")).to_have_attribute("open","")
+                expect(comparison.locator(".protocol-row:visible")).to_have_count(12)
+                for name in ("Threema","Element / Matrix","Briar","Delta Chat"):
+                    link=rows.get_by_role("link",name=name,exact=True)
+                    expect(link).to_have_count(1)
+                    expect(link).to_be_visible()
+                geometry()
+            elif kind=="technical-register":
+                assert page.locator('section[id^="register-"] article').count()==174,(code,route)
             assert set(page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)"))==set(expected_locales)
             geometry()
         print("V2 locale and reference routes passed:",code,flush=True)

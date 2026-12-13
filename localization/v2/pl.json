@@ -56,7 +56,8 @@
     "cases": "Nie zawsze możemy z całą pewnością stwierdzić, czy telefon został przejęty. Udokumentowane ataki typu zero-click, takie jak FORCEDENTRY i BLASTPASS, pokazały, że urządzenie można przejąć bez klikania przez użytkownika w link. Nieznane podatności i nieujawnione tylne furtki pogłębiają problem zaufania.",
     "callout": "Jeśli napastnik może bezpośrednio odczytać klucz lub tekst jawny, nie musi łamać szyfrowania.",
     "network": "Wyłączenie Wi-Fi lub włączenie trybu samolotowego zależy od oprogramowania; wyjęcie karty SIM nie usuwa pozostałych elementów sieciowych. Jeśli sprzęt sieciowy pozostaje dostępny, przejęty system może ponownie go włączyć lub zapisać dane do późniejszego przesłania. Ikona na ekranie nie dowodzi, że taka możliwość jest zerowa.",
-    "sourceLink": "Udokumentowane przypadki i źródła"
+    "sourceLink": "Udokumentowane przypadki i źródła",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat zapewniają praktyczną szyfrowaną komunikację, ale nadal trzeba ufać urządzeniom końcowym przetwarzającym tekst jawny. Poufność idealnego OTP jest niezależna od mocy obliczeniowej; izolacja fizyczna ma ograniczyć zaufanie do domeny sieciowej. Przy podanych założeniach może to zapewnić silniejszą poufność treści, lecz bezpieczeństwo całego urządzenia wymaga niezależnej walidacji eksperymentalnej."
   },
   "device": {
     "title": "Sekrety i internet nie muszą korzystać z tego samego komputera.",

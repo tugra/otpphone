@@ -56,7 +56,8 @@
     "cases": "Nem lehet mindig biztosan tudni, hogy feltörték-e a telefont. A dokumentált, felhasználói kattintást nem igénylő támadások – például a FORCEDENTRY és a BLASTPASS – megmutatták, hogy egy eszköz úgy is kompromittálható, hogy a felhasználó nem kattint hivatkozásra. Az ismeretlen sérülékenységek és a nyilvánosságra nem hozott hátsó kapuk tovább nehezítik a bizalmi helyzetet.",
     "callout": "Ha a támadó közvetlenül hozzáfér a kulcshoz vagy a nyílt szöveghez, nincs szüksége a titkosítás feltörésére.",
     "network": "A Wi-Fi kikapcsolása vagy a repülő üzemmód bekapcsolása szoftvertől függ; a SIM-kártya eltávolítása nem kapcsolja ki a többi hálózati hardvert. Ha a hálózati hardver továbbra is elérhető, egy feltört rendszer újra aktiválhatja, vagy későbbi továbbításra adatokat tárolhat rajta. A képernyőn látható ikon önmagában nem bizonyítja, hogy ez a lehetőség kizárható.",
-    "sourceLink": "Dokumentált esetek és források"
+    "sourceLink": "Dokumentált esetek és források",
+    "comparison": "A Signal, SimpleX, Session, Threema, Element, Briar és Delta Chat gyakorlati titkosított kommunikációt kínál, de a nyílt szöveget feldolgozó végpontoknak továbbra is megbízhatónak kell lenniük. Az ideális OTP bizalmassága független a számítási teljesítménytől; a fizikai elkülönítés célja a hálózati tartományba vetett bizalom csökkentése. A megadott feltételek mellett ez erősebb tartalmi bizalmasságot nyújthat, de az eszköz teljes biztonságához független kísérleti igazolás szükséges."
   },
   "device": {
     "title": "A titkoknak és az internetnek nem kell ugyanazt a számítógépet használniuk.",

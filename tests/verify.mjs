@@ -24,11 +24,11 @@ for(const x of additions){
  assert.equal(x.en.fields.length,x.tr.fields.length);
  assert.ok(x.en.title.trim()&&x.tr.title.trim());
 }
-assert.deepEqual(counts,[13,17,10,19,96]);
+assert.deepEqual(counts,[13,17,10,19,115]);
 const sources=[...R.sources.map(s=>s[5]),...additions.filter(x=>x.group===4).map(x=>x.en.link)];
 assert.ok(R.sources.every(s=>s.length===6));
 assert.ok(sources.every(s=>typeof s==='string'&&s.startsWith('https://')));
-assert.equal(new Set(sources).size,96);
+assert.equal(new Set(sources).size,115);
 assert.ok(R.cases.every(c=>c.length===16&&sources.includes(c[15])));
 
 // Check current illustrative models, never actual secrets or a production protocol.
@@ -65,4 +65,4 @@ for(const m of read('index.html').matchAll(/<(?:script|link)\b[^>]*?\b(?:src|hre
 }
 for(const p of ["archive-chrome.css","atlas.css","atlas.js","build.css","build.js","comfort.css","content.js","device.js","edition.css","editorial.css","exhibition.css","exhibition.js","experience.css","experience.js","guide.css","guide.js","link-lab.css","link-lab.js","locale.css","locale.js","mission.css","mission.js","motion.js","physical.css","physical.js","polish.css","research.js","signature.css","site.css","site.js","story.css","story.js","studio.css","studio.js","theme.js","translation-runtime.js","vision.css","vision.js","voice.css","voice.js","assets/device-study.svg","assets/hero-device.svg","assets/studio-device.svg","tests/browser_smoke.py","tests/preview_audit.py"])assert.ok(!existsSync(url(p)),'Retired explorer source must not be restored: '+p);
 assert.match(read('research-explorer.html'),/http-equiv="refresh"/);
-console.log('Current research logic, 41 locale catalogs, 164 reference routes, 155 records and '+models+' voice budget configurations passed. Educational models only; not physical security evidence.');
+console.log('Current research logic, 41 locale catalogs, 164 reference routes, 174 records and '+models+' voice budget configurations passed. Educational models only; not physical security evidence.');

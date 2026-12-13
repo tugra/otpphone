@@ -56,7 +56,8 @@
     "cases": "Við getum ekki alltaf vitað með vissu hvort sími hafi verið kominn í hendur árásaraðila. Skráðar núllsmellaárásir, svo sem FORCEDENTRY og BLASTPASS, sýndu að hægt er að ráðast á tæki án þess að notandinn smelli á tengil. Óþekktir veikleikar og leynilegar bakdyr auka þetta traustsvandamál.",
     "callout": "Ef árásaraðili getur lesið lykilinn eða ódulkóðuðu skilaboðin beint þarf hann ekki að brjóta dulritunina.",
     "network": "Það ræðst af hugbúnaði hvort slökkt er á Wi‑Fi eða flugstilling virkjuð; það að fjarlægja SIM-kort slekkur ekki á öðrum netbúnaði. Ef netbúnaður er enn tiltækur getur sýkt kerfi virkjað hann aftur eða vistað gögn til síðari sendingar. Tákn á skjá sannar ekki eitt og sér að sá möguleiki sé enginn.",
-    "sourceLink": "Skjalfest mál og heimildir"
+    "sourceLink": "Skjalfest mál og heimildir",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar og Delta Chat bjóða upp á hagnýt dulkóðuð samskipti, en enn þarf að treysta endapunktunum sem vinna úr ódulkóðuðum texta. Leynd fullkomins OTP er óháð reikniafli; líkamleg einangrun miðar að því að draga úr trausti á netsvæðinu. Að gefnum tilgreindum forsendum getur þetta veitt sterkari efnisleynd, en heildaröryggi tækisins krefst óháðrar tilraunastaðfestingar."
   },
   "device": {
     "title": "Leyndarmál og internetið þurfa ekki að nota sömu tölvuna.",

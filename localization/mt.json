@@ -39,7 +39,7 @@
       "title": "Sigurtà tal-punti finali",
       "paragraphs": [
         "Meta Alice ċċempel lil Bob, it-telefon tagħha jaqbad il-vuċi, jikkriptaha u jibgħatha fuq in-netwerk. It-telefon ta' Bob jiddekripta d-data u jdoqq il-ħoss. L-[[e2ee]] jipproteġi l-kontenut waqt it-trażmissjoni. Iż-żewġ apparati jipproċessaw [[plaintext]], għalhekk is-[[endpoint]] tagħhom hija importanti bl-istess mod. Eve tosserva t-traffiku tan-netwerk b'mod passiv; Mallory huwa avversarju attiv li jista' jbiddel, jimblokka jew jerġa' jibgħat messaġġi.",
-        "Android, iOS, Windows, macOS u Linux joffru mekkaniżmi siewja ta' sigurtà. Signal, SimpleX u Session jipproteġu l-messaġġi, Qubes OS jissepara l-oqsma tas-sigurtà, u Tails u Tor Browser itejbu l-privatezza u l-anonimità. Dawn l-approċċi kollha jiddependu fuq l-integrità tal-komponenti li jipproċessaw data li tinqara. Attakkant li jikkontrolla dak l-ambjent jista' jaqbad konverżazzjoni mis-sors tagħha.",
+        "Android, iOS, Windows, macOS u Linux joffru mekkaniżmi siewja ta' sigurtà. Signal, SimpleX, Session, Threema, Element, Briar u Delta Chat jipproteġu l-messaġġi, Qubes OS jissepara l-oqsma tas-sigurtà, u Tails u Tor Browser itejbu l-privatezza u l-anonimità. Dawn l-approċċi kollha jiddependu fuq l-integrità tal-komponenti li jipproċessaw data li tinqara. Attakkant li jikkontrolla dak l-ambjent jista' jaqbad konverżazzjoni mis-sors tagħha.",
         "Mikrofonu, komponent tal-firmware jew proċess privileġġat kompromess jista' jaqbad konverżazzjoni qabel il-kriptar. L-aġġornamenti u s-separazzjoni f'kompartimenti jnaqqsu l-esponiment għal attakki magħrufa. Is-separazzjoni fiżika, ispirata mill-prinċipju [[airgap]], toffri mod kif jitneħħa l-aċċess dirett għan-netwerk mill-ħardwer sensittiv innifsu.",
         "L-ambjent fiżiku huwa importanti wkoll. Telefowns, arloġġi, laptops u mikrofoni fil-qrib jistgħu jirreġistraw id-diskors. Apparat kompromess u mixgħul jista' jaħżen reġistrazzjonijiet offline u jittrażmettihom meta jerġa' jikkonnettja. Boroż li jimblukkaw sinjali tar-radju jindirizzaw is-sinjali tar-radju; il-privatezza akustika teħtieġ prekawzjonijiet separati, inkluż li apparati ta' reġistrazzjoni mhux meħtieġa jinżammu 'l bogħod.",
         "otpphone japplika dan il-prinċipju permezz ta' qasam RED iżolat elettrikament, bil-proċessur, il-provvista tal-enerġija, l-interfaċċi tal-awdjo u l-ħażna sigrieta tiegħu stess. BLACK jieħu ħsieb in-netwerk. Żewġ konnessjonijiet ottiċi direzzjonali ddedikati jġorru frejms ikkriptati u awtentikati bejn l-oqsma. Ir-RED riċeventi jivvalida l-istruttura tal-frejm, il-freskezza u t-tikketta ta' awtentikazzjoni Wegman–Carter qabel jirrilaxxa t-test mhux ikkriptat. Din il-kombinazzjoni hija mfassla biex tillimita sew l-aċċess tal-kompjuter tan-netwerk għal operazzjonijiet sensittivi; il-parser, il-firmware u l-konfini fiżiċi huma miri espliċiti ta' verifika tal-inġinerija."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Reġistru tekniku tar-riċerka: 155 rekord",
+      "Reġistru tekniku tar-riċerka: 174 rekord",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Awditu u proċess tas-sigurtà (21 ta' Novembru 2026)",
+        "SimpleX · Awditu u proċess tas-sigurtà (24 ta' Novembru 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

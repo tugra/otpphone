@@ -56,7 +56,8 @@
     "cases": "We kunnen niet altijd zeker weten of een telefoon is gecompromitteerd. Gedocumenteerde zero-click-aanvallen zoals FORCEDENTRY en BLASTPASS lieten zien dat een apparaat kan worden gecompromitteerd zonder dat de gebruiker op een link klikt. Onbekende kwetsbaarheden en niet bekendgemaakte achterdeurtjes vergroten dit vertrouwensprobleem.",
     "callout": "Als een aanvaller de sleutel of klare tekst rechtstreeks kan lezen, hoeft die de versleuteling niet te kraken.",
     "network": "Wifi uitschakelen of de vliegtuigstand inschakelen berust op software; een simkaart verwijderen schakelt andere netwerkhardware niet uit. Als netwerkhardware beschikbaar blijft, kan een gecompromitteerd systeem die opnieuw activeren of gegevens opslaan om later te verzenden. Een pictogram op het scherm kan niet bewijzen dat die mogelijkheid nul is.",
-    "sourceLink": "Gedocumenteerde gevallen en bronnen"
+    "sourceLink": "Gedocumenteerde gevallen en bronnen",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar en Delta Chat bieden praktische versleutelde communicatie, maar de eindpunten die onversleutelde tekst verwerken moeten nog steeds worden vertrouwd. Ideale OTP-vertrouwelijkheid is onafhankelijk van rekenkracht; fysieke isolatie beoogt het vertrouwen in het netwerkdomein te verminderen. Onder de genoemde aannames kan dit sterkere inhoudsvertrouwelijkheid bieden, maar de totale apparaatbeveiliging vereist onafhankelijke experimentele validatie."
   },
   "device": {
     "title": "Geheimen en internet hoeven geen computer te delen.",

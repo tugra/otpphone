@@ -56,7 +56,8 @@
     "cases": "Ne možemo uvijek sa sigurnošću znati da li je telefon kompromitovan. Dokumentovani napadi bez klika, poput FORCEDENTRY i BLASTPASS, pokazali su da uređaj može biti kompromitovan bez korisnikovog klika na link. Nepoznate ranjivosti i neobjavljena zadnja vrata produbljuju problem povjerenja.",
     "callout": "Ako napadač može direktno pročitati ključ ili otvoreni tekst, ne mora razbiti šifriranje.",
     "network": "Isključivanje Wi-Fi mreže ili uključivanje avionskog režima zavisi od softvera; vađenje SIM kartice ne uklanja drugi mrežni hardver. Ako mrežni hardver ostane dostupan, kompromitovan sistem može ga ponovo aktivirati ili sačuvati podatke za kasniji prijenos. Ikonica na ekranu ne može dokazati da je ta mogućnost nula.",
-    "sourceLink": "Dokumentovani slučajevi i izvori"
+    "sourceLink": "Dokumentovani slučajevi i izvori",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat nude praktičnu šifriranu komunikaciju, ali krajnji uređaji koji obrađuju otvoreni tekst i dalje moraju biti pouzdani. Povjerljivost idealnog OTP-a nezavisna je od računarske snage; fizička izolacija nastoji smanjiti povjerenje u mrežnu domenu. Pod navedenim pretpostavkama ovo može pružiti jaču povjerljivost sadržaja, ali ukupna sigurnost uređaja zahtijeva nezavisnu eksperimentalnu provjeru."
   },
   "device": {
     "title": "Tajne i internet ne moraju dijeliti isti računar.",

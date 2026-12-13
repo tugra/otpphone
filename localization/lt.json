@@ -39,7 +39,7 @@
       "title": "Galinių įrenginių saugumas",
       "paragraphs": [
         "Kai Alice skambina Bob, jos telefonas fiksuoja balsą, jį užšifruoja ir siunčia tinklu. Bob telefonas iššifruoja duomenis ir atkuria garsą. [[e2ee]] saugo turinį perdavimo metu. Abu įrenginiai apdoroja [[plaintext]], todėl jų [[endpoint]] yra vienodai svarbus. Eve yra pasyvi tinklo srauto stebėtoja; Mallory yra aktyvus priešininkas, galintis pakeisti, blokuoti ar pakartotinai siųsti pranešimus.",
-        "Android, iOS, Windows, macOS ir Linux siūlo vertingus saugumo mechanizmus. Signal, SimpleX ir Session saugo pranešimus, Qubes OS atskiria saugumo sritis, o Tails ir Tor Browser gerina privatumą bei anonimiškumą. Visi šie metodai priklauso nuo skaitomus duomenis apdorojančių komponentų vientisumo. Šią aplinką valdantis užpuolikas gali užfiksuoti pokalbį pačiame jo šaltinyje.",
+        "Android, iOS, Windows, macOS ir Linux siūlo vertingus saugumo mechanizmus. Signal, SimpleX, Session, Threema, Element, Briar ir Delta Chat saugo pranešimus, Qubes OS atskiria saugumo sritis, o Tails ir Tor Browser gerina privatumą bei anonimiškumą. Visi šie metodai priklauso nuo skaitomus duomenis apdorojančių komponentų vientisumo. Šią aplinką valdantis užpuolikas gali užfiksuoti pokalbį pačiame jo šaltinyje.",
         "Kompromituotas mikrofonas, programinės aparatinės įrangos komponentas ar privilegijuotas procesas gali užfiksuoti pokalbį prieš šifravimą. Naujinimai ir skaidymas į izoliuotus skyrius mažina žinomų atakų riziką. Fizinis atskyrimas, pagrįstas [[airgap]] principu, suteikia galimybę pašalinti tiesioginę tinklo prieigą prie jautrios aparatinės įrangos.",
         "Svarbi ir fizinė aplinka. Netoliese esantys telefonai, laikrodžiai, nešiojamieji kompiuteriai ir mikrofonai gali įrašyti kalbą. Kompromituotas įjungtas įrenginys gali saugoti įrašus neprisijungęs prie tinklo ir perduoti juos vėl prisijungęs. Radijo signalus ekranuojantys krepšiai slopina radijo signalus; akustiniam privatumui reikia atskirų atsargumo priemonių, įskaitant nereikalingų įrašymo įrenginių laikymą atokiau.",
         "otpphone taiko šį principą naudodamas elektriškai izoliuotą RED sritį su atskiru procesoriumi, maitinimo šaltiniu, garso sąsajomis ir slapta saugykla. BLACK rūpinasi tinklo ryšiu. Dvi specialios vienkryptės optinės jungtys perduoda autentifikuotus šifruotus kadrus tarp sričių. Priimanti RED sritis patikrina kadro struktūrą, naujumą ir Wegman–Carter autentifikavimo žymą prieš pateikdama atvirąjį tekstą. Šis derinys skirtas smarkiai apriboti tinklo kompiuterio prieigą prie jautrių operacijų; analizatorius, programinė aparatinė įranga ir fizinė riba yra konkretūs inžinerinio tikrinimo objektai."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Techninis tyrimų registras: 155 įrašai",
+      "Techninis tyrimų registras: 174 įrašai",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Saugumo auditas ir procesas (2026 m. lapkričio 21 d.)",
+        "SimpleX · Saugumo auditas ir procesas (2026 m. lapkričio 24 d.)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

@@ -39,7 +39,7 @@
       "title": "Securitatea terminalelor",
       "paragraphs": [
         "Când Alice îl sună pe Bob, telefonul ei captează vocea, o criptează și o trimite prin rețea. Telefonul lui Bob decriptează datele și redă sunetul. [[e2ee]] protejează conținutul în tranzit. Ambele dispozitive gestionează [[plaintext]], deci [[endpoint]] este la fel de importantă pentru amândouă. Eve este un observator pasiv al traficului de rețea; Mallory este un adversar activ care poate modifica, bloca sau retransmite mesajele.",
-        "Android, iOS, Windows, macOS și Linux oferă mecanisme de securitate valoroase. Signal, SimpleX și Session protejează mesajele, Qubes OS separă domeniile de securitate, iar Tails și Tor Browser îmbunătățesc confidențialitatea și anonimatul. Toate aceste abordări depind de integritatea componentelor care gestionează date lizibile. Un atacator care controlează acel mediu poate capta o conversație chiar la sursă.",
+        "Android, iOS, Windows, macOS și Linux oferă mecanisme de securitate valoroase. Signal, SimpleX, Session, Threema, Element, Briar și Delta Chat protejează mesajele, Qubes OS separă domeniile de securitate, iar Tails și Tor Browser îmbunătățesc confidențialitatea și anonimatul. Toate aceste abordări depind de integritatea componentelor care gestionează date lizibile. Un atacator care controlează acel mediu poate capta o conversație chiar la sursă.",
         "Un microfon compromis, o componentă firmware sau un proces privilegiat poate capta o conversație înainte de criptare. Actualizările și compartimentarea reduc expunerea la atacurile cunoscute. Separarea fizică, inspirată de principiul [[airgap]], oferă o modalitate de a elimina accesul direct la rețea din hardware-ul sensibil însuși.",
         "Contează și mediul fizic. Telefoanele, ceasurile, laptopurile și microfoanele din apropiere pot înregistra vorbirea. Un dispozitiv compromis și alimentat ar putea stoca înregistrări offline și le-ar putea transmite când se reconectează. Husele de ecranare radio vizează semnalele radio; confidențialitatea acustică necesită măsuri separate, inclusiv îndepărtarea dispozitivelor de înregistrare inutile.",
         "otpphone aplică acest principiu printr-un domeniu RED izolat electric, cu propriul procesor, alimentare, interfețe audio și stocare secretă. BLACK gestionează rețeaua. Două legături optice direcționale dedicate transportă cadre criptate și autentificate între domenii. RED receptor validează structura cadrului, prospețimea și eticheta de autentificare Wegman–Carter înainte de eliberarea textului clar. Această combinație este concepută să restrângă drastic accesul calculatorului de rețea la operațiunile sensibile; analizorul, firmware-ul și granița fizică sunt obiective explicite de verificare inginerească."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Registru tehnic de cercetare: 155 de înregistrări",
+      "Registru tehnic de cercetare: 174 de înregistrări",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Audit și proces de securitate (21 noiembrie 2026)",
+        "SimpleX · Audit și proces de securitate (24 noiembrie 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

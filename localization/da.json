@@ -39,7 +39,7 @@
       "title": "Endepunktssikkerhed",
       "paragraphs": [
         "Når Alice ringer til Bob, optager hendes telefon stemmen, krypterer den og sender den over netværket. Bobs telefon dekrypterer dataene og afspiller lyden. [[e2ee]] beskytter indholdet under overførslen. Begge enheder behandler [[plaintext]], så deres [[endpoint]] er lige vigtig. Eve er en passiv observatør af netværkstrafikken; Mallory er en aktiv modstander, der kan ændre, blokere eller genafspille beskeder.",
-        "Android, iOS, Windows, macOS og Linux tilbyder værdifulde sikkerhedsmekanismer. Signal, SimpleX og Session beskytter beskeder, Qubes OS adskiller sikkerhedsdomæner, og Tails og Tor Browser forbedrer privatliv og anonymitet. Alle disse tilgange afhænger af integriteten af de komponenter, der håndterer læsbare data. En angriber med kontrol over dette miljø kan optage samtalen ved kilden.",
+        "Android, iOS, Windows, macOS og Linux tilbyder værdifulde sikkerhedsmekanismer. Signal, SimpleX, Session, Threema, Element, Briar og Delta Chat beskytter beskeder, Qubes OS adskiller sikkerhedsdomæner, og Tails og Tor Browser forbedrer privatliv og anonymitet. Alle disse tilgange afhænger af integriteten af de komponenter, der håndterer læsbare data. En angriber med kontrol over dette miljø kan optage samtalen ved kilden.",
         "En kompromitteret mikrofon, firmwarekomponent eller privilegeret proces kan optage en samtale før kryptering. Opdateringer og opdeling i isolerede domæner mindsker eksponeringen for kendte angreb. Fysisk adskillelse, inspireret af princippet om [[airgap]], giver mulighed for at fjerne direkte netværksadgang fra selve den følsomme hardware.",
         "Det fysiske miljø har også betydning. Telefoner, ure, bærbare computere og mikrofoner i nærheden kan optage tale. En kompromitteret enhed med strøm kan gemme optagelser uden netværk og sende dem, når den forbindes igen. Radioafskærmende poser håndterer radiosignaler; akustisk privatliv kræver særskilte forholdsregler, herunder at holde unødvendige optageenheder på afstand.",
         "otpphone anvender princippet gennem et elektrisk isoleret RED-domæne med egen processor, strømforsyning, lydgrænseflader og hemmelig lagring. BLACK håndterer netværket. To dedikerede, retningsbestemte optiske forbindelser overfører autentificerede, krypterede rammer mellem domænerne. Modtagerens RED kontrollerer rammestrukturen, friskheden og Wegman–Carter-autentificeringstagget, før klartekst frigives. Kombinationen skal begrænse netværkscomputerens adgang til følsomme operationer kraftigt; parseren, firmwaren og den fysiske grænse er udtrykkelige mål for teknisk verifikation."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Teknisk forskningsregister: 155 poster",
+      "Teknisk forskningsregister: 174 poster",
       "technical-register/"
     ],
     [
@@ -946,7 +946,7 @@
         "https://arxiv.org/abs/2205.06114"
       ],
       [
-        "SimpleX · Sikkerhedsrevision og proces (21. november 2026)",
+        "SimpleX · Sikkerhedsrevision og proces (24. november 2026)",
         "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
       ],
       [

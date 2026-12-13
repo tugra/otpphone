@@ -56,7 +56,8 @@
     "cases": "Nuk mund ta dimë gjithmonë me siguri nëse një telefon është komprometuar. Sulmet e dokumentuara pa klikim, si FORCEDENTRY dhe BLASTPASS, treguan se një pajisje mund të komprometohet pa klikuar përdoruesi në ndonjë lidhje. Dobësitë e panjohura dhe dyert e pasme të pazbuluara e thellojnë këtë problem besimi.",
     "callout": "Nëse sulmuesi mund ta lexojë drejtpërdrejt çelësin ose tekstin e hapur, nuk ka nevojë të thyejë kriptimin.",
     "network": "Fikja e Wi‑Fi-t ose aktivizimi i modalitetit të aeroplanit varet nga softueri; heqja e kartës SIM nuk çaktivizon pajisjet e tjera të rrjetit. Nëse pajisjet e rrjetit mbeten të disponueshme, një sistem i komprometuar mund t’i riaktivizojë ose të ruajë të dhëna për transmetim të mëvonshëm. Ikona në ekran nuk provon vetvetiu se kjo mundësi është zero.",
-    "sourceLink": "Rastet dhe burimet e dokumentuara"
+    "sourceLink": "Rastet dhe burimet e dokumentuara",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar dhe Delta Chat ofrojnë komunikim praktik të enkriptuar, por pajisjet fundore që përpunojnë tekstin e hapur duhet të mbeten të besueshme. Konfidencialiteti i OTP-së ideale është i pavarur nga fuqia llogaritëse; izolimi fizik synon të ulë besimin te domeni i rrjetit. Sipas supozimeve të deklaruara kjo mund të ofrojë konfidencialitet më të fortë të përmbajtjes, por siguria e përgjithshme e pajisjes kërkon validim eksperimental të pavarur."
   },
   "device": {
     "title": "Sekretet dhe interneti nuk duhet të ndajnë një kompjuter.",

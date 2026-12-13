@@ -56,7 +56,8 @@
     "cases": "Kita tidak selalu dapat memastikan apakah ponsel telah disusupi. Serangan tanpa klik yang terdokumentasi, seperti FORCEDENTRY dan BLASTPASS, menunjukkan bahwa perangkat dapat disusupi tanpa pengguna mengeklik tautan. Kerentanan yang belum diketahui dan pintu belakang yang tidak diungkap memperbesar masalah kepercayaan ini.",
     "callout": "Jika penyerang dapat membaca kunci atau teks biasa secara langsung, ia tidak perlu memecahkan enkripsi.",
     "network": "Mematikan Wi‑Fi atau mengaktifkan mode pesawat bergantung pada perangkat lunak; melepas kartu SIM tidak menonaktifkan perangkat keras jaringan lainnya. Jika perangkat keras jaringan masih tersedia, sistem yang disusupi dapat mengaktifkannya kembali atau menyimpan data untuk dikirim kemudian. Ikon di layar saja tidak membuktikan bahwa kemungkinan itu nol.",
-    "sourceLink": "Kasus dan sumber terdokumentasi"
+    "sourceLink": "Kasus dan sumber terdokumentasi",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar, dan Delta Chat menawarkan komunikasi terenkripsi yang praktis, tetapi perangkat ujung yang memproses teks terang tetap harus dipercaya. Kerahasiaan OTP ideal tidak bergantung pada daya komputasi; isolasi fisik bertujuan mengurangi kepercayaan pada domain jaringan. Dengan asumsi yang dinyatakan, pendekatan ini dapat memberikan kerahasiaan konten yang lebih kuat, tetapi keamanan perangkat secara keseluruhan memerlukan validasi eksperimental independen."
   },
   "device": {
     "title": "Rahasia dan internet tidak harus memakai komputer yang sama.",

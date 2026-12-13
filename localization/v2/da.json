@@ -56,7 +56,8 @@
     "cases": "Vi kan ikke altid vide med sikkerhed, om en telefon er blevet kompromitteret. Dokumenterede zero-click-angreb som FORCEDENTRY og BLASTPASS viste, at en enhed kan kompromitteres, uden at brugeren klikker på et link. Ukendte sårbarheder og ikke-offentliggjorte bagdøre forværrer tillidsproblemet.",
     "callout": "Hvis en angriber kan læse nøglen eller klarteksten direkte, behøver vedkommende ikke at bryde krypteringen.",
     "network": "At slå Wi-Fi fra eller aktivere flytilstand afhænger af software; at fjerne SIM-kortet fjerner ikke anden netværkshardware. Hvis netværkshardwaren stadig er tilgængelig, kan et kompromitteret system aktivere den igen eller gemme data til senere overførsel. Et ikon på skærmen kan ikke bevise, at denne mulighed er nul.",
-    "sourceLink": "Dokumenterede tilfælde og kilder"
+    "sourceLink": "Dokumenterede tilfælde og kilder",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar og Delta Chat tilbyder praktisk krypteret kommunikation, men endepunkterne, der behandler klartekst, skal fortsat være betroede. Ideel OTP-fortrolighed er uafhængig af regnekraft; fysisk isolation søger at reducere tilliden til netværksdomænet. Under de angivne antagelser kan dette give stærkere indholdsfortrolighed, men samlet enhedssikkerhed kræver uafhængig eksperimentel validering."
   },
   "device": {
     "title": "Hemmeligheder og internet behøver ikke dele computer.",

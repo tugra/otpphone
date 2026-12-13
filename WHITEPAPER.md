@@ -94,7 +94,9 @@ Assume a passive or active network adversary, possibly in control of BLACK. RED 
 
 ## 9. Relationship to existing systems
 
-Signal and SimpleX offer practical end-to-end encryption; Qubes OS provides compartmentalization. Their threat models and assurance evidence differ. otpphone investigates information-theoretic payload confidentiality combined with a dedicated physical trust boundary. A messaging app in the same fully compromised execution environment cannot by itself guarantee that plaintext remains private. Hardware-backed secure execution may also reduce exposure and must be considered in a fair comparison. The proposed device cannot be declared more secure overall without an implementation, explicit common threat model, reproducible tests and independent audit. Established audited tools remain appropriate for real sensitive communications today.
+Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer practical encrypted communication; Qubes OS provides compartmentalization. Their threat models and assurance evidence differ. otpphone investigates information-theoretic payload confidentiality combined with a dedicated physical trust boundary. A messaging app in the same fully compromised execution environment cannot by itself guarantee that plaintext remains private. Hardware-backed secure execution may also reduce exposure and must be considered in a fair comparison. The proposed device cannot be declared more secure overall without an implementation, explicit common threat model, reproducible tests and independent audit. Established audited tools remain appropriate for real sensitive communications today.
+
+Ideal OTP confidentiality is independent of computational power; physical isolation aims to reduce trust in the network domain. Under the stated assumptions this may offer stronger content confidentiality, but overall device security requires independent experimental validation.
 
 ## 10. Verification plan
 
@@ -116,6 +118,16 @@ See [technical register](TECHNICAL-REGISTER.md) for the individual verification 
 - [NIST SP 800-90B, Entropy Sources](https://csrc.nist.gov/pubs/sp/800/90/b/final)
 - [RFC 6716, Opus Codec](https://www.rfc-editor.org/rfc/rfc6716)
 - [SimpleX security documentation](https://simplex.chat/security/)
+- [Three Lessons From Threema: Analysis of a Secure Messenger](https://www.usenix.org/conference/usenixsecurity23/presentation/paterson)
+- [Threema · Security of Ibex](https://threema.com/en/blog/security-proof-ibex)
+- [Threema · Cryptography Whitepaper](https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf)
+- [Matrix · End-to-End Encryption implementation guide](https://matrix.org/docs/matrix-concepts/end-to-end-encryption/)
+- [Practically-exploitable Cryptographic Vulnerabilities in Matrix](https://kclpure.kcl.ac.uk/portal/en/publications/practically-exploitable-cryptographic-vulnerabilities-in-matrix/)
+- [Briar · How it works and threat model](https://briarproject.org/how-it-works/)
+- [OTF · Briar Security Audit](https://www.opentech.fund/security-safety-audits/briar-security-audit/)
+- [Delta Chat · Technical FAQ](https://delta.chat/en/help)
+- [SecureJoin · Protecting chat messaging against network adversaries](https://securejoin.delta.chat/en/latest/index.html)
+- [Cryptographic Analysis of Delta Chat](https://www.usenix.org/conference/usenixsecurity24/presentation/song-yuanming)
 - [Qubes security design goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html)
 
 

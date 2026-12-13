@@ -56,7 +56,8 @@
     "cases": "Ne moremo vedno z gotovostjo vedeti, ali je bil telefon kompromitiran. Dokumentirani napadi brez klika, kot sta FORCEDENTRY in BLASTPASS, so pokazali, da je napravo mogoče kompromitirati, ne da bi uporabnik kliknil povezavo. Neznane ranljivosti in nerazkrite stranske poti poglabljajo težavo zaupanja.",
     "callout": "Če lahko napadalec neposredno prebere ključ ali odprto besedilo, mu šifriranja ni treba zlomiti.",
     "network": "Izklop Wi-Fi ali vklop letalskega načina je odvisen od programske opreme; odstranitev kartice SIM ne odstrani druge omrežne strojne opreme. Če je omrežna strojna oprema še vedno na voljo, jo lahko kompromitiran sistem znova aktivira ali shrani podatke za poznejši prenos. Ikona na zaslonu ne more dokazati, da je ta možnost nična.",
-    "sourceLink": "Dokumentirani primeri in viri"
+    "sourceLink": "Dokumentirani primeri in viri",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar in Delta Chat omogočajo praktično šifrirano komunikacijo, vendar je še vedno treba zaupati končnim napravam, ki obdelujejo odprto besedilo. Zaupnost idealnega OTP ni odvisna od računske moči; fizična izolacija naj bi zmanjšala zaupanje v omrežno domeno. Ob navedenih predpostavkah lahko to zagotovi večjo zaupnost vsebine, vendar celotna varnost naprave zahteva neodvisno eksperimentalno preverjanje."
   },
   "device": {
     "title": "Skrivnosti in internet ne sodijo nujno na isti računalnik.",

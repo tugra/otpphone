@@ -56,7 +56,8 @@
     "cases": "Bir telefonun ele geçirilip geçirilmediğini her an kesin olarak bilemeyiz. FORCEDENTRY ve BLASTPASS gibi belgelenmiş zero-click saldırıları, kullanıcının bir bağlantıya tıklaması gerekmeden cihazın tehlikeye girebildiğini gösterdi. Bilinmeyen açıklar ve gizli arka kapılar da bu güven sorununu büyütür.",
     "callout": "Saldırgan anahtarı veya açık mesajı doğrudan okuyabiliyorsa şifrelemeyi kırmasına gerek kalmaz.",
     "network": "Wi-Fi’yi kapatmak, SIM kartı çıkarmak veya uçak moduna geçmek yazılımsal önlemlerdir. Ağ donanımı hâlâ mevcutsa, ele geçirilmiş bir sistem bunu yeniden kullanabilir veya veriyi daha sonra iletmek üzere saklayabilir. Bu olasılığın sıfır olduğunu yalnızca ekrandaki bir simgeden bilemeyiz.",
-    "sourceLink": "Belgelenmiş vakalar ve kaynaklar"
+    "sourceLink": "Belgelenmiş vakalar ve kaynaklar",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar ve Delta Chat pratik şifreli iletişim sunar; ancak açık metni işleyen uç noktaların güvenilir olması gerekir. İdeal OTP gizliliği hesaplama gücünden bağımsızdır; fiziksel izolasyon ağ alanına duyulan güveni azaltmayı hedefler. Belirtilen varsayımlar altında bu yaklaşım daha güçlü içerik gizliliği sunabilir, ancak cihazın genel güvenliği bağımsız deneysel doğrulama gerektirir."
   },
   "device": {
     "title": "Gizli bilgiler ve internet aynı bilgisayarda olmak zorunda değil.",

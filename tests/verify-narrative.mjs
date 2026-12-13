@@ -42,7 +42,7 @@ check(Math.abs(P.charge(15,15,5,5,85).parallelHours-15/4.25)<1e-9,'parallel char
 assert.throws(()=>P.plan({...defaults,mode:'video',video:100000,minutes:1440,count:1000000}));checks++;
 check(C.tr.library.cards.length===C.en.library.cards.length,'research paths');
 check(C.tr.library.cards[0][2]==='whitepaper/tr/'&&C.tr.library.cards[3][2]==='technical-register/tr/','Turkish deep links');
-check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===155,'Turkish register count');
+check((read('../technical-register/tr/index.html').match(/<article>/g)||[]).length===174,'Turkish register count');
 check((read('../whitepaper/tr/index.html').match(/<section id="section-/g)||[]).length===12,'Turkish whitepaper sections');
 new vm.Script(read('../shared-ui.js'));
 vm.runInContext(read('../shared-ui.js'),context);
@@ -109,9 +109,9 @@ check((readmeArt.match(/<g transform="translate\(-?\d+ 0\)">/g)||[]).length===4&
 const registerDataWindow={};new Function('window',read('../register-data.js'))(registerDataWindow);
 const rr=registerDataWindow.OTPRegisterData,counts=[rr.requirements.length,rr.parts.length,rr.connections.length,rr.cases.length,rr.sources.length];
 for(const x of JSON.parse(read('../register-additions.json')))counts[x.group]++;
-check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,96]),'current technical record counts');
+check(JSON.stringify(counts)===JSON.stringify([13,17,10,19,115]),'current technical record counts');
 const totalRecords=counts.reduce((a,b)=>a+b,0);
-check(totalRecords===155,'technical record total');
+check(totalRecords===174,'technical record total');
 for(const l of ['en','tr']){
  const page=read('../whitepaper/'+(l==='tr'?'tr/':'')+'index.html'),sec5=page.match(/<section id="section-5">([\s\S]*?)<\/section>/)?.[1]||'',sec6=page.match(/<section id="section-6">([\s\S]*?)<\/section>/)?.[1]||'';
  check(sec5.includes(l==='en'?'RED-local physical entropy generation':'RED içinde üretilen materyal'),'primary offline generation model '+l);
@@ -120,8 +120,8 @@ for(const l of ['en','tr']){
  check(page.includes('HW-01–05')&&page.includes('ENT-01')&&page.includes('PAIR-01'),'whitepaper verification scope '+l);
 }
 check(read('../WHITEPAPER.md').includes('All 13 verification requirements')&&read('../WHITEPAPER.md').includes('REPRODUCIBILITY.md'),'Markdown verification scope');
-check(read('../llms.txt').includes('155 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 96 source descriptions.'),'machine-readable record counts');
-check(read('../narrative.js').includes('155 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 155 records'),'narrative record counts');
+check(read('../llms.txt').includes('174 records: 13 proposed requirements, 17 hardware records, 10 interfaces, 19 documented cases and 115 source descriptions.'),'machine-readable record counts');
+check(read('../narrative.js').includes('174 kayıtlı teknik araştırma dizini')&&read('../narrative.js').includes('Technical research register: 174 records'),'narrative record counts');
 
 }
 
@@ -154,7 +154,7 @@ check(read('../narrative.js').includes('155 kayıtlı teknik araştırma dizini'
  const rw={};new Function('window',read('../register-data.js'))(rw);
  const urls=new Set([...rw.OTPRegisterData.sources.map(x=>x[5]),...JSON.parse(read('../register-additions.json')).filter(x=>x.group===4).map(x=>x.en.link)]);
  const lists=['en','tr'].map(l=>[...read('../research/'+l+'/index.html').matchAll(/<article class="protocol-row"><h4><a href="([^"]+)">([^<]+)<\/a><\/h4>/g)].map(m=>[m[1].replaceAll('&amp;','&'),m[2]]));
- check(lists.every(x=>x.length===8),'eight comparison entries');
+ check(lists.every(x=>x.length===12),'twelve comparison entries');
  check(JSON.stringify(lists[0])===JSON.stringify(lists[1]),'comparison bilingual link parity');
  check(lists[0].every(([u])=>urls.has(u)),'comparison sources indexed');
 }
@@ -288,7 +288,7 @@ check(read('../narrative.js').includes('155 kayıtlı teknik araştırma dizini'
   const h=read('../research/'+l+'/index.html');
   check(h.includes('id="ai-governance"'),'governance section '+l);
  }
- check(Math.ceil(155/8)===20,'register page count');
+ check(Math.ceil(174/8)===22,'register page count');
 }
 
 {

@@ -56,7 +56,8 @@
     "cases": "Nu putem ști întotdeauna cu certitudine dacă un telefon a fost compromis. Atacuri documentate fără interacțiune, precum FORCEDENTRY și BLASTPASS, au demonstrat că un dispozitiv poate fi compromis fără ca utilizatorul să acceseze un link. Vulnerabilitățile necunoscute și ușile din spate nedezvăluite agravează problema încrederii.",
     "callout": "Dacă un atacator poate citi direct cheia sau textul în clar, nu trebuie să spargă criptarea.",
     "network": "Dezactivarea Wi-Fi sau activarea modului avion depinde de software; scoaterea cartelei SIM nu elimină celelalte componente de rețea. Dacă hardware-ul de rețea rămâne disponibil, un sistem compromis îl poate reactiva sau poate stoca date pentru transmitere ulterioară. O pictogramă pe ecran nu poate demonstra că această posibilitate este zero.",
-    "sourceLink": "Cazuri documentate și surse"
+    "sourceLink": "Cazuri documentate și surse",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar și Delta Chat oferă comunicații criptate practice, dar punctele terminale care procesează textul în clar trebuie să rămână de încredere. Confidențialitatea OTP ideal este independentă de puterea de calcul; izolarea fizică urmărește reducerea încrederii în domeniul de rețea. În condițiile precizate, aceasta poate oferi o confidențialitate mai puternică a conținutului, însă securitatea integrală a dispozitivului necesită validare experimentală independentă."
   },
   "device": {
     "title": "Secretele și internetul nu trebuie să folosească același computer.",

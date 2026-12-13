@@ -641,7 +641,7 @@
   {
     "group": 4,
     "en": {
-      "title": "SimpleX · Security audit and process (21 November 2026)",
+      "title": "SimpleX · Security audit and process (24 November 2026)",
       "fields": [
         [
           "Category",
@@ -649,7 +649,7 @@
         ],
         [
           "Date",
-          "2026-11-21"
+          "2026-11-24"
         ],
         [
           "Description",
@@ -659,7 +659,7 @@
       "link": "https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html"
     },
     "tr": {
-      "title": "SimpleX · Güvenlik denetimi ve süreç (21 Kasım 2026)",
+      "title": "SimpleX · Güvenlik denetimi ve süreç (24 Kasım 2026)",
       "fields": [
         [
           "Kategori",
@@ -667,7 +667,7 @@
         ],
         [
           "Tarih",
-          "2026-11-21"
+          "2026-11-24"
         ],
         [
           "Açıklama",
@@ -1416,6 +1416,747 @@
         ]
       ],
       "link": "https://safe.ai/work/statement-on-ai-extinction-risk"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Three Lessons From Threema: Analysis of a Secure Messenger",
+      "fields": [
+        [
+          "Category",
+          "Peer-reviewed research"
+        ],
+        [
+          "Date",
+          "2023"
+        ],
+        [
+          "Description",
+          "Peer-reviewed analysis of seven attacks against the earlier protocol under three threat models; secure primitives alone do not establish protocol security."
+        ]
+      ],
+      "link": "https://www.usenix.org/conference/usenixsecurity23/presentation/paterson"
+    },
+    "tr": {
+      "title": "Three Lessons From Threema: Analysis of a Secure Messenger",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel araştırma"
+        ],
+        [
+          "Tarih",
+          "2023"
+        ],
+        [
+          "Açıklama",
+          "Önceki protokole karşı üç tehdit modeli kapsamında yedi saldırının hakemli analizi; güvenli yapı taşları tek başına protokol güvenliğini kanıtlamaz."
+        ]
+      ],
+      "link": "https://www.usenix.org/conference/usenixsecurity23/presentation/paterson"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Threema · Security of Ibex",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "2023-07"
+        ],
+        [
+          "Description",
+          "Ibex targets forward secrecy and has undergone formal security analysis."
+        ]
+      ],
+      "link": "https://threema.com/en/blog/security-proof-ibex"
+    },
+    "tr": {
+      "title": "Threema · Security of Ibex",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "2023-07"
+        ],
+        [
+          "Açıklama",
+          "Ibex protokolü ileri gizliliği hedefler ve biçimsel güvenlik analizine konu olmuştur."
+        ]
+      ],
+      "link": "https://threema.com/en/blog/security-proof-ibex"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Threema and IBM Research: Collaboration for a Quantum-Secure Future",
+      "fields": [
+        [
+          "Category",
+          "Vendor documentation"
+        ],
+        [
+          "Date",
+          "2026-02-24"
+        ],
+        [
+          "Description",
+          "The IBM Research collaboration aims to integrate post-quantum cryptography; this is not evidence of deployment in every client."
+        ]
+      ],
+      "link": "https://threema.com/en/blog/quantum-secure-future"
+    },
+    "tr": {
+      "title": "Threema and IBM Research: Collaboration for a Quantum-Secure Future",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici belgesi"
+        ],
+        [
+          "Tarih",
+          "2026-02-24"
+        ],
+        [
+          "Açıklama",
+          "IBM Research ile iş birliği kuantum sonrası kriptografinin entegrasyonunu hedefler; bu, bütün istemcilerde dağıtımın kanıtı değildir."
+        ]
+      ],
+      "link": "https://threema.com/en/blog/quantum-secure-future"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Threema Apps Shine in External Audit",
+      "fields": [
+        [
+          "Category",
+          "Vendor audit report"
+        ],
+        [
+          "Date",
+          "2026-11-20"
+        ],
+        [
+          "Description",
+          "External Android and iOS application audit by Assured Security Consultants; findings are limited to the reviewed scope and versions."
+        ]
+      ],
+      "link": "https://threema.com/en/blog/app-audit-2026"
+    },
+    "tr": {
+      "title": "Threema Apps Shine in External Audit",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici denetim raporu"
+        ],
+        [
+          "Tarih",
+          "2026-11-20"
+        ],
+        [
+          "Açıklama",
+          "Assured Security Consultants tarafından Android ve iOS uygulamalarının harici denetimi; bulgular incelenen kapsam ve sürümlerle sınırlıdır."
+        ]
+      ],
+      "link": "https://threema.com/en/blog/app-audit-2026"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Threema · Cryptography Whitepaper",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "2026-06-26"
+        ],
+        [
+          "Description",
+          "Documentation of cryptographic algorithms, protocol design and security assumptions."
+        ]
+      ],
+      "link": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"
+    },
+    "tr": {
+      "title": "Threema · Cryptography Whitepaper",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "2026-06-26"
+        ],
+        [
+          "Açıklama",
+          "Kriptografik algoritmaların, protokol tasarımının ve güvenlik varsayımlarının belgeleri."
+        ]
+      ],
+      "link": "https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Threema · Open Source",
+      "fields": [
+        [
+          "Category",
+          "Vendor documentation"
+        ],
+        [
+          "Date",
+          "n.d."
+        ],
+        [
+          "Description",
+          "Open-source clients, end-to-end encryption and identity without a mandatory phone number."
+        ]
+      ],
+      "link": "https://threema.com/en/why-threema/open-source"
+    },
+    "tr": {
+      "title": "Threema · Open Source",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarih belirtilmemiş"
+        ],
+        [
+          "Açıklama",
+          "Açık kaynak istemciler, uçtan uca şifreleme ve telefon numarası gerektirmeyen kimlik mimarisi."
+        ]
+      ],
+      "link": "https://threema.com/en/why-threema/open-source"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Matrix · End-to-End Encryption implementation guide",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "n.d."
+        ],
+        [
+          "Description",
+          "Federated Matrix communication with Element clients, self-hosting and Olm/Megolm end-to-end encryption in encrypted rooms."
+        ]
+      ],
+      "link": "https://matrix.org/docs/matrix-concepts/end-to-end-encryption/"
+    },
+    "tr": {
+      "title": "Matrix · End-to-End Encryption implementation guide",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarih belirtilmemiş"
+        ],
+        [
+          "Açıklama",
+          "Element istemcileri, kendi sunucunu barındırma ve şifreli odalarda Olm/Megolm uçtan uca şifrelemesiyle federe Matrix iletişimi."
+        ]
+      ],
+      "link": "https://matrix.org/docs/matrix-concepts/end-to-end-encryption/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Matrix · Server-Server API (v1.19)",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "n.d."
+        ],
+        [
+          "Description",
+          "Federated Matrix communication with Element clients, self-hosting and Olm/Megolm end-to-end encryption in encrypted rooms."
+        ]
+      ],
+      "link": "https://spec.matrix.org/v1.19/server-server-api/"
+    },
+    "tr": {
+      "title": "Matrix · Server-Server API (v1.19)",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarih belirtilmemiş"
+        ],
+        [
+          "Açıklama",
+          "Element istemcileri, kendi sunucunu barındırma ve şifreli odalarda Olm/Megolm uçtan uca şifrelemesiyle federe Matrix iletişimi."
+        ]
+      ],
+      "link": "https://spec.matrix.org/v1.19/server-server-api/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Matrix · Independent public audit of Vodozemac",
+      "fields": [
+        [
+          "Category",
+          "Vendor audit report"
+        ],
+        [
+          "Date",
+          "2022-05-16"
+        ],
+        [
+          "Description",
+          "Independent cryptographic and implementation analyses concern the evaluated protocols and versions, not all future releases."
+        ]
+      ],
+      "link": "https://matrix.org/blog/2022/05/16/independent-public-audit-of-vodozemac-a-native-rust-reference-implementation-of-matrix-end-to-end-encryption/"
+    },
+    "tr": {
+      "title": "Matrix · Independent public audit of Vodozemac",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici denetim raporu"
+        ],
+        [
+          "Tarih",
+          "2022-05-16"
+        ],
+        [
+          "Açıklama",
+          "Bağımsız kriptografi ve uygulama analizleri incelenen protokol ve sürümlerle sınırlıdır; gelecekteki tüm sürümleri kapsamaz."
+        ]
+      ],
+      "link": "https://matrix.org/blog/2022/05/16/independent-public-audit-of-vodozemac-a-native-rust-reference-implementation-of-matrix-end-to-end-encryption/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Practically-exploitable Cryptographic Vulnerabilities in Matrix",
+      "fields": [
+        [
+          "Category",
+          "Peer-reviewed research"
+        ],
+        [
+          "Date",
+          "2023"
+        ],
+        [
+          "Description",
+          "Independent cryptographic and implementation analyses concern the evaluated protocols and versions, not all future releases."
+        ]
+      ],
+      "link": "https://kclpure.kcl.ac.uk/portal/en/publications/practically-exploitable-cryptographic-vulnerabilities-in-matrix/"
+    },
+    "tr": {
+      "title": "Practically-exploitable Cryptographic Vulnerabilities in Matrix",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel araştırma"
+        ],
+        [
+          "Tarih",
+          "2023"
+        ],
+        [
+          "Açıklama",
+          "Bağımsız kriptografi ve uygulama analizleri incelenen protokol ve sürümlerle sınırlıdır; gelecekteki tüm sürümleri kapsamaz."
+        ]
+      ],
+      "link": "https://kclpure.kcl.ac.uk/portal/en/publications/practically-exploitable-cryptographic-vulnerabilities-in-matrix/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Briar · How it works and threat model",
+      "fields": [
+        [
+          "Category",
+          "Security documentation"
+        ],
+        [
+          "Date",
+          "n.d."
+        ],
+        [
+          "Description",
+          "Peer-to-peer encrypted messaging over Tor or local Bluetooth and Wi-Fi, without a mandatory central server."
+        ]
+      ],
+      "link": "https://briarproject.org/how-it-works/"
+    },
+    "tr": {
+      "title": "Briar · How it works and threat model",
+      "fields": [
+        [
+          "Kategori",
+          "Güvenlik belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarih belirtilmemiş"
+        ],
+        [
+          "Açıklama",
+          "Zorunlu merkezi sunucu olmadan Tor veya yerel Bluetooth ve Wi-Fi üzerinden eşler arası şifreli mesajlaşma."
+        ]
+      ],
+      "link": "https://briarproject.org/how-it-works/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "OTF · Briar Security Audit",
+      "fields": [
+        [
+          "Category",
+          "Security documentation"
+        ],
+        [
+          "Date",
+          "2024"
+        ],
+        [
+          "Description",
+          "Security reviews and subsequent fixes concern specific Briar protocols and client versions."
+        ]
+      ],
+      "link": "https://www.opentech.fund/security-safety-audits/briar-security-audit/"
+    },
+    "tr": {
+      "title": "OTF · Briar Security Audit",
+      "fields": [
+        [
+          "Kategori",
+          "Güvenlik belgesi"
+        ],
+        [
+          "Tarih",
+          "2024"
+        ],
+        [
+          "Açıklama",
+          "Güvenlik incelemeleri ve ardından yapılan düzeltmeler belirli Briar protokollerini ve istemci sürümlerini kapsar."
+        ]
+      ],
+      "link": "https://www.opentech.fund/security-safety-audits/briar-security-audit/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Briar · Three security issues found and fixed",
+      "fields": [
+        [
+          "Category",
+          "Vendor incident response"
+        ],
+        [
+          "Date",
+          "2023-05-24"
+        ],
+        [
+          "Description",
+          "Security reviews and subsequent fixes concern specific Briar protocols and client versions."
+        ]
+      ],
+      "link": "https://briarproject.org/news/2023-three-security-issues-found-and-fixed/"
+    },
+    "tr": {
+      "title": "Briar · Three security issues found and fixed",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici olay müdahalesi"
+        ],
+        [
+          "Tarih",
+          "2023-05-24"
+        ],
+        [
+          "Açıklama",
+          "Güvenlik incelemeleri ve ardından yapılan düzeltmeler belirli Briar protokollerini ve istemci sürümlerini kapsar."
+        ]
+      ],
+      "link": "https://briarproject.org/news/2023-three-security-issues-found-and-fixed/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Briar · Maintenance mode",
+      "fields": [
+        [
+          "Category",
+          "Vendor documentation"
+        ],
+        [
+          "Date",
+          "2026-07-09"
+        ],
+        [
+          "Description",
+          "The project announced maintenance mode in July 2026, focusing on essential fixes."
+        ]
+      ],
+      "link": "https://www.briarproject.org/news/2026-maintenance-mode/"
+    },
+    "tr": {
+      "title": "Briar · Maintenance mode",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici belgesi"
+        ],
+        [
+          "Tarih",
+          "2026-07-09"
+        ],
+        [
+          "Açıklama",
+          "Proje Temmuz 2026'da temel düzeltmelere odaklanan bakım moduna geçtiğini duyurdu."
+        ]
+      ],
+      "link": "https://www.briarproject.org/news/2026-maintenance-mode/"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Delta Chat · Technical FAQ",
+      "fields": [
+        [
+          "Category",
+          "Vendor documentation"
+        ],
+        [
+          "Date",
+          "n.d."
+        ],
+        [
+          "Description",
+          "OpenPGP encryption, SecureJoin contact verification and decentralized chatmail relays."
+        ]
+      ],
+      "link": "https://delta.chat/en/help"
+    },
+    "tr": {
+      "title": "Delta Chat · Technical FAQ",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarih belirtilmemiş"
+        ],
+        [
+          "Açıklama",
+          "OpenPGP şifrelemesi, SecureJoin kişi doğrulaması ve merkeziyetsiz chatmail aktarıcıları."
+        ]
+      ],
+      "link": "https://delta.chat/en/help"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "SecureJoin · Protecting chat messaging against network adversaries",
+      "fields": [
+        [
+          "Category",
+          "Protocol documentation"
+        ],
+        [
+          "Date",
+          "n.d."
+        ],
+        [
+          "Description",
+          "OpenPGP encryption, SecureJoin contact verification and decentralized chatmail relays."
+        ]
+      ],
+      "link": "https://securejoin.delta.chat/en/latest/index.html"
+    },
+    "tr": {
+      "title": "SecureJoin · Protecting chat messaging against network adversaries",
+      "fields": [
+        [
+          "Kategori",
+          "Protokol belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarih belirtilmemiş"
+        ],
+        [
+          "Açıklama",
+          "OpenPGP şifrelemesi, SecureJoin kişi doğrulaması ve merkeziyetsiz chatmail aktarıcıları."
+        ]
+      ],
+      "link": "https://securejoin.delta.chat/en/latest/index.html"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Cryptographic Analysis of Delta Chat",
+      "fields": [
+        [
+          "Category",
+          "Peer-reviewed research"
+        ],
+        [
+          "Date",
+          "2024"
+        ],
+        [
+          "Description",
+          "Research on SecureJoin and related implementations identified security issues; the project reported fixes."
+        ]
+      ],
+      "link": "https://www.usenix.org/conference/usenixsecurity24/presentation/song-yuanming"
+    },
+    "tr": {
+      "title": "Cryptographic Analysis of Delta Chat",
+      "fields": [
+        [
+          "Kategori",
+          "Bilimsel araştırma"
+        ],
+        [
+          "Tarih",
+          "2024"
+        ],
+        [
+          "Açıklama",
+          "SecureJoin ve ilgili uygulamaları inceleyen araştırma güvenlik sorunları belirledi; proje düzeltmeler yaptığını bildirdi."
+        ]
+      ],
+      "link": "https://www.usenix.org/conference/usenixsecurity24/presentation/song-yuanming"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Delta Chat · Hardening Guaranteed End-to-End encryption",
+      "fields": [
+        [
+          "Category",
+          "Vendor incident response"
+        ],
+        [
+          "Date",
+          "2024-03-25"
+        ],
+        [
+          "Description",
+          "Research on SecureJoin and related implementations identified security issues; the project reported fixes."
+        ]
+      ],
+      "link": "https://delta.chat/en/2024-03-25-crypto-analysis-securejoin"
+    },
+    "tr": {
+      "title": "Delta Chat · Hardening Guaranteed End-to-End encryption",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici olay müdahalesi"
+        ],
+        [
+          "Tarih",
+          "2024-03-25"
+        ],
+        [
+          "Açıklama",
+          "SecureJoin ve ilgili uygulamaları inceleyen araştırma güvenlik sorunları belirledi; proje düzeltmeler yaptığını bildirdi."
+        ]
+      ],
+      "link": "https://delta.chat/en/2024-03-25-crypto-analysis-securejoin"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "Delta Chat · Security hardening and Autocrypt v2",
+      "fields": [
+        [
+          "Category",
+          "Vendor documentation"
+        ],
+        [
+          "Date",
+          "2026-11-07"
+        ],
+        [
+          "Description",
+          "In November 2026 the project reported PQC support but not yet active sending with it."
+        ]
+      ],
+      "link": "https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding"
+    },
+    "tr": {
+      "title": "Delta Chat · Security hardening and Autocrypt v2",
+      "fields": [
+        [
+          "Kategori",
+          "Üretici belgesi"
+        ],
+        [
+          "Tarih",
+          "2026-11-07"
+        ],
+        [
+          "Açıklama",
+          "Proje Kasım 2026'da PQC desteğinin bulunduğunu ancak gönderimde henüz etkin olmadığını bildirdi."
+        ]
+      ],
+      "link": "https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding"
     }
   }
 ]

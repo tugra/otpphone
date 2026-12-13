@@ -56,7 +56,8 @@
     "cases": "We cannot always know with certainty whether a phone has been compromised. Documented zero-click attacks such as FORCEDENTRY and BLASTPASS demonstrated that a device can be compromised without the user clicking a link. Unknown vulnerabilities and undisclosed backdoors deepen this trust problem.",
     "callout": "If an attacker can directly read the key or plaintext, they do not need to break the encryption.",
     "network": "Turning off Wi-Fi or enabling airplane mode relies on software; removing a SIM card does not remove other network hardware. If network hardware remains available, a compromised system may reactivate it or store data for later transmission. A screen icon alone cannot establish that this possibility is zero.",
-    "sourceLink": "Documented cases and sources"
+    "sourceLink": "Documented cases and sources",
+    "comparison": "Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer practical encrypted communication, but the endpoints processing plaintext must still be trusted. Ideal OTP confidentiality is independent of computational power; physical isolation aims to reduce trust in the network domain. Under the stated assumptions this may offer stronger content confidentiality, but overall device security requires independent experimental validation."
   },
   "device": {
     "title": "Secrets and the internet do not have to share a computer.",
