@@ -39,7 +39,7 @@
       "title": "Sigurnost krajnjih uređaja",
       "paragraphs": [
         "Kada Alice nazove Boba, njezin telefon snima glas, šifrira ga i šalje preko mreže. Bobov telefon dešifrira podatke i reproducira zvuk. [[e2ee]] štiti sadržaj u prijenosu. Oba uređaja obrađuju [[plaintext]], pa je njihova [[endpoint]] jednako važna. Eve je pasivni promatrač mrežnog prometa; Mallory je aktivni protivnik koji može mijenjati, blokirati ili ponovno slati poruke.",
-        "Android, iOS, Windows, macOS i Linux nude vrijedne sigurnosne mehanizme. Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat štite poruke, Qubes OS odvaja sigurnosne domene, a Tails i Tor Browser poboljšavaju privatnost i anonimnost. Svi ti pristupi ovise o integritetu komponenti koje obrađuju čitljive podatke. Napadač koji kontrolira to okruženje može snimiti razgovor na izvoru.",
+        "Android, iOS, Windows, macOS i Linux nude vrijedne sigurnosne mehanizme. Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat štite poruke, Qubes OS odvaja sigurnosne domene, a Tails i Tor Browser poboljšavaju privatnost i anonimnost. Svi ti pristupi ovise o integritetu komponenti koje obrađuju čitljive podatke. Napadač koji kontrolira to okruženje može snimiti razgovor na izvoru. GrapheneOS ojačava Android zaštitom od iskorištavanja ranjivosti, izolacijom aplikacija i hardverski podržanim zaštitama na podržanim uređajima.",
         "Kompromitirani mikrofon, komponenta firmvera ili privilegirani proces mogu snimiti razgovor prije šifriranja. Ažuriranja i razdvajanje domena smanjuju izloženost poznatim napadima. Fizičko odvajanje, nadahnuto načelom [[airgap]], omogućuje uklanjanje izravnog mrežnog pristupa iz samog osjetljivog hardvera.",
         "Važno je i fizičko okruženje. Obližnji telefoni, satovi, prijenosna računala i mikrofoni mogu snimati govor. Kompromitirani uređaj pod napajanjem mogao bi pohranjivati snimke izvan mreže i slati ih kada se ponovno poveže. Torbice s radiofrekvencijskim oklopom odnose se na radijske signale; akustična privatnost zahtijeva zasebne mjere opreza, uključujući udaljavanje nepotrebnih uređaja za snimanje.",
         "otpphone primjenjuje to načelo putem električki izolirane domene RED s vlastitim procesorom, napajanjem, audiosučeljima i tajnom pohranom. BLACK upravlja mrežom. Dvije namjenske jednosmjerne optičke veze prenose autentikirane šifrirane okvire između domena. Prijamni RED provjerava strukturu okvira, svježinu i autentikacijsku oznaku Wegman–Carter prije oslobađanja otvorenog teksta. Ta je kombinacija osmišljena kako bi snažno ograničila pristup mrežnog računala osjetljivim operacijama; parser, firmver i fizička granica izričiti su ciljevi inženjerske provjere."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tehnički istraživački registar: 174 zapisa",
+      "Tehnički istraživački registar: 176 zapisa",
       "technical-register/"
     ],
     [

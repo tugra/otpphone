@@ -2158,5 +2158,83 @@
       ],
       "link": "https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding"
     }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "GrapheneOS · Features overview",
+      "fields": [
+        [
+          "Category",
+          "Security documentation"
+        ],
+        [
+          "Date",
+          "Undated"
+        ],
+        [
+          "Description",
+          "GrapheneOS hardens Android through exploit mitigations, application isolation and hardware-backed protections on supported devices."
+        ]
+      ],
+      "link": "https://grapheneos.org/features"
+    },
+    "tr": {
+      "title": "GrapheneOS · Features overview",
+      "fields": [
+        [
+          "Kategori",
+          "Güvenlik belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarihsiz"
+        ],
+        [
+          "Açıklama",
+          "GrapheneOS, desteklenen cihazlarda istismar azaltma mekanizmaları, uygulama izolasyonu ve donanım destekli korumalarla Android'i güçlendirir."
+        ]
+      ],
+      "link": "https://grapheneos.org/features"
+    }
+  },
+  {
+    "group": 4,
+    "en": {
+      "title": "GrapheneOS · Frequently asked questions",
+      "fields": [
+        [
+          "Category",
+          "Security documentation"
+        ],
+        [
+          "Date",
+          "Undated"
+        ],
+        [
+          "Description",
+          "The project documents verified boot, storage encryption and hardware-backed attestation; these mechanisms have specific trust assumptions."
+        ]
+      ],
+      "link": "https://grapheneos.org/faq"
+    },
+    "tr": {
+      "title": "GrapheneOS · Frequently asked questions",
+      "fields": [
+        [
+          "Kategori",
+          "Güvenlik belgesi"
+        ],
+        [
+          "Tarih",
+          "Tarihsiz"
+        ],
+        [
+          "Açıklama",
+          "Proje, doğrulanmış önyüklemeyi, depolama şifrelemesini ve donanım destekli doğrulamayı belgeler; bu mekanizmaların belirli güven varsayımları vardır."
+        ]
+      ],
+      "link": "https://grapheneos.org/faq"
+    }
   }
 ]

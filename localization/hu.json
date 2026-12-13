@@ -39,7 +39,7 @@
       "title": "A végpontok biztonsága",
       "paragraphs": [
         "Amikor Alice felhívja Bobot, a telefonja rögzíti a hangját, titkosítja és elküldi a hálózaton. Bob telefonja visszafejti az adatokat és lejátssza a hangot. Az [[e2ee]] az átvitel során védi a tartalmat. Mindkét eszköz [[plaintext]] adatokat kezel, ezért a [[endpoint]] egyformán fontos. Eve a hálózati forgalom passzív megfigyelője; Mallory aktív ellenfél, aki módosíthatja, blokkolhatja vagy újrajátszhatja az üzeneteket.",
-        "Az Android, iOS, Windows, macOS és Linux értékes biztonsági mechanizmusokat kínál. A Signal, SimpleX, Session, Threema, Element, Briar és Delta Chat védi az üzeneteket, a Qubes OS elkülöníti a biztonsági tartományokat, a Tails és a Tor Browser pedig javítja a magánszférát és a névtelenséget. Mindegyik megközelítés az olvasható adatokat kezelő összetevők integritásától függ. Az ilyen környezetet irányító támadó a forrásnál rögzítheti a beszélgetést.",
+        "Az Android, iOS, Windows, macOS és Linux értékes biztonsági mechanizmusokat kínál. A Signal, SimpleX, Session, Threema, Element, Briar és Delta Chat védi az üzeneteket, a Qubes OS elkülöníti a biztonsági tartományokat, a Tails és a Tor Browser pedig javítja a magánszférát és a névtelenséget. Mindegyik megközelítés az olvasható adatokat kezelő összetevők integritásától függ. Az ilyen környezetet irányító támadó a forrásnál rögzítheti a beszélgetést. A GrapheneOS a támogatott eszközökön a sérülékenységek kihasználását gátló mechanizmusokkal, alkalmazásizolációval és hardveres védelemmel erősíti az Androidot.",
         "Egy kompromittált mikrofon, firmware-összetevő vagy privilegizált folyamat a titkosítás előtt rögzítheti a beszélgetést. A frissítések és az elkülönítés csökkentik az ismert támadásoknak való kitettséget. A [[airgap]] elve által inspirált fizikai elkülönítés lehetőséget kínál a közvetlen hálózati hozzáférés eltávolítására magából az érzékeny hardverből.",
         "A fizikai környezet is számít. Közeli telefonok, órák, laptopok és mikrofonok rögzíthetik a beszédet. Egy kompromittált, áram alatt álló eszköz offline tárolhat felvételeket, majd újracsatlakozáskor továbbíthatja őket. A rádióárnyékoló tokok a rádiójelekre hatnak; az akusztikai magánszféra külön óvintézkedéseket igényel, például a szükségtelen rögzítőeszközök távoltartását.",
         "Az otpphone ezt az elvet elektromosan elszigetelt RED tartománnyal alkalmazza, amely saját processzorral, tápellátással, hanginterfészekkel és titkos tárhellyel rendelkezik. A BLACK kezeli a hálózatot. Két dedikált egyirányú optikai kapcsolat hitelesített, titkosított kereteket továbbít a tartományok között. A fogadó RED ellenőrzi a keret szerkezetét, frissességét és Wegman–Carter hitelesítési címkéjét a nyílt szöveg kiadása előtt. E kombináció célja a hálózati számítógép érzékeny műveletekhez való hozzáférésének szigorú korlátozása; az értelmező, a firmware és a fizikai határ kifejezett mérnöki ellenőrzési célok."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Műszaki kutatási nyilvántartás: 174 bejegyzés",
+      "Műszaki kutatási nyilvántartás: 176 bejegyzés",
       "technical-register/"
     ],
     [

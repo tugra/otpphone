@@ -39,7 +39,7 @@
       "title": "Beveiliging van eindpunten",
       "paragraphs": [
         "Wanneer Alice Bob belt, vangt haar telefoon haar stem op, versleutelt deze en verstuurt de gegevens via het netwerk. Bobs telefoon ontsleutelt de gegevens en speelt het geluid af. [[e2ee]] beschermt de inhoud tijdens het transport. Beide apparaten verwerken [[plaintext]], dus hun [[endpoint]] is even belangrijk. Eve is een passieve waarnemer van netwerkverkeer; Mallory is een actieve tegenstander die berichten kan wijzigen, blokkeren of opnieuw afspelen.",
-        "Android, iOS, Windows, macOS en Linux bieden waardevolle beveiligingsmechanismen. Signal, SimpleX, Session, Threema, Element, Briar en Delta Chat beschermen berichten, Qubes OS scheidt beveiligingsdomeinen en Tails en Tor Browser verbeteren privacy en anonimiteit. Al deze benaderingen zijn afhankelijk van de integriteit van de componenten die leesbare gegevens verwerken. Een aanvaller die deze omgeving beheerst, kan een gesprek bij de bron opvangen.",
+        "Android, iOS, Windows, macOS en Linux bieden waardevolle beveiligingsmechanismen. Signal, SimpleX, Session, Threema, Element, Briar en Delta Chat beschermen berichten, Qubes OS scheidt beveiligingsdomeinen en Tails en Tor Browser verbeteren privacy en anonimiteit. Al deze benaderingen zijn afhankelijk van de integriteit van de componenten die leesbare gegevens verwerken. Een aanvaller die deze omgeving beheerst, kan een gesprek bij de bron opvangen. GrapheneOS versterkt Android met exploitbeperking, applicatie-isolatie en hardwareondersteunde bescherming op ondersteunde apparaten.",
         "Een gecompromitteerde microfoon, firmwarecomponent of geprivilegieerd proces kan een gesprek vóór versleuteling opvangen. Updates en compartimentering verminderen blootstelling aan bekende aanvallen. Fysieke scheiding, geïnspireerd door het [[airgap]]-principe, biedt een manier om directe netwerktoegang uit de gevoelige hardware zelf te verwijderen.",
         "Ook de fysieke omgeving telt. Telefoons, horloges, laptops en microfoons in de buurt kunnen spraak opnemen. Een gecompromitteerd apparaat met voeding kan opnamen offline opslaan en versturen zodra het weer verbinding maakt. Radioafschermende tassen richten zich op radiosignalen; akoestische privacy vereist afzonderlijke voorzorgsmaatregelen, waaronder het weghouden van onnodige opnameapparaten.",
         "otpphone past dit principe toe met een elektrisch geïsoleerd RED-domein met een eigen processor, voeding, audio-interfaces en geheime opslag. BLACK verzorgt de netwerkcommunicatie. Twee afzonderlijke directionele optische verbindingen vervoeren geauthenticeerde versleutelde frames tussen de domeinen. Het ontvangende RED controleert de framestructuur, actualiteit en Wegman–Carter-authenticatietag voordat het onversleutelde gegevens vrijgeeft. Deze combinatie beoogt de toegang van de netwerkcomputer tot gevoelige handelingen sterk te beperken; de parser, firmware en fysieke grens zijn expliciete doelen voor technische verificatie."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Technisch onderzoeksregister: 174 vermeldingen",
+      "Technisch onderzoeksregister: 176 vermeldingen",
       "technical-register/"
     ],
     [

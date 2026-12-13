@@ -357,3 +357,20 @@ html[data-v2] #main #security .v2-security-models .v2-cell p{margin-block-end:16
 html[data-v2] #main #security p.v2-diagram-caveat{font-size:.74rem;line-height:1.5;color:var(--muted);margin:12px 0 0}
 @media(min-width:761px){html[data-v2] #main #security .v2-security-models{grid-template-rows:auto auto auto 1fr auto;row-gap:0}html[data-v2] #main #security .v2-security-models>.v2-cell{display:grid;grid-template-rows:subgrid;grid-row:span 5}html[data-v2] #main #security .v2-model-mark{justify-content:space-between}}
 @media(max-width:760px){html[data-v2] #main #security .v2-security-models{grid-template-columns:minmax(0,1fr)}html[data-v2] #main #security .v2-diagram-flow{grid-template-rows:minmax(60px,auto) 14px minmax(42px,auto) 14px minmax(60px,auto) 14px minmax(54px,auto)}html[data-v2] #main #security .v2-power-controls{padding:12px}html[data-v2] #main #security .v2-model-mark{margin-block-end:16px}}
+
+/* Open research: seven clearly identifiable reading destinations. Scope to the home research section. */
+html[data-v2] #main .library-icon{display:none}
+html[data-v2] #main #research .library-grid{display:grid;gap:14px;margin-block-start:32px;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-v2] #main #research .library-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;align-items:start;gap:10px 16px;padding:clamp(18px,2.5vw,28px);min-height:180px;border:1px solid var(--line);background:var(--surface);text-decoration:none;transition:border-color .18s,background-color .18s;min-inline-size:0}
+html[data-v2] #main #research .library-card:first-child{grid-column:1/-1;border-color:var(--accent);background:var(--v2-panel);min-height:190px}
+html[data-v2] #main #research .library-card:last-child:nth-child(odd){grid-column:auto}
+html[data-v2] #main #research .library-card .library-icon{display:block;grid-column:1;grid-row:1;width:28px;height:28px;color:var(--accent);margin:0}
+html[data-v2] #main #research .library-card .library-index{grid-column:2;grid-row:1;justify-self:end;align-self:center;font-size:.8rem;color:var(--muted)}
+html[data-v2] #main #research .library-card strong{grid-column:1/-1;grid-row:2;font-size:clamp(1.12rem,1.8vw,1.35rem);line-height:1.3;margin:0;overflow-wrap:anywhere}
+html[data-v2] #main #research .library-card:first-child strong{font-size:clamp(1.35rem,2.5vw,1.85rem)}
+html[data-v2] #main #research .library-card>span:not(.library-index){grid-column:1/-1;grid-row:3;font-size:.94rem;line-height:1.55;overflow-wrap:anywhere}
+html[data-v2] #main #research .library-card b{grid-column:1/-1;grid-row:4;justify-self:start;align-self:end;white-space:normal;color:var(--accent);font-size:.9rem;line-height:1.4;overflow-wrap:anywhere;margin:0}
+html[data-v2] #main #research .library-card:hover{border-color:var(--accent);background:var(--v2-panel);transform:none}
+html[data-v2] #main #research .library-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:600px){html[data-v2] #main #research .library-grid{grid-template-columns:minmax(0,1fr);gap:12px}html[data-v2] #main #research .library-card,html[data-v2] #main #research .library-card:first-child{min-height:0;grid-column:auto;padding:18px}}
+@media(prefers-reduced-motion:reduce){html[data-v2] #main #research .library-card{transition:none}}

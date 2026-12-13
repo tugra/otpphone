@@ -39,7 +39,7 @@
       "title": "Bezpečnost koncových bodů",
       "paragraphs": [
         "Když Alice volá Bobovi, její telefon zachytí hlas, zašifruje jej a odešle po síti. Bobův telefon data dešifruje a přehraje zvuk. [[e2ee]] chrání obsah při přenosu. Obě zařízení zpracovávají [[plaintext]], takže jejich [[endpoint]] je stejně důležitá. Eve pasivně sleduje síťový provoz; Mallory je aktivní protivník, který může zprávy měnit, blokovat nebo opakovaně odesílat.",
-        "Android, iOS, Windows, macOS a Linux nabízejí cenné bezpečnostní mechanismy. Signal, SimpleX, Session, Threema, Element, Briar a Delta Chat chrání zprávy, Qubes OS odděluje bezpečnostní domény a Tails a Tor Browser zlepšují soukromí a anonymitu. Všechny tyto přístupy závisejí na integritě komponent zpracovávajících čitelná data. Útočník ovládající toto prostředí může zachytit rozhovor u zdroje.",
+        "Android, iOS, Windows, macOS a Linux nabízejí cenné bezpečnostní mechanismy. Signal, SimpleX, Session, Threema, Element, Briar a Delta Chat chrání zprávy, Qubes OS odděluje bezpečnostní domény a Tails a Tor Browser zlepšují soukromí a anonymitu. Všechny tyto přístupy závisejí na integritě komponent zpracovávajících čitelná data. Útočník ovládající toto prostředí může zachytit rozhovor u zdroje. GrapheneOS posiluje Android pomocí ochrany proti zneužití zranitelností, izolace aplikací a hardwarových ochranných mechanismů na podporovaných zařízeních.",
         "Kompromitovaný mikrofon, součást firmwaru nebo privilegovaný proces může zachytit rozhovor před šifrováním. Aktualizace a izolace domén omezují vystavení známým útokům. Fyzické oddělení inspirované principem [[airgap]] umožňuje odstranit přímý síťový přístup ze samotného citlivého hardwaru.",
         "Důležité je také fyzické prostředí. Blízké telefony, hodinky, notebooky a mikrofony mohou nahrávat řeč. Kompromitované napájené zařízení může uchovat nahrávky bez připojení a odeslat je po opětovném připojení. Stínicí pouzdra řeší rádiové signály; akustické soukromí vyžaduje samostatná opatření včetně odstranění nepotřebných nahrávacích zařízení z okolí.",
         "otpphone tento princip uplatňuje prostřednictvím elektricky izolované domény RED s vlastním procesorem, napájením, zvukovými rozhraními a úložištěm tajných dat. BLACK zajišťuje síťovou komunikaci. Dvě vyhrazená jednosměrná optická spojení přenášejí autentizované šifrované rámce mezi doménami. Přijímající RED ověřuje strukturu rámce, čerstvost a autentizační značku Wegman–Carter před zpřístupněním otevřeného textu. Tato kombinace má výrazně omezit přístup síťového počítače k citlivým operacím; parser, firmware a fyzická hranice jsou výslovnými cíli technického ověřování."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Technický výzkumný registr: 174 záznamů",
+      "Technický výzkumný registr: 176 záznamů",
       "technical-register/"
     ],
     [

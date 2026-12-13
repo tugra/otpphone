@@ -60,6 +60,19 @@ with sync_playwright() as p:
         expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
         assert page.locator(".chapter").evaluate_all("xs=>xs.map(x=>x.id)")==["why","security","math","endpoint","device","call","research"]
         assert page.locator(".library-card").count()==7
+        cards=page.locator("#research .library-card")
+        assert cards.locator("svg.library-icon").count()==7,code
+        assert len(set(cards.evaluate_all("xs=>xs.map(x=>x.href)")))==7,code
+        for w,h in [(320,568),(390,844),(1280,800)]:
+            page.set_viewport_size({"width":w,"height":h})
+            rects=cards.evaluate_all("xs=>xs.map(x=>({w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height,x:x.getBoundingClientRect().x,y:x.getBoundingClientRect().y,sw:x.scrollWidth,cw:x.clientWidth}))")
+            assert all(r["h"]>=44 and r["sw"]<=r["cw"]+2 for r in rects),(code,w,rects)
+            if w>600:
+                assert rects[0]["w"]>rects[1]["w"] and abs(rects[1]["w"]-rects[2]["w"])<2 and abs(rects[1]["y"]-rects[2]["y"])<2,(code,w,rects)
+            else:
+                assert all(abs(r["w"]-rects[0]["w"])<2 for r in rects),(code,w,rects)
+            geometry()
+        page.set_viewport_size({"width":1280,"height":800})
         assert page.locator(".hero-art .v2-device-dock").count()==1
         for card in [".hero-art","#hero-device",".v2-panopticon"]:
             assert page.locator(card).evaluate("e=>{const s=getComputedStyle(e);return s.overscrollBehavior==='auto' && s.overflowY==='clip' && s.touchAction.includes('pan-y')}"),(code,card,"card traps scroll")
@@ -135,19 +148,21 @@ with sync_playwright() as p:
             if kind=="research":
                 comparison=page.locator("#comparison")
                 rows=comparison.locator(".protocol-row")
-                assert rows.count()==12,(code,route,"comparison row count")
+                assert rows.count()==13,(code,route,"comparison row count")
+                assert rows.locator('a[href="https://grapheneos.org/features"]').count()==1,(code,route)
                 # The reference UI collapses all but the first document section.
                 # Exercise its public TOC link before checking visible content.
                 page.locator('.document-toc a[href="#comparison"]').click()
                 expect(comparison.locator(":scope > details")).to_have_attribute("open","")
-                expect(comparison.locator(".protocol-row:visible")).to_have_count(12)
+                expect(comparison.locator(".protocol-row:visible")).to_have_count(13)
+                expect(rows.get_by_role("link",name="GrapheneOS",exact=True)).to_be_visible()
                 for name in ("Threema","Element / Matrix","Briar","Delta Chat"):
                     link=rows.get_by_role("link",name=name,exact=True)
                     expect(link).to_have_count(1)
                     expect(link).to_be_visible()
                 geometry()
             elif kind=="technical-register":
-                assert page.locator('section[id^="register-"] article').count()==174,(code,route)
+                assert page.locator('section[id^="register-"] article').count()==176,(code,route)
             assert set(page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)"))==set(expected_locales)
             geometry()
         print("V2 locale and reference routes passed:",code,flush=True)

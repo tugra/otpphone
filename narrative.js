@@ -41,7 +41,7 @@ window.OTPNarrative={
         "title": "Uç nokta güvenliği",
         "paragraphs": [
           "Alice, Bob'u aradığında telefonu sesini kaydeder, şifreler ve ağ üzerinden gönderir. Bob'un telefonu şifreyi çözer ve sesi çalar. [[e2ee]] aktarım sırasında içeriği korur. İki cihaz da [[plaintext]] işlediği için [[endpoint]] aynı derecede önemlidir. Eve ağdaki iletişimi dinleyen pasif gözlemcidir; Mallory ise iletileri değiştirebilen, engelleyebilen veya yeniden gönderebilen aktif saldırgandır.",
-          "Android, iOS, Windows, macOS ve Linux değerli güvenlik mekanizmaları sunar. Signal, SimpleX, Session, Threema, Element, Briar ve Delta Chat şifreli iletişim sunar; Qubes OS güvenlik alanlarını birbirinden ayırır; Tails ve Tor Browser mahremiyeti ve anonimliği güçlendirir. Bu yaklaşımların tümü, okunabilir veriyi işleyen bileşenlerin güvenilirliğine dayanır. O ortamı kontrol eden bir saldırgan konuşmayı kaynağında ele geçirebilir.",
+          "Android, iOS, Windows, macOS ve Linux değerli güvenlik mekanizmaları sunar. Signal, SimpleX, Session, Threema, Element, Briar ve Delta Chat şifreli iletişim sunar; Qubes OS güvenlik alanlarını birbirinden ayırır; Tails ve Tor Browser mahremiyeti ve anonimliği güçlendirir. Bu yaklaşımların tümü, okunabilir veriyi işleyen bileşenlerin güvenilirliğine dayanır. O ortamı kontrol eden bir saldırgan konuşmayı kaynağında ele geçirebilir. GrapheneOS, desteklenen cihazlarda istismar azaltma mekanizmaları, uygulama izolasyonu ve donanım destekli korumalarla Android'i güçlendirir.",
           "Ele geçirilmiş bir mikrofon, firmware bileşeni veya ayrıcalıklı süreç, konuşmayı henüz şifrelenmeden kaydedebilir. Güncellemeler ve bölümlendirme bilinen saldırılara karşı maruziyeti azaltır. [[airgap]] ilkesinden esinlenen fiziksel ayrım, hassas donanımın doğrudan ağ erişimini ortadan kaldırmanın bir yoludur.",
           "Konuşmanın yapıldığı fiziksel ortam da önemlidir. Yakındaki telefonlar, saatler, bilgisayarlar ve mikrofonlar sesi kaydedebilir. Ele geçirilmiş, enerjisi bulunan bir cihaz çevrimdışıyken kayıt yapıp yeniden bağlantı kurduğunda aktarabilir. Faraday çantaları radyo sinyallerini hedefler; akustik gizlilik için kayıt yapabilen gereksiz cihazları ortamdan uzak tutmak gibi ayrı önlemler gerekir.",
           "otpphone bu ilkeyi kendi işlemcisi, güç kaynağı, ses arayüzleri ve gizli depolaması olan, elektriksel olarak yalıtılmış RED alanıyla uyguluyor. BLACK ağ iletişimini üstleniyor. İki ayrı tek yönlü optik bağlantı, alanlar arasında doğrulamalı şifreli çerçeveleri taşıyor. Alıcı RED, açık veriyi üretmeden önce çerçevenin biçimini, sıra bilgisini ve Wegman–Carter doğrulama etiketini kontrol ediyor. Bu mimari ağ bilgisayarının hassas işlemlere erişimini ciddi ölçüde sınırlandırmak için tasarlandı. Veri ayrıştırıcı, firmware ve fiziksel sınır mühendislik doğrulamasının temel hedefleri."
@@ -185,7 +185,7 @@ window.OTPNarrative={
         "provisioning/tr/"
       ],
       [
-        "174 kayıtlı teknik araştırma dizini",
+        "176 kayıtlı teknik araştırma dizini",
         "technical-register/"
       ],
       [
@@ -1019,7 +1019,7 @@ window.OTPNarrative={
         "title": "Endpoint security",
         "paragraphs": [
           "When Alice calls Bob, her phone captures her voice, encrypts it and sends it across the network. Bob's phone decrypts the data and plays the sound. [[e2ee]] protects content in transit. Both devices handle [[plaintext]], so their [[endpoint]] is equally important. Eve is a passive observer of network traffic; Mallory is an active adversary who can alter, block or replay messages.",
-          "Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer encrypted communication, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source.",
+          "Android, iOS, Windows, macOS and Linux offer valuable security mechanisms. Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer encrypted communication, Qubes OS separates security domains, and Tails and Tor Browser improve privacy and anonymity. All of these approaches depend on the integrity of the components that handle readable data. An attacker controlling that environment can capture a conversation at its source. GrapheneOS hardens Android through exploit mitigations, application isolation and hardware-backed protections on supported devices.",
           "A compromised microphone, firmware component or privileged process can capture a conversation before encryption. Updates and compartmentalization reduce exposure to known attacks. Physical separation, inspired by the [[airgap]] principle, offers a way to remove direct network access from the sensitive hardware itself.",
           "The physical environment matters too. Nearby phones, watches, laptops and microphones can record speech. A compromised powered device could store recordings offline and transmit them when it reconnects. Radio-shielding bags address radio signals; acoustic privacy requires separate precautions, including keeping unnecessary recording devices away.",
           "otpphone applies this principle through an electrically isolated RED domain with its own processor, power supply, audio interfaces and secret storage. BLACK handles networking. Two dedicated directional optical links carry authenticated encrypted frames between the domains. The receiving RED validates frame structure, freshness and the Wegman–Carter authentication tag before releasing plaintext. This combination is designed to sharply restrict the network computer's access to sensitive operations; the parser, firmware and physical boundary are explicit engineering verification targets."
@@ -1163,7 +1163,7 @@ window.OTPNarrative={
         "provisioning/en/"
       ],
       [
-        "Technical research register: 174 records",
+        "Technical research register: 176 records",
         "technical-register/"
       ],
       [

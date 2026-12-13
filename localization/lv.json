@@ -39,7 +39,7 @@
       "title": "Galiekārtu drošība",
       "paragraphs": [
         "Kad Alice zvana Bob, viņas tālrunis uztver balsi, šifrē to un nosūta pa tīklu. Bob tālrunis atšifrē datus un atskaņo skaņu. [[e2ee]] aizsargā saturu pārraides laikā. Abas ierīces apstrādā [[plaintext]], tāpēc to [[endpoint]] ir vienlīdz svarīga. Eve ir pasīva tīkla datplūsmas novērotāja; Mallory ir aktīvs pretinieks, kurš var mainīt, bloķēt vai atkārtoti nosūtīt ziņojumus.",
-        "Android, iOS, Windows, macOS un Linux piedāvā vērtīgus drošības mehānismus. Signal, SimpleX, Session, Threema, Element, Briar un Delta Chat aizsargā ziņojumus, Qubes OS nodala drošības domēnus, savukārt Tails un Tor Browser uzlabo privātumu un anonimitāti. Visas šīs pieejas ir atkarīgas no lasāmus datus apstrādājošo komponentu integritātes. Uzbrucējs, kas kontrolē šo vidi, var pārtvert sarunu tās avotā.",
+        "Android, iOS, Windows, macOS un Linux piedāvā vērtīgus drošības mehānismus. Signal, SimpleX, Session, Threema, Element, Briar un Delta Chat aizsargā ziņojumus, Qubes OS nodala drošības domēnus, savukārt Tails un Tor Browser uzlabo privātumu un anonimitāti. Visas šīs pieejas ir atkarīgas no lasāmus datus apstrādājošo komponentu integritātes. Uzbrucējs, kas kontrolē šo vidi, var pārtvert sarunu tās avotā. GrapheneOS nostiprina Android drošību ar ievainojamību izmantošanas ierobežošanu, lietotņu izolāciju un aparatūras aizsardzību atbalstītajās ierīcēs.",
         "Kompromitēts mikrofons, aparātprogrammatūras komponents vai privileģēts process var ierakstīt sarunu pirms šifrēšanas. Atjauninājumi un sadalīšana izolētos nodalījumos mazina pakļautību zināmiem uzbrukumiem. Fiziska nodalīšana, kas balstīta uz [[airgap]] principu, ļauj novērst tiešu tīkla piekļuvi sensitīvajai aparatūrai.",
         "Svarīga ir arī fiziskā vide. Tuvumā esošie tālruņi, pulksteņi, klēpjdatori un mikrofoni var ierakstīt runu. Kompromitēta, ieslēgta ierīce var saglabāt ierakstus bezsaistē un nosūtīt tos pēc atkārtotas pieslēgšanās. Radioekranēšanas somas aiztur radiosignālus; akustiskais privātums prasa atsevišķus piesardzības pasākumus, tostarp nevajadzīgu ierakstīšanas ierīču novietošanu tālāk.",
         "otpphone īsteno šo principu ar elektriski izolētu RED domēnu, kam ir savs procesors, barošanas avots, audio saskarnes un slepenā krātuve. BLACK nodrošina tīkla darbību. Divi īpaši vienvirziena optiskie savienojumi pārraida autentificētus šifrētus kadrus starp domēniem. Saņemošais RED pārbauda kadra struktūru, svaigumu un Wegman–Carter autentifikācijas birku pirms atklātā teksta izdošanas. Šī kombinācija paredzēta, lai stingri ierobežotu tīkla datora piekļuvi sensitīvām darbībām; parsētājs, aparātprogrammatūra un fiziskā robeža ir konkrēti tehniskās pārbaudes mērķi."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tehniskais pētniecības reģistrs: 174 ieraksti",
+      "Tehniskais pētniecības reģistrs: 176 ieraksti",
       "technical-register/"
     ],
     [

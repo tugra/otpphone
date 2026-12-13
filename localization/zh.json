@@ -39,7 +39,7 @@
       "title": "端点安全",
       "paragraphs": [
         "当 Alice 呼叫 Bob 时，她的电话采集语音，将其加密并通过网络发送。Bob 的电话解密数据并播放声音。[[e2ee]]保护传输中的内容。两台设备都会处理[[plaintext]]，因此它们的[[endpoint]]同样重要。Eve 是被动的网络流量观察者；Mallory 是能够篡改、阻断或重放消息的主动攻击者。",
-        "Android、iOS、Windows、macOS 和 Linux 提供了有价值的安全机制。Signal、SimpleX、Session、Threema、Element、Briar 和 Delta Chat 保护消息，Qubes OS 隔离安全域，Tails 和 Tor Browser 增强隐私及匿名性。所有这些方式都依赖处理可读数据的组件保持完整性。控制该环境的攻击者可以在源头获取通话内容。",
+        "Android、iOS、Windows、macOS 和 Linux 提供了有价值的安全机制。Signal、SimpleX、Session、Threema、Element、Briar 和 Delta Chat 保护消息，Qubes OS 隔离安全域，Tails 和 Tor Browser 增强隐私及匿名性。所有这些方式都依赖处理可读数据的组件保持完整性。控制该环境的攻击者可以在源头获取通话内容。 GrapheneOS 在受支持的设备上通过漏洞利用缓解、应用隔离和硬件支持的保护机制强化 Android。",
         "遭入侵的麦克风、固件组件或特权进程可能在加密之前采集通话。更新和分区隔离能够减少已知攻击造成的风险。受[[airgap]]原则启发的物理隔离提供了一种从敏感硬件本身移除直接网络访问的方法。",
         "物理环境也很重要。附近的手机、手表、笔记本电脑和麦克风都可能录音。遭入侵且仍有供电的设备可以离线保存录音，并在重新联网时传输。无线电屏蔽袋针对的是无线电信号；声学隐私需要单独的防护措施，包括移开不必要的录音设备。",
         "otpphone 通过电气隔离的 RED 安全域应用这一原则，该域拥有独立的处理器、电源、音频接口和秘密存储。BLACK 负责联网。两条专用的单向光学链路在两个域之间传输经过认证的加密帧。接收端 RED 在释放明文之前验证帧结构、新鲜性及 Wegman–Carter 认证标签。这种组合旨在严格限制网络计算机对敏感操作的访问；解析器、固件及物理边界是明确的工程验证目标。"
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "技术研究登记册：174条记录",
+      "技术研究登记册：176条记录",
       "technical-register/"
     ],
     [

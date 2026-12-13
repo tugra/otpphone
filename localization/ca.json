@@ -39,7 +39,7 @@
       "title": "Seguretat dels dispositius finals",
       "paragraphs": [
         "Quan l'Alice truca al Bob, el seu telèfon capta la veu, la xifra i l'envia per la xarxa. El telèfon del Bob desxifra les dades i reprodueix el so. El [[e2ee]] protegeix el contingut en trànsit. Tots dos dispositius tracten [[plaintext]], de manera que la seva [[endpoint]] és igualment important. L'Eve és una observadora passiva del trànsit de xarxa; en Mallory és un adversari actiu que pot modificar, bloquejar o repetir missatges.",
-        "Android, iOS, Windows, macOS i Linux ofereixen mecanismes de seguretat valuosos. Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat protegeixen missatges, Qubes OS separa dominis de seguretat, i Tails i Tor Browser milloren la privacitat i l'anonimat. Tots aquests enfocaments depenen de la integritat dels components que tracten dades llegibles. Un atacant que controli aquest entorn pot capturar una conversa a l'origen.",
+        "Android, iOS, Windows, macOS i Linux ofereixen mecanismes de seguretat valuosos. Signal, SimpleX, Session, Threema, Element, Briar i Delta Chat protegeixen missatges, Qubes OS separa dominis de seguretat, i Tails i Tor Browser milloren la privacitat i l'anonimat. Tots aquests enfocaments depenen de la integritat dels components que tracten dades llegibles. Un atacant que controli aquest entorn pot capturar una conversa a l'origen. GrapheneOS reforça Android amb mitigacions contra l'explotació de vulnerabilitats, aïllament d'aplicacions i proteccions de maquinari en dispositius compatibles.",
         "Un micròfon, un component de microprogramari o un procés privilegiat compromès pot capturar una conversa abans del xifratge. Les actualitzacions i la compartimentació redueixen l'exposició als atacs coneguts. La separació física, inspirada en el principi d'[[airgap]], ofereix una manera d'eliminar l'accés directe a la xarxa del mateix maquinari sensible.",
         "L'entorn físic també importa. Els telèfons, rellotges, portàtils i micròfons propers poden enregistrar converses. Un dispositiu compromès i alimentat podria desar enregistraments sense connexió i transmetre'ls quan es tornés a connectar. Les bosses de blindatge radioelèctric tracten els senyals de ràdio; la privacitat acústica requereix precaucions separades, com allunyar els dispositius d'enregistrament innecessaris.",
         "otpphone aplica aquest principi mitjançant un domini RED aïllat elèctricament amb processador, alimentació, interfícies d'àudio i emmagatzematge secret propis. BLACK s'encarrega de la xarxa. Dos enllaços òptics direccionals dedicats transporten trames xifrades i autenticades entre els dominis. El RED receptor valida l'estructura de la trama, la frescor i l'etiqueta d'autenticació Wegman–Carter abans d'alliberar el text en clar. Aquesta combinació està dissenyada per restringir considerablement l'accés de l'ordinador de xarxa a les operacions sensibles; l'analitzador, el microprogramari i la frontera física són objectius explícits de verificació d'enginyeria."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Registre tècnic de recerca: 174 registres",
+      "Registre tècnic de recerca: 176 registres",
       "technical-register/"
     ],
     [

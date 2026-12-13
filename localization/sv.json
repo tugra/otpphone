@@ -39,7 +39,7 @@
       "title": "Ändpunktssäkerhet",
       "paragraphs": [
         "När Alice ringer Bob fångar hennes telefon upp rösten, krypterar den och skickar den över nätverket. Bobs telefon dekrypterar data och spelar upp ljudet. [[e2ee]] skyddar innehållet under överföringen. Båda enheterna hanterar [[plaintext]], så deras [[endpoint]] är lika viktig. Eve är en passiv observatör av nätverkstrafik; Mallory är en aktiv angripare som kan ändra, blockera eller återuppspela meddelanden.",
-        "Android, iOS, Windows, macOS och Linux erbjuder värdefulla säkerhetsmekanismer. Signal, SimpleX, Session, Threema, Element, Briar och Delta Chat skyddar meddelanden, Qubes OS separerar säkerhetsdomäner och Tails och Tor Browser förbättrar integritet och anonymitet. Alla dessa metoder är beroende av integriteten hos komponenterna som hanterar läsbara data. En angripare som kontrollerar den miljön kan fånga ett samtal vid källan.",
+        "Android, iOS, Windows, macOS och Linux erbjuder värdefulla säkerhetsmekanismer. Signal, SimpleX, Session, Threema, Element, Briar och Delta Chat skyddar meddelanden, Qubes OS separerar säkerhetsdomäner och Tails och Tor Browser förbättrar integritet och anonymitet. Alla dessa metoder är beroende av integriteten hos komponenterna som hanterar läsbara data. En angripare som kontrollerar den miljön kan fånga ett samtal vid källan. GrapheneOS härdar Android genom skydd mot exploatering, appisolering och hårdvarustödda skydd på enheter som stöds.",
         "En komprometterad mikrofon, komponent i den fasta programvaran eller privilegierad process kan fånga ett samtal före kryptering. Uppdateringar och uppdelning i isolerade domäner minskar exponeringen för kända angrepp. Fysisk separation, inspirerad av principen om [[airgap]], erbjuder ett sätt att avlägsna direkt nätverksåtkomst från själva den känsliga hårdvaran.",
         "Den fysiska omgivningen spelar också roll. Närliggande telefoner, klockor, datorer och mikrofoner kan spela in tal. En komprometterad strömsatt enhet kan lagra inspelningar utan nätverk och sända dem när den återansluts. Radioavskärmande påsar hanterar radiosignaler; akustisk integritet kräver separata försiktighetsåtgärder, bland annat att hålla onödiga inspelningsenheter borta.",
         "otpphone tillämpar principen genom en elektriskt isolerad RED-domän med egen processor, strömförsörjning, ljudgränssnitt och lagring av hemligheter. BLACK hanterar nätverket. Två dedikerade riktade optiska länkar överför autentiserade krypterade ramar mellan domänerna. Mottagarens RED kontrollerar ramstruktur, aktualitet och Wegman–Carter-autentiseringstaggen innan klartext lämnas ut. Kombinationen är avsedd att kraftigt begränsa nätverksdatorns åtkomst till känsliga operationer; parsern, den fasta programvaran och den fysiska gränsen är uttryckliga mål för teknisk verifiering."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tekniskt forskningsregister: 174 poster",
+      "Tekniskt forskningsregister: 176 poster",
       "technical-register/"
     ],
     [

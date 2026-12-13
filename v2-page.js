@@ -47,7 +47,8 @@ function mount(x,locale){
  if(!hero||!device||!math||!auth||!keys||!call||!why||!endpoint||!research)throw Error('Missing base narrative');
  const c=id=>x.chapters.find(v=>v.id===id),join=nodes=>{main.replaceChildren(...nodes.filter(Boolean),...(dialog?[dialog]:[]))};
  const cardData=[...x.library.cards.map(([h,desc],i)=>[h,desc,R(['whitepaper','research','provisioning','technical-register'][i])]),[d.lab.title,d.lab.card,eng],[d.qr.cardTitle,d.qr.card,qr],[d.news.cardTitle,d.news.card,sources]];
- const cards=()=>'<div class="library-grid">'+cardData.map(([h,desc,u],i)=>'<a class="library-card" href="'+esc(u)+'"><span class="library-index">0'+(i+1)+'</span><strong>'+esc(h)+'</strong><span>'+esc(desc)+'</span><b>'+esc(x.library.open)+' ↗</b></a>').join('')+'</div>';
+ const libraryIcons=["M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7","M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-4","M15 4a5 5 0 1 1-4 8L4 19v2h4v-3h3v-3l2-2","M4 6c0-2 16-2 16 0v12c0 3-16 3-16 0z M4 6c0 3 16 3 16 0 M4 12c0 3 16 3 16 0","M9 3h6 M10 3v7l-6 10h16l-6-10V3 M7 15h10","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4h-7z","M4 5h16v14H4z M8 9h8 M8 13h8 M8 16h5"];
+ const cards=()=>'<div class="library-grid">'+cardData.map(([h,desc,u],i)=>'<a class="library-card" href="'+esc(u)+'"><span class="library-index">0'+(i+1)+'</span><svg class="library-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+libraryIcons[i]+'"/></svg><strong>'+esc(h)+'</strong><span>'+esc(desc)+'</span><b>'+esc(x.library.open)+' ↗</b></a>').join('')+'</div>';
  const more=()=>section('research','08',c('research').label,d.finish.more,cards());
  document.documentElement.dataset.v2='true';
  document.querySelector('#site-header .brand').href=home;

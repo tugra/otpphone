@@ -39,7 +39,7 @@
       "title": "Lõppseadmete turvalisus",
       "paragraphs": [
         "Kui Alice helistab Bobile, salvestab tema telefon hääle, krüpteerib selle ja saadab üle võrgu. Bobi telefon dekrüpteerib andmed ja esitab heli. [[e2ee]] kaitseb sisu edastamise ajal. Mõlemad seadmed töötlevad [[plaintext]], mistõttu nende [[endpoint]] on ühtviisi oluline. Eve jälgib võrguliiklust passiivselt; Mallory on aktiivne vastane, kes võib sõnumeid muuta, blokeerida või taasesitada.",
-        "Android, iOS, Windows, macOS ja Linux pakuvad väärtuslikke turvamehhanisme. Signal, SimpleX, Session, Threema, Element, Briar ja Delta Chat kaitsevad sõnumeid, Qubes OS eraldab turvadomeene ning Tails ja Tor Browser parandavad privaatsust ja anonüümsust. Kõik need lähenemisviisid sõltuvad loetavaid andmeid töötlevate komponentide terviklusest. Seda keskkonda kontrolliv ründaja võib vestluse jäädvustada juba selle tekkekohas.",
+        "Android, iOS, Windows, macOS ja Linux pakuvad väärtuslikke turvamehhanisme. Signal, SimpleX, Session, Threema, Element, Briar ja Delta Chat kaitsevad sõnumeid, Qubes OS eraldab turvadomeene ning Tails ja Tor Browser parandavad privaatsust ja anonüümsust. Kõik need lähenemisviisid sõltuvad loetavaid andmeid töötlevate komponentide terviklusest. Seda keskkonda kontrolliv ründaja võib vestluse jäädvustada juba selle tekkekohas. GrapheneOS tugevdab Androidi toetatud seadmetes ärakasutamist leevendavate meetmete, rakenduste isoleerimise ja riistvaraliste kaitsemehhanismidega.",
         "Kompromiteeritud mikrofon, püsivara komponent või kõrgendatud õigustega protsess võib vestluse jäädvustada enne krüpteerimist. Uuendused ja sektsioonideks jagamine vähendavad kokkupuudet teadaolevate rünnakutega. [[airgap]] põhimõttest inspireeritud füüsiline eraldamine võimaldab kõrvaldada tundliku riistvara otsese võrgujuurdepääsu.",
         "Oluline on ka füüsiline keskkond. Läheduses olevad telefonid, kellad, sülearvutid ja mikrofonid võivad kõnet salvestada. Kompromiteeritud sisselülitatud seade võib salvestisi hoida võrguühenduseta ja edastada need taasühendumisel. Raadiosignaale varjestavad kotid käsitlevad raadiosignaale; akustiline privaatsus nõuab eraldi ettevaatusabinõusid, sealhulgas mittevajalike salvestusseadmete eemal hoidmist.",
         "otpphone rakendab seda põhimõtet elektriliselt isoleeritud RED-domeeni abil, millel on oma protsessor, toide, heliliidesed ja salajane andmehoidla. BLACK tegeleb võrguga. Kaks eraldi suunatud optilist ühendust kannavad domeenide vahel autenditud krüpteeritud kaadreid. Vastuvõttev RED kontrollib kaadri struktuuri, värskust ja Wegman–Carteri autentimismärgendit enne avateksti vabastamist. Kombinatsioon on kavandatud piirama võrguarvuti juurdepääsu tundlikele toimingutele; parser, püsivara ja füüsiline piir on selged tehnilise kontrolli sihtmärgid."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tehniline uurimisregister: 174 kirjet",
+      "Tehniline uurimisregister: 176 kirjet",
       "technical-register/"
     ],
     [

@@ -1340,3 +1340,17 @@ Bibliographic and short source descriptions from the interactive edition. Source
 - **Date:** 2026-11-07
 - **Description:** In November 2026 the project reported PQC support but not yet active sending with it.
 - [Original documentation](https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding)
+
+### GrapheneOS · Features overview
+
+- **Category:** Security documentation
+- **Date:** Undated
+- **Description:** GrapheneOS hardens Android through exploit mitigations, application isolation and hardware-backed protections on supported devices.
+- [Original documentation](https://grapheneos.org/features)
+
+### GrapheneOS · Frequently asked questions
+
+- **Category:** Security documentation
+- **Date:** Undated
+- **Description:** The project documents verified boot, storage encryption and hardware-backed attestation; these mechanisms have specific trust assumptions.
+- [Original documentation](https://grapheneos.org/faq)

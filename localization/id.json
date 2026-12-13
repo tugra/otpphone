@@ -39,7 +39,7 @@
       "title": "Keamanan titik akhir",
       "paragraphs": [
         "Ketika Alice menelepon Bob, teleponnya menangkap suara, mengenkripsinya, dan mengirimkannya melalui jaringan. Telepon Bob mendekripsi data dan memutar suara. [[e2ee]] melindungi isi selama transit. Kedua perangkat menangani [[plaintext]], sehingga [[endpoint]] keduanya sama pentingnya. Eve adalah pengamat pasif lalu lintas jaringan; Mallory adalah lawan aktif yang dapat mengubah, memblokir, atau mengirim ulang pesan.",
-        "Android, iOS, Windows, macOS, dan Linux menawarkan mekanisme keamanan yang berharga. Signal, SimpleX, Session, Threema, Element, Briar, dan Delta Chat melindungi pesan, Qubes OS memisahkan domain keamanan, sedangkan Tails dan Tor Browser meningkatkan privasi dan anonimitas. Semua pendekatan ini bergantung pada integritas komponen yang menangani data terbaca. Penyerang yang menguasai lingkungan itu dapat menangkap percakapan langsung dari sumbernya.",
+        "Android, iOS, Windows, macOS, dan Linux menawarkan mekanisme keamanan yang berharga. Signal, SimpleX, Session, Threema, Element, Briar, dan Delta Chat melindungi pesan, Qubes OS memisahkan domain keamanan, sedangkan Tails dan Tor Browser meningkatkan privasi dan anonimitas. Semua pendekatan ini bergantung pada integritas komponen yang menangani data terbaca. Penyerang yang menguasai lingkungan itu dapat menangkap percakapan langsung dari sumbernya. GrapheneOS memperkuat Android melalui mitigasi eksploitasi, isolasi aplikasi, dan perlindungan berbasis perangkat keras pada perangkat yang didukung.",
         "Mikrofon, komponen firmware, atau proses berhak istimewa yang telah disusupi dapat menangkap percakapan sebelum enkripsi. Pembaruan dan kompartementalisasi mengurangi paparan terhadap serangan yang diketahui. Pemisahan fisik, yang terinspirasi prinsip [[airgap]], menawarkan cara menghilangkan akses jaringan langsung dari perangkat keras sensitif itu sendiri.",
         "Lingkungan fisik juga penting. Telepon, jam tangan, laptop, dan mikrofon di sekitar dapat merekam ucapan. Perangkat aktif yang telah disusupi dapat menyimpan rekaman secara luring dan mengirimkannya ketika kembali terhubung. Kantong pelindung radio menangani sinyal radio; privasi akustik memerlukan tindakan pencegahan terpisah, termasuk menjauhkan perangkat perekam yang tidak diperlukan.",
         "otpphone menerapkan prinsip ini melalui domain RED yang terisolasi secara elektrik dengan prosesor, catu daya, antarmuka audio, dan penyimpanan rahasianya sendiri. BLACK menangani jaringan. Dua tautan optik searah khusus membawa bingkai terenkripsi yang terautentikasi antardomain. RED penerima memvalidasi struktur bingkai, kebaruan, dan tag autentikasi Wegman–Carter sebelum mengeluarkan teks terang. Kombinasi ini dirancang untuk membatasi secara ketat akses komputer jaringan ke operasi sensitif; parser, firmware, dan batas fisik merupakan sasaran verifikasi rekayasa yang eksplisit."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Register riset teknis: 174 catatan",
+      "Register riset teknis: 176 catatan",
       "technical-register/"
     ],
     [

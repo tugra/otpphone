@@ -39,7 +39,7 @@
       "title": "Päätelaitteiden turvallisuus",
       "paragraphs": [
         "Kun Alice soittaa Bobille, hänen puhelimensa tallentaa äänen, salaa sen ja lähettää sen verkon kautta. Bobin puhelin purkaa salauksen ja toistaa äänen. [[e2ee]] suojaa sisältöä siirron aikana. Molemmat laitteet käsittelevät [[plaintext]], joten niiden [[endpoint]] on yhtä tärkeä. Eve tarkkailee verkkoliikennettä passiivisesti; Mallory on aktiivinen vastustaja, joka voi muuttaa, estää tai toistaa viestejä.",
-        "Android, iOS, Windows, macOS ja Linux tarjoavat arvokkaita turvamekanismeja. Signal, SimpleX, Session, Threema, Element, Briar ja Delta Chat suojaavat viestejä, Qubes OS erottaa turvallisuusalueet, ja Tails sekä Tor Browser parantavat yksityisyyttä ja anonymiteettiä. Kaikki nämä menetelmät riippuvat luettavaa tietoa käsittelevien osien eheydestä. Ympäristöä hallitseva hyökkääjä voi tallentaa keskustelun sen lähteellä.",
+        "Android, iOS, Windows, macOS ja Linux tarjoavat arvokkaita turvamekanismeja. Signal, SimpleX, Session, Threema, Element, Briar ja Delta Chat suojaavat viestejä, Qubes OS erottaa turvallisuusalueet, ja Tails sekä Tor Browser parantavat yksityisyyttä ja anonymiteettiä. Kaikki nämä menetelmät riippuvat luettavaa tietoa käsittelevien osien eheydestä. Ympäristöä hallitseva hyökkääjä voi tallentaa keskustelun sen lähteellä. GrapheneOS vahvistaa Androidin turvallisuutta hyväksikäyttöjen torjunnalla, sovellusten eristyksellä ja laitteistopohjaisilla suojauksilla tuetuissa laitteissa.",
         "Vaarantunut mikrofoni, laiteohjelmiston osa tai etuoikeutettu prosessi voi tallentaa keskustelun ennen salausta. Päivitykset ja eristäminen pienentävät altistumista tunnetuille hyökkäyksille. [[airgap]]-periaatteeseen pohjautuva fyysinen erottaminen tarjoaa keinon poistaa suora verkkoyhteys itse arkaluonteisesta laitteistosta.",
         "Myös fyysinen ympäristö vaikuttaa. Lähellä olevat puhelimet, kellot, kannettavat tietokoneet ja mikrofonit voivat tallentaa puhetta. Vaarantunut, virtaa saava laite voi tallentaa ääntä ilman verkkoyhteyttä ja lähettää tallenteet yhteyden palattua. Radiosuojapussit suojaavat radiosignaaleilta; akustinen yksityisyys edellyttää erillisiä varotoimia, kuten tarpeettomien tallennuslaitteiden pitämistä loitolla.",
         "otpphone soveltaa periaatetta sähköisesti eristetyn RED-alueen avulla, jolla on oma suoritin, virtalähde, ääniliitännät ja salainen tallennustila. BLACK hoitaa verkkoyhteydet. Kaksi erillistä yksisuuntaista optista yhteyttä kuljettaa todennettuja salattuja kehyksiä alueiden välillä. Vastaanottava RED tarkistaa kehyksen rakenteen, tuoreuden ja Wegman–Carter-todennustunnisteen ennen selvätekstin vapauttamista. Yhdistelmällä pyritään rajoittamaan verkkotietokoneen pääsyä arkaluonteisiin toimintoihin merkittävästi; jäsennin, laiteohjelmisto ja fyysinen raja ovat nimenomaisia teknisen verifioinnin kohteita."
@@ -183,7 +183,7 @@
       "provisioning/en/"
     ],
     [
-      "Tekninen tutkimusrekisteri: 174 tietuetta",
+      "Tekninen tutkimusrekisteri: 176 tietuetta",
       "technical-register/"
     ],
     [

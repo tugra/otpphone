@@ -2,6 +2,10 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Endpoint hardening and research navigation
+
+- Added GrapheneOS to the endpoint security comparison with two project documentation references, synchronized all 41 editions, and strengthened the visual hierarchy of the seven research destinations (176 records).
+
 ## December 2026 — Communication security references
 
 - Expanded the existing-system comparison to Threema, Element / Matrix, Briar and Delta Chat; indexed 19 protocol, research and security-review references, clarified the conditional confidentiality claim and synchronized all 41 language editions (174 records).

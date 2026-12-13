@@ -94,7 +94,7 @@ Assume a passive or active network adversary, possibly in control of BLACK. RED 
 
 ## 9. Relationship to existing systems
 
-Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer practical encrypted communication; Qubes OS provides compartmentalization. Their threat models and assurance evidence differ. otpphone investigates information-theoretic payload confidentiality combined with a dedicated physical trust boundary. A messaging app in the same fully compromised execution environment cannot by itself guarantee that plaintext remains private. Hardware-backed secure execution may also reduce exposure and must be considered in a fair comparison. The proposed device cannot be declared more secure overall without an implementation, explicit common threat model, reproducible tests and independent audit. Established audited tools remain appropriate for real sensitive communications today.
+Signal, SimpleX, Session, Threema, Element, Briar and Delta Chat offer practical encrypted communication; Qubes OS provides compartmentalization. Their threat models and assurance evidence differ. otpphone investigates information-theoretic payload confidentiality combined with a dedicated physical trust boundary. A messaging app in the same fully compromised execution environment cannot by itself guarantee that plaintext remains private. Hardware-backed secure execution may also reduce exposure and must be considered in a fair comparison. The proposed device cannot be declared more secure overall without an implementation, explicit common threat model, reproducible tests and independent audit. Established audited tools remain appropriate for real sensitive communications today. GrapheneOS hardens Android through exploit mitigations, application isolation and hardware-backed protections on supported devices. These mechanisms reduce the risk of compromise, but do not guarantee plaintext confidentiality in a fully compromised execution environment. otpphone instead investigates a separate physical trust boundary combined with ideal OTP confidentiality.
 
 Ideal OTP confidentiality is independent of computational power; physical isolation aims to reduce trust in the network domain. Under the stated assumptions this may offer stronger content confidentiality, but overall device security requires independent experimental validation.
 
@@ -129,6 +129,8 @@ See [technical register](TECHNICAL-REGISTER.md) for the individual verification 
 - [SecureJoin · Protecting chat messaging against network adversaries](https://securejoin.delta.chat/en/latest/index.html)
 - [Cryptographic Analysis of Delta Chat](https://www.usenix.org/conference/usenixsecurity24/presentation/song-yuanming)
 - [Qubes security design goals](https://doc.qubes-os.org/en/latest/developer/system/security-design-goals.html)
+- [GrapheneOS · Features overview](https://grapheneos.org/features)
+- [GrapheneOS · Frequently asked questions](https://grapheneos.org/faq)
 
 
 ## Integrated physical entropy generation
