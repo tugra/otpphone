@@ -72,7 +72,9 @@
     "keys": "Eochracha rúnda comhoiriúnacha",
     "remote": "Cianchumarsáid",
     "scale": "Is iad glaonna gutha an chéad sprioc don fhréamhshamhail. Baineann an mhatamaitic chéanna le téacs, íomhánna, taifeadtaí agus comhaid freisin. Tá méid na n-eochracha teoranta; ní úsáidtear gach giotán ach uair amháin. Dá bhrí sin, is fearr OTP do dhaoine ar féidir leo eochracha a roinnt roimh ré ná do sheirbhísí ginearálta idirlín ar féidir iad a scálú go héasca. Teastaíonn ábhar comhroinnte nua chun nascadh le duine nua. I líonraí ina nascann na milliúin úsáideoirí ar bhealach treallach, bíonn an costas sin i bhfad níos mó.",
-    "link": "Faigh amach conas a ghintear agus a roinntear eochracha"
+    "link": "Faigh amach conas a ghintear agus a roinntear eochracha",
+    "trusted": "D’fhéadfadh ailtireacht roghnach amach anseo eochracha comhroinnte a sholáthar trí lárionad dáilte eochracha iontaofa atá aonraithe go fisiciúil, gan ar úsáideoirí bualadh le chéile roimh ré. Fanann péireáil fhisiciúil dhíreach neamhspleách ar aon údarás lárnach eochracha.",
+    "trustedTitle": "Dáileadh eochracha iontaofa"
   },
   "finish": {
     "label": "TAIGHDE OSCAILTE",

@@ -72,7 +72,9 @@
     "keys": "Odpovídající tajné klíče",
     "remote": "Vzdálená komunikace",
     "scale": "Hlasové hovory jsou prvním cílem prototypu. Stejná matematika platí i pro text, obrázky, nahrávky a soubory. Zásoba klíčů je konečná; každý bit se použije jen jednou. OTP se proto hodí spíše lidem, kteří si mohou klíče předem předat, než snadno škálovatelným obecným internetovým službám. Spárování s novým člověkem vyžaduje nový společný materiál. V sítích, kde se libovolně propojují miliony uživatelů, jsou náklady mnohem vyšší.",
-    "link": "Zjistěte, jak se klíče vytvářejí a sdílejí"
+    "link": "Zjistěte, jak se klíče vytvářejí a sdílejí",
+    "trusted": "Budoucí volitelná architektura by umožnila získat společné klíče prostřednictvím důvěryhodného fyzicky izolovaného centra distribuce klíčů bez předchozího setkání uživatelů. Přímé fyzické párování zůstává nezávislé na centrální klíčové autoritě.",
+    "trustedTitle": "Důvěryhodná distribuce klíčů"
   },
   "finish": {
     "label": "OTEVŘENÝ VÝZKUM",

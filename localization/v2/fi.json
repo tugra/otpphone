@@ -72,7 +72,9 @@
     "keys": "Vastaavat salaiset avaimet",
     "remote": "Etäviestintä",
     "scale": "Äänipuhelut ovat ensimmäinen prototyyppitavoite. Sama matematiikka pätee myös tekstiin, kuviin, tallenteisiin ja tiedostoihin. Avaimia on rajallinen määrä, ja jokaista bittiä käytetään vain kerran. Siksi OTP sopii paremmin ihmisille, jotka voivat jakaa avaimet etukäteen, kuin helposti skaalautuviin yleisiin internetpalveluihin. Uuden henkilön kanssa pariliitoksen muodostaminen vaatii uutta yhteistä materiaalia. Verkoissa, joissa miljoonat käyttäjät liittyvät toisiinsa vapaasti, tämä kustannus on paljon suurempi.",
-    "link": "Tutustu avainten luomiseen ja jakamiseen"
+    "link": "Tutustu avainten luomiseen ja jakamiseen",
+    "trusted": "Tuleva valinnainen arkkitehtuuri voisi tarjota yhteiset avaimet luotetun, fyysisesti eristetyn avaintenjakelukeskuksen kautta ilman käyttäjien aiempaa tapaamista. Suora fyysinen paritus säilyy riippumattomana keskitetystä avainviranomaisesta.",
+    "trustedTitle": "Luotettu avaintenjakelu"
   },
   "finish": {
     "label": "AVOINTA TUTKIMUSTA",

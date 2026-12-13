@@ -72,7 +72,9 @@
     "keys": "Matchende hemmelige nøgler",
     "remote": "Fjernkommunikation",
     "scale": "Taleopkald er det første prototypemål. Den samme matematik gælder også for tekst, billeder, optagelser og filer. Nøglerne er begrænsede; hver bit bruges kun én gang. OTP egner sig derfor bedre til mennesker, der kan dele nøgler på forhånd, end til let skalerbare generelle internettjenester. Det kræver nyt fælles materiale at parre med en ny person. I netværk, hvor millioner af brugere forbindes vilkårligt, er omkostningen meget større.",
-    "link": "Udforsk, hvordan nøgler oprettes og deles"
+    "link": "Udforsk, hvordan nøgler oprettes og deles",
+    "trusted": "En fremtidig valgfri arkitektur kan levere fælles nøgler via et betroet, fysisk isoleret nøgledistributionscenter uden forudgående møde mellem brugerne. Direkte fysisk parring forbliver uafhængig af enhver central nøglemyndighed.",
+    "trustedTitle": "Betroet nøgledistribution"
   },
   "finish": {
     "label": "ÅBEN FORSKNING",

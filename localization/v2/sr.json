@@ -72,7 +72,9 @@
     "keys": "Usklađeni tajni ključevi",
     "remote": "Komunikacija na daljinu",
     "scale": "Glasovni pozivi su prvi cilj prototipa. Ista matematika važi i za tekst, slike, snimke i datoteke. Ključevi su ograničeni; svaki bit koristi se samo jednom. Zato je OTP pogodniji za ljude koji mogu unapred da podele ključeve nego za opšte internet usluge koje se lako skaliraju. Povezivanje sa novom osobom zahteva novi zajednički materijal. U mrežama gde se nasumično povezuju milioni korisnika taj trošak je mnogo veći.",
-    "link": "Saznajte kako se ključevi generišu i dele"
+    "link": "Saznajte kako se ključevi generišu i dele",
+    "trusted": "Buduća opciona arhitektura omogućila bi zajedničke ključeve preko pouzdanog, fizički izolovanog centra za distribuciju ključeva bez prethodnog susreta korisnika. Direktno fizičko uparivanje ostaje nezavisno od centralnog autoriteta.",
+    "trustedTitle": "Pouzdana distribucija ključeva"
   },
   "finish": {
     "label": "OTVORENO ISTRAŽIVANJE",

@@ -72,7 +72,9 @@
     "keys": "Matchande hemliga nycklar",
     "remote": "Fjärrkommunikation",
     "scale": "Röstsamtal är det första prototypmålet. Samma matematik gäller även text, bilder, inspelningar och filer. Nycklarna är ändliga; varje bit används bara en gång. OTP passar därför bättre för personer som kan dela nycklar i förväg än för lättskalade allmänna internettjänster. Att koppla ihop sig med en ny person kräver nytt delat material. I nätverk där miljontals användare ansluter fritt blir kostnaden mycket högre.",
-    "link": "Utforska hur nycklar skapas och delas"
+    "link": "Utforska hur nycklar skapas och delas",
+    "trusted": "En framtida valfri arkitektur kan ge gemensamma nycklar via ett betrott, fysiskt isolerat nyckeldistributionscenter utan att användarna möts först. Direkt fysisk parkoppling förblir oberoende av centrala nyckelinstanser.",
+    "trustedTitle": "Betrodd nyckeldistribution"
   },
   "finish": {
     "label": "ÖPPEN FORSKNING",

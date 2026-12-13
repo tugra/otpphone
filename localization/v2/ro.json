@@ -72,7 +72,9 @@
     "keys": "Chei secrete corespunzătoare",
     "remote": "Comunicare la distanță",
     "scale": "Apelurile vocale sunt primul obiectiv al prototipului. Aceeași matematică se aplică și textului, imaginilor, înregistrărilor și fișierelor. Cheile sunt finite; fiecare bit se folosește o singură dată. Prin urmare, OTP este mai potrivit pentru persoanele care pot partaja chei în avans decât pentru servicii generale de internet ușor de extins. Asocierea cu o persoană nouă necesită material comun nou. În rețelele în care milioane de utilizatori se conectează arbitrar, costul este mult mai mare.",
-    "link": "Află cum sunt generate și partajate cheile"
+    "link": "Află cum sunt generate și partajate cheile",
+    "trusted": "O arhitectură viitoare opțională ar putea furniza chei comune printr-un centru de distribuție a cheilor de încredere, izolat fizic, fără întâlnirea prealabilă a utilizatorilor. Asocierea fizică directă rămâne independentă de orice autoritate centrală de chei.",
+    "trustedTitle": "Distribuție de chei de încredere"
   },
   "finish": {
     "label": "CERCETARE DESCHISĂ",

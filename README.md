@@ -70,6 +70,10 @@ OTP does not authenticate messages. The proposed design investigates Wegman–Ca
 
 No deterministic expansion can create additional OTP entropy. The physical source, extraction assumptions, net rate, provisioning and durable state require separate validation.
 
+### Optional trusted key distribution
+
+Direct pairing remains the primary design. A future optional key distribution center could provision remote peers after separate physical enrollment, without carrying their calls or messages. The center knows the distributed material and must be trusted at provisioning; users may choose independent direct pairing instead. Finite reserves, authentication, endpoint containment and no computational fallback remain mandatory research constraints. See the [proposal and FAQ](PROVISIONING.md#optional-trusted-key-distribution). No KDC protocol has been implemented or validated.
+
 ## Research library
 
 | Document | Scope |

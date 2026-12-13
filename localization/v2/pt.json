@@ -72,7 +72,9 @@
     "keys": "Chaves secretas correspondentes",
     "remote": "Comunicação à distância",
     "scale": "Chamadas de voz são o primeiro objetivo do protótipo. A mesma matemática também se aplica a textos, imagens, gravações e arquivos. As chaves são finitas; cada bit é usado uma única vez. Por isso, o OTP é mais adequado a pessoas que podem compartilhar chaves antecipadamente do que a serviços gerais de internet facilmente escaláveis. Emparelhar com uma nova pessoa requer novo material compartilhado. Em redes nas quais milhões de usuários se conectam livremente, esse custo é muito maior.",
-    "link": "Explore como as chaves são geradas e compartilhadas"
+    "link": "Explore como as chaves são geradas e compartilhadas",
+    "trusted": "Uma arquitetura futura opcional poderia permitir obter chaves partilhadas através de um centro de distribuição de chaves de confiança, fisicamente isolado, sem encontro prévio entre utilizadores. O emparelhamento físico direto permanece independente de qualquer autoridade central de chaves.",
+    "trustedTitle": "Distribuição de chaves de confiança"
   },
   "finish": {
     "label": "PESQUISA ABERTA",

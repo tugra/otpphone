@@ -72,7 +72,9 @@
     "keys": "Material sekret çelësi i sinkronizuar",
     "remote": "Komunikimi në distancë",
     "scale": "Telefonatat zanore janë synimi i parë i prototipit. E njëjta matematikë zbatohet edhe për tekste, imazhe, regjistrime dhe skedarë. Sasia e çelësave është e kufizuar dhe çdo bit përdoret vetëm një herë. Prandaj OTP-ja u përshtatet më shumë njerëzve që mund t’i ndajnë çelësat paraprakisht sesa shërbimeve të përgjithshme të internetit që shkallëzohen lehtë. Për t’u lidhur me një person të ri nevojitet material i ri i përbashkët sekret. Në rrjete ku miliona përdorues lidhen lirisht me njëri-tjetrin, kjo kosto është shumë më e madhe.",
-    "link": "Eksploroni se si krijohen dhe ndahen çelësat"
+    "link": "Eksploroni se si krijohen dhe ndahen çelësat",
+    "trusted": "Një arkitekturë e ardhshme fakultative mund të sigurojë çelësa të përbashkët përmes një qendre të besuar, të izoluar fizikisht, për shpërndarjen e çelësave, pa takim paraprak mes përdoruesve. Çiftimi fizik i drejtpërdrejtë mbetet i pavarur nga çdo autoritet qendror i çelësave.",
+    "trustedTitle": "Shpërndarja e besuar e çelësave"
   },
   "finish": {
     "label": "KËRKIM I HAPUR",

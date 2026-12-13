@@ -72,7 +72,9 @@
     "keys": "Übereinstimmende geheime Schlüssel",
     "remote": "Kommunikation aus der Ferne",
     "scale": "Sprachanrufe sind das erste Prototypziel. Dieselbe Mathematik gilt auch für Text, Bilder, Aufnahmen und Dateien. Schlüssel sind endlich; jedes Bit wird nur einmal verwendet. OTP eignet sich deshalb besser für Personen, die vorab Schlüssel austauschen können, als für leicht skalierbare allgemeine Internetdienste. Die Kopplung mit einer neuen Person erfordert neues gemeinsames Material. In Netzen mit Millionen beliebig miteinander kommunizierender Nutzer ist dieser Aufwand deutlich größer.",
-    "link": "Erkunden, wie Schlüssel erzeugt und ausgetauscht werden"
+    "link": "Erkunden, wie Schlüssel erzeugt und ausgetauscht werden",
+    "trusted": "Eine künftige optionale Architektur könnte gemeinsame Schlüssel über eine vertrauenswürdige, physisch isolierte Schlüsselverteilungsstelle bereitstellen, ohne dass sich Nutzer zuvor treffen. Die direkte physische Kopplung bleibt unabhängig von jeder zentralen Schlüsselinstanz.",
+    "trustedTitle": "Vertrauenswürdige Schlüsselverteilung"
   },
   "finish": {
     "label": "OFFENE FORSCHUNG",

@@ -72,7 +72,9 @@
     "keys": "Zgodne tajne klucze",
     "remote": "Komunikacja na odległość",
     "scale": "Połączenia głosowe są pierwszym celem prototypu. Ta sama matematyka dotyczy również tekstu, obrazów, nagrań i plików. Zasób kluczy jest ograniczony; każdy bit jest używany tylko raz. Dlatego OTP lepiej sprawdza się u osób, które mogą wcześniej wymienić się kluczami, niż w łatwych do skalowania, ogólnodostępnych usługach internetowych. Sparowanie z nową osobą wymaga nowego wspólnego materiału. W sieciach, w których miliony użytkowników łączą się w dowolny sposób, ten koszt jest znacznie wyższy.",
-    "link": "Dowiedz się, jak generuje się i przekazuje klucze"
+    "link": "Dowiedz się, jak generuje się i przekazuje klucze",
+    "trusted": "Przyszła opcjonalna architektura mogłaby zapewnić wspólne klucze przez zaufane, fizycznie izolowane centrum dystrybucji kluczy bez wcześniejszego spotkania użytkowników. Bezpośrednie parowanie fizyczne pozostaje niezależne od centralnego organu zarządzającego kluczami.",
+    "trustedTitle": "Zaufana dystrybucja kluczy"
   },
   "finish": {
     "label": "OTWARTE BADANIA",

@@ -72,7 +72,9 @@
     "keys": "Claves secretas coincidentes",
     "remote": "Comunicación a distancia",
     "scale": "Las llamadas de voz son el primer objetivo del prototipo. Las mismas matemáticas se aplican a textos, imágenes, grabaciones y archivos. Las claves son finitas; cada bit se usa una sola vez. Por ello, OTP resulta más adecuado para personas que pueden compartir claves con antelación que para servicios generales de Internet fácilmente escalables. Emparejarse con una persona nueva requiere nuevo material compartido. En redes donde millones de usuarios se conectan entre sí arbitrariamente, ese coste es mucho mayor.",
-    "link": "Explora cómo se generan y comparten las claves"
+    "link": "Explora cómo se generan y comparten las claves",
+    "trusted": "Una arquitectura futura opcional permitiría obtener claves compartidas mediante un centro de distribución de claves de confianza y físicamente aislado, sin que los usuarios se reúnan previamente. El emparejamiento físico directo sigue siendo independiente de cualquier autoridad central de claves.",
+    "trustedTitle": "Distribución de claves de confianza"
   },
   "finish": {
     "label": "INVESTIGACIÓN ABIERTA",

@@ -72,7 +72,9 @@
     "keys": "Materjal sigriet taċ-ċavetta sinkronizzat",
     "remote": "Komunikazzjoni mill-bogħod",
     "scale": "Is-sejħiet bil-vuċi huma l-ewwel għan tal-prototip. L-istess matematika tapplika wkoll għat-test, l-immaġni, ir-reġistrazzjonijiet u l-fajls. Il-provvista taċ-ċwievet hija limitata u kull bit jintuża darba biss. Għaldaqstant, l-OTP jixraq aktar lil nies li jistgħu jaqsmu ċ-ċwievet minn qabel milli lil servizzi ġenerali tal-internet li jikbru faċilment. Biex iżżid persuna ġdida hemm bżonn materjal sigriet kondiviż ġdid. F’netwerks b’miljuni ta’ utenti li jingħaqdu ma’ xulxin b’mod arbitrarju, din l-ispiża hija ħafna akbar.",
-    "link": "Esplora kif iċ-ċwievet huma ġġenerati u kondiviżi"
+    "link": "Esplora kif iċ-ċwievet huma ġġenerati u kondiviżi",
+    "trusted": "Arkitettura fakultattiva futura tista’ tipprovdi ċwievet kondiviżi permezz ta’ ċentru fdat u fiżikament iżolat għad-distribuzzjoni taċ-ċwievet mingħajr laqgħa minn qabel bejn l-utenti. It-tqabbil fiżiku dirett jibqa’ indipendenti minn kull awtorità ċentrali taċ-ċwievet.",
+    "trustedTitle": "Distribuzzjoni fdata taċ-ċwievet"
   },
   "finish": {
     "label": "RIĊERKA MITUĦA",

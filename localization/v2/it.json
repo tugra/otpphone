@@ -72,7 +72,9 @@
     "keys": "Chiavi segrete corrispondenti",
     "remote": "Comunicazione a distanza",
     "scale": "Le chiamate vocali sono il primo obiettivo del prototipo. La stessa matematica si applica anche a testi, immagini, registrazioni e file. Le chiavi sono finite: ogni bit si usa una sola volta. Per questo l'OTP è più adatto a persone che possono condividere le chiavi in anticipo che a servizi internet generici facilmente scalabili. Per abbinarsi a una nuova persona serve nuovo materiale condiviso. Nelle reti in cui milioni di utenti si connettono liberamente tra loro, il costo è molto più alto.",
-    "link": "Scopri come si generano e si condividono le chiavi"
+    "link": "Scopri come si generano e si condividono le chiavi",
+    "trusted": "Una futura architettura facoltativa potrebbe fornire chiavi condivise attraverso un centro di distribuzione fidato e fisicamente isolato, senza incontri preliminari fra gli utenti. L’associazione fisica diretta rimane indipendente da qualsiasi autorità centrale delle chiavi.",
+    "trustedTitle": "Distribuzione fidata delle chiavi"
   },
   "finish": {
     "label": "RICERCA APERTA",

@@ -17,3 +17,15 @@
 /* Arabic, Hebrew and Persian reference editions retain logical text alignment. */
 :root[dir="rtl"] :is(.reference-page h1,.document-mast){letter-spacing:normal}
 :root[dir="rtl"] :is(.reference-page td,.reference-page th){text-align:start}
+
+/* Optional KDC research extension: follow the existing reference design system. */
+.reference-page[data-kind="provisioning"] .document-toc a:last-child:nth-child(odd){grid-column:1/-1}
+.kdc-architecture{margin:1.25rem 0;padding:clamp(12px,3vw,24px);border:1px solid var(--line);background:var(--surface);border-radius:var(--v2-radius,8px);text-align:center;overflow-wrap:anywhere}
+.kdc-vault,.kdc-peers>div:not(.kdc-traffic){min-width:0;border:1px solid var(--line);padding:12px 8px;border-radius:var(--v2-radius,8px);display:grid;gap:4px;align-content:center}
+.kdc-vault{max-width:24rem;margin-inline:auto;border-color:var(--accent)}
+.kdc-vault span,.kdc-peers span,.kdc-architecture figcaption{font-size:.8em}
+.kdc-delivery{position:relative;margin:12px auto;padding:6px 8px;color:var(--accent);font-size:.8em;border-block:1px dashed var(--line)}
+.kdc-peers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.kdc-traffic{min-width:0;display:grid;align-content:center;gap:4px;color:var(--accent)}
+.kdc-traffic span:first-child{font-size:1.5em;line-height:1}
+.kdc-architecture figcaption{margin-top:12px}

@@ -72,7 +72,9 @@
     "keys": "Matching secret keys",
     "remote": "Remote communication",
     "scale": "Voice calls are the first prototype objective. The same mathematics also applies to text, images, recordings and files. Keys are finite; every bit is used only once. OTP is therefore better suited to people who can share keys in advance than to easily scalable general internet services. Pairing with a new person requires new shared material. In networks where millions of users connect arbitrarily, that cost is much greater.",
-    "link": "Explore how keys are generated and shared"
+    "link": "Explore how keys are generated and shared",
+    "trusted": "A future optional architecture would let users obtain shared keys through a trusted, physically isolated key distribution center without first meeting each other. Direct physical pairing remains independent of any central key authority.",
+    "trustedTitle": "Trusted key distribution"
   },
   "finish": {
     "label": "OPEN RESEARCH",

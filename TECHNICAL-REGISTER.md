@@ -2,6 +2,8 @@
 
 Generated from the website's public data records. [Web edition](https://tugrateng.com/otpphone/technical-register/) · [Whitepaper](WHITEPAPER.md).
 
+The optional trusted key distribution proposal has additional [qualification conditions](REPRODUCIBILITY.md#optional-kdc-extension-qualification); it does not add a validated record or alter the core register counts. See [provisioning research](PROVISIONING.md#optional-trusted-key-distribution).
+
 ## Proposed verification requirements
 
 All requirements are awaiting verification on a physical prototype. This is a plan, not a test report.

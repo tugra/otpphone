@@ -72,7 +72,9 @@
     "keys": "Atbilstošas slepenās atslēgas",
     "remote": "Attālināta saziņa",
     "scale": "Balss zvani ir pirmais prototipa mērķis. Tie paši matemātiskie principi attiecas arī uz tekstu, attēliem, ierakstiem un failiem. Atslēgu daudzums ir ierobežots; katrs bits tiek izmantots tikai vienu reizi. Tāpēc OTP ir piemērotāks cilvēkiem, kuri var iepriekš apmainīties ar atslēgām, nevis viegli mērogojamiem vispārējiem interneta pakalpojumiem. Savienošanai ar jaunu cilvēku vajadzīgs jauns kopīgs materiāls. Tīklos, kuros patvaļīgi savienojas miljoniem lietotāju, šīs izmaksas ir daudz lielākas.",
-    "link": "Uzziniet, kā tiek ģenerētas un koplietotas atslēgas"
+    "link": "Uzziniet, kā tiek ģenerētas un koplietotas atslēgas",
+    "trusted": "Nākotnes izvēles arhitektūra varētu nodrošināt kopīgas atslēgas ar uzticama, fiziski izolēta atslēgu izplatīšanas centra palīdzību bez iepriekšējas lietotāju tikšanās. Tiešā fiziskā savienošana paliek neatkarīga no centrālas atslēgu iestādes.",
+    "trustedTitle": "Uzticama atslēgu izplatīšana"
   },
   "finish": {
     "label": "ATVĒRTS PĒTĪJUMS",

@@ -72,7 +72,9 @@
     "keys": "Samstillt leynilegt lykilefni",
     "remote": "Fjarsamskipti",
     "scale": "Símtöl eru fyrsta markmið frumgerðarinnar. Sama stærðfræði gildir um texta, myndir, hljóðupptökur og skrár. Lykilefni er takmarkað og hver biti er aðeins notaður einu sinni. OTP hentar því betur fólki sem getur deilt lyklum fyrirfram en almennum netþjónustum sem auðvelt er að stækka. Nýr samskiptaaðili krefst nýs sameiginlegs leyniefnis. Sá kostnaður er mun meiri í netum þar sem milljónir notenda tengjast að vild.",
-    "link": "Kannaðu hvernig lyklar eru búnir til og deilt"
+    "link": "Kannaðu hvernig lyklar eru búnir til og deilt",
+    "trusted": "Valfrjáls framtíðarhönnun gæti útvegað sameiginlega lykla í gegnum trausta, efnislega einangraða lykladreifingarmiðstöð án þess að notendur hittist áður. Bein efnisleg pörun er áfram óháð miðlægu lyklavaldi.",
+    "trustedTitle": "Traust lykladreifing"
   },
   "finish": {
     "label": "OPNAR RANNSÓKNIR",

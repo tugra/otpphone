@@ -72,7 +72,9 @@
     "keys": "Overeenkomende geheime sleutels",
     "remote": "Communicatie op afstand",
     "scale": "Spraakoproepen zijn het eerste prototype-doel. Dezelfde wiskunde geldt ook voor tekst, afbeeldingen, opnamen en bestanden. Sleutels zijn eindig; elk bit wordt maar één keer gebruikt. OTP is daarom geschikter voor mensen die vooraf sleutels kunnen delen dan voor eenvoudig schaalbare algemene internetdiensten. Koppelen met een nieuwe persoon vereist nieuw gedeeld materiaal. In netwerken waarin miljoenen gebruikers willekeurig verbinding maken, zijn die kosten veel hoger.",
-    "link": "Ontdek hoe sleutels worden gegenereerd en gedeeld"
+    "link": "Ontdek hoe sleutels worden gegenereerd en gedeeld",
+    "trusted": "Een toekomstige optionele architectuur kan gebruikers via een vertrouwd, fysiek geïsoleerd sleuteldistributiecentrum gedeelde sleutels geven zonder voorafgaande ontmoeting. Directe fysieke koppeling blijft onafhankelijk van elke centrale sleutelautoriteit.",
+    "trustedTitle": "Vertrouwde sleuteldistributie"
   },
   "finish": {
     "label": "OPEN ONDERZOEK",

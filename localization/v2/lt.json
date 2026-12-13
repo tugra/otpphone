@@ -72,7 +72,9 @@
     "keys": "Atitinkantys slaptieji raktai",
     "remote": "Nuotolinis ryšys",
     "scale": "Pirmasis prototipo tikslas – balso skambučiai. Ta pati matematika taikoma ir tekstui, vaizdams, įrašams bei failams. Raktų kiekis ribotas; kiekvienas bitas naudojamas tik vieną kartą. Todėl OTP labiau tinka žmonėms, kurie gali iš anksto pasidalyti raktais, nei lengvai plečiamoms bendrosioms interneto paslaugoms. Norint susieti naują asmenį, reikia naujos bendrosios medžiagos. Tinkluose, kuriuose savavališkai jungiasi milijonai naudotojų, ši kaina gerokai didesnė.",
-    "link": "Sužinokite, kaip raktai generuojami ir bendrinami"
+    "link": "Sužinokite, kaip raktai generuojami ir bendrinami",
+    "trusted": "Būsima pasirenkama architektūra galėtų suteikti bendrus raktus per patikimą, fiziškai izoliuotą raktų paskirstymo centrą be išankstinio naudotojų susitikimo. Tiesioginis fizinis susiejimas lieka nepriklausomas nuo centrinės raktų institucijos.",
+    "trustedTitle": "Patikimas raktų paskirstymas"
   },
   "finish": {
     "label": "ATVIRAS TYRIMAS",

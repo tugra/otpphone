@@ -72,7 +72,9 @@
     "keys": "Materi kunci rahasia yang tersinkron",
     "remote": "Komunikasi jarak jauh",
     "scale": "Panggilan suara merupakan sasaran pertama prototipe. Matematika yang sama juga berlaku untuk teks, gambar, rekaman, dan berkas. Persediaan kunci terbatas; setiap bit hanya digunakan sekali. Karena itu, OTP lebih cocok bagi orang yang dapat berbagi kunci terlebih dahulu daripada layanan internet umum yang mudah diskalakan. Menghubungkan diri dengan orang baru memerlukan materi rahasia bersama yang baru. Biayanya jauh lebih besar pada jaringan yang menghubungkan jutaan pengguna secara bebas.",
-    "link": "Jelajahi bagaimana kunci dibuat dan dibagikan"
+    "link": "Jelajahi bagaimana kunci dibuat dan dibagikan",
+    "trusted": "Arsitektur opsional di masa depan dapat menyediakan kunci bersama melalui pusat distribusi kunci tepercaya yang terisolasi secara fisik tanpa pertemuan awal antarpengguna. Pemasangan fisik langsung tetap independen dari otoritas kunci pusat mana pun.",
+    "trustedTitle": "Distribusi kunci tepercaya"
   },
   "finish": {
     "label": "PENELITIAN TERBUKA",

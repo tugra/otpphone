@@ -51,6 +51,7 @@ with sync_playwright() as p:
         expect(page.locator("#language")).to_have_value(code)
         expect(page.locator("h1")).to_have_text(copy["hero"]["headline"])
         expect(page.locator("#endpoint")).to_contain_text(copy["endpoint"]["comparison"])
+        expect(page.locator("#call")).to_contain_text(copy["pair"]["trusted"])
         assert all(name in copy["endpoint"]["comparison"] for name in ("Signal","SimpleX","Session","Threema","Element","Briar","Delta Chat")),code
         expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
         expect(page.locator("#hero-inside")).to_have_attribute("aria-pressed","false")
@@ -161,6 +162,20 @@ with sync_playwright() as p:
                     expect(link).to_have_count(1)
                     expect(link).to_be_visible()
                 geometry()
+            elif kind=="provisioning":
+                kdc=page.locator("#trusted-key-distribution")
+                expect(kdc).to_have_count(1)
+                expect(page.locator(".document-toc a")).to_have_count(7)
+                page.locator('.document-toc a[href="#trusted-key-distribution"]').click()
+                expect(kdc.locator(":scope > details")).to_have_attribute("open", "")
+                expect(kdc.locator("summary h2")).to_have_text(copy["pair"]["trustedTitle"])
+                expect(kdc.locator("h3")).to_have_count(6)
+                expect(kdc.locator(".kdc-architecture")).to_be_visible()
+                expect(page.locator("#topic-4")).to_have_count(1)
+                for w,h in [(320,568),(390,844),(1280,800)]:
+                    page.set_viewport_size({"width":w,"height":h})
+                    geometry()
+                    assert kdc.locator(".kdc-architecture").evaluate("e=>e.scrollWidth<=e.clientWidth+2"),(code,"KDC diagram overflow")
             elif kind=="technical-register":
                 assert page.locator('section[id^="register-"] article').count()==176,(code,route)
             assert set(page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)"))==set(expected_locales)

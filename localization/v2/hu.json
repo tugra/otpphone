@@ -72,7 +72,9 @@
     "keys": "Összehangolt titkos kulcsanyag",
     "remote": "Távoli kommunikáció",
     "scale": "A prototípus elsődleges célja a hanghívás. Ugyanez a matematika szövegre, képekre, hangfelvételekre és fájlokra is alkalmazható. A kulcsanyag véges, minden bitet csak egyszer használunk fel. Az OTP ezért inkább azoknak való, akik előre meg tudják osztani a kulcsokat, mint az általános, könnyen méretezhető internetes szolgáltatásoknak. Új résztvevő bevonásához új közös kulcsanyagra van szükség. Milliós, tetszőlegesen összekapcsolódó hálózatok esetén ez jóval nagyobb költség.",
-    "link": "Ismerd meg a kulcsok előállítását és megosztását"
+    "link": "Ismerd meg a kulcsok előállítását és megosztását",
+    "trusted": "Egy jövőbeli, választható architektúra megbízható, fizikailag elszigetelt kulcselosztó központon keresztül biztosíthatna közös kulcsokat a felhasználók előzetes találkozása nélkül. A közvetlen fizikai párosítás független marad minden központi kulcshatóságtól.",
+    "trustedTitle": "Megbízható kulcselosztás"
   },
   "finish": {
     "label": "NYÍLT KUTATÁS",

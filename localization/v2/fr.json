@@ -72,7 +72,9 @@
     "keys": "Clés secrètes correspondantes",
     "remote": "Communication à distance",
     "scale": "Les appels vocaux constituent le premier objectif du prototype. Les mêmes mathématiques s'appliquent aussi aux textes, images, enregistrements et fichiers. Les clés sont finies ; chaque bit n'est utilisé qu'une fois. L'OTP est donc mieux adapté aux personnes capables de partager des clés à l'avance qu'aux services Internet généralistes facilement extensibles. L'association avec une nouvelle personne nécessite du matériel partagé supplémentaire. Dans des réseaux où des millions d'utilisateurs se connectent librement entre eux, ce coût est bien plus élevé.",
-    "link": "Découvrir comment les clés sont générées et partagées"
+    "link": "Découvrir comment les clés sont générées et partagées",
+    "trusted": "Une architecture future facultative pourrait permettre d’obtenir des clés communes auprès d’un centre de distribution de clés de confiance, physiquement isolé, sans rencontre préalable entre utilisateurs. L’appariement physique direct reste indépendant de toute autorité centrale de clés.",
+    "trustedTitle": "Distribution de clés de confiance"
   },
   "finish": {
     "label": "RECHERCHE OUVERTE",

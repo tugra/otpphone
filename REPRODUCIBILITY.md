@@ -46,3 +46,18 @@ All six physical-device gates remain open. The final protocol, schematic, firmwa
 ## Authentication candidate checks
 
 The [independent per-frame candidate](WHITEPAPER.md#independent-per-frame-authentication-candidate) separates the fresh hash key and tag mask from each other and from the pad. G3/G4 qualification must check injective framing, index-to-key allocation, a single authorized verification per index, atomic retirement of rejected attempts, and the absence of state reuse after interruption. Loss/reordering behavior must be specified before selecting a production protocol. A small-field exhaustive polynomial-root test checks the mathematical model, not a GF(2^128) implementation or device.
+
+## Optional KDC extension qualification
+
+This is a separate, proposed qualification scope. The existing six device gates and thirteen core requirements remain unchanged and open; these additional experiments do not imply a new implemented protocol.
+
+| Proposed test | Evidence / rejection condition |
+| --- | --- |
+| Enrollment and authorization | Test synthetic identities, colliding names, malicious directory substitution and mismatched peer/authority bindings. Reject if a username alone, an unauthenticated request or a single party's consent can activate a pair. |
+| Distribution and state | Track synthetic per-link and per-pair allocations and authentication material; exercise retries, replays, cancellation, interruptions and restored snapshots. Reject any allocation reuse, inconsistent activation, ambiguous direction or silent retry with an exhausted reserve. |
+| Vault boundary | Review physical access, radio/network hardware, controlled data paths, trusted firmware, parsing, shielding and all maintenance/recovery states. Reject any unapproved path to secret material or unsupported isolation claim. |
+| Retirement | Inventory recoverable copies of delivered keys and wrapping material, including backups, caches and transient state. Independently assess residual data with non-secret fixtures; reject any unverified erasure claim. |
+| Trust transition | Exercise direct and center-derived associations on the same synthetic device. Verify independent reserves, RED-owned indication, explicit authorization and irreversible retirement of the old association; reject a silent downgrade. |
+| Confidentiality and capacity | Specify the adversary's view (including a malicious or later-compromised center), entropy and forgery bounds, fixed-length payload scope and resource accounting. Reject unsupported center-independent secrecy, unlimited key expansion or hidden computational fallback claims. |
+
+Formal protocol analysis, implementation review, measured isolation, operational governance and independent hardware testing are required before any use with sensitive communications. No results are claimed.

@@ -72,7 +72,9 @@
     "keys": "Eşleşen gizli anahtarlar",
     "remote": "Uzaktan iletişim",
     "scale": "Sesli görüşme ilk prototip hedefi. Aynı matematik metin, görüntü, ses kaydı ve dosya verisine de uygulanabilir. Anahtarlar sonludur; her bit yalnızca bir kez kullanılır. Bu yüzden OTP, kolayca ölçeklenen genel internet hizmetlerinden çok, önceden anahtar paylaşabilen kişiler için elverişlidir. Yeni bir kişiyle güvenli eşleşme için yeni ortak materyal gerekir. Milyonlarca kullanıcının rastgele birbirine bağlandığı ağlarda bu maliyet çok daha büyüktür.",
-    "link": "Anahtarların nasıl üretildiğini ve paylaşıldığını incele"
+    "link": "Anahtarların nasıl üretildiğini ve paylaşıldığını incele",
+    "trusted": "Gelecekte isteğe bağlı olarak, güvenilen ve fiziksel olarak izole edilmiş bir anahtar dağıtım merkezi, kullanıcıların birbirleriyle önceden buluşmadan ortak anahtar edinmelerini sağlayabilir. Doğrudan fiziksel eşleşme hiçbir merkezi anahtar otoritesine bağlı değildir.",
+    "trustedTitle": "Güvenilen anahtar dağıtımı"
   },
   "finish": {
     "label": "AÇIK ARAŞTIRMA",

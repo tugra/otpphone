@@ -92,7 +92,7 @@ for(const l of ['en','tr']){
  for(const path of [l==='en'?'whitepaper/index.html':'whitepaper/tr/index.html','provisioning/'+l+'/index.html']){
   const h=read('../'+path),target=(path==='whitepaper/index.html'?'../':'../../')+'research/'+l+'/#verification-plan';
   check(h.includes('href="'+target+'"'),'reference verification link '+path);
-  if(path.startsWith('provisioning'))check(!h.includes('<section id="verification-evidence">')&&(h.match(/<h2>/g)||[]).length===6,'provisioning headings preserved '+l);
+  if(path.startsWith('provisioning'))check(!h.includes('<section id="verification-evidence">')&&(h.match(/<h2(?:\s[^>]*)?>/g)||[]).length===7&&h.includes('<h2 id="trusted-key-distribution">'),'provisioning headings and optional KDC preserved '+l);
   else check(h.indexOf('id="verification-evidence"')<h.indexOf('</article>'),'whitepaper verification section in article '+l);
  }
 }

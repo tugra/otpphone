@@ -72,7 +72,9 @@
     "keys": "Material de clau secreta sincronitzat",
     "remote": "Comunicació remota",
     "scale": "Les trucades de veu són el primer objectiu del prototip. Les mateixes matemàtiques també s’apliquen a textos, imatges, gravacions i fitxers. Les claus són finites i cada bit només s’utilitza una vegada. Per això l’OTP és més adequat per a persones que poden compartir les claus per endavant que per als serveis generals d’Internet, fàcils d’escalar. Per vincular-se amb una persona nova cal material secret compartit nou. En xarxes on milions d’usuaris es connecten de manera arbitrària, aquest cost és molt més elevat.",
-    "link": "Exploreu com es generen i es comparteixen les claus"
+    "link": "Exploreu com es generen i es comparteixen les claus",
+    "trusted": "Una arquitectura futura opcional podria proporcionar claus compartides mitjançant un centre de distribució de claus de confiança i físicament aïllat, sense trobada prèvia dels usuaris. L’aparellament físic directe continua independent de qualsevol autoritat central de claus.",
+    "trustedTitle": "Distribució de claus de confiança"
   },
   "finish": {
     "label": "RECERCA OBERTA",

@@ -72,7 +72,9 @@
     "keys": "Vastavad salajased võtmed",
     "remote": "Kaugside",
     "scale": "Häälkõned on prototüübi esimene eesmärk. Sama matemaatika kehtib ka teksti, piltide, salvestiste ja failide puhul. Võtmeid on piiratud kogus; iga bitti kasutatakse ainult üks kord. Seetõttu sobib OTP paremini inimestele, kes saavad võtmeid ette jagada, kui hõlpsasti skaleeritavatele üldistele internetiteenustele. Uue inimesega sidumine nõuab uut ühist materjali. Võrkudes, kus miljonid kasutajad saavad vabalt ühenduda, on see kulu palju suurem.",
-    "link": "Uuri, kuidas võtmeid luuakse ja jagatakse"
+    "link": "Uuri, kuidas võtmeid luuakse ja jagatakse",
+    "trusted": "Tulevane valikuline arhitektuur võimaldaks ühiseid võtmeid usaldatud füüsiliselt isoleeritud võtmejaotuskeskuse kaudu ilma kasutajate eelneva kohtumiseta. Otsene füüsiline sidumine jääb kesksest võtmeasutusest sõltumatuks.",
+    "trustedTitle": "Usaldatud võtmejaotus"
   },
   "finish": {
     "label": "AVATUD UURIMISTÖÖ",

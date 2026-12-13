@@ -72,7 +72,9 @@
     "keys": "Ujemajoči se skrivni ključi",
     "remote": "Komunikacija na daljavo",
     "scale": "Glasovni klici so prvi cilj prototipa. Ista matematika velja tudi za besedilo, slike, posnetke in datoteke. Količina ključev je omejena; vsak bit se uporabi samo enkrat. OTP je zato primernejši za ljudi, ki si lahko ključe izmenjajo vnaprej, kot za splošne internetne storitve, ki se zlahka širijo. Za povezavo z novo osebo je potrebno novo skupno gradivo. V omrežjih, kjer se poljubno povezujejo milijoni uporabnikov, so stroški precej višji.",
-    "link": "Raziščite, kako se ključi ustvarjajo in delijo"
+    "link": "Raziščite, kako se ključi ustvarjajo in delijo",
+    "trusted": "Prihodnja izbirna arhitektura bi omogočila skupne ključe prek zaupanja vrednega, fizično izoliranega centra za distribucijo ključev brez predhodnega srečanja uporabnikov. Neposredno fizično seznanjanje ostaja neodvisno od centralne avtoritete.",
+    "trustedTitle": "Zaupanja vredna distribucija ključev"
   },
   "finish": {
     "label": "ODPRTA RAZISKAVA",
