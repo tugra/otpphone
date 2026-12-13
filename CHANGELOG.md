@@ -2,6 +2,10 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Visual provisioning guide
+
+- Added localized two-path overview, three-phase trusted key distribution diagram, directional reserves, finite reserve illustration, RED/BLACK overview and direct fragment links across all 41 language editions. The descriptive KDC fragment and numeric alias preserve all older fragment destinations. Existing technical FAQ and research limitations remain unchanged.
+
 ## December 2026 — Optional trusted key distribution
 
 - Documented an optional trusted KDC provisioning architecture, its distinct threat model, finite secret budget and transition to direct physical pairing. Added six localized questions and answers, a diagram and cross-references in all 41 language editions, while retaining the seven introductory sections, seven research destinations and 164 reference routes. No implemented or validated protocol is claimed.

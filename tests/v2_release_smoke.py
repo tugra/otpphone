@@ -52,6 +52,7 @@ with sync_playwright() as p:
         expect(page.locator("h1")).to_have_text(copy["hero"]["headline"])
         expect(page.locator("#endpoint")).to_contain_text(copy["endpoint"]["comparison"])
         expect(page.locator("#call")).to_contain_text(copy["pair"]["trusted"])
+        expect(page.locator('#call a[href$="#trusted-key-distribution"]')).to_have_count(1)
         assert all(name in copy["endpoint"]["comparison"] for name in ("Signal","SimpleX","Session","Threema","Element","Briar","Delta Chat")),code
         expect(page.locator("#hero-device")).to_have_attribute("data-expanded","false")
         expect(page.locator("#hero-inside")).to_have_attribute("aria-pressed","false")
@@ -166,11 +167,25 @@ with sync_playwright() as p:
                 kdc=page.locator("#trusted-key-distribution")
                 expect(kdc).to_have_count(1)
                 expect(page.locator(".document-toc a")).to_have_count(7)
-                page.locator('.document-toc a[href="#trusted-key-distribution"]').click()
+                expect(page.locator(".provision-paths .pv-path")).to_have_count(2)
+                expect(page.locator(".provision-paths")).to_be_visible()
+                page.locator('.provision-paths a[href="#topic-2"]').click()
+                expect(page.locator("#topic-2 .pv-direct")).to_be_visible()
+                page.locator('.provision-paths a[href="#trusted-key-distribution"]').click()
                 expect(kdc.locator(":scope > details")).to_have_attribute("open", "")
                 expect(kdc.locator("summary h2")).to_have_text(copy["pair"]["trustedTitle"])
                 expect(kdc.locator("h3")).to_have_count(6)
                 expect(kdc.locator(".kdc-architecture")).to_be_visible()
+                expect(kdc.locator(".pv-phase")).to_have_count(3)
+                assert page.locator("#topic-3 .pv-reserve").count()==1
+                assert page.locator("#topic-4 .pv-device").count()==1
+                for frag in ("topic-3","topic-4","topic-5","topic-6","trusted-key-distribution"):
+                    page.goto(urljoin(base,route)+"#"+frag,wait_until="load")
+                    target="trusted-key-distribution" if frag=="topic-6" else frag
+                    expect(page.locator("#"+target+" > details")).to_have_attribute("open", "")
+                for frag in ("topic-3","topic-4"):
+                    page.locator('.document-toc a[href="#'+frag+'"]').click()
+                    expect(page.locator("#"+frag+" > details")).to_have_attribute("open", "")
                 expect(page.locator("#topic-4")).to_have_count(1)
                 for w,h in [(320,568),(390,844),(1280,800)]:
                     page.set_viewport_size({"width":w,"height":h})

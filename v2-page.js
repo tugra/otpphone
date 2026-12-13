@@ -88,7 +88,7 @@ function mount(x,locale){
   const db=device.querySelector('.chapter-body'),heading=db.querySelector('h2');device.querySelector('.chapter-number').textContent='05';heading.textContent=d.device.title;
   for(const child of [...db.children])if(child.tagName==='P')child.remove();heading.after(Object.assign(document.createElement('p'),{textContent:d.device.intro}));
   const domains=db.querySelector('.domains'),network=db.querySelector('.flow');if(domains&&network){const arch=document.createElement('div');arch.className='v2-architecture';arch.setAttribute('aria-label',d.device.aria);domains.before(arch);arch.append(...domains.children);const net=document.createElement('div');net.className='v2-network-link';net.innerHTML='<span aria-hidden="true">↕</span><b>'+esc(x.archLabels[9])+'</b>';arch.append(net);domains.remove();network.remove()}
-  const pair=section('call','06',k.label,k.title,p(k.intro)+flow([k.meet,k.keys,k.remote])+p(k.scale)+p(k.trusted)+htmlP(a(R('provisioning'),k.link)));const alias=document.createElement('span');alias.id='keys';pair.prepend(alias);
+  const pair=section('call','06',k.label,k.title,p(k.intro)+flow([k.meet,k.keys,k.remote])+p(k.scale)+p(k.trusted)+htmlP(a(R('provisioning'),k.link)+' · '+a(R('provisioning')+'#trusted-key-distribution',k.trustedTitle)));const alias=document.createElement('span');alias.id='keys';pair.prepend(alias);
   const finish=section('research','07',f.label,f.title,p(f.intro)+p(f.status)+htmlP(a('https://github.com/tugra/otpphone',ui.source))+cards());
   join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);bindSecurity(compare,d.diagram);window.OTPV2Lesson.bind(x,d,locale);
  }
