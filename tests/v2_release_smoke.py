@@ -18,6 +18,10 @@ release=json.loads((root/"localization/releases.json").read_text())
 v2_release=json.loads((root/"localization/v2/releases.json").read_text())
 expected_locales=["en","tr",*release["active"],*(release["review"] if args.review else [])]
 expected_v2=(v2_release["completed"] if args.review else v2_release.get("active",[]))
+kdc_release=json.loads((root/"localization/kdc-research/releases.json").read_text())
+expanded_kdc=set(kdc_release["active"])
+assert expanded_kdc|set(kdc_release["legacy"])==set(expected_locales)
+assert not expanded_kdc&set(kdc_release["legacy"])
 
 with sync_playwright() as p:
     browser=getattr(p,args.engine).launch()
@@ -174,9 +178,46 @@ with sync_playwright() as p:
                 page.locator('.provision-paths a[href="#trusted-key-distribution"]').click()
                 expect(kdc.locator(":scope > details")).to_have_attribute("open", "")
                 expect(kdc.locator("summary h2")).to_have_text(copy["pair"]["trustedTitle"])
-                expect(kdc.locator("h3")).to_have_count(6)
-                expect(kdc.locator(".kdc-architecture")).to_be_visible()
-                expect(kdc.locator(".pv-phase")).to_have_count(3)
+                if code in expanded_kdc:
+                    guide=kdc.locator(".kdc-research")
+                    expect(guide).to_be_visible()
+                    expect(guide.locator(".research-chapter")).to_have_count(9)
+                    expect(guide.locator("figure")).to_have_count(8)
+                    expect(guide.locator(".phase")).to_have_count(3)
+                    expect(guide.locator(".toc a")).to_have_count(9)
+                    for frag in ("kdc-xor","kdc-isolation","kdc-distributed"):
+                        page.goto(urljoin(base,route)+"#"+frag,wait_until="load")
+                        expect(kdc.locator(":scope > details")).to_have_attribute("open", "")
+                        expect(guide.locator("#"+frag)).to_be_visible()
+                    text=lambda k: guide.locator('[data-copy="'+k+'"]').text_content()
+                    expect(guide.locator("#trust-result")).to_have_text(text("possible"))
+                    for flag in ("retains","observes","direct"):
+                        guide.locator("#"+flag).click()
+                        expect(guide.locator("#trust-result")).to_have_text(text("not"))
+                        guide.locator("#"+flag).click()
+                        expect(guide.locator("#trust-result")).to_have_text(text("possible"))
+                    guide.locator("#share3").click()
+                    expect(guide.locator("#distributed-result")).to_have_text(text("allknown"))
+                    guide.locator("#share3").click()
+                    expect(guide.locator("#distributed-result")).to_have_text(text("oneunknown"))
+                    bits=lambda attr,k: "".join(guide.locator('['+attr+'^="'+k+':"]').all_text_contents())
+                    for key in ("K","W_A","W_B"):
+                        guide.locator('[data-bit="'+key+':0"]').click()
+                        k=bits("data-bit","K")
+                        assert bits("data-result","R_A")==bits("data-result","R_B")==k,code
+                        for peer in ("A","B"):
+                            assert int(bits("data-result","C_"+peer),2)==int(k,2)^int(bits("data-bit","W_"+peer),2),code
+                    guide.locator("#users").fill("100")
+                    expect(guide.locator("#pairs")).to_have_text(page.evaluate("c=>new Intl.NumberFormat(c).format(4950)",code))
+                    guide.locator("#size").fill("75")
+                    expect(guide.locator("#wrap")).to_have_text(page.evaluate("c=>new Intl.NumberFormat(c).format(150)+' GB'",code))
+                else:
+                    expect(kdc.locator("h3")).to_have_count(6)
+                    expect(kdc.locator(".kdc-architecture")).to_be_visible()
+                    expect(kdc.locator(".pv-phase")).to_have_count(3)
+                    expect(kdc.locator(".kdc-research")).to_have_count(0)
+                    page.goto(urljoin(base,route)+"#kdc-xor",wait_until="load")
+                    expect(kdc.locator(":scope > details")).to_have_attribute("open", "")
                 assert page.locator("#topic-3 .pv-reserve").count()==1
                 assert page.locator("#topic-4 .pv-device").count()==1
                 for frag in ("topic-3","topic-4","topic-5","topic-6","trusted-key-distribution"):
@@ -190,12 +231,39 @@ with sync_playwright() as p:
                 for w,h in [(320,568),(390,844),(1280,800)]:
                     page.set_viewport_size({"width":w,"height":h})
                     geometry()
-                    assert kdc.locator(".kdc-architecture").evaluate("e=>e.scrollWidth<=e.clientWidth+2"),(code,"KDC diagram overflow")
+                    if code in expanded_kdc:
+                        assert kdc.locator(".kdc-research figure").evaluate_all("xs=>xs.every(e=>e.scrollWidth<=e.clientWidth+2)"),(code,"expanded KDC diagram overflow")
+                    else:
+                        assert kdc.locator(".kdc-architecture").evaluate("e=>e.scrollWidth<=e.clientWidth+2"),(code,"legacy KDC diagram overflow")
+                if code in expanded_kdc:
+                    page.locator("#theme").click()
+                    for w,h in [(320,568),(390,844),(768,1024),(1280,800)]:
+                        page.set_viewport_size({"width":w,"height":h})
+                        geometry()
+                        assert kdc.locator(".kdc-research figure").evaluate_all("xs=>xs.every(e=>e.scrollWidth<=e.clientWidth+2)"),(code,"alternate theme KDC overflow")
+                    page.locator("#theme").click()
             elif kind=="technical-register":
                 assert page.locator('section[id^="register-"] article').count()==176,(code,route)
             assert set(page.locator("#language option").evaluate_all("xs=>xs.map(x=>x.value)"))==set(expected_locales)
             geometry()
         print("V2 locale and reference routes passed:",code,flush=True)
+
+    # An upgraded deep link opens its chapter; in a legacy locale it opens
+    # the existing localized KDC section, then restores the chapter on return.
+    page.set_viewport_size({"width":1280,"height":800})
+    page.goto(urljoin(base,"provisioning/en/#kdc-xor"),wait_until="load")
+    expect(page.locator("#kdc-xor")).to_be_visible()
+    if kdc_release["legacy"]:
+        legacy=kdc_release["legacy"][0]
+        page.locator("#language").select_option(legacy)
+        expect(page.locator("html")).to_have_attribute("lang",legacy)
+        expect(page.locator("#trusted-key-distribution > details")).to_have_attribute("open", "")
+        assert page.url.endswith("#kdc-xor")
+        expect(page.locator(".kdc-research")).to_have_count(0)
+        page.locator("#language").select_option("tr")
+        expect(page.locator("html")).to_have_attribute("lang","tr")
+        expect(page.locator("#kdc-xor")).to_be_visible()
+        assert page.url.endswith("#kdc-xor")
 
     # Exercise the actual selector in both directions and ensure saved language
     # follows the user's choice.

@@ -2,6 +2,7 @@
 // Active R3.34 narrative source, not retired explorer dictionaries.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {provisioningReferenceMain} from './locale-package.mjs';
 const root=new URL('../',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const w={};vm.runInNewContext(read('narrative.js'),{window:w});
@@ -25,7 +26,7 @@ for(const code of codes.filter(c=>c!=='en'&&c!=='tr')){
  const info={};
  for(const [kind,path] of Object.entries(refSources)){
   const file=new URL('localization/'+code+'/'+kind+'.json',root);if(!fs.existsSync(file))continue;
-  const d=JSON.parse(fs.readFileSync(file,'utf8')),source=mainOf(read(path));
+  const d=JSON.parse(fs.readFileSync(file,'utf8')),source=kind==='provisioning'?provisioningReferenceMain(read,code,mainOf(read(path))):mainOf(read(path));
   if(d.source!=='R3.34'||d.kind!==kind||!d.title?.trim()||!d.description?.trim()||!source||typeof d.main!=='string'||JSON.stringify(tags(source))!==JSON.stringify(tags(d.main))||leaves(source)!==d.leaves||leaves(d.main)!==d.leaves)throw Error('Invalid staged reference '+code+'/'+kind);
   info[kind]=d.leaves;
  }

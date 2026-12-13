@@ -118,3 +118,7 @@ This delivery of m bits consumes at least m pre-shared wrapping bits at each enr
 - [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final): media sanitization guidance; actual residual-data claims require validation.
 
 The [verification plan](REPRODUCIBILITY.md#optional-kdc-extension-qualification) lists additional research conditions without changing the existing six physical-device gates. The [localized FAQ](https://tugrateng.com/otpphone/provisioning/en/#trusted-key-distribution) is part of the existing provisioning page. No implemented KDC, deployed directory, formal end-to-end proof, entropy measurement or independently validated operational protocol is claimed.
+
+### Expanded educational guide
+
+The [expanded provisioning guide](https://tugrateng.com/otpphone/provisioning/en/#trusted-key-distribution) explains the optional architecture in nine chapters with synthetic interactive examples. It includes electromagnetic shielding limits and the independent-component XOR observation for a possible distributed-trust extension. The latter requires independently secure enrollment and authenticated delivery, and is not a selected or validated protocol. The guide is being localized in phases; existing complete localized provisioning editions remain available until their expanded editions are ready. The educational examples do not constitute security evidence.

@@ -2,6 +2,11 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Expanded KDC research guide (phased release)
+
+- Expanded the optional provisioning research into nine chapters, eight visual explanations and interactive XOR, trust, distributed-trust and capacity examples. The guide is available in 18 localized editions; the other 23 retain the previous complete localized provisioning page. All 41 website languages and 164 existing reference routes remain active.
+- Added explicit per-edition structural checks, nested deep links and legacy-locale navigation fallback. No operational protocol or hardware validation is claimed.
+
 ## December 2026 — Visual provisioning guide
 
 - Added localized two-path overview, three-phase trusted key distribution diagram, directional reserves, finite reserve illustration, RED/BLACK overview and direct fragment links across all 41 language editions. The descriptive KDC fragment and numeric alias preserve all older fragment destinations. Existing technical FAQ and research limitations remain unchanged.

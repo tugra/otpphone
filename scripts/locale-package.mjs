@@ -25,6 +25,18 @@ export function referenceAlternates(html,name,read){
  const links=[...releaseCodes(read).map(c=>[c,base+route(kind,c)]),['x-default',base+route(kind,'en')]].map(([c,u])=>'<link rel="alternate" hreflang="'+c+'" href="'+u+'">').join('');
  return html.replace(/<link rel="alternate"[^>]*>/g,'').replace('</head>',links+'</head>');
 }
+// A phased research content release does not deactivate any website locale.
+// Each provisioning edition must match its own explicitly selected source shape.
+export function provisioningReferenceMain(read,code,current){
+ const m=parse(read,'localization/kdc-research/releases.json');
+ const all=releaseCodes(read,true),valid=Array.isArray(m.active)&&Array.isArray(m.legacy);
+ if(!valid||m.version!==1||!m.active.includes('en')||!m.active.includes('tr')||new Set([...m.active,...m.legacy]).size!==all.length||m.active.length+m.legacy.length!==all.length||[...m.active,...m.legacy].some(c=>!all.includes(c)))throw Error('Invalid KDC research edition manifest');
+ if(m.active.includes(code))return current;
+ if(!m.legacy.includes(code))throw Error('Unknown KDC research edition '+code);
+ const old=parse(read,'localization/kdc-research/legacy-en.json');
+ if(typeof old.main!=='string'||old.main.includes('class="kdc-research"')||!old.main.includes('class="kdc-architecture pv-architecture"'))throw Error('Invalid legacy provisioning source');
+ return old.main;
+}
 export function localeFiles(read,review=false){
  const codes=releaseCodes(read,review).slice(2),packs={},files={};
  if(!codes.length)return files;
@@ -34,7 +46,7 @@ export function localeFiles(read,review=false){
   if(JSON.stringify(shape(narrative))!==JSON.stringify(shape(w.OTPNarrative.en))||!ui.labels||!ui.overview||!ui.inline)throw Error('Incomplete locale '+code);
   packs[code]={narrative,ui};
   for(const kind of kinds){
-   const source=read(sources[kind]),d=parse(read,'localization/'+code+'/'+kind+'.json'),original=mainOf(source);
+   const source=read(sources[kind]),d=parse(read,'localization/'+code+'/'+kind+'.json'),original=kind==='provisioning'?provisioningReferenceMain(read,code,mainOf(source)):mainOf(source);
    if(d.source!=='R3.34'||d.kind!==kind||!d.title||!d.description||JSON.stringify(tags(original))!==JSON.stringify(tags(d.main))||leaves(original)!==leaves(d.main)||d.leaves!==leaves(original))throw Error('Incomplete reference '+code+'/'+kind);
    if(kind==='technical-register'&&d.main.includes('>Original documentation ↗</a>'))throw Error('Untranslated source link label '+code);
    let h=source.replace(/<main\b([^>]*)>[\s\S]*?<\/main>/,(_,attrs)=>'<main'+attrs+'>'+d.main+'</main>');
