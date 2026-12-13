@@ -123,3 +123,84 @@
 @media(max-width:720px){[dir=rtl] .kdc-research .flow .arrow{transform:rotate(90deg)}}
 
 .reference-page[data-kind="provisioning"] .document-section{scroll-margin-top:calc(var(--header-height,76px) + 18px)}
+
+/* Shared reading system: localized content and existing interaction logic stay intact. */
+.reference-page[data-kind="research"] .paper-sections,
+.reference-page[data-kind="provisioning"] .paper-sections{min-inline-size:0}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-reading-layout{grid-template-columns:minmax(200px, .72fr) minmax(0,2fr);gap:clamp(20px,3vw,40px)}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-contents{padding:0 4px 12px 0}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-contents .document-toc a{padding:12px 6px;line-height:1.45;min-height:44px;align-items:baseline}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .document-toc a[aria-current="location"]{color:var(--accent);border-inline-start:2px solid var(--accent);padding-inline-start:10px}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .document-section{scroll-margin-top:calc(var(--header-height,76px) + 18px);margin:0 0 10px;padding-inline:clamp(14px,2vw,24px);background:var(--surface)}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .document-section summary{padding-block:16px;overflow-wrap:anywhere}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .document-section details[open]>summary{margin-bottom:18px}
+.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .reference-overview{margin-block:22px 28px;padding:clamp(16px,2.5vw,26px)}
+.reference-page[data-kind="provisioning"] .provision-paths{margin-block:20px;gap:12px}
+.reference-page[data-kind="provisioning"] .provision-paths .pv-path{min-width:0}
+.reference-page[data-kind="research"] .protocol-row{min-width:0;overflow-wrap:anywhere}
+.reference-page[data-kind="research"] .protocol-row>*{min-width:0}
+/* The KDC guide is a compact document, not nine simultaneous long panels. */
+.kdc-research{container-type:inline-size;min-width:0}
+.kdc-research .guide-title{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.25;letter-spacing:normal;margin:8px 0 12px}
+.kdc-research .lead{font-size:1em;line-height:1.65;margin-bottom:20px}
+.kdc-research .kdc-contents{border:1px solid var(--line);border-radius:var(--v2-radius,8px);background:var(--bg);margin:0 0 18px;padding:0 12px}
+.kdc-research .kdc-contents>summary{font-size:.9em;padding:12px 0;cursor:pointer;min-height:44px}
+.kdc-research .kdc-contents[open]>summary{margin-bottom:0}
+.kdc-research .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0 0 12px}
+.kdc-research .toc a{border:0;border-block-end:1px solid var(--line);border-radius:0;min-height:44px;padding:10px 4px;line-height:1.4;font-size:.82em}
+.kdc-research .toc a[aria-current=location]{color:var(--accent)}
+.kdc-research .research-chapter{border:0;padding:0;margin:0 0 10px;scroll-margin-top:calc(var(--header-height,76px) + 18px)}
+.kdc-research .kdc-chapter-panel{border:1px solid var(--line);border-radius:var(--v2-radius,8px);background:var(--bg);padding:0;overflow:visible}
+.kdc-research .kdc-chapter-panel>summary{display:grid;grid-template-columns:2.25rem minmax(0,1fr) 1rem;align-items:center;gap:8px;padding:14px 12px;cursor:pointer;list-style:none;font-weight:600;min-height:54px;margin:0;border:0}
+.kdc-research .kdc-chapter-panel>summary::-webkit-details-marker{display:none}
+.kdc-research .kdc-chapter-panel>summary::after{content:'+';font-size:1.15em;line-height:1;color:var(--accent);text-align:center}
+.kdc-research .kdc-chapter-panel[open]>summary::after{content:'−'}
+.kdc-research .kdc-chapter-panel[open]>summary{border-block-end:1px solid var(--line);margin:0}
+.kdc-research .kdc-chapter-panel>summary .number{margin:0;font-size:.8rem;text-align:center;font-variant-numeric:tabular-nums}
+.kdc-research .kdc-chapter-panel>summary .research-heading{font-size:1rem;line-height:1.35;margin:0;display:block;overflow-wrap:anywhere}
+.kdc-research .kdc-chapter-body{padding:clamp(12px,2vw,22px);min-width:0}
+.kdc-research .kdc-chapter-body>p{margin:0 0 16px;max-width:78ch;line-height:1.65}
+.kdc-research .kdc-chapter-body>p:last-child{margin-bottom:0}
+.kdc-research figure{margin:20px 0;padding:clamp(10px,1.7vw,18px);background:var(--surface);border-radius:var(--v2-radius,8px);min-width:0}
+.kdc-research figcaption{line-height:1.45;font-size:.77em;margin:14px 0 0}
+.kdc-research .card,.kdc-research .node{border-radius:var(--v2-radius,8px);padding:12px;min-width:0}
+.kdc-research .card h4{font-size:.9em;line-height:1.4;margin:0 0 12px}
+.kdc-research .grid2,.kdc-research .grid3{align-items:stretch;gap:10px}
+/* Match both eight-bit strips to the same label column and cell dimensions. */
+.kdc-research .xor-experiment{display:grid;gap:10px;min-width:0;max-width:100%}
+.kdc-research .xor-experiment>p{margin:0 0 6px}
+.kdc-research .xor-experiment .bitrow{display:grid;grid-template-columns:2.55rem minmax(0,1fr);gap:7px;align-items:center;margin:0;direction:ltr;min-width:0}
+.kdc-research .xor-experiment .bitrow>span:first-child{font:600 .78rem/1.2 ui-monospace,monospace;text-align:start;white-space:nowrap;color:var(--muted)}
+.kdc-research .xor-experiment .bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;min-width:0}
+.kdc-research .xor-experiment .bit{display:grid;place-items:center;box-sizing:border-box;width:100%;min-width:0;min-height:42px;aspect-ratio:auto;height:42px;padding:0;line-height:1;font:600 .9rem/1 ui-monospace,monospace;border-radius:4px;tab-size:1}
+.kdc-research .xor-experiment> .grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0 0}
+.kdc-research .xor-experiment .grid2>.card{display:grid;grid-template-rows:auto auto auto auto;align-content:start;gap:10px;padding:12px;min-width:0;background:var(--bg)}
+.kdc-research .xor-experiment .grid2 h4{margin:0;padding:0 0 8px;border-bottom:1px solid var(--line);text-align:start}
+.kdc-research .xor-experiment .equation{margin:0;padding:10px 6px;font-size:clamp(.68rem,1.6vw,.94rem);line-height:1.7;overflow-wrap:normal;white-space:normal;word-break:normal}
+.kdc-research .xor-experiment>[data-xor-equation]{border-top:1px solid var(--line);padding:12px 2px 0;line-height:1.7;font-size:clamp(.63rem,1.5vw,.9rem)}
+/* The input and both output blocks use the same full-width reading rail. */
+.kdc-research .xor-inputs{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--v2-radius,8px);background:var(--bg);min-width:0}
+@container (max-width: 340px){.kdc-research .xor-inputs{padding:7px}}
+/* Container breakpoints, not viewport breakpoints: the sidebar reduces actual reading width. */
+@container (max-width: 680px){.kdc-research .phase-grid,.kdc-research .flow,.kdc-research .flow-five{grid-template-columns:1fr}.kdc-research .flow .arrow{transform:rotate(90deg)}.kdc-research .phase-grid .phase h4{min-height:0}.kdc-research .phase-grid .pair{margin:8px 0}.kdc-research .grid2,.kdc-research .grid3{grid-template-columns:1fr}.kdc-research .toc{grid-template-columns:1fr}}
+@container (max-width: 340px){.kdc-research .kdc-chapter-body{padding:10px}.kdc-research .xor-experiment .bitrow{grid-template-columns:minmax(0,1fr);gap:4px}.kdc-research .xor-experiment .bits{gap:2px}.kdc-research .xor-experiment .bit{height:36px;min-height:36px;font-size:.78rem}.kdc-research .xor-experiment .grid2>.card{padding:7px}.kdc-research .xor-experiment>[data-xor-equation]{font-size:.59rem}.kdc-research .kdc-chapter-panel>summary{grid-template-columns:1.7rem minmax(0,1fr) .8rem;padding-inline:8px;gap:5px}}
+@media(max-width:900px){.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-reading-layout{grid-template-columns:1fr;gap:12px}.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-contents{position:static;max-height:none;padding:0}.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-contents .document-toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}}
+@media(max-width:560px){.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .paper-contents .document-toc{grid-template-columns:1fr}.reference-page:is([data-kind="research"],[data-kind="provisioning"]) .document-section{padding-inline:12px}.reference-page[data-kind="research"] .threat-matrix article{grid-template-columns:1fr}}
+/* Keep the register's searchable table full width; unify spacing and categories. */
+.reference-page[data-kind="technical-register"] .register-categories{gap:8px;margin-block:18px}
+.reference-page[data-kind="technical-register"] .register-categories a{display:flex;align-items:center;min-height:48px;line-height:1.4}
+.reference-page[data-kind="technical-register"] .register-toolbar{margin-block:18px 26px;gap:14px}
+.reference-page[data-kind="technical-register"] .register-toolbar :is(input,select){min-height:44px}
+
+/* Reuse overview heading as the native disclosure label. */
+.reference-page .reading-overview-panel>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.reference-page .reading-overview-panel>summary::-webkit-details-marker{display:none}
+.reference-page .reading-overview-panel>summary::after{content:'+';font-size:1.3rem;color:var(--accent)}
+.reference-page .reading-overview-panel[open]>summary::after{content:'−'}
+.reference-page .reading-overview-panel>summary h2{font-size:clamp(1.05rem,1.8vw,1.35rem);line-height:1.4;margin:0}
+.reference-page .reading-overview-panel[open]>summary{border-block-end:1px solid var(--line);padding-block-end:10px;margin-block-end:14px}
+.reference-page .reading-overview-panel>p{color:var(--muted);font-size:.9em}
+.reference-page .reading-overview-panel .reference-limit{border-left:0;border-inline-start:3px solid var(--accent);padding-inline-start:12px;margin-block-end:0}
+.reference-page[data-kind="research"] .paper-sections{container-type:inline-size}
+@container (max-width: 650px){.reference-page[data-kind="research"] .protocol-comparison .protocol-row{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:560px){html[data-v2] .reference-page:is([data-kind="research"],[data-kind="provisioning"]) .document-section{padding-inline:12px}}

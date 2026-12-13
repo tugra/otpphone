@@ -138,6 +138,13 @@ with sync_playwright() as p:
             go("?lang="+code+"&view="+view)
             assert page.locator(selector).count()==1,(code,view)
             assert page.locator("html").get_attribute("data-v2")=="true"
+            assert page.locator('#main').get_attribute('data-reading-view')==view,(code,view)
+            if view in ('qr','sources'):
+                expect(page.locator('.secondary-reading')).to_have_count(1)
+                expect(page.locator('.secondary-toc a')).to_have_count(4 if view=='qr' else 1)
+                for w,h in [(320,568),(768,1024),(1280,800)]:
+                    page.set_viewport_size({'width':w,'height':h});geometry()
+                page.set_viewport_size({'width':1280,'height':800})
             geometry()
 
         # All four reference editions are published in every locale (164 routes).
@@ -151,6 +158,9 @@ with sync_playwright() as p:
                 geometry()
 
             assert page.locator("html").get_attribute("data-v2")=="true",(code,route,"V2 not mounted")
+            if kind in ('whitepaper','research','provisioning'):
+                expect(page.locator('.paper-reading-layout')).to_have_count(1)
+                expect(page.locator('.paper-contents .document-toc')).to_have_count(1)
             if kind=="research":
                 comparison=page.locator("#comparison")
                 rows=comparison.locator(".protocol-row")
@@ -185,10 +195,18 @@ with sync_playwright() as p:
                     expect(guide.locator("figure")).to_have_count(8)
                     expect(guide.locator(".phase")).to_have_count(3)
                     expect(guide.locator(".toc a")).to_have_count(9)
+                    expect(guide.locator('.kdc-chapter-panel')).to_have_count(9)
+                    expect(guide.locator('.kdc-chapter-panel[open]')).to_have_count(1)
+                    guide.locator('.kdc-contents > summary').click()
+                    guide.locator('.toc a[href="#kdc-xor"]').click()
+                    expect(guide.locator('#kdc-xor > details')).to_have_attribute('open','')
+                    expect(guide.locator('.kdc-chapter-panel[open]')).to_have_count(1)
                     for frag in ("kdc-xor","kdc-isolation","kdc-distributed"):
                         page.goto(urljoin(base,route)+"#"+frag,wait_until="load")
                         expect(kdc.locator(":scope > details")).to_have_attribute("open", "")
+                        expect(guide.locator("#"+frag+" > details")).to_have_attribute('open','')
                         expect(guide.locator("#"+frag)).to_be_visible()
+                    page.goto(urljoin(base,route)+"#kdc-trust",wait_until="load")
                     text=lambda k: guide.locator('[data-copy="'+k+'"]').text_content()
                     expect(guide.locator("#trust-result")).to_have_text(text("possible"))
                     for flag in ("retains","observes","direct"):
@@ -196,10 +214,20 @@ with sync_playwright() as p:
                         expect(guide.locator("#trust-result")).to_have_text(text("not"))
                         guide.locator("#"+flag).click()
                         expect(guide.locator("#trust-result")).to_have_text(text("possible"))
+                    page.goto(urljoin(base,route)+"#kdc-distributed",wait_until="load")
                     guide.locator("#share3").click()
                     expect(guide.locator("#distributed-result")).to_have_text(text("allknown"))
                     guide.locator("#share3").click()
                     expect(guide.locator("#distributed-result")).to_have_text(text("oneunknown"))
+                    page.goto(urljoin(base,route)+"#kdc-xor",wait_until="load")
+                    expect(guide.locator('.xor-inputs .bitrow')).to_have_count(3)
+                    for w,h in [(320,568),(390,844),(768,1024),(1280,800)]:
+                        page.set_viewport_size({'width':w,'height':h});geometry()
+                        rows=guide.locator('#kdc-xor .bits').evaluate_all('xs=>xs.map(e=>({x:e.getBoundingClientRect().x,w:e.getBoundingClientRect().width,heights:[...e.children].map(c=>c.getBoundingClientRect().height)}))')
+                        assert len(rows)==7 and max(r['w'] for r in rows)-min(r['w'] for r in rows)<=2,(code,w,rows)
+                        assert max(r['x'] for r in rows)-min(r['x'] for r in rows)<=2,(code,w,rows)
+                        hs=[h for r in rows for h in r['heights']];assert min(hs)>=30 and max(hs)-min(hs)<=1,(code,w,hs)
+                    page.set_viewport_size({'width':1280,'height':800})
                     bits=lambda attr,k: "".join(guide.locator('['+attr+'^="'+k+':"]').all_text_contents())
                     for key in ("K","W_A","W_B"):
                         guide.locator('[data-bit="'+key+':0"]').click()
@@ -207,6 +235,7 @@ with sync_playwright() as p:
                         assert bits("data-result","R_A")==bits("data-result","R_B")==k,code
                         for peer in ("A","B"):
                             assert int(bits("data-result","C_"+peer),2)==int(k,2)^int(bits("data-bit","W_"+peer),2),code
+                    page.goto(urljoin(base,route)+"#kdc-scale",wait_until="load")
                     guide.locator("#users").fill("100")
                     expect(guide.locator("#pairs")).to_have_text(page.evaluate("c=>new Intl.NumberFormat(c).format(4950)",code))
                     guide.locator("#size").fill("75")
@@ -228,6 +257,9 @@ with sync_playwright() as p:
                     page.locator('.document-toc a[href="#'+frag+'"]').click()
                     expect(page.locator("#"+frag+" > details")).to_have_attribute("open", "")
                 expect(page.locator("#topic-4")).to_have_count(1)
+                if code in expanded_kdc:
+                    page.goto(urljoin(base,route)+"#trusted-key-distribution",wait_until="load")
+                    page.locator('.kdc-research .kdc-chapter-panel').evaluate_all('xs=>xs.forEach(d=>d.open=true)')
                 for w,h in [(320,568),(390,844),(1280,800)]:
                     page.set_viewport_size({"width":w,"height":h})
                     geometry()

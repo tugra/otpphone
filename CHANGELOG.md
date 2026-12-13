@@ -2,6 +2,10 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Unified secondary reading layouts
+
+- Reused the whitepaper reading rail on the security and provisioning pages, made the KDC chapters individually expandable, aligned XOR rows, and refined QR, source timeline, register and laboratory presentation. All 41 localized source editions, scientific text, models, existing reference routes and fragment IDs remain unchanged.
+
 ## December 2026 — Expanded KDC guide in all 41 locales
 
 - Completed the expanded educational guide in the remaining 23 languages, retaining the 18 previously published editions, all 164 reference routes, existing anchors and research status. All 41 provisioning editions now use the same expanded source structure. Added cross-language deep-link tests covering newly expanded and right-to-left editions. No hardware validation is claimed.

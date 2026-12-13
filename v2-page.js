@@ -40,6 +40,38 @@ function panopticon(d){const rays=Array.from({length:16},(_,i)=>{const a=i*Math.
 
 const NEWS_URLS=["https://www.cyber.gov.au/blog/ai-and-the-future-of-cryptography","https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/","https://blog.cloudflare.com/pq-is-still-safe/","https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614","https://openai.com/index/joint-statement-recent-advances-cryptography/","https://www.reuters.com/legal/litigation/anthropic-bars-claude-use-new-methods-break-encryption-2026-12-08/","https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/"];
 const NEWS_DATES=['2026-11-30','2026-12-02','2026-12-03','2026-12-03','2026-12-05','2026-12-08','2026-12-11'];
+// Secondary reading views share the document rail; the engineering laboratory
+// retains its full-width interactive instruments and original navigation.
+function refineSecondary(main,view,locale){
+ if(!['engineering','qr','sources'].includes(view)){delete main.dataset.readingView;return;}
+ main.dataset.readingView=view;
+ if(view==='engineering')return;
+ const sections=[...main.querySelectorAll(':scope > .chapter')].filter(s=>s.id!=='research');
+ if(!sections.length)return;
+ const aside=document.createElement('aside'),nav=document.createElement('nav'),layout=document.createElement('div'),body=document.createElement('div');
+ const labels=window.OTPLocaleRuntime?.packs?.[locale]?.ui?.inline;
+ const localized=labels?.contents||main.querySelector('.v2-page-title h1')?.textContent||'';
+ aside.className='secondary-contents';nav.className='secondary-toc';nav.setAttribute('aria-label',localized);layout.className='secondary-reading';body.className='secondary-body';
+ for(const [i,s] of sections.entries()){
+  const link=document.createElement('a'),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');link.href='#'+s.id;link.append(n,document.createTextNode(s.querySelector('h2')?.textContent||s.id));nav.append(link);
+ }
+ aside.append(nav);sections[0].before(layout);layout.append(aside,body);body.append(...sections);
+ if(view==='qr'){
+  const flow=body.querySelector('#qr-how .v2-flow');
+  if(flow){flow.classList.add('qr-device-flow');
+   const addIcon=(node,path)=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),line=document.createElementNS('http://www.w3.org/2000/svg','path');svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.5');svg.setAttribute('stroke-linejoin','round');line.setAttribute('d',path);svg.append(line);node.prepend(svg);};
+   flow.querySelectorAll(':scope > span').forEach((node,i)=>addIcon(node,i===0||i===3?'M9 3h14v26H9z M12 7h8v15h-8z M14 25h4':'M9 3h14v26H9z M11 6h10v18H11z M14 26h4'));
+   flow.querySelectorAll(':scope > b').forEach((node,i)=>{node.textContent=node.textContent.replace(/^\s*→\s*|\s*→\s*$/g,'');addIcon(node,i===1?'M5 16h22 M21 10l6 6-6 6 M11 10l-6 6 6 6':'M5 5h8v8H5z M19 5h8v8h-8z M5 19h8v8H5z M19 19h4v4h4v4h-8z');});
+  }
+ }
+ if(view==='sources'){
+  const news=body.querySelector('.v2-news-grid');if(news)news.setAttribute('role','list');
+  news?.querySelectorAll('article').forEach(a=>a.setAttribute('role','listitem'));
+ }
+ const mark=()=>{const selected=location.hash||'#'+sections[0].id;nav.querySelectorAll('a').forEach(a=>{if(a.hash===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})};
+ window.addEventListener('hashchange',mark);mark();
+}
+
 function mount(x,locale){
  const d=window.OTPV2Copy?.[locale];if(!d)return false;
  const main=$('main'),home='?lang='+encodeURIComponent(locale),eng=home+'&view=engineering',qr=home+'&view=qr',sources=home+'&view=sources',view=new URL(location.href).searchParams.get('view')||'home',R=kind=>window.OTPShared.route(kind,locale),ui=window.OTPLocaleRuntime?.packs?.[locale]?.ui?.labels||window.OTPShared.labels[locale]||window.OTPShared.labels.en;
@@ -92,6 +124,7 @@ function mount(x,locale){
   const finish=section('research','07',f.label,f.title,p(f.intro)+p(f.status)+htmlP(a('https://github.com/tugra/otpphone',ui.source))+cards());
   join([hero,whyNew,compare,otp,endpointNew,device,pair,finish]);bindSecurity(compare,d.diagram);window.OTPV2Lesson.bind(x,d,locale);
  }
+ refineSecondary(main,view,locale);
  return true;
 }
 return {mount};

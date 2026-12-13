@@ -374,3 +374,36 @@ html[data-v2] #main #research .library-card:hover{border-color:var(--accent);bac
 html[data-v2] #main #research .library-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:600px){html[data-v2] #main #research .library-grid{grid-template-columns:minmax(0,1fr);gap:12px}html[data-v2] #main #research .library-card,html[data-v2] #main #research .library-card:first-child{min-height:0;grid-column:auto;padding:18px}}
 @media(prefers-reduced-motion:reduce){html[data-v2] #main #research .library-card{transition:none}}
+
+/* Secondary views: do not affect the carefully reviewed home narrative. */
+html[data-v2] #main[data-reading-view] .v2-page-title{padding-block:clamp(26px,4vw,52px);border-block-end:1px solid var(--line)}
+html[data-v2] #main[data-reading-view] .v2-page-title p{max-inline-size:78ch;line-height:1.6}
+html[data-v2] #main[data-reading-view] .secondary-reading{inline-size:calc(100% - 2 * var(--gutter));max-inline-size:var(--v2-rail);margin:26px auto 0;display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+html[data-v2] #main[data-reading-view] .secondary-contents{position:sticky;top:calc(var(--header-height,76px) + 18px);max-height:calc(100svh - var(--header-height,76px) - 34px);overflow:auto;min-width:0}
+html[data-v2] #main[data-reading-view] .secondary-toc{display:grid;gap:3px}
+html[data-v2] #main[data-reading-view] .secondary-toc a{display:flex;align-items:baseline;gap:10px;padding:12px 6px;border-block-end:1px solid var(--line);text-decoration:none;color:var(--text);font-size:.84rem;line-height:1.45;overflow-wrap:anywhere;min-height:44px}
+html[data-v2] #main[data-reading-view] .secondary-toc a span{color:var(--accent);font-size:.75rem}
+html[data-v2] #main[data-reading-view] .secondary-toc a[aria-current=location]{color:var(--accent);border-inline-start:2px solid var(--accent);padding-inline-start:10px}
+html[data-v2] #main[data-reading-view] .secondary-body{min-width:0}
+html[data-v2] #main[data-reading-view] .secondary-body>.chapter{inline-size:100%;max-inline-size:none;margin:0 0 24px;padding:clamp(16px,2.3vw,26px);border:1px solid var(--line);border-radius:var(--v2-radius);background:var(--surface);scroll-margin-top:calc(var(--header-height,76px) + 18px)}
+html[data-v2] #main[data-reading-view] .secondary-body .chapter-heading{margin-block-end:10px}
+html[data-v2] #main[data-reading-view] .secondary-body .chapter-body>h2{font-size:clamp(1.3rem,2.5vw,2rem);line-height:1.25}
+html[data-v2] #main[data-reading-view=qr] #qr-how .v2-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;text-align:center;max-width:520px;margin:20px auto;padding:16px;border:1px solid var(--line);border-radius:var(--v2-radius);background:var(--bg)}
+html[data-v2] #main[data-reading-view=qr] #qr-how .v2-flow>span{display:grid;place-items:center;min-height:56px;width:100%;border:1px solid var(--line);border-radius:var(--v2-radius);padding:10px;overflow-wrap:anywhere}
+html[data-v2] #main[data-reading-view=qr] #qr-how .v2-flow>b{display:block;min-height:24px;line-height:1.5;color:var(--accent);white-space:normal;overflow-wrap:anywhere}
+html[data-v2] #main[data-reading-view=sources] .v2-news-grid{grid-template-columns:1fr;gap:0;border-block-start:1px solid var(--line)}
+html[data-v2] #main[data-reading-view=sources] .v2-news-grid .v2-cell{display:grid;grid-template-columns:minmax(105px,.36fr) minmax(0,1fr);gap:6px 18px;align-items:start;padding:18px 0;border:0;border-block-end:1px solid var(--line);border-radius:0;background:none;min-width:0}
+html[data-v2] #main[data-reading-view=sources] .v2-news-grid small{grid-column:1;grid-row:1 / span 2;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html[data-v2] #main[data-reading-view=sources] .v2-news-grid p,html[data-v2] #main[data-reading-view=sources] .v2-news-grid a{grid-column:2;min-width:0;overflow-wrap:anywhere}
+html[data-v2] #main[data-reading-view=engineering] .v2-lab-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block-start:24px}
+html[data-v2] #main[data-reading-view=engineering] .v2-lab-index a{align-content:start;padding:16px;min-width:0;overflow-wrap:anywhere}
+html[data-v2] #main[data-reading-view=engineering] .chapter{scroll-margin-top:calc(var(--header-height,76px) + 18px)}
+@media(max-width:900px){html[data-v2] #main[data-reading-view] .secondary-reading{grid-template-columns:1fr;gap:12px;margin-block-start:18px}html[data-v2] #main[data-reading-view] .secondary-contents{position:static;max-height:none;overflow:visible}html[data-v2] #main[data-reading-view] .secondary-toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}}
+@media(max-width:560px){html[data-v2] #main[data-reading-view] .secondary-toc,html[data-v2] #main[data-reading-view=engineering] .v2-lab-index{grid-template-columns:1fr}html[data-v2] #main[data-reading-view=sources] .v2-news-grid .v2-cell{grid-template-columns:1fr;gap:7px}html[data-v2] #main[data-reading-view=sources] .v2-news-grid :is(small,p,a){grid-column:1;grid-row:auto}}
+
+html[data-v2] #main[data-reading-view=qr] .qr-device-flow>span{gap:8px;align-content:center;min-height:86px;font-size:.86rem;line-height:1.35}
+html[data-v2] #main[data-reading-view=qr] .qr-device-flow>span svg{width:34px;height:34px;color:var(--accent)}
+html[data-v2] #main[data-reading-view=qr] .qr-device-flow>b{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.76rem}
+html[data-v2] #main[data-reading-view=qr] .qr-device-flow>b svg{width:23px;height:23px;flex:0 0 23px}
+html[data-v2] #main[data-reading-view=qr] .secondary-body{container-type:inline-size}
+@container (min-width: 760px){html[data-v2] #main[data-reading-view=qr] #qr-how .qr-device-flow{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr);max-width:none;gap:5px;align-items:stretch;padding:12px}html[data-v2] #main[data-reading-view=qr] .qr-device-flow>b{flex-direction:column;text-align:center;align-self:center;word-break:normal;font-size:.7rem}}
