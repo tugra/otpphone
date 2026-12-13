@@ -10,6 +10,7 @@ This record summarizes the public research and website milestones. The [README](
 - All 41 languages activated; four localized reference documents per language.
 - Separate engineering, QR-based concept and source-timeline views retain the technical material.
 - Automated mathematical, source, packaging, localization and real-browser regression checks.
+- Retired the superseded website implementation from the current source tree, retaining a compatibility redirect and verification of the current educational models.
 
 ## December 2026 — Research foundations
 

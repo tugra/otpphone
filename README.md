@@ -124,7 +124,7 @@ The production package activates the current narrative in all 41 language editio
 - Mark N. Wegman and J. Lawrence Carter, *New Hash Functions and Their Use in Authentication and Set Equality* (1981), [DOI](https://doi.org/10.1016/0022-0000(81)90033-7).
 - Additional primary literature, standards, hardware documentation and documented incidents are indexed in the [technical register](TECHNICAL-REGISTER.md).
 
-Critical technical feedback, reproducible evidence and corrections are welcome. Distinguish mathematical results, design hypotheses and measured evidence. Use synthetic fixtures; never include real keys or private communications in public issues. A software or hardware redistribution license has not yet been selected.
+Critical technical feedback, reproducible evidence and corrections are welcome. See the [research contribution guide](AGENTS.md). Distinguish mathematical results, design hypotheses and measured evidence. Use synthetic fixtures; never include real keys or private communications in public issues. A software or hardware redistribution license has not yet been selected.
 
 **Suggested citation:** Tengilimoğlu, Tuğra. *otpphone: One-time pad voice communication and physically separated endpoints*. Independent research, 2026. https://tugrateng.com/otpphone/research/en/
 
