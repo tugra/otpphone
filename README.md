@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<h1 align="center">Private communication beyond computational security</h1>
+<h1 align="center">Privacy should not depend on an adversary's power.</h1>
 
 <p align="center">Independent, noncommercial research into one-time pads and physically separated communication hardware.</p>
 
@@ -22,7 +22,7 @@
   <a href="https://tugrateng.com/otpphone/#device"><img src="assets/readme-device.svg" width="720" alt="Exploded concept of the touchscreen, RED board, optical boundary and BLACK board"></a>
 </p>
 
-<p align="center"><sub>V0.1 enclosure and hardware concept. Illustration, not a prototype or manufacturing drawing.</sub></p>
+<p align="center"><sub>Exploded view of the proposed enclosure and hardware architecture. Illustration, not a prototype or manufacturing drawing.</sub></p>
 
 > [!IMPORTANT]
 > **Research and design stage.** There is no validated physical device, production firmware or independent security audit. Do not rely on this project to protect sensitive communications.
@@ -80,7 +80,7 @@ No deterministic expansion can create additional OTP entropy. The physical sourc
 | **[Technical register](TECHNICAL-REGISTER.md)** · [Web](https://tugrateng.com/otpphone/technical-register/) | 155 records: 13 requirements, 17 hardware entries, 10 interfaces, 19 incidents and 96 sources |
 | **[Reproducibility plan](REPRODUCIBILITY.md)** · [Web](https://tugrateng.com/otpphone/research/en/#verification-plan) | Evidence and rejection criteria for six physical verification gates |
 
-The interactive website provides paper-and-pencil OTP, binary XOR, authentication, key generation and reserve demonstrations, the layered device illustration and capacity models for seven communication types. Voice is the first proposed prototype scope; other media are research extensions.
+The website opens with a seven-part research narrative, an interactive assembled/exploded device illustration, a panopticon diagram and a comparison of computational security with information-theoretic secrecy. Its educational OTP experiments and separate engineering view cover paper-and-pencil OTP, binary XOR, authentication, entropy, directional key reserves and capacity models for seven communication types. A historical QR-based concept and a source timeline are also available. Voice is the first proposed prototype scope; other media are research extensions.
 
 ## Research status
 
@@ -112,7 +112,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory ../otpphone-local-previ
 
 Open [localhost:8080](http://localhost:8080/). The [GitHub Actions workflow](.github/workflows/verify-website.yml) also checks the packaged runtime in Chromium, Firefox and WebKit, without deployment.
 
-The production package supports all 41 language editions, including English and Turkish, with localized reference pages. Automated tests check the website and packaged references; they do not establish hardware security or independent human translation quality. See [changelog](CHANGELOG.md) for development history.
+The production package activates the current narrative in all 41 language editions and includes four localized reference documents per language (164 reference routes). The source checkout must be packaged to inject the complete locale catalogs; serving the raw checkout alone is not equivalent to the production website. Automated tests check the website and packaged references; they do not establish hardware security or independent human translation quality. See [changelog](CHANGELOG.md) for development history.
 
 ## Visual identity
 
