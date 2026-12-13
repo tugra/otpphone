@@ -248,22 +248,19 @@ with sync_playwright() as p:
             geometry()
         print("V2 locale and reference routes passed:",code,flush=True)
 
-    # An upgraded deep link opens its chapter; in a legacy locale it opens
-    # the existing localized KDC section, then restores the chapter on return.
+    # Verify deep-link preservation across newly expanded and RTL locales.
     page.set_viewport_size({"width":1280,"height":800})
     page.goto(urljoin(base,"provisioning/en/#kdc-xor"),wait_until="load")
     expect(page.locator("#kdc-xor")).to_be_visible()
-    if kdc_release["legacy"]:
-        legacy=kdc_release["legacy"][0]
-        page.locator("#language").select_option(legacy)
-        expect(page.locator("html")).to_have_attribute("lang",legacy)
+    assert expanded_kdc==set(expected_locales) and not kdc_release["legacy"]
+    for language in ("ga","is","mt","fa","he","tr","en"):
+        page.locator("#language").select_option(language)
+        expect(page.locator("html")).to_have_attribute("lang",language)
         expect(page.locator("#trusted-key-distribution > details")).to_have_attribute("open", "")
-        assert page.url.endswith("#kdc-xor")
-        expect(page.locator(".kdc-research")).to_have_count(0)
-        page.locator("#language").select_option("tr")
-        expect(page.locator("html")).to_have_attribute("lang","tr")
         expect(page.locator("#kdc-xor")).to_be_visible()
-        assert page.url.endswith("#kdc-xor")
+        assert page.url.endswith("#kdc-xor"),(language,page.url)
+        expect(page.locator(".kdc-research .research-chapter")).to_have_count(9)
+        geometry()
 
     # Exercise the actual selector in both directions and ensure saved language
     # follows the user's choice.

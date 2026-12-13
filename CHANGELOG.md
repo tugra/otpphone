@@ -2,6 +2,10 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Expanded KDC guide in all 41 locales
+
+- Completed the expanded educational guide in the remaining 23 languages, retaining the 18 previously published editions, all 164 reference routes, existing anchors and research status. All 41 provisioning editions now use the same expanded source structure. Added cross-language deep-link tests covering newly expanded and right-to-left editions. No hardware validation is claimed.
+
 ## December 2026 — Expanded KDC research guide (phased release)
 
 - Expanded the optional provisioning research into nine chapters, eight visual explanations and interactive XOR, trust, distributed-trust and capacity examples. The guide is available in 18 localized editions; the other 23 retain the previous complete localized provisioning page. All 41 website languages and 164 existing reference routes remain active.
