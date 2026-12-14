@@ -2,6 +2,10 @@
 
 This record summarizes the public research and website milestones. The [README](README.md) describes the current scope and status. Detailed source changes remain in the Git history.
 
+## December 2026 — Balanced desktop navigation
+
+- Centered desktop navigation between the visible brand and language/theme controls. Preserved mobile navigation and all localized content.
+
 ## December 2026 — Unified secondary reading layouts
 
 - Reused the whitepaper reading rail on the security and provisioning pages, made the KDC chapters individually expandable, aligned XOR rows, and refined QR, source timeline, register and laboratory presentation. All 41 localized source editions, scientific text, models, existing reference routes and fragment IDs remain unchanged.

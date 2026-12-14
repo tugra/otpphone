@@ -407,3 +407,11 @@ html[data-v2] #main[data-reading-view=qr] .qr-device-flow>b{display:flex;align-i
 html[data-v2] #main[data-reading-view=qr] .qr-device-flow>b svg{width:23px;height:23px;flex:0 0 23px}
 html[data-v2] #main[data-reading-view=qr] .secondary-body{container-type:inline-size}
 @container (min-width: 760px){html[data-v2] #main[data-reading-view=qr] #qr-how .qr-device-flow{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr);max-width:none;gap:5px;align-items:stretch;padding:12px}html[data-v2] #main[data-reading-view=qr] .qr-device-flow>b{flex-direction:column;text-align:center;align-self:center;word-break:normal;font-size:.7rem}}
+
+/* Balance the visible navigation group in the space BETWEEN the brand and controls.
+   Keep the compact/mobile menu unchanged. Logical layout also supports RTL. */
+@media(min-width:1081px){
+  html[data-v2] #site-header.site-chrome{grid-template-columns:auto minmax(0,1fr) auto}
+  html[data-v2] #site-header nav{min-inline-size:0;justify-self:stretch;justify-content:center}
+  html[data-v2] #site-header nav a{min-inline-size:0;overflow-wrap:anywhere}
+}

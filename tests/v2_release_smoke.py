@@ -111,6 +111,17 @@ with sync_playwright() as p:
         page.locator(".v2-xor summary").click()
         assert "1010 ⊕ 0110 = 1100" in page.locator("#v2-xor-status").inner_text()
 
+        # The navigation links must be centered between the two visible side groups.
+        for width in (1081, 1280, 1440, 1920):
+            page.set_viewport_size({"width":width,"height":800})
+            geometry()
+            gaps=page.evaluate("""()=>{
+                const rect=e=>e.getBoundingClientRect();
+                const edges=[rect(document.querySelector('#site-header .brand')),rect(document.querySelector('#site-header .controls'))].sort((a,b)=>a.left-b.left);
+                const links=[...document.querySelectorAll('#site-header nav a')].map(rect);
+                return [Math.min(...links.map(r=>r.left))-edges[0].right,edges[1].left-Math.max(...links.map(r=>r.right))];
+            }""")
+            assert min(gaps)>=0 and abs(gaps[0]-gaps[1])<=2,(code,width,"header symmetry",gaps)
         # Exercise responsive geometry for each localized home edition.
         for w,h in sizes:
             page.set_viewport_size({"width":w,"height":h})
