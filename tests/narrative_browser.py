@@ -204,9 +204,17 @@ with sync_playwright() as p:
                         check_geometry(page,(name,path))
                         if path.startswith('technical-register'):
                             assert page.locator('section[id^="register-"] article').count()==176
-                            assert page.locator('section[id^="register-"] article:visible').count()==8
+                            visible_records=page.locator('section[id^="register-"] article:visible')
+                            assert visible_records.count()==8
+                            first_page=visible_records.locator('summary').all_text_contents()
+                            expect(page.locator('#record-page')).to_have_text('1 / 22')
                             page.locator('#record-next').click()
-                            assert page.locator('#record-page').inner_text()=='2 / 20'
+                            expect(page.locator('#record-page')).to_have_text('2 / 22')
+                            assert visible_records.count()==8
+                            assert visible_records.locator('summary').all_text_contents()!=first_page
+                            page.locator('#record-prev').click()
+                            expect(page.locator('#record-page')).to_have_text('1 / 22')
+                            assert visible_records.locator('summary').all_text_contents()==first_page
                             page.locator('#record-search').fill('FORCEDENTRY')
                             assert 0<page.locator('section[id^="register-"] article:visible').count()<176
                         else:
