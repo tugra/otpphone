@@ -245,10 +245,18 @@ with sync_playwright() as p:
                             assert page.locator('#verification-plan [data-scenario]:visible').count()==6
                             check_geometry(page,(name,'verification-plan'))
                             screenshot(page,name+'-verification')
+                            overview=page.locator('.security-overview .reading-overview-panel')
+                            if overview.get_attribute('open') is None:
+                                overview.locator('summary').click()
+                            expect(page.locator('.threat-title a').last).to_be_visible()
                             page.locator('.threat-title a').last.click()
                             assert page.locator('#limitations details').get_attribute('open') is not None
                         elif path.startswith('provisioning'):
                             assert page.locator('.provision-timeline li').count()==4
+                            overview=page.locator('.provision-overview .reading-overview-panel')
+                            if overview.get_attribute('open') is None:
+                                overview.locator('summary').click()
+                            expect(page.locator('.provision-timeline a').nth(2)).to_be_visible()
                             page.locator('.provision-timeline a').nth(2).click()
                             assert page.locator('#topic-2 details').get_attribute('open') is not None
                         else:
