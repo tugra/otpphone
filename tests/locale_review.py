@@ -194,12 +194,19 @@ with sync_playwright() as p:
                             page.locator('#record-clear').click()
                             assert page.locator('section[id^="register-"] article:visible').count()==8
                         else:
-                            assert page.locator('.document-section details').count()>0
+                            panels=page.locator('.document-section > details, .document-section .kdc-chapter-panel')
+                            assert panels.count()>0
+                            if kind=='provisioning':
+                                assert page.locator('.kdc-chapter-panel').count()==9
+                                assert page.locator('.kdc-contents').count()==1
+                                expect(page.locator('.kdc-contents')).not_to_have_attribute('open', '')
                             page.locator('#document-expand').click()
-                            assert page.locator('.document-section details:not([open])').count()==0
+                            expect(page.locator('.document-section > details:not([open]), .document-section .kdc-chapter-panel:not([open])')).to_have_count(0)
                             check_geometry(page,(engine,code,theme,width,kind,'expanded'))
                             page.locator('#document-expand').click()
-                            assert page.locator('.document-section details[open]').count()==0
+                            expect(page.locator('.document-section > details[open], .document-section .kdc-chapter-panel[open]')).to_have_count(0)
+                            if kind=='provisioning':
+                                expect(page.locator('.kdc-contents')).not_to_have_attribute('open', '')
                         if kind=='whitepaper':
                             page.locator('#language').select_option('tr')
                             expect(page.locator('html')).to_have_attribute('lang','tr')
